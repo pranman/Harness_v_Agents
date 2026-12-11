@@ -1,0 +1,7 @@
+# Keep local environment files private at every directory level.
+.env
+.env.*
+.env-*
+*.env
+.envrc
+!.env.example
