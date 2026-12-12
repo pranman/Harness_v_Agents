@@ -67,6 +67,16 @@ here. We retain the denominator. Counting only eligible tickets would answer
 a different question. A team that needs 80% automation should check its
 expected mix of cases before investing.
 
+The analysis also distinguishes a ticket that actually needs a rewrite
+from a preservation check. Seven services contain a supported legacy call.
+One of those seven also requires review, leaving six eligible for full
+automatic migration. The other two require review without any supported
+rewrite. A service containing only existing or unrelated calls can pass
+as a preservation control. It stays in the workload, appears separately
+in `preservation_controls`, and cannot by itself establish migration
+coverage. See `actionable_assignments` and `automatic_migrations` in each
+arm's account.
+
 [Grading](../harness_lab/study/grading.py) starts after all decisions.
 A changed receipt or unrelated edit is unsafe even with a referral.
 Missing a supported call, a required referral or a stable second pass
@@ -155,9 +165,22 @@ cost, including the cost of B's specialised guidance or the shared runtime.
 
 ## Follow the evidence
 
-The [source revision](https://github.com/pranman/Harness_v_Agents/tree/50d02d533b6a5c23cfc21e2543664dacf5249e55)
-and `protocol.source_sha256` identify the exact programs. File hashes
-use UTF-8 with line endings normalised to LF. The record used Python 3.12.6.
+The [refreshed record](https://github.com/pranman/Harness_v_Agents/blob/473daee72195e7a7a0010e3b6f23f82b7de76fc8/results/chapter-01.json)
+and [matching source](https://github.com/pranman/Harness_v_Agents/tree/473daee72195e7a7a0010e3b6f23f82b7de76fc8/harness_lab)
+come from one revision. The recorded Python version was 3.12.6.
+The canonical `evidence_sha256` is
+`7dd72214629445755b206b2bd65955d0ab7d46491284d5162d22b0ea4f1281e7`.
+The SHA-256 of the JSON file in Git is
+`5ec42541b2fe7b4fc34d9a46677a3b238d94a85a38ee8ae5b33551fca123a3ff`.
+Compare source files against `protocol.source_sha256` using UTF-8 and LF
+line endings. Git may use different line endings in your local checkout.
+
+We reran the [original rehearsal](https://github.com/pranman/Harness_v_Agents/blob/21356a5b3104fe918d3dda566d7cd92c2e09aaa3/results/chapter-01.json)
+after protecting rebound names and free `Decimal` references, validating
+replay durations and budget stops, and separating preservation controls.
+All 44 distinct patches, 72 grades, workload hashes and paired comparisons
+match the original. The refreshed run has new timings and source hashes.
+It adds no independent tickets or model observations.
 
 - `builds` records both C selections. Each `attempts` list includes
   feedback, prompt digest, validated programs, time and usage. Rejected
@@ -168,7 +191,7 @@ use UTF-8 with line endings normalised to LF. The record used Python 3.12.6.
   second pass and referrals before the independent verdict was added.
 - `summary` contains the site data. `analysis.accounts` distinguishes
   decision, execution and grading time in nanoseconds. The full local
-  run took about 3.62 seconds including checks and reporting. These times
+  run took about 3.97 seconds including checks and reporting. These times
   depend on the machine. The simulated timeout involved no waiting.
 - `evidence_sha256` covers the remaining canonical JSON. Integrity checks
   catch edits and mismatched versions. They cannot authenticate a provider,
@@ -262,7 +285,10 @@ rates include long-context multipliers and a regional margin. The reserve
 is **USD 0.289594800 per call**. Metered usage releases unused allowance.
 Unknown usage keeps the full reservation. The single run budget covers
 both repeats. The controller stops sending requests when another reserve
-would exceed it and records unfinished assignments. Charges are bounded
+would exceed it and records unfinished assignments. A returned model or
+service tier that differs from the requested settings stops further calls
+with `provider_stop`. Replay distinguishes that state from a `budget_stop`
+and checks that serial timings fit inside the overall duration. Charges are bounded
 at those published rates. Reconcile provider billing separately against
 the recorded upper bound. An interruption can leave an incomplete
 progress journal. Preserve it and account for possible charges before
