@@ -5,6 +5,7 @@ baseline, where supplied, is an answer to score, never a tool observation.
 """
 
 import ast
+import inspect
 import random
 import re
 import sqlite3
@@ -12,7 +13,7 @@ from contextlib import closing
 from decimal import Decimal
 from itertools import combinations
 
-from .. import mutation, queries
+from .. import api, mutation, queries
 from ..payments.migrate import migrate
 from ..triage.views import Ticket, local_rules, lookup, starting_view
 from . import Case
@@ -21,7 +22,7 @@ from . import Case
 def cases(seed: int, n: int) -> list[Case]:
     return [
         make(random.Random(f"{seed}:{make.__name__}:{index}"), index)
-        for make in (_payments, _regression, _logs, _queries, _mutations)
+        for make in (_payments, _regression, _logs, _queries, _mutations, _api)
         for index in range(n)
     ]
 
@@ -294,4 +295,64 @@ def _mutations(rng, index):
         {"offered_baskets": "ID B D\n" + "\n".join(rows),
          "mutant_outputs": "ID B D M1 M2 M3 M4 (postage in pence)\n" + "\n".join(runs)},
         "mutant_outputs", check, baseline=baseline,
+    )
+
+
+def _api(rng, index):
+    low, mid, high = sorted(rng.sample(range(1, 17), 3))
+    shapes = [("pos", low, high), ("pos", mid, mid),
+              ("named", high, low), ("mixed", mid, high)]
+    rng.shuffle(shapes)
+    retired, decimal_zone = rng.sample((low, mid, high), 2)
+
+    def regional(weight, zone):
+        if zone == retired:
+            raise ValueError("zone retired")
+        price = api.quote(weight, zone)
+        return float(price) if zone == decimal_zone else price
+
+    proposals = [api.reordered, regional, api.required if index % 2 else api.additive]
+    rng.shuffle(proposals)
+    rules = {api.reordered: "same formula, positional order changed",
+             api.additive: "same formula, tracking adds 100",
+             api.required: "same formula, tracking adds 100",
+             regional: f"zone {retired} raises ValueError, zone {decimal_zone} returns float, else same"}
+    specs = [f"{k} {inspect.signature(fn)} {rules[fn]}" for k, fn in zip("abc", proposals)]
+    expected, baseline, calls, results = [], [], [], []
+    statuses = {"REJECTED": "bind", "RAISED": "raise", "CHANGED": "change"}
+    for number, (shape, w, z) in enumerate(shapes, 1):
+        args, kwargs = {"pos": ((w, z), {}), "mixed": ((w,), {"zone": z}),
+                        "named": ((), {"weight": w, "zone": z})}[shape]
+        arguments = [str(x) for x in args] + [f"{k}={v}" for k, v in kwargs.items()]
+        calls.append(f"{number} quote({', '.join(arguments)})")
+        caller = api.Caller(str(number), args, kwargs)
+        outputs = [str(number), str(api.quote(*args, **kwargs))]
+        for label, fn in zip("abc", proposals):
+            # The independent key follows the injected contract changes.
+            key = f"{label}{number}="
+            if fn is api.required or (fn is api.reordered and shape == "mixed"):
+                expected.append(key + "bind")
+            elif fn is api.reordered and shape == "pos" and w != z:
+                expected.append(key + "change")
+            elif fn is regional and z in (retired, decimal_zone):
+                expected.append(key + ("raise" if z == retired else "change"))
+            status, _ = api.replay(fn, caller)
+            if status in statuses:
+                baseline.append(key + statuses[status])
+            try:
+                outputs.append(repr(fn(*args, **kwargs)))
+            except (TypeError, ValueError) as error:
+                outputs.append(type(error).__name__)
+        results.append(" ".join(outputs))
+    return Case(
+        "06", index,
+        "Old quote(weight, zone) returns 40*weight + 75*zone as int pence. For proposals "
+        "a,b,c report ALL breaking proposal/caller pairs. Use bind for rejected arguments "
+        "(all TypeErrors here), raise for runtime exceptions, change for different value OR "
+        "type. Omit compatible pairs. Answer like a1=bind c2=change. Existing calls:\n"
+        + "\n".join(calls),
+        {"signatures_and_rules": "\n".join(specs),
+         "caller_replays": "Caller old a b c (Python values or exceptions)\n" + "\n".join(results)},
+        "caller_replays", lambda answer: sorted(_fields(answer)) == sorted(expected),
+        baseline=" ".join(baseline),
     )

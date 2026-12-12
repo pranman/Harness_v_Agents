@@ -80,3 +80,31 @@ class DecisionTests(unittest.TestCase):
                 self.assertTrue(any(case.check(case.baseline.replace(test, f"{key}=0"))
                                     for test in tests for key in ids if not test.startswith(key)))
         self.assertEqual(sizes, {2, 3, 4})
+
+    def test_api_replays_and_different_failure_modes(self):
+        for i in range(24):
+            case = tasks._api(random.Random(i), i)
+            self.assertTrue(case.check(case.baseline))
+            self.assertIn(".0", case.tools["caller_replays"])
+            self.assertIn("ValueError", case.tools["caller_replays"])
+            for label in ("bind", "raise", "change"):
+                self.assertIn("=" + label, case.baseline)
+                self.assertFalse(case.check(case.baseline.replace(label, "ok")))
+
+    def test_six_matched_decision_families(self):
+        def evidence(cases):
+            return [(c.task, c.tools, c.recommended, c.baseline, c.needs_review) for c in cases]
+
+        first = tasks.cases(117, 24)
+        self.assertEqual(len(first), 144)
+        self.assertEqual(len({(c.task, c.tools[c.recommended]) for c in first}), 144)
+        self.assertEqual(evidence(first), evidence(tasks.cases(117, 24)))
+        self.assertEqual(evidence([c for c in first if c.index < 6]), evidence(tasks.cases(117, 6)))
+        for c in first:
+            self.assertFalse(c.check(""))
+            self.assertFalse(c.check(c.baseline + " EXTRA"))
+            self.assertTrue(1 < len(c.tools) <= 3)
+            for name, observation in c.tools.items():
+                self.assertRegex(name, r"^[a-z0-9_]+$")
+                self.assertTrue(observation)
+                self.assertLess(len(c.task + observation), 2400)
