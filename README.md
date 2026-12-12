@@ -14,6 +14,16 @@ A patch fixes today’s checkout. A reusable program can inspect tomorrow’s br
 
 At Google, the program was a short function that ranked machines for the next job. Google DeepMind reports that deploying it recovered an average of **0.7% of Google’s worldwide computing capacity**. [How AlphaEvolve found the rule, and what happens when you change the harness](docs/RESEARCH.md) follows the evidence from production scheduling to controlled coding trials.
 
+## Which build failures still needed a model?
+
+We gave a standalone diagnostic agent a choice of what to inspect on 60 fresh synthetic builds. Every time, it asked for the dependency trace. It made **55 correct decisions in 122 model calls**.
+
+The specialist harness ran the trace automatically. Fixed rules handled 37 diagnoses and identified 12 gaps that needed review. On the remaining 11 builds the harness asked the same model to interpret unfamiliar messages. It made **60 correct decisions in 12 calls**. Both approaches correctly referred all 12 incomplete builds.
+
+The five extra correct decisions fell short of the reliability target. The harness did pass a separate test for model spending, registered after practice and before the trial. Estimated model charges per correct diagnosis fell **97.2%**. Across all 60 builds the estimated difference was less than half a US cent. We still need to know what building and maintaining the tool costs.
+
+[Compare the four approaches](site/confirmation.html) · [Read the study](docs/BUILD_CONFIRMATION.md) · [Inspect the totals](results/chapter-03-confirmation.json)
+
 ## Which error stopped the build?
 
 The schema check failed and passed on retry. Why did the publish job still fail? The packaging step depended on the **first** attempt.
@@ -22,7 +32,7 @@ In our [first build-log trial](docs/BUILD_LOGS.md), the same model made **32 cor
 
 Accuracy rose by **50 percentage points**, clearing the reliability threshold set before the run. The paired 95% bootstrap interval ranged from +33.3 to +66.7 points. Twelve requests returned no usable text response, nine with the error list and three with the trace. Those failures count in the results. Their cause is unknown.
 
-The cost question remains open. Both model approaches fell short of the 90% accuracy required to compare costs. The [published totals](results/chapter-03-live.json) support arithmetic checks. The individual decisions remain private.
+In that first trial, both model approaches fell short of the 90% accuracy required to compare costs. The [published totals](results/chapter-03-live.json) support arithmetic checks. The individual decisions remain private.
 
 ## Would you roll back Click?
 
@@ -42,14 +52,20 @@ In the [payments pilot](docs/STUDY.md#live-pilot), three approaches finished 42 
 
 ```sh
 python -m harness_lab
+python -m harness_lab.confirmation
 python -m harness_lab.triage
 python -m harness_lab 15
 python -m harness_lab 01
 ```
 
-These commands list all 15 chapters, show the eight-line build log, open the Click brief and run two fictional payment tickets. All four work offline without a key. [Replaying the Click history](chapters/15-click/README.md#run-the-investigation) runs historical upstream code and requires an explicit choice of a local clone or a temporary download.
+These commands list all 15 chapters, trace two independent blockers, show the original eight-line build log, open the Click brief and run two fictional payment tickets. All five work offline without a key. [Replaying the Click history](chapters/15-click/README.md#run-the-investigation) runs historical upstream code and requires an explicit choice of a local clone or a temporary download.
 
-To check the build-log totals offline, run `python -m unittest discover -s tests -p test_triage_totals.py`.
+Check the [60-build confirmation](docs/BUILD_CONFIRMATION.md#verify-the-public-result) and the earlier 48-build trial offline.
+
+```sh
+python -m unittest discover -s tests -p test_confirmation_totals.py
+python -m unittest discover -s tests -p test_triage_totals.py
+```
 
 **Want to write one?** [Build a small tool and a test that catches a bad answer](docs/BUILD_YOUR_OWN.md). You’ll rename a supplier’s column, protect a near match and extend the rules for a second supplier.
 

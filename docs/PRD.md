@@ -30,8 +30,10 @@ engineering choices visible, measure their consequences and show when the
 evidence is too weak to recommend one. Production payment processing, a
 general-purpose agent platform and a model leaderboard are outside scope.
 The original four-way comparison covers one fictional Python SDK migration.
-The [build-log trial](BUILD_LOGS.md) tests a narrower choice about which
-records a model receives first. The [Click replay](../chapters/15-click/README.md)
+The [first build-log trial](BUILD_LOGS.md) tests which records a model
+receives first. The [follow-up](BUILD_CONFIRMATION.md) asks what work
+remains for a model when code traces dependencies and handles familiar
+diagnostics. The [Click replay](../chapters/15-click/README.md)
 uses public releases to check behaviour over time. Each has a different
 success condition.
 
@@ -53,8 +55,16 @@ On 48 synthetic builds, the dependency trace led to 32 exact decisions
 against eight for the error list. The [first build-log study](BUILD_LOGS.md)
 met its reliability threshold for that comparison. The fixed script
 scored 37. Neither model approach met the quality bar for comparing cost.
-These results leave the payments comparison and its acceptance checks
-below unchanged.
+
+On [60 fresh synthetic builds](../results/chapter-03-confirmation.json),
+a bounded agent chose the trace every time. It got 55 decisions right
+in 122 model calls. The specialist harness got all 60 right in 12 calls.
+Both totals include 12 correct referrals. The gap fell short of the
+10-point reliability requirement. Estimated model spending per correct
+diagnosis fell 97.2%, clearing a secondary test added after practice
+and before evaluation. The [public checks](../tests/test_confirmation_totals.py)
+reconstruct the reliability interval. Overall costs remain unknown.
+The payments comparison and its acceptance checks below are unchanged.
 
 | Requirement | What a reader can verify | Limits |
 | --- | --- | --- |

@@ -6,6 +6,10 @@ The [requirements and evidence](PRD.md#evidence-for-each-requirement) cover R1â€
 
 ## Further investigations
 
+The [60-build confirmation](BUILD_CONFIRMATION.md) gave a bounded agent the same trace tool the harness runs automatically. The agent scored 55/60 with 122 model calls and the harness scored 60/60 with 12 calls. Both correctly referred 12 builds. The five-build advantage missed the primary reliability margin. The harness passed the secondary test for model spend per correct diagnosis, added after practice and before confirmation. The next economic question is whether avoided reviews or requests can justify engineering and maintenance costs.
+
+Run `python -m harness_lab.confirmation` for the offline exercise. The [public tests](../tests/test_confirmation_totals.py) check charges and reconstruct the paired reliability interval. Individual decisions and the spending interval cannot be recovered from the published aggregates.
+
 The [first build-log study](BUILD_LOGS.md) tested one change to the same modelâ€™s starting information. Following dependencies improved exact decisions from 8 to 32 on 48 synthetic builds. The model comparison cleared the predeclared reliability threshold. Neither approach met the quality requirement for the cost comparison. Fixed rules on the same dependency graph scored 37. Readers can [verify the totals](../tests/test_triage_totals.py) and try the eight-line example offline.
 
 The [Click investigation](../chapters/15-click/README.md) runs two independent checks against the same public Git history. Reverting one release restores file iteration but breaks a typed flag and changes how prompts handle exhausted input. Use an existing Click clone offline or opt in to a temporary fetch. Both replay modes run pinned upstream code. The investigation measures behaviour across revisions without comparing models.
