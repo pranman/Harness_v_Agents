@@ -14,6 +14,16 @@ A patch fixes today’s checkout. A reusable program can inspect tomorrow’s br
 
 At Google, the program was a short function that ranked machines for the next job. Google DeepMind reports that deploying it recovered an average of **0.7% of Google’s worldwide computing capacity**. [How AlphaEvolve found the rule, and what happens when you change the harness](docs/RESEARCH.md) follows the evidence from production scheduling to controlled coding trials.
 
+## When did the agent get more answers right?
+
+We gave Luna, Terra and Sol the same 288 synthetic engineering decisions. The agent chose which evidence to inspect. The harness opened a recommended view before the first model call. Either could ask for more evidence.
+
+On reconciliation, the Luna agent got **23 of 24** cases right against **22** for the harness. The agent made 47 calls and the harness made 24. A fixed script got all 24 right without a model call.
+
+Across 36 task and model comparisons the agent scored higher twice, the harness 11 times and they tied 23 times. Both agent leads were one case. A collection pause accounted for both missing Terra agent answers. Every assignment counted, including failures. The harness had lower estimated model charges in all 35 comparisons with complete usage. One rejected Luna request left the remaining cost unknown.
+
+[Explore accuracy and cost by task](site/compare.html) · [See the checks and limitations](site/guide/methods.html) · [Reproduce the evidence offline](site/guide/replicate.html)
+
 ## Which build failures still needed a model?
 
 We gave a standalone diagnostic agent a choice of what to inspect on 60 fresh synthetic builds. Every time, it asked for the dependency trace. It made **55 correct decisions in 122 model calls**.
