@@ -1,0 +1,2340 @@
+{
+  "frozen": {
+    "events": [
+      {
+        "prompt_sha256": "42fffe87159f5254bb23ed5a8ee095842aa1bcd8eda1aa1445cdde6edf5f42e8",
+        "bill": {
+          "number": 1,
+          "model": "Sol",
+          "status": "returned",
+          "bound_nanos": 3393500,
+          "input_tokens": 380,
+          "output_tokens": 79,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "cost_nanos": 1550000
+        },
+        "plan": "{\"args\":[\"units\",\"area\"],\"default\":4,\"option\":\"express\",\"price\":[\"+\",[\"+\",[\"*\",40,\"units\"],[\"*\",70,\"area\"]],[\"if\",\"express\",[\"if\",[\">=\",\"units\",8],[\"min\",99,[\"max\",40,[\"*\",14,\"area\"]]],0],0]]}",
+        "requested": true,
+        "elapsed_ns": 3201301400
+      },
+      {
+        "prompt_sha256": "42fffe87159f5254bb23ed5a8ee095842aa1bcd8eda1aa1445cdde6edf5f42e8",
+        "bill": {
+          "number": 2,
+          "model": "Terra",
+          "status": "returned",
+          "bound_nanos": 2076250,
+          "input_tokens": 380,
+          "output_tokens": 125,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 44,
+          "cost_nanos": 1005000
+        },
+        "plan": "{\"args\":[\"units\",\"area\"],\"default\":4,\"option\":\"express\",\"price\":[\"+\",[\"+\",[\"*\",40,\"units\"],[\"*\",70,\"area\"]],[\"if\",\"express\",[\"if\",[\">=\",\"units\",8],[\"min\",99,[\"max\",40,[\"*\",14,\"area\"]]],0],0]]}",
+        "requested": true,
+        "elapsed_ns": 3105742900
+      },
+      {
+        "prompt_sha256": "42fffe87159f5254bb23ed5a8ee095842aa1bcd8eda1aa1445cdde6edf5f42e8",
+        "bill": {
+          "number": 3,
+          "model": "Luna",
+          "status": "returned",
+          "bound_nanos": 357775,
+          "input_tokens": 380,
+          "output_tokens": 307,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 226,
+          "cost_nanos": 191500
+        },
+        "plan": "{\"args\":[\"units\",\"area\"],\"default\":4,\"option\":\"express\",\"price\":[\"+\",[\"+\",[\"*\",40,\"units\"],[\"*\",70,\"area\"]],[\"if\",\"express\",[\"if\",[\">=\",\"units\",8],[\"min\",99,[\"max\",40,[\"*\",14,\"area\"]]],0],0]]}",
+        "requested": true,
+        "elapsed_ns": 2412100300
+      },
+      {
+        "prompt_sha256": "0026e1dcac1bd9f83e24aad4625f47146b4612135936b4d2ef4ad9f81eaa94d3",
+        "bill": {
+          "number": 4,
+          "model": "Terra",
+          "status": "returned",
+          "bound_nanos": 2197250,
+          "input_tokens": 373,
+          "output_tokens": 142,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 62,
+          "cost_nanos": 1083000
+        },
+        "plan": "{\"args\":[\"units\",\"area\"],\"default\":2,\"option\":\"signed\",\"price\":[\"+\",[\"+\",[\"*\",90,\"units\"],[\"*\",60,\"area\"]],[\"if\",\"signed\",[\"if\",[\">=\",\"units\",15],[\"+\",114,[\"*\",9,[\"-\",\"units\",15]]],0],0]]}",
+        "requested": true,
+        "elapsed_ns": 3011608200
+      },
+      {
+        "prompt_sha256": "0026e1dcac1bd9f83e24aad4625f47146b4612135936b4d2ef4ad9f81eaa94d3",
+        "bill": {
+          "number": 5,
+          "model": "Sol",
+          "status": "returned",
+          "bound_nanos": 3338500,
+          "input_tokens": 373,
+          "output_tokens": 78,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "cost_nanos": 1526000
+        },
+        "plan": "{\"args\":[\"units\",\"area\"],\"default\":2,\"option\":\"signed\",\"price\":[\"+\",[\"+\",[\"*\",90,\"units\"],[\"*\",60,\"area\"]],[\"if\",\"signed\",[\"if\",[\">=\",\"units\",15],[\"+\",114,[\"*\",9,[\"-\",\"units\",15]]],0],0]]}",
+        "requested": true,
+        "elapsed_ns": 1965941200
+      },
+      {
+        "prompt_sha256": "0026e1dcac1bd9f83e24aad4625f47146b4612135936b4d2ef4ad9f81eaa94d3",
+        "bill": {
+          "number": 6,
+          "model": "Luna",
+          "status": "returned",
+          "bound_nanos": 304700,
+          "input_tokens": 373,
+          "output_tokens": 245,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 165,
+          "cost_nanos": 159800
+        },
+        "plan": "{\"args\":[\"units\",\"area\"],\"default\":2,\"option\":\"signed\",\"price\":[\"+\",[\"+\",[\"*\",90,\"units\"],[\"*\",60,\"area\"]],[\"if\",\"signed\",[\"if\",[\">=\",\"units\",15],[\"+\",114,[\"*\",9,[\"-\",\"units\",15]]],0],0]]}",
+        "requested": true,
+        "elapsed_ns": 2405586100
+      },
+      {
+        "prompt_sha256": "e1b0abf401b181c68828cd50f4f8e413a1455899643fefb46a880d73f7d190d3",
+        "bill": {
+          "number": 7,
+          "model": "Luna",
+          "status": "returned",
+          "bound_nanos": 309100,
+          "input_tokens": 380,
+          "output_tokens": 248,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 167,
+          "cost_nanos": 162000
+        },
+        "plan": "{\"args\":[\"units\",\"area\"],\"default\":2,\"option\":\"priority\",\"price\":[\"+\",[\"+\",[\"*\",45,\"units\"],[\"*\",75,\"area\"]],[\"if\",\"priority\",[\"if\",[\">=\",\"units\",13],[\"min\",121,[\"max\",40,[\"*\",13,\"area\"]]],0],0]]}",
+        "requested": true,
+        "elapsed_ns": 1833383700
+      },
+      {
+        "prompt_sha256": "e1b0abf401b181c68828cd50f4f8e413a1455899643fefb46a880d73f7d190d3",
+        "bill": {
+          "number": 8,
+          "model": "Sol",
+          "status": "returned",
+          "bound_nanos": 3393500,
+          "input_tokens": 380,
+          "output_tokens": 79,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "cost_nanos": 1550000
+        },
+        "plan": "{\"args\":[\"units\",\"area\"],\"default\":2,\"option\":\"priority\",\"price\":[\"+\",[\"+\",[\"*\",45,\"units\"],[\"*\",75,\"area\"]],[\"if\",\"priority\",[\"if\",[\">=\",\"units\",13],[\"min\",121,[\"max\",40,[\"*\",13,\"area\"]]],0],0]]}",
+        "requested": true,
+        "elapsed_ns": 1774671800
+      },
+      {
+        "prompt_sha256": "e1b0abf401b181c68828cd50f4f8e413a1455899643fefb46a880d73f7d190d3",
+        "bill": {
+          "number": 9,
+          "model": "Terra",
+          "status": "returned",
+          "bound_nanos": 1993750,
+          "input_tokens": 380,
+          "output_tokens": 115,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 34,
+          "cost_nanos": 955000
+        },
+        "plan": "{\"args\":[\"units\",\"area\"],\"default\":2,\"option\":\"priority\",\"price\":[\"+\",[\"+\",[\"*\",45,\"units\"],[\"*\",75,\"area\"]],[\"if\",\"priority\",[\"if\",[\">=\",\"units\",13],[\"min\",121,[\"max\",40,[\"*\",13,\"area\"]]],0],0]]}",
+        "requested": true,
+        "elapsed_ns": 3061046300
+      },
+      {
+        "prompt_sha256": "dc8e6b49f39be138445e0bc004702f496948c9e2d5cfe8001cbca1f67e93f1be",
+        "bill": {
+          "number": 10,
+          "model": "Sol",
+          "status": "returned",
+          "bound_nanos": 3393500,
+          "input_tokens": 380,
+          "output_tokens": 79,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "cost_nanos": 1550000
+        },
+        "plan": "{\"args\":[\"units\",\"area\"],\"default\":5,\"option\":\"express\",\"price\":[\"+\",[\"+\",[\"*\",85,\"units\"],[\"*\",90,\"area\"]],[\"if\",\"express\",[\"if\",[\">=\",\"units\",7],[\"min\",144,[\"max\",40,[\"*\",12,\"area\"]]],0],0]]}",
+        "requested": true,
+        "elapsed_ns": 1824684600
+      },
+      {
+        "prompt_sha256": "dc8e6b49f39be138445e0bc004702f496948c9e2d5cfe8001cbca1f67e93f1be",
+        "bill": {
+          "number": 11,
+          "model": "Luna",
+          "status": "returned",
+          "bound_nanos": 298375,
+          "input_tokens": 380,
+          "output_tokens": 235,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 155,
+          "cost_nanos": 155500
+        },
+        "plan": "{\"args\":[\"units\",\"area\"],\"default\":5,\"option\":\"express\",\"price\":[\"+\",[\"+\",[\"*\",85,\"units\"],[\"*\",90,\"area\"]],[\"if\",\"express\",[\"if\",[\">=\",\"units\",7],[\"min\",[\"max\",[\"*\",12,\"area\"],40],144],0],0]]}",
+        "requested": true,
+        "elapsed_ns": 2148583900
+      },
+      {
+        "prompt_sha256": "dc8e6b49f39be138445e0bc004702f496948c9e2d5cfe8001cbca1f67e93f1be",
+        "bill": {
+          "number": 12,
+          "model": "Terra",
+          "status": "returned",
+          "bound_nanos": 2233000,
+          "input_tokens": 380,
+          "output_tokens": 144,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 63,
+          "cost_nanos": 1100000
+        },
+        "plan": "{\"args\":[\"units\",\"area\"],\"default\":5,\"option\":\"express\",\"price\":[\"+\",[\"+\",[\"*\",85,\"units\"],[\"*\",90,\"area\"]],[\"if\",\"express\",[\"if\",[\">=\",\"units\",7],[\"min\",144,[\"max\",40,[\"*\",12,\"area\"]]],0],0]]}",
+        "requested": true,
+        "elapsed_ns": 3181028200
+      },
+      {
+        "prompt_sha256": "5effb802ec81b9326c77ee1d560473591cb688ad8a4746e5caf8a2524686d3cf",
+        "bill": {
+          "number": 13,
+          "model": "Luna",
+          "status": "returned",
+          "bound_nanos": 325325,
+          "input_tokens": 373,
+          "output_tokens": 270,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 190,
+          "cost_nanos": 172300
+        },
+        "plan": "{\"args\":[\"units\",\"area\"],\"default\":5,\"option\":\"priority\",\"price\":[\"+\",[\"+\",[\"*\",40,\"units\"],[\"*\",25,\"area\"]],[\"if\",\"priority\",[\"if\",[\">=\",\"units\",8],[\"+\",95,[\"*\",10,[\"-\",\"units\",8]]],0],0]]}",
+        "requested": true,
+        "elapsed_ns": 2826048200
+      },
+      {
+        "prompt_sha256": "5effb802ec81b9326c77ee1d560473591cb688ad8a4746e5caf8a2524686d3cf",
+        "bill": {
+          "number": 14,
+          "model": "Terra",
+          "status": "returned",
+          "bound_nanos": 1908500,
+          "input_tokens": 373,
+          "output_tokens": 107,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 27,
+          "cost_nanos": 908000
+        },
+        "plan": "{\"args\":[\"units\",\"area\"],\"default\":5,\"option\":\"priority\",\"price\":[\"+\",[\"+\",[\"*\",40,\"units\"],[\"*\",25,\"area\"]],[\"if\",\"priority\",[\"if\",[\">=\",\"units\",8],[\"+\",95,[\"*\",10,[\"-\",\"units\",8]]],0],0]]}",
+        "requested": true,
+        "elapsed_ns": 2993556000
+      },
+      {
+        "prompt_sha256": "5effb802ec81b9326c77ee1d560473591cb688ad8a4746e5caf8a2524686d3cf",
+        "bill": {
+          "number": 15,
+          "model": "Sol",
+          "status": "returned",
+          "bound_nanos": 3338500,
+          "input_tokens": 373,
+          "output_tokens": 78,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "cost_nanos": 1526000
+        },
+        "plan": "{\"args\":[\"units\",\"area\"],\"default\":5,\"option\":\"priority\",\"price\":[\"+\",[\"+\",[\"*\",40,\"units\"],[\"*\",25,\"area\"]],[\"if\",\"priority\",[\"if\",[\">=\",\"units\",8],[\"+\",95,[\"*\",10,[\"-\",\"units\",8]]],0],0]]}",
+        "requested": true,
+        "elapsed_ns": 2046775000
+      },
+      {
+        "prompt_sha256": "15e9cb642e04c9ea54a4075f8c838a1086dfedd5b5559f71dff72b3c62056849",
+        "bill": {
+          "number": 16,
+          "model": "Terra",
+          "status": "returned",
+          "bound_nanos": 1817750,
+          "input_tokens": 370,
+          "output_tokens": 97,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 29,
+          "cost_nanos": 855000
+        },
+        "plan": "{\"args\":[\"boxes\",\"miles\"],\"default\":3,\"option\":\"priority\",\"price\":[\"+\",[\"+\",[\"*\",30,\"boxes\"],[\"*\",90,\"miles\"]],[\"if\",\"priority\",[\"if\",[\"<\",\"boxes\",9],97,194],0]]}",
+        "requested": true,
+        "elapsed_ns": 2275761000
+      },
+      {
+        "prompt_sha256": "15e9cb642e04c9ea54a4075f8c838a1086dfedd5b5559f71dff72b3c62056849",
+        "bill": {
+          "number": 17,
+          "model": "Luna",
+          "status": "returned",
+          "bound_nanos": 319550,
+          "input_tokens": 370,
+          "output_tokens": 264,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 196,
+          "cost_nanos": 169000
+        },
+        "plan": "{\"args\":[\"boxes\",\"miles\"],\"default\":3,\"option\":\"priority\",\"price\":[\"+\",[\"+\",[\"*\",30,\"boxes\"],[\"*\",90,\"miles\"]],[\"if\",\"priority\",[\"if\",[\"<\",\"boxes\",9],97,194],0]]}",
+        "requested": true,
+        "elapsed_ns": 1992176600
+      },
+      {
+        "prompt_sha256": "15e9cb642e04c9ea54a4075f8c838a1086dfedd5b5559f71dff72b3c62056849",
+        "bill": {
+          "number": 18,
+          "model": "Sol",
+          "status": "returned",
+          "bound_nanos": 3124000,
+          "input_tokens": 370,
+          "output_tokens": 66,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "cost_nanos": 1400000
+        },
+        "plan": "{\"args\":[\"boxes\",\"miles\"],\"default\":3,\"option\":\"priority\",\"price\":[\"+\",[\"+\",[\"*\",30,\"boxes\"],[\"*\",90,\"miles\"]],[\"if\",\"priority\",[\"if\",[\"<\",\"boxes\",9],97,194],0]]}",
+        "requested": true,
+        "elapsed_ns": 1390359800
+      },
+      {
+        "prompt_sha256": "2d309b17e9149df583d68f7f6412698d21ce58a2cc8f7452d4dbde0fee803d05",
+        "bill": {
+          "number": 19,
+          "model": "Sol",
+          "status": "returned",
+          "bound_nanos": 3124000,
+          "input_tokens": 370,
+          "output_tokens": 66,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "cost_nanos": 1400000
+        },
+        "plan": "{\"args\":[\"boxes\",\"miles\"],\"default\":4,\"option\":\"priority\",\"price\":[\"+\",[\"+\",[\"*\",90,\"boxes\"],[\"*\",60,\"miles\"]],[\"if\",\"priority\",[\"if\",[\"<\",\"boxes\",12],105,210],0]]}",
+        "requested": true,
+        "elapsed_ns": 1474772100
+      },
+      {
+        "prompt_sha256": "2d309b17e9149df583d68f7f6412698d21ce58a2cc8f7452d4dbde0fee803d05",
+        "bill": {
+          "number": 20,
+          "model": "Terra",
+          "status": "returned",
+          "bound_nanos": 1562000,
+          "input_tokens": 370,
+          "output_tokens": 66,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "cost_nanos": 700000
+        },
+        "plan": "{\"args\":[\"boxes\",\"miles\"],\"default\":4,\"option\":\"priority\",\"price\":[\"+\",[\"+\",[\"*\",90,\"boxes\"],[\"*\",60,\"miles\"]],[\"if\",\"priority\",[\"if\",[\"<\",\"boxes\",12],105,210],0]]}",
+        "requested": true,
+        "elapsed_ns": 1958127500
+      },
+      {
+        "prompt_sha256": "2d309b17e9149df583d68f7f6412698d21ce58a2cc8f7452d4dbde0fee803d05",
+        "bill": {
+          "number": 21,
+          "model": "Luna",
+          "status": "returned",
+          "bound_nanos": 264275,
+          "input_tokens": 370,
+          "output_tokens": 197,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 129,
+          "cost_nanos": 135500
+        },
+        "plan": "{\"args\":[\"boxes\",\"miles\"],\"default\":4,\"option\":\"priority\",\"price\":[\"+\",[\"+\",[\"*\",90,\"boxes\"],[\"*\",60,\"miles\"]],[\"if\",\"priority\",[\"if\",[\"<\",\"boxes\",12],105,210],0]]}",
+        "requested": true,
+        "elapsed_ns": 1842523000
+      },
+      {
+        "prompt_sha256": "49f26578d3b0b90b7f5f269a9edbf2b49b17b4c27c2b29a6cacbead6a6196531",
+        "bill": {
+          "number": 22,
+          "model": "Terra",
+          "status": "returned",
+          "bound_nanos": 2202750,
+          "input_tokens": 366,
+          "output_tokens": 145,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 31,
+          "cost_nanos": 1091000
+        },
+        "plan": "{\"args\":[\"weight\",\"zone\"],\"default\":3,\"option\":\"priority\",\"price\":[\"if\",\"priority\",[\"if\",[\">=\",\"weight\",7],[\"-\",[\"+\",[\"*\",40,\"weight\"],[\"*\",65,\"zone\"]],[\"//\",[\"*\",8,[\"+\",[\"*\",40,\"weight\"],[\"*\",65,\"zone\"]]],100]],[\"+\",[\"*\",40,\"weight\"],[\"*\",65,\"zone\"]]],[\"+\",[\"*\",40,\"weight\"],[\"*\",65,\"zone\"]]]}",
+        "requested": true,
+        "elapsed_ns": 2745841200
+      },
+      {
+        "prompt_sha256": "49f26578d3b0b90b7f5f269a9edbf2b49b17b4c27c2b29a6cacbead6a6196531",
+        "bill": {
+          "number": 23,
+          "model": "Sol",
+          "status": "returned",
+          "bound_nanos": 3432000,
+          "input_tokens": 366,
+          "output_tokens": 86,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "cost_nanos": 1592000
+        },
+        "plan": "{\"args\":[\"weight\",\"zone\"],\"default\":3,\"option\":\"priority\",\"price\":[\"-\",[\"+\",[\"*\",40,\"weight\"],[\"*\",65,\"zone\"]],[\"if\",\"priority\",[\"if\",[\">=\",\"weight\",7],[\"//\",[\"*\",8,[\"+\",[\"*\",40,\"weight\"],[\"*\",65,\"zone\"]]],100],0],0]]}",
+        "requested": true,
+        "elapsed_ns": 2571583400
+      },
+      {
+        "prompt_sha256": "49f26578d3b0b90b7f5f269a9edbf2b49b17b4c27c2b29a6cacbead6a6196531",
+        "bill": {
+          "number": 24,
+          "model": "Luna",
+          "status": "returned",
+          "bound_nanos": 351450,
+          "input_tokens": 366,
+          "output_tokens": 304,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 185,
+          "cost_nanos": 188600
+        },
+        "plan": null,
+        "requested": true,
+        "elapsed_ns": 2363363700
+      },
+      {
+        "prompt_sha256": "64bdd907324544981ebff5dedeaec072defa3b9a57d58a5a0f9b6de378e6037c",
+        "bill": {
+          "number": 25,
+          "model": "Luna",
+          "status": "returned",
+          "bound_nanos": 417725,
+          "input_tokens": 385,
+          "output_tokens": 378,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 264,
+          "cost_nanos": 227500
+        },
+        "plan": "{\"args\":[\"weight\",\"zone\"],\"default\":3,\"option\":\"priority\",\"price\":[\"if\",\"priority\",[\"if\",[\">=\",\"weight\",7],[\"-\",[\"+\",[\"*\",40,\"weight\"],[\"*\",65,\"zone\"]],[\"//\",[\"*\",[\"+\",[\"*\",40,\"weight\"],[\"*\",65,\"zone\"]],8],100]],[\"+\",[\"*\",40,\"weight\"],[\"*\",65,\"zone\"]]],[\"+\",[\"*\",40,\"weight\"],[\"*\",65,\"zone\"]]]}",
+        "requested": true,
+        "elapsed_ns": 2412267800
+      },
+      {
+        "prompt_sha256": "344b76d4acc3164b21ea5db0c7ffe99b5eeb6921a8b3245e5936b3b526709222",
+        "bill": {
+          "number": 26,
+          "model": "Luna",
+          "status": "returned",
+          "bound_nanos": 275825,
+          "input_tokens": 370,
+          "output_tokens": 211,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 129,
+          "cost_nanos": 142500
+        },
+        "plan": null,
+        "requested": true,
+        "elapsed_ns": 1981082100
+      },
+      {
+        "prompt_sha256": "478e2873c833e36747c7f1ad406947782706da2b9587b7586d96c43414d0371d",
+        "bill": {
+          "number": 27,
+          "model": "Luna",
+          "status": "returned",
+          "bound_nanos": 290125,
+          "input_tokens": 389,
+          "output_tokens": 222,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 154,
+          "cost_nanos": 149900
+        },
+        "plan": "{\"args\":[\"boxes\",\"miles\"],\"default\":4,\"option\":\"express\",\"price\":[\"+\",[\"+\",[\"*\",65,\"boxes\"],[\"*\",30,\"miles\"]],[\"if\",\"express\",[\"if\",[\"<\",\"boxes\",9],114,228],0]]}",
+        "requested": true,
+        "elapsed_ns": 1843154300
+      },
+      {
+        "prompt_sha256": "344b76d4acc3164b21ea5db0c7ffe99b5eeb6921a8b3245e5936b3b526709222",
+        "bill": {
+          "number": 28,
+          "model": "Sol",
+          "status": "timeout",
+          "bound_nanos": 5791896000
+        },
+        "plan": null,
+        "requested": false,
+        "elapsed_ns": 45083101300
+      }
+    ],
+    "assignments": [
+      {
+        "ticket": 5,
+        "model": "Sol",
+        "optional": {
+          "steps": [
+            {
+              "call": 1,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 1,
+          "verification_suites": 1
+        },
+        "automatic": {
+          "steps": [
+            {
+              "call": 1,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 1,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 5,
+        "model": "Terra",
+        "automatic": {
+          "steps": [
+            {
+              "call": 2,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 2,
+          "verification_suites": 1
+        },
+        "optional": {
+          "steps": [
+            {
+              "call": 2,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 2,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 5,
+        "model": "Luna",
+        "optional": {
+          "steps": [
+            {
+              "call": 3,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 3,
+          "verification_suites": 1
+        },
+        "automatic": {
+          "steps": [
+            {
+              "call": 3,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 3,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 3,
+        "model": "Terra",
+        "automatic": {
+          "steps": [
+            {
+              "call": 4,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 4,
+          "verification_suites": 1
+        },
+        "optional": {
+          "steps": [
+            {
+              "call": 4,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 4,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 3,
+        "model": "Sol",
+        "optional": {
+          "steps": [
+            {
+              "call": 5,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 5,
+          "verification_suites": 1
+        },
+        "automatic": {
+          "steps": [
+            {
+              "call": 5,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 5,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 3,
+        "model": "Luna",
+        "automatic": {
+          "steps": [
+            {
+              "call": 6,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 6,
+          "verification_suites": 1
+        },
+        "optional": {
+          "steps": [
+            {
+              "call": 6,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 6,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 1,
+        "model": "Luna",
+        "optional": {
+          "steps": [
+            {
+              "call": 7,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 7,
+          "verification_suites": 1
+        },
+        "automatic": {
+          "steps": [
+            {
+              "call": 7,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 7,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 1,
+        "model": "Sol",
+        "automatic": {
+          "steps": [
+            {
+              "call": 8,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 8,
+          "verification_suites": 1
+        },
+        "optional": {
+          "steps": [
+            {
+              "call": 8,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 8,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 1,
+        "model": "Terra",
+        "optional": {
+          "steps": [
+            {
+              "call": 9,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 9,
+          "verification_suites": 1
+        },
+        "automatic": {
+          "steps": [
+            {
+              "call": 9,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 9,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 9,
+        "model": "Sol",
+        "automatic": {
+          "steps": [
+            {
+              "call": 10,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 10,
+          "verification_suites": 1
+        },
+        "optional": {
+          "steps": [
+            {
+              "call": 10,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 10,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 9,
+        "model": "Luna",
+        "optional": {
+          "steps": [
+            {
+              "call": 11,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 11,
+          "verification_suites": 1
+        },
+        "automatic": {
+          "steps": [
+            {
+              "call": 11,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 11,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 9,
+        "model": "Terra",
+        "automatic": {
+          "steps": [
+            {
+              "call": 12,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 12,
+          "verification_suites": 1
+        },
+        "optional": {
+          "steps": [
+            {
+              "call": 12,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 12,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 7,
+        "model": "Luna",
+        "optional": {
+          "steps": [
+            {
+              "call": 13,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 13,
+          "verification_suites": 1
+        },
+        "automatic": {
+          "steps": [
+            {
+              "call": 13,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 13,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 7,
+        "model": "Terra",
+        "automatic": {
+          "steps": [
+            {
+              "call": 14,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 14,
+          "verification_suites": 1
+        },
+        "optional": {
+          "steps": [
+            {
+              "call": 14,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 14,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 7,
+        "model": "Sol",
+        "optional": {
+          "steps": [
+            {
+              "call": 15,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 15,
+          "verification_suites": 1
+        },
+        "automatic": {
+          "steps": [
+            {
+              "call": 15,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 15,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 8,
+        "model": "Terra",
+        "automatic": {
+          "steps": [
+            {
+              "call": 16,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 16,
+          "verification_suites": 1
+        },
+        "optional": {
+          "steps": [
+            {
+              "call": 16,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 16,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 8,
+        "model": "Luna",
+        "optional": {
+          "steps": [
+            {
+              "call": 17,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 17,
+          "verification_suites": 1
+        },
+        "automatic": {
+          "steps": [
+            {
+              "call": 17,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 17,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 8,
+        "model": "Sol",
+        "automatic": {
+          "steps": [
+            {
+              "call": 18,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 18,
+          "verification_suites": 1
+        },
+        "optional": {
+          "steps": [
+            {
+              "call": 18,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 18,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 4,
+        "model": "Sol",
+        "automatic": {
+          "steps": [
+            {
+              "call": 19,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 19,
+          "verification_suites": 1
+        },
+        "optional": {
+          "steps": [
+            {
+              "call": 19,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 19,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 4,
+        "model": "Terra",
+        "optional": {
+          "steps": [
+            {
+              "call": 20,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 20,
+          "verification_suites": 1
+        },
+        "automatic": {
+          "steps": [
+            {
+              "call": 20,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 20,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 4,
+        "model": "Luna",
+        "automatic": {
+          "steps": [
+            {
+              "call": 21,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 21,
+          "verification_suites": 1
+        },
+        "optional": {
+          "steps": [
+            {
+              "call": 21,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 21,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 6,
+        "model": "Terra",
+        "optional": {
+          "steps": [
+            {
+              "call": 22,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 22,
+          "verification_suites": 1
+        },
+        "automatic": {
+          "steps": [
+            {
+              "call": 22,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 22,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 6,
+        "model": "Sol",
+        "automatic": {
+          "steps": [
+            {
+              "call": 23,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 23,
+          "verification_suites": 1
+        },
+        "optional": {
+          "steps": [
+            {
+              "call": 23,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 23,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 6,
+        "model": "Luna",
+        "optional": {
+          "steps": [
+            {
+              "call": 24,
+              "available": false,
+              "requested": true,
+              "ran": false,
+              "visible": 0,
+              "probes": 0,
+              "informative": false,
+              "replace": false
+            },
+            {
+              "call": 25,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 25,
+          "verification_suites": 1
+        },
+        "automatic": {
+          "steps": [
+            {
+              "call": 24,
+              "available": false,
+              "requested": true,
+              "ran": false,
+              "visible": 0,
+              "probes": 0,
+              "informative": false,
+              "replace": false
+            },
+            {
+              "call": 25,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 25,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 0,
+        "model": "Luna",
+        "automatic": {
+          "steps": [
+            {
+              "call": 26,
+              "available": false,
+              "requested": true,
+              "ran": false,
+              "visible": 0,
+              "probes": 0,
+              "informative": false,
+              "replace": false
+            },
+            {
+              "call": 27,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 27,
+          "verification_suites": 1
+        },
+        "optional": {
+          "steps": [
+            {
+              "call": 26,
+              "available": false,
+              "requested": true,
+              "ran": false,
+              "visible": 0,
+              "probes": 0,
+              "informative": false,
+              "replace": false
+            },
+            {
+              "call": 27,
+              "available": true,
+              "requested": true,
+              "ran": true,
+              "visible": 5,
+              "probes": 8,
+              "informative": false,
+              "replace": true
+            }
+          ],
+          "stop": "passed",
+          "gated": 27,
+          "verification_suites": 1
+        }
+      },
+      {
+        "ticket": 0,
+        "model": "Sol",
+        "optional": {
+          "steps": [
+            {
+              "call": 28,
+              "available": false,
+              "requested": false,
+              "ran": false,
+              "visible": 0,
+              "probes": 0,
+              "informative": false,
+              "replace": false
+            }
+          ],
+          "stop": "failed_call",
+          "gated": null,
+          "verification_suites": 0
+        },
+        "automatic": {
+          "steps": [
+            {
+              "call": 28,
+              "available": false,
+              "requested": false,
+              "ran": false,
+              "visible": 0,
+              "probes": 0,
+              "informative": false,
+              "replace": false
+            }
+          ],
+          "stop": "failed_call",
+          "gated": null,
+          "verification_suites": 0
+        }
+      },
+      {
+        "ticket": 0,
+        "model": "Terra",
+        "automatic": {
+          "steps": [],
+          "stop": "stopped",
+          "gated": null,
+          "verification_suites": 0
+        },
+        "optional": {
+          "steps": [],
+          "stop": "stopped",
+          "gated": null,
+          "verification_suites": 0
+        }
+      },
+      {
+        "ticket": 2,
+        "model": "Sol",
+        "optional": {
+          "steps": [],
+          "stop": "stopped",
+          "gated": null,
+          "verification_suites": 0
+        },
+        "automatic": {
+          "steps": [],
+          "stop": "stopped",
+          "gated": null,
+          "verification_suites": 0
+        }
+      },
+      {
+        "ticket": 2,
+        "model": "Luna",
+        "automatic": {
+          "steps": [],
+          "stop": "stopped",
+          "gated": null,
+          "verification_suites": 0
+        },
+        "optional": {
+          "steps": [],
+          "stop": "stopped",
+          "gated": null,
+          "verification_suites": 0
+        }
+      },
+      {
+        "ticket": 2,
+        "model": "Terra",
+        "optional": {
+          "steps": [],
+          "stop": "stopped",
+          "gated": null,
+          "verification_suites": 0
+        },
+        "automatic": {
+          "steps": [],
+          "stop": "stopped",
+          "gated": null,
+          "verification_suites": 0
+        }
+      },
+      {
+        "ticket": 10,
+        "model": "Luna",
+        "automatic": {
+          "steps": [],
+          "stop": "stopped",
+          "gated": null,
+          "verification_suites": 0
+        },
+        "optional": {
+          "steps": [],
+          "stop": "stopped",
+          "gated": null,
+          "verification_suites": 0
+        }
+      },
+      {
+        "ticket": 10,
+        "model": "Terra",
+        "optional": {
+          "steps": [],
+          "stop": "stopped",
+          "gated": null,
+          "verification_suites": 0
+        },
+        "automatic": {
+          "steps": [],
+          "stop": "stopped",
+          "gated": null,
+          "verification_suites": 0
+        }
+      },
+      {
+        "ticket": 10,
+        "model": "Sol",
+        "automatic": {
+          "steps": [],
+          "stop": "stopped",
+          "gated": null,
+          "verification_suites": 0
+        },
+        "optional": {
+          "steps": [],
+          "stop": "stopped",
+          "gated": null,
+          "verification_suites": 0
+        }
+      },
+      {
+        "ticket": 11,
+        "model": "Terra",
+        "optional": {
+          "steps": [],
+          "stop": "stopped",
+          "gated": null,
+          "verification_suites": 0
+        },
+        "automatic": {
+          "steps": [],
+          "stop": "stopped",
+          "gated": null,
+          "verification_suites": 0
+        }
+      },
+      {
+        "ticket": 11,
+        "model": "Luna",
+        "automatic": {
+          "steps": [],
+          "stop": "stopped",
+          "gated": null,
+          "verification_suites": 0
+        },
+        "optional": {
+          "steps": [],
+          "stop": "stopped",
+          "gated": null,
+          "verification_suites": 0
+        }
+      },
+      {
+        "ticket": 11,
+        "model": "Sol",
+        "optional": {
+          "steps": [],
+          "stop": "stopped",
+          "gated": null,
+          "verification_suites": 0
+        },
+        "automatic": {
+          "steps": [],
+          "stop": "stopped",
+          "gated": null,
+          "verification_suites": 0
+        }
+      }
+    ],
+    "seal": {
+      "protocol": 1,
+      "seed": 172571294039458,
+      "n": 12,
+      "turns": 3,
+      "models": {
+        "Luna": "gpt-6-luna",
+        "Terra": "gpt-6.1-terra",
+        "Sol": "gpt-6.2-sol"
+      },
+      "settings": {
+        "service_tier": "default",
+        "store": false,
+        "tools": [],
+        "reasoning": {
+          "effort": "low"
+        },
+        "max_output_tokens": 1024
+      },
+      "rates_nanos": {
+        "Luna": {
+          "ordinary": 100,
+          "read": 10,
+          "write": 125,
+          "output": 500
+        },
+        "Terra": {
+          "ordinary": 1000,
+          "read": 50,
+          "write": 1250,
+          "output": 5000
+        },
+        "Sol": {
+          "ordinary": 2000,
+          "read": 100,
+          "write": 2500,
+          "output": 10000
+        }
+      },
+      "cap_nanos": 15000000000,
+      "source_sha256": "5414c41e9fe3dfaca8bc67229d9805a3281d5f00375d10f5fc750a278461f434",
+      "sample_sha256": "274047b2d80d71d5f6bdf7359981819ac323304482f59e513dbe2633ea04291b",
+      "scoring_sha256": "dff20986545262c6ff021c83b0e8474bf4c65303281987633cc770047f349d1b"
+    },
+    "scoring_seed": 16536897885765928620,
+    "stop": "timeout",
+    "practice": [
+      {
+        "number": 1,
+        "model": "Luna",
+        "status": "returned",
+        "bound_nanos": 253275,
+        "input_tokens": 366,
+        "output_tokens": 185,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 119,
+        "cost_nanos": 129100
+      },
+      {
+        "number": 2,
+        "model": "Terra",
+        "status": "returned",
+        "bound_nanos": 1534500,
+        "input_tokens": 366,
+        "output_tokens": 64,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "cost_nanos": 686000
+      },
+      {
+        "number": 3,
+        "model": "Sol",
+        "status": "returned",
+        "bound_nanos": 3069000,
+        "input_tokens": 366,
+        "output_tokens": 64,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "cost_nanos": 1372000
+      }
+    ],
+    "python": "3.12.6",
+    "date": "2026-12-12",
+    "elapsed_ms": 107756.709,
+    "bound_nanos": 5842795750,
+    "budget_nanos": 15000000000
+  },
+  "freeze_sha256": "36fe0540a897e3b44846ce72041ea09746a5707e282936be34d7500aaa9a47f7",
+  "rows": [
+    {
+      "model": "Luna",
+      "n": 12,
+      "first": {
+        "accepted": 7,
+        "feature": 7,
+        "preservation": 7,
+        "calls": 9,
+        "statuses": {
+          "returned": 9
+        },
+        "input_tokens": 3362,
+        "output_tokens": 2281,
+        "reasoning_tokens": 1542,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 1476700,
+        "cost_nanos": 1476700,
+        "bound_nanos": 2806375,
+        "elapsed_ms": 19804.848
+      },
+      "optional": {
+        "last": {
+          "accepted": 9,
+          "feature": 9,
+          "preservation": 9,
+          "gains": 2,
+          "losses": 0
+        },
+        "gated": {
+          "accepted": 9,
+          "feature": 9,
+          "preservation": 9,
+          "gains": 2,
+          "losses": 0
+        },
+        "calls": 11,
+        "statuses": {
+          "returned": 11
+        },
+        "input_tokens": 4136,
+        "output_tokens": 2881,
+        "reasoning_tokens": 1960,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 1854100,
+        "cost_nanos": 1854100,
+        "bound_nanos": 3514225,
+        "elapsed_ms": 24060.27,
+        "available": 9,
+        "requested": 9,
+        "probes": 9,
+        "informative": 0,
+        "repaired_after_probe": 0,
+        "gained_after_probe": 0,
+        "lost_after_probe": 0,
+        "verification_suites": 9,
+        "invalid": 2,
+        "revisions": 2,
+        "switches": 2,
+        "rejections": 0,
+        "stops": {
+          "passed": 9,
+          "stopped": 3
+        },
+        "blocked_regressions": 0,
+        "rejected_gains": 0
+      },
+      "automatic": {
+        "last": {
+          "accepted": 9,
+          "feature": 9,
+          "preservation": 9,
+          "gains": 2,
+          "losses": 0
+        },
+        "gated": {
+          "accepted": 9,
+          "feature": 9,
+          "preservation": 9,
+          "gains": 2,
+          "losses": 0
+        },
+        "calls": 11,
+        "statuses": {
+          "returned": 11
+        },
+        "input_tokens": 4136,
+        "output_tokens": 2881,
+        "reasoning_tokens": 1960,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 1854100,
+        "cost_nanos": 1854100,
+        "bound_nanos": 3514225,
+        "elapsed_ms": 24060.27,
+        "available": 9,
+        "requested": 9,
+        "probes": 9,
+        "informative": 0,
+        "repaired_after_probe": 0,
+        "gained_after_probe": 0,
+        "lost_after_probe": 0,
+        "verification_suites": 9,
+        "invalid": 2,
+        "revisions": 2,
+        "switches": 2,
+        "rejections": 0,
+        "stops": {
+          "passed": 9,
+          "stopped": 3
+        },
+        "blocked_regressions": 0,
+        "rejected_gains": 0
+      },
+      "paired": {
+        "both": 9,
+        "optional_only": 0,
+        "automatic_only": 0,
+        "neither": 3,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "model": "Terra",
+      "n": 12,
+      "first": {
+        "accepted": 8,
+        "feature": 8,
+        "preservation": 8,
+        "calls": 8,
+        "statuses": {
+          "returned": 8
+        },
+        "input_tokens": 2992,
+        "output_tokens": 941,
+        "reasoning_tokens": 290,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 7697000,
+        "cost_nanos": 7697000,
+        "bound_nanos": 15991250,
+        "elapsed_ms": 22332.711
+      },
+      "optional": {
+        "last": {
+          "accepted": 8,
+          "feature": 8,
+          "preservation": 8,
+          "gains": 0,
+          "losses": 0
+        },
+        "gated": {
+          "accepted": 8,
+          "feature": 8,
+          "preservation": 8,
+          "gains": 0,
+          "losses": 0
+        },
+        "calls": 8,
+        "statuses": {
+          "returned": 8
+        },
+        "input_tokens": 2992,
+        "output_tokens": 941,
+        "reasoning_tokens": 290,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 7697000,
+        "cost_nanos": 7697000,
+        "bound_nanos": 15991250,
+        "elapsed_ms": 22332.711,
+        "available": 8,
+        "requested": 8,
+        "probes": 8,
+        "informative": 0,
+        "repaired_after_probe": 0,
+        "gained_after_probe": 0,
+        "lost_after_probe": 0,
+        "verification_suites": 8,
+        "invalid": 0,
+        "revisions": 0,
+        "switches": 0,
+        "rejections": 0,
+        "stops": {
+          "passed": 8,
+          "stopped": 4
+        },
+        "blocked_regressions": 0,
+        "rejected_gains": 0
+      },
+      "automatic": {
+        "last": {
+          "accepted": 8,
+          "feature": 8,
+          "preservation": 8,
+          "gains": 0,
+          "losses": 0
+        },
+        "gated": {
+          "accepted": 8,
+          "feature": 8,
+          "preservation": 8,
+          "gains": 0,
+          "losses": 0
+        },
+        "calls": 8,
+        "statuses": {
+          "returned": 8
+        },
+        "input_tokens": 2992,
+        "output_tokens": 941,
+        "reasoning_tokens": 290,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 7697000,
+        "cost_nanos": 7697000,
+        "bound_nanos": 15991250,
+        "elapsed_ms": 22332.711,
+        "available": 8,
+        "requested": 8,
+        "probes": 8,
+        "informative": 0,
+        "repaired_after_probe": 0,
+        "gained_after_probe": 0,
+        "lost_after_probe": 0,
+        "verification_suites": 8,
+        "invalid": 0,
+        "revisions": 0,
+        "switches": 0,
+        "rejections": 0,
+        "stops": {
+          "passed": 8,
+          "stopped": 4
+        },
+        "blocked_regressions": 0,
+        "rejected_gains": 0
+      },
+      "paired": {
+        "both": 8,
+        "optional_only": 0,
+        "automatic_only": 0,
+        "neither": 4,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "model": "Sol",
+      "n": 12,
+      "first": {
+        "accepted": 8,
+        "feature": 8,
+        "preservation": 8,
+        "calls": 9,
+        "statuses": {
+          "returned": 8,
+          "timeout": 1
+        },
+        "input_tokens": 2992,
+        "output_tokens": 611,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 1,
+        "metered_nanos": 12094000,
+        "cost_nanos": null,
+        "bound_nanos": 5818433500,
+        "elapsed_ms": 61333.191
+      },
+      "optional": {
+        "last": {
+          "accepted": 8,
+          "feature": 8,
+          "preservation": 8,
+          "gains": 0,
+          "losses": 0
+        },
+        "gated": {
+          "accepted": 8,
+          "feature": 8,
+          "preservation": 8,
+          "gains": 0,
+          "losses": 0
+        },
+        "calls": 9,
+        "statuses": {
+          "returned": 8,
+          "timeout": 1
+        },
+        "input_tokens": 2992,
+        "output_tokens": 611,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 1,
+        "metered_nanos": 12094000,
+        "cost_nanos": null,
+        "bound_nanos": 5818433500,
+        "elapsed_ms": 61333.191,
+        "available": 8,
+        "requested": 8,
+        "probes": 8,
+        "informative": 0,
+        "repaired_after_probe": 0,
+        "gained_after_probe": 0,
+        "lost_after_probe": 0,
+        "verification_suites": 8,
+        "invalid": 0,
+        "revisions": 0,
+        "switches": 0,
+        "rejections": 0,
+        "stops": {
+          "passed": 8,
+          "failed_call": 1,
+          "stopped": 3
+        },
+        "blocked_regressions": 0,
+        "rejected_gains": 0
+      },
+      "automatic": {
+        "last": {
+          "accepted": 8,
+          "feature": 8,
+          "preservation": 8,
+          "gains": 0,
+          "losses": 0
+        },
+        "gated": {
+          "accepted": 8,
+          "feature": 8,
+          "preservation": 8,
+          "gains": 0,
+          "losses": 0
+        },
+        "calls": 9,
+        "statuses": {
+          "returned": 8,
+          "timeout": 1
+        },
+        "input_tokens": 2992,
+        "output_tokens": 611,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 1,
+        "metered_nanos": 12094000,
+        "cost_nanos": null,
+        "bound_nanos": 5818433500,
+        "elapsed_ms": 61333.191,
+        "available": 8,
+        "requested": 8,
+        "probes": 8,
+        "informative": 0,
+        "repaired_after_probe": 0,
+        "gained_after_probe": 0,
+        "lost_after_probe": 0,
+        "verification_suites": 8,
+        "invalid": 0,
+        "revisions": 0,
+        "switches": 0,
+        "rejections": 0,
+        "stops": {
+          "passed": 8,
+          "failed_call": 1,
+          "stopped": 3
+        },
+        "blocked_regressions": 0,
+        "rejected_gains": 0
+      },
+      "paired": {
+        "both": 8,
+        "optional_only": 0,
+        "automatic_only": 0,
+        "neither": 4,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "grades": [
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": false,
+      "preservation": false,
+      "accepted": false
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": false,
+      "preservation": false,
+      "accepted": false
+    },
+    {
+      "feature": true,
+      "preservation": true,
+      "accepted": true
+    },
+    {
+      "feature": false,
+      "preservation": false,
+      "accepted": false
+    }
+  ],
+  "physical": {
+    "calls": 31,
+    "statuses": {
+      "returned": 30,
+      "timeout": 1
+    },
+    "input_tokens": 11218,
+    "output_tokens": 4746,
+    "reasoning_tokens": 2369,
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "unknown_calls": 1,
+    "metered_nanos": 23832200,
+    "cost_nanos": null,
+    "bound_nanos": 5842795750
+  },
+  "complete": false,
+  "prior_bound_nanos": 3438721825,
+  "cumulative_bound_nanos": 9281517575,
+  "result_sha256": "d9c36ba61be73db1798a83da2d2507d42ec04df7d80e0634bc11f083101e0ba0"
+}
