@@ -65,6 +65,10 @@ python -m unittest discover -s tests -p "test_guide*.py"
 
 Try a chapter through the workbench, follow its links back to the experiments and try a recipe in [Replicate](../site/guide/replicate.html). These pages work inside the extracted site. The star link opens GitHub where the reader decides whether to star the project.
 
+## Check the opening essay
+
+Try both placements in the illustration. With the job on A the next job waits. With the job on B it can run immediately on A. Try reduced motion and check that the resource counts still change. Follow **Pick a task**, then select API compatibility. Luna’s agent got 13 out of 24 right and the harness got 12. The estimated cost of the agent’s calls was higher. Follow **Compare all 13 tasks** to the same decision. Without scripts the example explains both outcomes in text and the comparison link leads to a full table.
+
 ## Check the programming comparisons
 
 Open [Compare](../site/compare.html) with the network off. Filter by task type and by model, then switch between accuracy and cost. A mark on the left favours the agent for that measure. A mark on the right favours the harness. Confirm the direction and dollar totals against the [aggregate](../results/matrix.json). A missing meter record for Luna on mutation testing means the cost is unknown. The two related Click questions have their own label. Select a comparison, open its disagreement counts and check Back. With scripts disabled, all 39 pairs should remain in the reference tables.
@@ -86,7 +90,7 @@ Open the [Click case](../site/case.html), select two revisions with the keyboard
 
 ## Check the 60-build follow-up
 
-Open the [follow-up](../site/confirmation.html) via Experiments in the footer. Cross-check the homepage chart and the four table rows against the [published aggregate](../results/chapter-03-confirmation.json). On the 60 fresh logs the two main workflows got 55 and 60 decisions right, including 12 required referrals each. They made 122 and 12 model calls respectively. The primary reliability threshold and the secondary cost threshold have different outcomes.
+Open the [follow-up](../site/confirmation.html) via Experiments in the footer. Expand the 60-build result near the end of the essay. Cross-check that chart and the four table rows against the [published aggregate](../results/chapter-03-confirmation.json). On the 60 fresh logs the two main workflows got 55 and 60 decisions right, including 12 required referrals each. They made 122 and 12 model calls respectively. The primary reliability threshold and the secondary cost threshold have different outcomes.
 
 Run `python -m unittest discover -s tests -p test_confirmation_totals.py` from the checkout. Verify that both the [first trial](../site/builds.html) and the [payments pilot](../site/results.html) remain accessible through the experiment links, including with scripts disabled.
 

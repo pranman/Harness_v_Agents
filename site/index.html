@@ -4,11 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ed">
-  <title>What an agent leaves behind · Harness v Agents</title>
-  <meta name="description" content="A standalone agent and a specialised harness investigated 60 failed builds. One got five more decisions right with 110 fewer model calls.">
+  <title>What I learnt building a coding harness · Harness v Agents</title>
+  <meta name="description" content="A short piece of code recovered an average of 0.7% of Google’s worldwide computing capacity. I wanted to see where a harness could help with my day-to-day programming.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="article.css">
   <script src="navigation.js" defer></script>
+  <script src="measurements.js" defer></script>
+  <script src="article.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -49,8 +52,59 @@
     <a class="moved" id="chapter-14" href="workbench.html#chapter-14">Open the workbench →</a>
     <a class="moved" id="chapter-15" href="workbench.html#chapter-15">Open the workbench →</a>
     <article class="cover">
-      <h1>What an agent leaves behind</h1>
-      <p class="deck">A standalone agent made 122 model calls to investigate 60 failed builds. A harness traced each failure in code and sent the model only the messages it couldn’t classify. It made 12 calls and got five more decisions right.</p>
+      <h1>What I learnt building a coding harness</h1>
+      <p class="by">By Pranay Manocha <a href="#choose">Pick a task ↓</a></p>
+      <div class="opening">
+        <div>
+          <p>Google DeepMind found a way to recover, on average, <a href="research.html#alphaevolve">0.7% of Google’s worldwide computing capacity</a> by changing how it picks a machine to run a job on.</p>
+          <p>0.7% doesn’t sound like very much, till you think of how many computers Google has.</p>
+          <p>Say I’ve got two machines which can both run my code. If I use up the memory on one of them, all the spare processing power on it is pretty much useless. So which one do I use?</p>
+        </div>
+        <figure id="placement" data-machine="a">
+          <figcaption>My job needs 2 cores and 4 GB</figcaption>
+          <div class="machines" aria-hidden="true">
+            <span></span><span>Cores</span><span>GB of memory</span>
+            <b>A</b>
+            <div class="first"><i class="available" style="--units:6"></i><i class="new" style="--units:2"></i></div>
+            <div class="first"><i class="new" style="--units:4"></i></div>
+            <b>B</b>
+            <div class="second"><i class="available" style="--units:2"></i><i class="new" style="--units:2"></i></div>
+            <div class="second"><i class="available" style="--units:4"></i><i class="new" style="--units:4"></i></div>
+          </div>
+          <p class="key"><span>Still free</span><span>My job</span><span>Already in use</span></p>
+          <div id="switch" role="group" aria-label="Run my job on a machine" hidden>
+            <button type="button" data-place="a" aria-pressed="true">Run on A</button>
+            <button type="button" data-place="b" aria-pressed="false">Run on B</button>
+          </div>
+          <p id="next-job" aria-live="polite">The next job needs 8 cores and 4 GB. It has to wait. A has 6 cores free but no memory left. B only has 4 cores free.</p>
+          <noscript>On B the same job would leave all 8 cores and 4 GB free on A for the next job.</noscript>
+        </figure>
+      </div>
+      <div class="copy">
+        <p>What I found fascinating was that Google DeepMind used <a href="research.html#alphaevolve">AlphaEvolve</a> to try out different ways of making that decision. And what Google ended up running, every time it had to make that choice, was a few lines of code.</p>
+        <p>I’d entered a Kaggle competition to design an agentic coding harness. I was competing in the small model arena and got the third highest score. There were an awful lot of ties, so I came 315th!</p>
+        <p>What was quite an epiphany for me was how much better you could get a small model to code if you tailored the harness to a particular class of problems.</p>
+        <h2>Could I use this in my day-to-day programming?</h2>
+        <p>If a build fails, I can ask an agent to go through the logs and tell me what’s gone wrong. Or, if I know which bits of the log I’d look at myself, I can write a little bit of code to pull those out and give them to the very same model. That bit of code is part of the harness.</p>
+        <p>So I tried both. Pick a programming task and see how often each got it right and what the model calls cost at the published rates.</p>
+      </div>
+      <section class="chooser" id="choose" aria-label="Compare one task">
+        <div id="pick-controls" hidden>
+          <label for="pick">Choose a task</label>
+          <select id="pick"></select>
+        </div>
+        <div id="choice" aria-live="polite"></div>
+        <a id="all-tasks" href="compare.html">Compare all 13 tasks →</a>
+      </section>
+      <div class="copy">
+        <p>I tried twelve synthetic tasks with three models. That gave me 36 comparisons, of which 23 were ties. The harness got more right in 11. The agent came out ahead twice, both times by one with Luna, on <a href="compare.html#luna-06">API compatibility</a> and <a href="compare.html#luna-10">reconciliation</a>.</p>
+        <p>I also tried two questions about a real regression in Click. Both approaches got them right on all three models. That brought me to 39 comparisons. In all 38 where I had usage figures for both, the harness cost less. One failed request had no usage figures.</p>
+        <p>These are my results. I’ve put the code and the examples in the <a href="https://github.com/pranman/Harness_v_Agents">repo</a> so you can <a href="guide/replicate.html">replicate the experiment</a> or, better still, <a href="workbench.html">try it with something you do all the time</a>.</p>
+        <h2>What if I let the code do more?</h2>
+        <p>For the comparison above, all the harness did was open a useful view of the evidence. For <a href="confirmation.html">an earlier experiment with build logs</a> I went a bit further. If my code could already tell me why a job failed, why call a model at all?</p>
+      </div>
+      <details class="earlier">
+        <summary>How I got from 122 model calls to 12 on 60 builds</summary>
       <figure class="print" id="comparison">
         <svg class="marks" width="0" height="0" aria-hidden="true">
           <defs><path id="strokes" d="M6 10.0 v60 M18 11.0 v60 M30 11.9 v60 M42 12.8 v60 M54 13.7 v60 M66 14.6 v60 M78 15.4 v60 M90 16.1 v60 M102 16.8 v60 M114 17.4 v60 M126 17.9 v60 M138 18.3 v60 M150 18.6 v60 M162 18.8 v60 M174 19.0 v60 M186 19.0 v60 M198 18.9 v60 M210 18.7 v60 M222 18.5 v60 M234 18.1 v60 M246 17.6 v60 M258 17.1 v60 M270 16.4 v60 M282 15.7 v60 M294 15.0 v60 M306 14.1 v60 M318 13.3 v60 M330 12.4 v60 M342 11.4 v60 M354 10.5 v60 M366 9.5 v60 M378 8.6 v60 M390 7.6 v60 M402 6.7 v60 M414 5.9 v60 M426 5.0 v60 M438 4.3 v60 M450 3.6 v60 M462 2.9 v60 M474 2.4 v60 M486 1.9 v60 M498 1.5 v60 M510 1.3 v60 M522 1.1 v60 M534 1.0 v60 M546 1.0 v60 M558 1.2 v60 M570 1.4 v60 M582 1.7 v60 M594 2.1 v60 M606 2.6 v60 M618 3.2 v60 M630 3.9 v60 M642 4.6 v60 M654 5.4 v60 M666 6.3 v60 M678 7.2 v60 M690 8.1 v60 M702 9.0 v60 M714 10.0 v60"/></defs>
@@ -88,18 +142,13 @@
         </div>
         <figcaption><span>60 synthetic builds. Each filled mark is a correct diagnosis or referral.</span> <a href="confirmation.html">Read the comparison →</a></figcaption>
       </figure>
+        <div class="copy">
+          <p>Both approaches referred all twelve incomplete logs for review. Of the other 48, the agent got 43 right. My code handled 49 builds on its own and called the model on the other 11. Together they got all 60 decisions right.</p>
+          <p>The difference fell short of the accuracy margin I’d set in advance. The model calls worked out <a href="confirmation.html#cost">97.19% cheaper per correct diagnosis</a>. That saved less than half a US cent over the whole run. Whether it’s worth writing the code is <a href="costs.html">a different calculation</a>.</p>
+        </div>
+      </details>
       <div class="copy">
-        <p>Twelve logs were missing a record. Both approaches flagged all twelve for human review. Of the 48 builds left to diagnose, the agent got 43 right. The harness got all 48.</p>
-        <p>The lead fell short of the reliability margin we set before the trial. The harness did pass a second test. Its estimated <a href="confirmation.html#cost">model spend per correct diagnosis</a> was 97.19% lower. Across all 60 builds the saving came to less than half a US cent. We didn’t measure what it cost to write or maintain the code.</p>
-        <h2>The part worth keeping</h2>
-        <p>Google DeepMind’s <a href="research.html#alphaevolve">AlphaEvolve</a> found a short formula for ranking machines in Google’s scheduler. DeepMind reports that the change recovered an average of 0.7% of Google’s worldwide computing capacity. Finding the formula took a search. Using it takes a little arithmetic.</p>
-        <p>For a failed build, the reusable part was a dependency trace. A <strong>harness</strong> is the software that gives a model tools and context. In our <a href="builds.html">first trial on 48 builds</a>, starting with the trace raised the model’s score from 8 to 32. Following the same trace with fixed rules got 37.</p>
-        <p>That left an obvious objection. What if the agent could request the trace itself? On 60 fresh builds, it chose the trace every time. The new harness ran that step automatically and worked through 49 builds without a model call. On the other 11 it needed help interpreting a message.</p>
-        <h2>What counts as finished?</h2>
-        <p>In our <a href="results.html">payments experiment</a>, an agent saved a tool on its first ticket and reused it for the rest of the run. It also missed every required referral. A migration from pence to pounds can leave an ambiguous call untouched and still fail the developer who believes the work is done.</p>
-        <p>In a real <a href="case.html">Click regression</a>, a command printed every expected record and then exited with an error. Rolling back fixed the exit code and quietly broke a flag. A small program can check both behaviours on every revision.</p>
-        <p>For a recurring job, I’d keep a case like that out of the development set. If the tool catches it, the next question is economic. A thousand files in one migration buy one use of a program. A branch that reintroduces the old library buys another.</p>
-        <p><a href="costs.html">Estimate the break-even point →</a></p>
+        <p>My favourite example is <a href="case.html">a real bug in Click</a>. A command printed every line it should have, then exited with an error. Rolling back fixed it and quietly broke a flag. I’ve put both versions side by side so you can see what happened.</p>
       </div>
     </article>
   </main>

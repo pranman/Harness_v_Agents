@@ -52,6 +52,32 @@ class ComparisonTests(unittest.TestCase):
                         str(actual["exact"]), str(row["paired"][arm + "_only"]), str(actual["calls"]), price,
                     ])
 
+    def test_homepage_example_and_totals_match_the_public_sample(self):
+        page = (SITE / "index.html").read_text(encoding="utf-8")
+        self.assertTrue({"article.css", "article.js"} <= set(ASSETS))
+        self.assertIn('href="#choose"', page)
+        self.assertIn('id="all-tasks" href="compare.html"', page)
+        self.assertIn('href="guide/replicate.html"', page)
+        self.assertEqual(re.findall('data-place="(.)"', page), ["a", "b"])
+        self.assertIn('src="measurements.js"', page)
+        data = self.data["rows"]
+        synthetic = [r for r in data if r["chapter"] != "15"]
+        click = [r for r in data if r["chapter"] == "15"]
+        self.assertEqual((len(synthetic), len(click)), (36, 3))
+        self.assertTrue(all(r["agent"]["exact"] == r["harness"]["exact"] == 2 for r in click))
+        ties = sum(r["agent"]["exact"] == r["harness"]["exact"] for r in synthetic)
+        self.assertIn(f"{len(synthetic)} comparisons, of which {ties} were ties", page)
+        harness = sum(r["agent"]["exact"] < r["harness"]["exact"] for r in synthetic)
+        self.assertIn(f"The harness got more right in {harness}", page)
+        leads = [r for r in synthetic if r["agent"]["exact"] > r["harness"]["exact"]]
+        self.assertEqual(len(leads), 2)
+        for row in leads:
+            self.assertEqual(row["agent"]["exact"] - row["harness"]["exact"], 1)
+            self.assertIn(f'compare.html#{row["model"].lower()}-{row["chapter"]}', page)
+        priced = [r for r in data if all(r[a]["cost_nanos"] is not None for a in ("agent", "harness"))]
+        self.assertTrue(all(r["agent"]["cost_nanos"] > r["harness"]["cost_nanos"] for r in priced))
+        self.assertIn(f"In all {len(priced)} where I had usage figures for both", page)
+
     def test_partial_usage_and_incomplete_pairs(self):
         self.assertIn("Unknown", self.page)
         data = json.loads(REPORT.read_text(encoding="utf-8"))
