@@ -71,7 +71,7 @@ Try both placements in the illustration. With the job on A the next job waits. W
 
 ## Check the programming comparisons
 
-Open [Compare](../site/compare.html) with the network off. Filter by task type and by model, then switch between accuracy and cost. A mark on the left favours the agent for that measure. A mark on the right favours the harness. Confirm the direction and dollar totals against the [aggregate](../results/matrix.json). A missing meter record for Luna on mutation testing means the cost is unknown. The two related Click questions have their own label. Select a comparison, open its disagreement counts and check Back. With scripts disabled, all 39 pairs should remain in the reference tables.
+Open [Compare](../site/compare.html) with the network off. Filter by task type and by model, then switch between accuracy and **Cost per $10**. A mark on the left favours the agent for that measure. A mark on the right favours the harness. For each pair the guide multiplies the harness estimate by ten and divides by the agent estimate before rounding to cents. The original estimates in the breakdown come from the [aggregate](../results/matrix.json). A missing meter record for Luna on mutation testing leaves both scaled values unknown. The two related Click questions have their own label. Select a comparison, open its disagreement counts and check Back. With scripts disabled, all 39 pairs should remain in the reference tables with both scales.
 
 To refresh the checked-in tables and browser data from an intentional update to the public report, run the following from the repository root.
 

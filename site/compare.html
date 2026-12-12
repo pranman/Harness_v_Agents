@@ -37,7 +37,7 @@
         <div class="controls">
           <div class="lenses" role="group" aria-label="Measure">
             <button type="button" data-mode="accuracy" aria-pressed="true">Accuracy</button>
-            <button type="button" data-mode="cost" aria-pressed="false">Model cost</button>
+            <button type="button" data-mode="cost" aria-pressed="false">Cost per $10</button>
           </div>
           <select id="topic" aria-label="Task type">
             <option value="">All tasks</option>
@@ -67,233 +67,234 @@
         <summary>What I measured</summary>
         <p>Each model saw 24 synthetic cases of each task and the same two questions about <a href="case.html">Click’s history</a>. I mixed the order of the runs. A correct answer could be a referral for human review, but only when the evidence was genuinely incomplete. Failed attempts count against the score.</p>
         <p>The agent started with a question and a menu of evidence. When it requested the recommended view first, it saw the same prompt the harness started with. Either could request more evidence. Both had up to three model calls. The task was to make a specific decision, such as which commit broke checkout. Neither wrote or ran a patch.</p>
-        <p>Cost includes every model call, even when the answer was unusable. I priced the recorded tokens at standard rates. If a request lacked usage data, the cost for that method is unknown. This excludes my time and the cost of running the tools. One rejected request paused the run. I kept all 300 started assignments and continued with the remaining 1,440.</p>
+        <p>I priced every model call at standard rates, including calls that failed. For each model and task I divided the harness estimate by the agent estimate and multiplied by $10. That keeps the workload the same even when the number of right answers differs. The $10 is a reference amount. My time and the cost of running the tools are separate.</p>
+        <p>One rejected request paused the run. I kept all 300 started assignments and continued with the remaining 1,440. Without a complete usage record for both methods I left the scaled prices unknown.</p>
         <p>The intervals show how much the accuracy difference varied when resampling the same pairs of cases. They describe one task and model at a time. A tie on these examples tells you little about the next one.</p>
         <p>Models were <code>gpt-6-luna</code>, <code>gpt-6.1-terra</code> and <code>gpt-6.2-sol</code>. Read <a href="guide/methods.html">the method</a> or inspect the <a href="https://github.com/pranman/Harness_v_Agents/blob/7007843f69fc98815edcac9b23b2cc5301063dff/results/matrix.json">aggregate data ↗</a>.</p>
       </details>
       <details id="numbers" open>
         <summary>All 39 comparisons</summary>
-        <p>“Right” counts correct decisions, including required referrals. “Only” counts cases where that method alone got it right. USD is estimated model spend on the whole set of cases. Click has just two related questions.</p>
+        <p>“Right” counts correct decisions, including required referrals. “Only” counts cases where that method alone got it right. “Scaled” shows what the same work would cost if the agent’s calls cost $10. “Run USD” shows the original estimate for the whole set of cases.</p>
         <!-- measurements -->
         <h3><a href="workbench.html#chapter-01">Payments migration</a></h3>
         <table>
           <caption>24 cases · Fixed code 24/24</caption>
-          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>USD</th></tr></thead>
+          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>Scaled</th><th>Run USD</th></tr></thead>
           <tbody id="luna-01">
-            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>0.004206</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>0.003203</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>$10.00</td><td>0.004206</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>$7.61</td><td>0.003203</td></tr>
           </tbody>
           <tbody id="terra-01">
-            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>0.021274</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>0.014890</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>$10.00</td><td>0.021274</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>$7.00</td><td>0.014890</td></tr>
           </tbody>
           <tbody id="sol-01">
-            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>0.030298</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>0.018730</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>$10.00</td><td>0.030298</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>$6.18</td><td>0.018730</td></tr>
           </tbody>
         </table>
         <h3><a href="workbench.html#chapter-02">Checkout regression</a></h3>
         <table>
           <caption>24 cases · Fixed code 24/24</caption>
-          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>USD</th></tr></thead>
+          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>Scaled</th><th>Run USD</th></tr></thead>
           <tbody id="luna-02">
-            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>22</td><td>0</td><td>57</td><td>0.004970</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>2</td><td>31</td><td>0.003789</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>22</td><td>0</td><td>57</td><td>$10.00</td><td>0.004970</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>2</td><td>31</td><td>$7.62</td><td>0.003789</td></tr>
           </tbody>
           <tbody id="terra-02">
-            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>24</td><td>0</td><td>52</td><td>0.018623</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>28</td><td>0.011873</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>24</td><td>0</td><td>52</td><td>$10.00</td><td>0.018623</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>28</td><td>$6.38</td><td>0.011873</td></tr>
           </tbody>
           <tbody id="sol-02">
-            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>24</td><td>0</td><td>52</td><td>0.028396</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>28</td><td>0.017736</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>24</td><td>0</td><td>52</td><td>$10.00</td><td>0.028396</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>28</td><td>$6.25</td><td>0.017736</td></tr>
           </tbody>
         </table>
         <h3><a href="workbench.html#chapter-03">Build logs</a></h3>
         <table>
           <caption>24 cases · Fixed code 16/24</caption>
-          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>USD</th></tr></thead>
+          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>Scaled</th><th>Run USD</th></tr></thead>
           <tbody id="luna-03">
-            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>23</td><td>0</td><td>49</td><td>0.003424</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>1</td><td>25</td><td>0.002199</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>23</td><td>0</td><td>49</td><td>$10.00</td><td>0.003424</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>1</td><td>25</td><td>$6.42</td><td>0.002199</td></tr>
           </tbody>
           <tbody id="terra-03">
-            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>24</td><td>0</td><td>51</td><td>0.018526</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>27</td><td>0.012796</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>24</td><td>0</td><td>51</td><td>$10.00</td><td>0.018526</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>27</td><td>$6.91</td><td>0.012796</td></tr>
           </tbody>
           <tbody id="sol-03">
-            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>24</td><td>0</td><td>51</td><td>0.027582</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>25</td><td>0.015558</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>24</td><td>0</td><td>51</td><td>$10.00</td><td>0.027582</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>25</td><td>$5.64</td><td>0.015558</td></tr>
           </tbody>
         </table>
         <h3><a href="workbench.html#chapter-04">N+1 queries</a></h3>
         <table>
           <caption>24 cases · Fixed code 24/24</caption>
-          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>USD</th></tr></thead>
+          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>Scaled</th><th>Run USD</th></tr></thead>
           <tbody id="luna-04">
-            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>22</td><td>0</td><td>47</td><td>0.003140</td></tr>
-            <tr><th scope="row">Harness</th><td>23</td><td>1</td><td>24</td><td>0.001600</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>22</td><td>0</td><td>47</td><td>$10.00</td><td>0.003140</td></tr>
+            <tr><th scope="row">Harness</th><td>23</td><td>1</td><td>24</td><td>$5.09</td><td>0.001600</td></tr>
           </tbody>
           <tbody id="terra-04">
-            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>0.014835</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>0.009014</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>$10.00</td><td>0.014835</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>$6.08</td><td>0.009014</td></tr>
           </tbody>
           <tbody id="sol-04">
-            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>0.026440</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>0.016568</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>$10.00</td><td>0.026440</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>$6.27</td><td>0.016568</td></tr>
           </tbody>
         </table>
         <h3><a href="workbench.html#chapter-05">Mutation testing</a></h3>
         <table>
           <caption>24 cases · Fixed code 24/24</caption>
-          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>USD</th></tr></thead>
+          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>Scaled</th><th>Run USD</th></tr></thead>
           <tbody id="luna-05">
-            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>19</td><td>2</td><td>47</td><td>Unknown</td></tr>
-            <tr><th scope="row">Harness</th><td>21</td><td>4</td><td>24</td><td>0.005803</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>19</td><td>2</td><td>47</td><td>Unknown</td><td>Unknown</td></tr>
+            <tr><th scope="row">Harness</th><td>21</td><td>4</td><td>24</td><td>Unknown</td><td>0.005803</td></tr>
           </tbody>
           <tbody id="terra-05">
-            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>0.024077</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>0.018575</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>$10.00</td><td>0.024077</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>$7.71</td><td>0.018575</td></tr>
           </tbody>
           <tbody id="sol-05">
-            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>23</td><td>1</td><td>48</td><td>0.029544</td></tr>
-            <tr><th scope="row">Harness</th><td>23</td><td>1</td><td>24</td><td>0.018860</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>23</td><td>1</td><td>48</td><td>$10.00</td><td>0.029544</td></tr>
+            <tr><th scope="row">Harness</th><td>23</td><td>1</td><td>24</td><td>$6.38</td><td>0.018860</td></tr>
           </tbody>
         </table>
         <h3><a href="workbench.html#chapter-06">API compatibility</a></h3>
         <table>
           <caption>24 cases · Fixed code 24/24</caption>
-          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>USD</th></tr></thead>
+          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>Scaled</th><th>Run USD</th></tr></thead>
           <tbody id="luna-06">
-            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>13</td><td>6</td><td>64</td><td>0.009862</td></tr>
-            <tr><th scope="row">Harness</th><td>12</td><td>5</td><td>44</td><td>0.007891</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>13</td><td>6</td><td>64</td><td>$10.00</td><td>0.009862</td></tr>
+            <tr><th scope="row">Harness</th><td>12</td><td>5</td><td>44</td><td>$8.00</td><td>0.007891</td></tr>
           </tbody>
           <tbody id="terra-06">
-            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>24</td><td>0</td><td>57</td><td>0.027064</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>37</td><td>0.021143</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>24</td><td>0</td><td>57</td><td>$10.00</td><td>0.027064</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>37</td><td>$7.81</td><td>0.021143</td></tr>
           </tbody>
           <tbody id="sol-06">
-            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>24</td><td>0</td><td>57</td><td>0.035906</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>35</td><td>0.025750</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>24</td><td>0</td><td>57</td><td>$10.00</td><td>0.035906</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>35</td><td>$7.17</td><td>0.025750</td></tr>
           </tbody>
         </table>
         <h3><a href="workbench.html#chapter-07">Stock races</a></h3>
         <table>
           <caption>24 cases</caption>
-          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>USD</th></tr></thead>
+          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>Scaled</th><th>Run USD</th></tr></thead>
           <tbody id="luna-07">
-            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>19</td><td>3</td><td>48</td><td>0.003762</td></tr>
-            <tr><th scope="row">Harness</th><td>19</td><td>3</td><td>24</td><td>0.003214</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>19</td><td>3</td><td>48</td><td>$10.00</td><td>0.003762</td></tr>
+            <tr><th scope="row">Harness</th><td>19</td><td>3</td><td>24</td><td>$8.54</td><td>0.003214</td></tr>
           </tbody>
           <tbody id="terra-07">
-            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>0.018094</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>0.011858</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>$10.00</td><td>0.018094</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>$6.55</td><td>0.011858</td></tr>
           </tbody>
           <tbody id="sol-07">
-            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>0.023108</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>0.013556</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>$10.00</td><td>0.023108</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>$5.87</td><td>0.013556</td></tr>
           </tbody>
         </table>
         <h3><a href="workbench.html#chapter-08">Slow function</a></h3>
         <table>
           <caption>24 cases</caption>
-          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>USD</th></tr></thead>
+          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>Scaled</th><th>Run USD</th></tr></thead>
           <tbody id="luna-08">
-            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>23</td><td>0</td><td>48</td><td>0.004309</td></tr>
-            <tr><th scope="row">Harness</th><td>23</td><td>0</td><td>24</td><td>0.003175</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>23</td><td>0</td><td>48</td><td>$10.00</td><td>0.004309</td></tr>
+            <tr><th scope="row">Harness</th><td>23</td><td>0</td><td>24</td><td>$7.37</td><td>0.003175</td></tr>
           </tbody>
           <tbody id="terra-08">
-            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>24</td><td>0</td><td>70</td><td>0.037584</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>46</td><td>0.031461</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>24</td><td>0</td><td>70</td><td>$10.00</td><td>0.037584</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>46</td><td>$8.37</td><td>0.031461</td></tr>
           </tbody>
           <tbody id="sol-08">
-            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>22</td><td>0</td><td>48</td><td>0.027560</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>2</td><td>24</td><td>0.018680</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>22</td><td>0</td><td>48</td><td>$10.00</td><td>0.027560</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>2</td><td>24</td><td>$6.78</td><td>0.018680</td></tr>
           </tbody>
         </table>
         <h3><a href="workbench.html#chapter-09">Interrupted migration</a></h3>
         <table>
           <caption>24 cases</caption>
-          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>USD</th></tr></thead>
+          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>Scaled</th><th>Run USD</th></tr></thead>
           <tbody id="luna-09">
-            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>19</td><td>2</td><td>48</td><td>0.003435</td></tr>
-            <tr><th scope="row">Harness</th><td>20</td><td>3</td><td>24</td><td>0.001993</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>19</td><td>2</td><td>48</td><td>$10.00</td><td>0.003435</td></tr>
+            <tr><th scope="row">Harness</th><td>20</td><td>3</td><td>24</td><td>$5.80</td><td>0.001993</td></tr>
           </tbody>
           <tbody id="terra-09">
-            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>23</td><td>0</td><td>47</td><td>0.016111</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>1</td><td>25</td><td>0.012035</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>23</td><td>0</td><td>47</td><td>$10.00</td><td>0.016111</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>1</td><td>25</td><td>$7.47</td><td>0.012035</td></tr>
           </tbody>
           <tbody id="sol-09">
-            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>0.021326</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>0.012158</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>$10.00</td><td>0.021326</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>$5.70</td><td>0.012158</td></tr>
           </tbody>
         </table>
         <h3><a href="workbench.html#chapter-10">Reconciliation</a></h3>
         <table>
           <caption>24 cases · Fixed code 24/24</caption>
-          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>USD</th></tr></thead>
+          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>Scaled</th><th>Run USD</th></tr></thead>
           <tbody id="luna-10">
-            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>23</td><td>2</td><td>47</td><td>0.003104</td></tr>
-            <tr><th scope="row">Harness</th><td>22</td><td>1</td><td>24</td><td>0.001478</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>23</td><td>2</td><td>47</td><td>$10.00</td><td>0.003104</td></tr>
+            <tr><th scope="row">Harness</th><td>22</td><td>1</td><td>24</td><td>$4.76</td><td>0.001478</td></tr>
           </tbody>
           <tbody id="terra-10">
-            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>0.014568</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>25</td><td>0.011009</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>$10.00</td><td>0.014568</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>25</td><td>$7.56</td><td>0.011009</td></tr>
           </tbody>
           <tbody id="sol-10">
-            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>24</td><td>0</td><td>50</td><td>0.023466</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>26</td><td>0.015258</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>24</td><td>0</td><td>50</td><td>$10.00</td><td>0.023466</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>26</td><td>$6.50</td><td>0.015258</td></tr>
           </tbody>
         </table>
         <h3><a href="workbench.html#chapter-11">Release rollback</a></h3>
         <table>
           <caption>24 cases</caption>
-          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>USD</th></tr></thead>
+          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>Scaled</th><th>Run USD</th></tr></thead>
           <tbody id="luna-11">
-            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>17</td><td>0</td><td>44</td><td>0.003431</td></tr>
-            <tr><th scope="row">Harness</th><td>22</td><td>5</td><td>24</td><td>0.002817</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>17</td><td>0</td><td>44</td><td>$10.00</td><td>0.003431</td></tr>
+            <tr><th scope="row">Harness</th><td>22</td><td>5</td><td>24</td><td>$8.21</td><td>0.002817</td></tr>
           </tbody>
           <tbody id="terra-11">
-            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>23</td><td>0</td><td>47</td><td>0.016750</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>1</td><td>24</td><td>0.011662</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>23</td><td>0</td><td>47</td><td>$10.00</td><td>0.016750</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>1</td><td>24</td><td>$6.96</td><td>0.011662</td></tr>
           </tbody>
           <tbody id="sol-11">
-            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>0.025160</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>0.015224</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>$10.00</td><td>0.025160</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>$6.05</td><td>0.015224</td></tr>
           </tbody>
         </table>
         <h3><a href="workbench.html#chapter-12">Duplicate receipts</a></h3>
         <table>
           <caption>24 cases · Fixed code 24/24</caption>
-          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>USD</th></tr></thead>
+          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>Scaled</th><th>Run USD</th></tr></thead>
           <tbody id="luna-12">
-            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>21</td><td>2</td><td>49</td><td>0.004765</td></tr>
-            <tr><th scope="row">Harness</th><td>22</td><td>3</td><td>25</td><td>0.003851</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>21</td><td>2</td><td>49</td><td>$10.00</td><td>0.004765</td></tr>
+            <tr><th scope="row">Harness</th><td>22</td><td>3</td><td>25</td><td>$8.08</td><td>0.003851</td></tr>
           </tbody>
           <tbody id="terra-12">
-            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>0.021413</td></tr>
-            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>0.015322</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>24</td><td>0</td><td>48</td><td>$10.00</td><td>0.021413</td></tr>
+            <tr><th scope="row">Harness</th><td>24</td><td>0</td><td>24</td><td>$7.16</td><td>0.015322</td></tr>
           </tbody>
           <tbody id="sol-12">
-            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>20</td><td>1</td><td>48</td><td>0.023416</td></tr>
-            <tr><th scope="row">Harness</th><td>23</td><td>4</td><td>24</td><td>0.013364</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>20</td><td>1</td><td>48</td><td>$10.00</td><td>0.023416</td></tr>
+            <tr><th scope="row">Harness</th><td>23</td><td>4</td><td>24</td><td>$5.71</td><td>0.013364</td></tr>
           </tbody>
         </table>
         <h3><a href="workbench.html#chapter-15">Click history</a></h3>
         <table>
           <caption>2 linked questions</caption>
-          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>USD</th></tr></thead>
+          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th><th>Calls</th><th>Scaled</th><th>Run USD</th></tr></thead>
           <tbody id="luna-15">
-            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>2</td><td>0</td><td>4</td><td>0.000312</td></tr>
-            <tr><th scope="row">Harness</th><td>2</td><td>0</td><td>2</td><td>0.000184</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Luna</th><th scope="row">Agent</th><td>2</td><td>0</td><td>4</td><td>$10.00</td><td>0.000312</td></tr>
+            <tr><th scope="row">Harness</th><td>2</td><td>0</td><td>2</td><td>$5.91</td><td>0.000184</td></tr>
           </tbody>
           <tbody id="terra-15">
-            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>2</td><td>0</td><td>4</td><td>0.001414</td></tr>
-            <tr><th scope="row">Harness</th><td>2</td><td>0</td><td>2</td><td>0.001133</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Terra</th><th scope="row">Agent</th><td>2</td><td>0</td><td>4</td><td>$10.00</td><td>0.001414</td></tr>
+            <tr><th scope="row">Harness</th><td>2</td><td>0</td><td>2</td><td>$8.01</td><td>0.001133</td></tr>
           </tbody>
           <tbody id="sol-15">
-            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>2</td><td>0</td><td>4</td><td>0.002408</td></tr>
-            <tr><th scope="row">Harness</th><td>2</td><td>0</td><td>2</td><td>0.001726</td></tr>
+            <tr><th rowspan="2" scope="rowgroup">Sol</th><th scope="row">Agent</th><td>2</td><td>0</td><td>4</td><td>$10.00</td><td>0.002408</td></tr>
+            <tr><th scope="row">Harness</th><td>2</td><td>0</td><td>2</td><td>$7.17</td><td>0.001726</td></tr>
           </tbody>
         </table>
         <!-- /measurements -->

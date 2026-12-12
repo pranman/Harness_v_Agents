@@ -1,11 +1,12 @@
 """Check every number used in the chart and in the script-free reference tables."""
 
+from decimal import Decimal, ROUND_HALF_UP
 import json
 import re
 import unittest
 
 from tools.package_site import ASSETS
-from tools.render_comparison import REPORT, SITE, bundle, project, reference
+from tools.render_comparison import REPORT, SITE, bundle, project, reference, relative_prices
 
 
 class ComparisonTests(unittest.TestCase):
@@ -48,9 +49,22 @@ class ComparisonTests(unittest.TestCase):
                                   "unknown_calls", "cost_nanos", "recommended"):
                         self.assertEqual(score[arm][field], actual[field])
                     price = "Unknown" if actual["unknown_calls"] else f'{actual["cost_nanos"] / 1e9:.6f}'
+                    a, h = row["agent"]["cost_nanos"], row["harness"]["cost_nanos"]
+                    scaled = "Unknown"
+                    if a and h is not None:
+                        value = Decimal(10) * actual["cost_nanos"] / a
+                        scaled = f'${value.quantize(Decimal(".01"), rounding=ROUND_HALF_UP)}'
+                    self.assertEqual(score["relative"][arm], scaled)
                     self.assertEqual(re.findall("<td>(.*?)</td>", rows[index]), [
-                        str(actual["exact"]), str(row["paired"][arm + "_only"]), str(actual["calls"]), price,
+                        str(actual["exact"]), str(row["paired"][arm + "_only"]), str(actual["calls"]), scaled, price,
                     ])
+
+    def test_price_scale_uses_the_same_workload_and_rounds_only_at_the_end(self):
+        for a, h in [(0, 1), (0, 0), (None, 1), (1, None)]:
+            self.assertEqual(set(relative_prices(a, h).values()), {"Unknown"})
+        for a, h, expected in [(1, 0, "$0.00"), (5, 5, "$10.00"), (4, 5, "$12.50"),
+                               (2000, 1011, "$5.06"), (23416000, 13364000, "$5.71")]:
+            self.assertEqual(relative_prices(a, h), {"agent": "$10.00", "harness": expected})
 
     def test_homepage_example_and_totals_match_the_public_sample(self):
         page = (SITE / "index.html").read_text(encoding="utf-8")

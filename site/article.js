@@ -18,8 +18,7 @@
   const chart = document.getElementById("choice");
   const link = document.getElementById("all-tasks");
 
-  function outcome(method, score, n) {
-    const spend = score.cost_nanos === null ? "Unknown" : "$" + (score.cost_nanos / 1e9).toFixed(6);
+  function outcome(method, score, spend, n) {
     return '<div class="outcome" role="group" aria-label="' + method + '">' +
       '<span class="ticks" aria-hidden="true" style="--fill:' + (100 * score.exact / n) + '%"></span>' +
       '<span class="tally"><b>' + score.exact + '</b> / ' + n + '<small>' + spend + '</small></span></div>';
@@ -34,11 +33,12 @@
     chart.innerHTML = '<p>' + task.question + '</p>' +
       '<div class="split"><h3>Agent</h3><span></span><h3>Harness</h3></div>' +
       Object.entries(task.scores).map(([model, score]) =>
-        '<div class="split">' + outcome("Agent", score.agent, task.n) +
-        '<strong>' + model + '</strong>' + outcome("Harness", score.harness, task.n) + '</div>'
+        '<div class="split">' + outcome("Agent", score.agent, score.relative.agent, task.n) +
+        '<strong>' + model + '</strong>' + outcome("Harness", score.harness, score.relative.harness, task.n) + '</div>'
       ).join("") +
-      '<p class="note">' + sample + ' One coloured mark per correct decision. Dollar figures estimate the total cost of model calls.' +
-      note + (unknown ? ' Missing usage makes one or more costs unknown.' : '') + '</p>';
+      '<p class="note">' + sample + ' Each coloured mark is one correct decision.' + note +
+      ' For each model, I’ve scaled the cost of the same work to $10 on the agent.' +
+      (unknown ? ' Missing usage prevents a price comparison for Luna.' : '') + '</p>';
     link.href = "compare.html#luna-" + picker.value;
   }
 

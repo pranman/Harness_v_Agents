@@ -31,6 +31,15 @@ MODELS = ("Luna", "Terra", "Sol")
 FIELDS = ("exact", "correct_reviews", "failed", "calls", "unknown_calls", "cost_nanos", "recommended")
 
 
+def relative_prices(agent, harness):
+    """Use one agent dollar scale per pair. Round once, in integer cents."""
+    if agent is None or agent <= 0 or harness is None or harness < 0:
+        return {"agent": "Unknown", "harness": "Unknown"}
+    cents, remainder = divmod(1000 * harness, agent)
+    cents += 2 * remainder >= agent
+    return {"agent": "$10.00", "harness": f"${cents // 100}.{cents % 100:02d}"}
+
+
 def project(report):
     """Select a fixed set of display fields and require the entire paired sample."""
     if report["protocol"] != 1 or set(report["models"]) != set(MODELS):
@@ -54,6 +63,7 @@ def project(report):
                 arm = score[key] = {k: row[key][k] for k in FIELDS}
                 if bool(arm["unknown_calls"]) != (arm["cost_nanos"] is None):
                     raise ValueError("Incomplete costs must be withheld")
+            score["relative"] = relative_prices(score["agent"]["cost_nanos"], score["harness"]["cost_nanos"])
             pair = row["paired"]
             score["pair"] = {k: pair[k] for k in ("both", "agent_only", "harness_only", "neither", "ci_pp")}
         result[chapter] = task
@@ -76,7 +86,7 @@ def reference(tasks):
             '        <table>',
             f'          <caption>{task["n"]} {"linked questions" if key == "15" else "cases"}{fixed}</caption>',
             '          <thead><tr><th>Model</th><th>Method</th><th>Right</th><th>Only</th>'
-            '<th>Calls</th><th>USD</th></tr></thead>',
+            '<th>Calls</th><th>Scaled</th><th>Run USD</th></tr></thead>',
         ])
         for model, score in task["scores"].items():
             lines.append(f'          <tbody id="{model.lower()}-{key}">')
@@ -87,7 +97,7 @@ def reference(tasks):
                 label = f'<th rowspan="2" scope="rowgroup">{model}</th>' if arm == "agent" else ""
                 lines.append(f'            <tr>{label}<th scope="row">{arm.title()}</th>'
                              f'<td>{outcome["exact"]}</td><td>{score["pair"][arm + "_only"]}</td>'
-                             f'<td>{outcome["calls"]}</td><td>{dollars}</td></tr>')
+                             f'<td>{outcome["calls"]}</td><td>{score["relative"][arm]}</td><td>{dollars}</td></tr>')
             lines.append('          </tbody>')
         lines.append('        </table>')
     return "\n".join(lines)

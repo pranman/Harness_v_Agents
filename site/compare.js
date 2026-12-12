@@ -4,7 +4,7 @@ function difference(score, mode) {
   if (mode === "accuracy") return harness.exact - agent.exact;
   const a = agent.cost_nanos;
   const h = harness.cost_nanos;
-  if (a === null || h === null) return null;
+  if (a === null || a <= 0 || h === null || h < 0) return null;
   return a === h ? 0 : 100 * (a - h) / Math.max(a, h);
 }
 
@@ -107,9 +107,13 @@ if (typeof document !== "undefined") {
         '<h2>' + task.name + '</h2><p>' + task.question + '</p>' +
         '<table><thead><tr><th>Measure</th><th class="agent">Agent</th><th class="harness">Harness</th></tr></thead><tbody>' +
         row("Correct", a.exact + " / " + n, h.exact + " / " + n) + review +
-        row("Model calls", a.calls, h.calls) + row("Model cost", dollars(a.cost_nanos), dollars(h.cost_nanos)) +
-        '</tbody></table><p class="result" role="status">' + verdict(s) + '</p>' + pause + issue + fixed +
-        '<details><summary>Where they differed</summary>' +
+        row("Model calls", a.calls, h.calls) + row("Scaled cost", s.relative.agent, s.relative.harness) +
+        '</tbody></table>' +
+        (issue ? '' : '<p class="scale-note">If the agent cost $10, what would the same work cost with the harness?</p>') +
+        '<p class="result" role="status">' + verdict(s) + '</p>' + pause + issue + fixed +
+        '<details><summary>Scores and original costs</summary>' +
+        '<p>Estimated model cost for these ' + n + ' cases. Agent ' + dollars(a.cost_nanos) +
+        ', harness ' + dollars(h.cost_nanos) + '.</p>' +
         '<p>Both got ' + p.both + ' right. The agent alone got ' + p.agent_only +
         ' right and the harness alone got ' + p.harness_only + ' right. Both missed ' + p.neither + '.</p>' +
         '<p>' + interval + '</p><p>The agent saw the recommended view in ' + a.recommended +
@@ -148,7 +152,7 @@ if (typeof document !== "undefined") {
       const task = measurements[key];
       const score = task.scores[modelName];
       const d = difference(score, mode);
-      const label = gapLabel(d, mode);
+      const label = mode === "cost" && d !== null && !model.value ? score.relative.harness : gapLabel(d, mode);
       const extent = scales[mode];
       const side = d === null ? "missing" : d > 0 ? "harness" : d < 0 ? "agent" : "equal";
       const cell = document.createElement("button");
@@ -158,12 +162,12 @@ if (typeof document !== "undefined") {
       cell.setAttribute("aria-expanded", "false");
       cell.setAttribute("aria-controls", "inspection");
       cell.setAttribute("aria-label", task.name + ", " + modelName + ". " + reading(score, mode) +
-        ". Agent " + score.agent.exact + " of " + task.n + ", " + dollars(score.agent.cost_nanos) +
-        ". Harness " + score.harness.exact + " of " + task.n + ", " + dollars(score.harness.cost_nanos));
+        ". Agent " + score.agent.exact + " of " + task.n + ", scaled cost " + score.relative.agent +
+        ". Harness " + score.harness.exact + " of " + task.n + ", scaled cost " + score.relative.harness);
       cell.style.setProperty("--ratio", Math.abs(d) / extent);
-      const raw = arm => mode === "accuracy" ? arm.exact : dollars(arm.cost_nanos);
-      cell.innerHTML = '<span class="raw agent">' + raw(score.agent) +
-        '</span><span class="mark"><i></i><b></b></span><span class="raw harness">' + raw(score.harness) + '</span>';
+      const raw = key => mode === "accuracy" ? score[key].exact : score.relative[key];
+      cell.innerHTML = '<span class="raw agent">' + raw("agent") +
+        '</span><span class="mark"><i></i><b></b></span><span class="raw harness">' + raw("harness") + '</span>';
       cell.querySelector("b").textContent = label;
       cell.addEventListener("keydown", e => {
         const options = {ArrowUp: -1, ArrowDown: 1};
@@ -193,7 +197,7 @@ if (typeof document !== "undefined") {
       if (single) name = single;
       const cost = mode === "cost";
       el("measure").textContent = cost
-        ? "Savings against the pricier method. A question mark means missing usage."
+        ? "Harness cost per $10 on the agent. Longer lines mean bigger savings. A question mark means missing usage."
         : "Extra correct decisions in 24 cases, or two for Click. Select a point for details.";
       el("unit").textContent = cost ? "cost less" : "got more right";
       plot.classList.toggle("single", Boolean(single));
