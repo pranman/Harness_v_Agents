@@ -1,6 +1,6 @@
 # Harness v Agents · Product requirements
 
-**Offline lessons and live pilot results available** · [Original brief](https://github.com/pranman/Harness_v_Agents/issues/4) · [Project overview](../README.md) · [Delivery plan](PLAN.md)
+**Live studies and historical replay** · [Original brief](https://github.com/pranman/Harness_v_Agents/issues/4) · [Project overview](../README.md) · [Delivery plan](PLAN.md)
 
 ## The decision
 
@@ -29,8 +29,11 @@ The product is a public teaching repository. Its goals are to make the
 engineering choices visible, measure their consequences and show when the
 evidence is too weak to recommend one. Production payment processing, a
 general-purpose agent platform and a model leaderboard are outside scope.
-The first study covers one fictional Python SDK migration. Wider claims
-require further studies.
+The original four-way comparison covers one fictional Python SDK migration.
+The [build-log trial](BUILD_LOGS.md) tests a narrower choice about which
+records a model receives first. The [Click replay](../chapters/15-click/README.md)
+uses public releases to check behaviour over time. Each has a different
+success condition.
 
 ## Evidence for each requirement
 
@@ -44,11 +47,18 @@ inconclusive.
 
 The separate [scripted rehearsal](../results/chapter-01.json) covers 72
 assignments with no paid calls. It supplies public patches for practising
-independent grading. The pilot publishes aggregate figures only.
+independent grading. The live studies publish aggregate figures only.
+
+On 48 synthetic builds, the dependency trace led to 32 exact decisions
+against eight for the error list. The [first build-log study](BUILD_LOGS.md)
+met its reliability threshold for that comparison. The fixed script
+scored 37. Neither model approach met the quality bar for comparing cost.
+These results leave the payments comparison and its acceptance checks
+below unchanged.
 
 | Requirement | What a reader can verify | Limits |
 | --- | --- | --- |
-| R1 · Offline lesson | Run `python -m harness_lab 01` or [edit the practice files](../chapters/01-payments/README.md). | The 14 [lessons](../README.md#choose-a-problem-like-yours) use fictional inputs. |
+| R1 · Offline lesson | Run `python -m harness_lab 01` or [edit the practice files](../chapters/01-payments/README.md). | The first 14 [chapters](../README.md#choose-a-problem-like-yours) use fictional inputs. Chapter 15 opens an offline brief. A full replay executes historical Click code. |
 | R2 · Contract | Compare the [supported forms](../chapters/01-payments/contract.md) with the [recorded effects](../harness_lab/payments/sdk.py). | Ambiguous payment calls need review. Known unrelated calls stay untouched. |
 | R3 · Four approaches | Inspect [how choices are made](../harness_lab/study/decisions.py) and [what each arm reuses](../harness_lab/study/runner.py). | The [conventional script](../chapters/01-payments/contract.md#inspect-d-on-one-file) was AI-assisted. Human-only effort is unknown. |
 | R4 · Fresh tickets | Check the [workload and stopping rules](../harness_lab/study/protocol.py) and [service family checks](../harness_lab/study/heldout.py). | The 192 pilot assignments cover only 24 distinct services. Both samples are retired. |

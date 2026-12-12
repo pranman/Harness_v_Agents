@@ -14,26 +14,42 @@ A patch fixes today’s checkout. A reusable program can inspect tomorrow’s br
 
 At Google, the program was a short function that ranked machines for the next job. Google DeepMind reports that deploying it recovered an average of **0.7% of Google’s worldwide computing capacity**. [How AlphaEvolve found the rule, and what happens when you change the harness](docs/RESEARCH.md) follows the evidence from production scheduling to controlled coding trials.
 
-## What happened on the next ticket?
+## Which error stopped the build?
 
-**Three approaches finished 42 of 48 assignments automatically. Only two flagged all six exceptions.** In our [live payments pilot](docs/STUDY.md#live-pilot), the program an agent wrote in advance and the conventional script both asked for review when needed. The agent that saved a tool on its first ticket missed six required referrals. The grader found no unsafe edits in this pilot.
+The schema check failed and passed on retry. Why did the publish job still fail? The packaging step depended on the **first** attempt.
 
-We tested 24 fictional services twice, using a small language for writing migration rules. Building a program in advance for each run took four model calls in total. Applying those programs took zero. The agent that saved a tool used just two calls across both runs. [Check the figures offline](#what-the-study-can-tell-us).
+In our [first build-log trial](docs/BUILD_LOGS.md), the same model made **32 correct decisions out of 48** when the harness traced those dependencies for it, up from **8** when shown a list of errors from the right build. Both versions could ask for more lines. A script using the same dependency trace and fixed rules scored **37** without a model. The logs were synthetic. A correct decision meant identifying every cause or asking for review when evidence was missing.
 
-**Try this on your own task.** Pick one input that must go to a person. Would your test fail if the tool left it untouched and said nothing?
+Accuracy rose by **50 percentage points**, clearing the reliability threshold set before the run. The paired 95% bootstrap interval ranged from +33.3 to +66.7 points. Twelve requests returned no usable text response, nine with the error list and three with the trace. Those failures count in the results. Their cause is unknown.
+
+The cost question remains open. Both model approaches fell short of the 90% accuracy required to compare costs. The [published totals](results/chapter-03-live.json) support arithmetic checks. The individual decisions remain private.
+
+## Would you roll back Click?
+
+In Click 8.2.1, a command under test could print every line of a file and still exit with an error. Going back to 8.2.0 fixed that symptom. It also brought back a bug that silently ignored a typed boolean flag.
+
+We [ran both commands against Click’s public Git history](chapters/15-click/README.md). Two searches over the same 35 commits found the changes in five steps each, excluding endpoint and verification checks. The later repair passed both checks. This case shows a reusable test at work on real releases. No model took part.
+
+## What happened on the next payments ticket?
+
+In the [payments pilot](docs/STUDY.md#live-pilot), three approaches finished 42 of 48 assignments automatically. Two flagged all six exceptions. The general agent saved a tool on its first ticket in each run and needed only two model calls in total. Its tool missed every required referral. Building the reusable programs in advance took four calls. Applying them took zero. [Compare all four approaches](#what-the-study-can-tell-us).
 
 ## Start offline
 
-**In a browser**, open [site/index.html](site/index.html) from your local copy. Step through the payment change, try the cost calculator and download a test plan for your own ticket. No server or account is needed.
+**In a browser**, open [the guide](site/index.html) from your local copy. [Review a payment change](site/review.html), [vary the costs](site/costs.html) or [download a test plan](site/workbench.html#plan). No server or account is needed.
 
-**In a terminal**, open the folder containing this README. Use Python 3.11 or newer with its standard library. Chapter 02 also needs Git 2.28+ on your path. If needed, substitute `python3` or `py -3` for `python`.
+**In a terminal**, use Python 3.11 or newer from the folder containing this README. The examples use the standard library. Chapter 02 and the optional Click replay need Git 2.28 or newer. If needed, substitute `python3` or `py -3` for `python`.
 
 ```sh
 python -m harness_lab
+python -m harness_lab.triage
+python -m harness_lab 15
 python -m harness_lab 01
 ```
 
-The first command lists 14 lessons. The second runs two fictional tickets in a temporary folder. Look for `UNSAFE` when a patch charges twice, `REVIEW` when the tool needs help and `Empty diff.` when a repeat makes no further edits. All numbered demos run offline without a key.
+These commands list all 15 chapters, show the eight-line build log, open the Click brief and run two fictional payment tickets. All four work offline without a key. [Replaying the Click history](chapters/15-click/README.md#run-the-investigation) runs historical upstream code and requires an explicit choice of a local clone or a temporary download.
+
+To check the build-log totals offline, run `python -m unittest discover -s tests -p test_triage_totals.py`.
 
 **Want to write one?** [Build a small tool and a test that catches a bad answer](docs/BUILD_YOUR_OWN.md). You’ll rename a supplier’s column, protect a near match and extend the rules for a second supplier.
 
@@ -90,6 +106,7 @@ Start anywhere. Run `python -m harness_lab 07` to replay a race, for example, or
 | [12 · Recurring defects](chapters/12-recurrence/README.md) | Block duplicate receipts and allow approved resends. |
 | [13 · Economics](chapters/13-economics/README.md) | See how ticket frequency and review time change the decision. |
 | [14 · When to stop](chapters/14-judgement/README.md) | Decide which parts of your task need human judgement. |
+| [15 · Click release history](chapters/15-click/README.md) | Find a regression and a separate repair between the same two releases. |
 
 ## Would you pay to build the tool?
 
@@ -104,7 +121,7 @@ With **illustrative prices and equal quality**, the reusable program costs £360
 
 ## What the study can tell us
 
-**Live pilot.** Each approach received 24 held-out fictional services in each of two runs, giving 192 assignments. Three services required review in each run.
+**Live payments pilot.** Each approach received 24 held-out fictional services in each of two runs, giving 192 assignments. Three services required review in each run.
 
 | Approach | How it works | Automatic | Review | Failed | Unsafe |
 | --- | --- | --- | --- | --- | --- |

@@ -1,8 +1,14 @@
 # Delivery plan
 
-Start with [the payments ticket](../README.md#try-the-first-ticket). All 14 teaching examples run offline. Use `python -m harness_lab` for the index, [open the field guide](../site/index.html) locally or [build your own tool](BUILD_YOUR_OWN.md).
+Run `python -m harness_lab` for the 15 chapters. The first 14 use fictional inputs. Chapter 15 opens an offline brief about a real Click release. [Open the guide](../site/index.html) locally or [build your own tool](BUILD_YOUR_OWN.md).
 
-The [requirements and evidence](PRD.md#evidence-for-each-requirement) cover R1–R9. The [study report](STUDY.md) separates the live pilot from the scripted rehearsal. The larger question of when to invest in automation for unseen work remains open. Track changes in the [issue tracker](https://github.com/pranman/Harness_v_Agents/issues).
+The [requirements and evidence](PRD.md#evidence-for-each-requirement) cover R1–R9. The [payments report](STUDY.md) separates the live pilot from the scripted rehearsal. The [research guide](RESEARCH.md) relates those choices to deployed systems and controlled trials. Track changes in the [issue tracker](https://github.com/pranman/Harness_v_Agents/issues).
+
+## Further investigations
+
+The [first build-log study](BUILD_LOGS.md) tested one change to the same model’s starting information. Following dependencies improved exact decisions from 8 to 32 on 48 synthetic builds. The model comparison cleared the predeclared reliability threshold. Neither approach met the quality requirement for the cost comparison. Fixed rules on the same dependency graph scored 37. Readers can [verify the totals](../tests/test_triage_totals.py) and try the eight-line example offline.
+
+The [Click investigation](../chapters/15-click/README.md) runs two independent checks against the same public Git history. Reverting one release restores file iteration but breaks a typed flag and changes how prompts handle exhausted input. Use an existing Click clone offline or opt in to a temporary fetch. Both replay modes run pinned upstream code. The investigation measures behaviour across revisions without comparing models.
 
 ## Milestone 1 · Run chapter 01 offline
 
@@ -110,7 +116,7 @@ All of these [chapters](../README.md#choose-a-problem-like-yours) have a local e
 
 **Ready for static hosting under R9.** Open [the field guide](../site/index.html) offline or follow the [preview and release checks](WEBSITE.md). Only the contents of `site/` belong on the host. Publishing to the proposed domain `harnesses.pranman.com` and configuring DNS are separate decisions.
 
-Readers can step through the original ticket, edits, checks and late branch. The cost calculator shows the assumptions and what happens when review costs or ticket frequency change. The [test planner](../site/index.html#plan) turns an example into a local download. Keep measured runs, scripted examples and projections separate, including failures and cases where the costs never cross.
+Readers can [review a payment edit](../site/review.html), inspect the [original results](../site/results.html) and [explore the research](../site/research.html). The [cost calculator](../site/costs.html) shows what happens when review costs or ticket frequency change. The [test planner](../site/workbench.html#plan) turns an example into a local download. Keep measured runs, scripted examples and projections separate, including failures and cases where the costs never cross.
 
 **Exit check for R9** — With networking disabled, the page can replay a bundled, sanitised record and reproduce the published totals. No key, live inference or upload is needed. Each figure links back to its source and assumptions.
 

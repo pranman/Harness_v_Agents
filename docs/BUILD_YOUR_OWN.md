@@ -125,7 +125,7 @@ The tool proposes. The test harness supplies examples, checks the answers and ru
 
 For an honest trial, ask a teammate to reserve a different supplier’s fictional format and write the expected decision first. Keep it outside the development examples and the agent’s workspace. Freeze the tool and the checks, then compare the old process and the tool on separate copies. Have your teammate grade both. A fix after seeing the result creates a new version that needs another fresh case.
 
-Copy these prompts or fill in the [test plan in the local field guide](../site/index.html#plan).
+Copy these prompts or fill in the [test plan in the local field guide](../site/workbench.html#plan).
 
 ```text
 One ticket arrives when ...
