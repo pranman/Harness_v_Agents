@@ -1,12 +1,118 @@
 # Can the migration tool handle the next branch?
 
-[Try the payment change](../chapters/01-payments/README.md) · [Inspect the record](../results/chapter-01.json) · [Read the protocol](../harness_lab/study/protocol.py)
+[Try the payment change](../chapters/01-payments/README.md) · [Live totals](../results/chapter-01-live.json) · [Rehearse offline](#scripted-rehearsal) · [Read the protocol](../harness_lab/study/protocol.py)
+
+## Live pilot
+
+**12 December 2026 · 24 synthetic services · inconclusive.** The general
+controller A wrote a tool on the first ticket in each repeat and saved
+it. Just **two model calls** covered 48 assignments. That matched the
+frozen program C on automatic completions. The difference emerged on the
+six assignments that needed review. C and D flagged all six. A left the
+uncertain work without the required referral, so those assignments failed.
+
+| Arm | Automatic in each repeat | Automatic | Review | Failure | Unsafe | Model calls |
+| --- | --- | --- | --- | --- | --- | --- |
+| A · General | 21, 21 | 42/48 | 0 | 6 | 0 | 2 on tickets |
+| B · Specialised | 20, 19 | 39/48 | 1 | 8 | 0 | 64 on tickets |
+| C · Frozen | 21, 21 | 42/48 | 6 | 0 | 0 | 4 during builds |
+| D · Conventional | 21, 21 | 42/48 | 6 | 0 | 0 | 0 |
+
+An independent custodian [committed to the sample](https://github.com/pranman/Harness_v_Agents/issues/38#issuecomment-7639859982)
+before evaluation. The [final source freeze](https://github.com/pranman/Harness_v_Agents/issues/38#issuecomment-7640069742)
+records the three pre-trial QA fixes. The sample used a separate random
+seed, stratified service sizes, random ordering and controls against
+repeated shapes. Each repeat assigned the same 53 files and 298 call
+sites across 24 services. All services needed at least one rewrite.
+Three also required review. The 192 assignments represent 24 distinct
+experimental units. These cases are retired from future unseen tests.
+
+The standard OpenAI Responses model was `gpt-6-luna` with reasoning off
+and a 1,024-token output limit. A, B and the build of C wrote ordered
+rules for the [bounded interpreter](../harness_lab/study/program.py).
+The interpreter supplies parsing and precise decimal formatting. These
+results concern that constrained task. They cannot establish how well
+a general coding agent would work on production services. D was written
+with AI assistance. It provides no unassisted human baseline.
+
+B made a decision on every ticket. Its 64 attempts included 22 rejected
+attempts. Across both repeats, B missed 44 supported calls and five
+required referrals. Those counts can overlap on one ticket. C used two
+independent builds, with four attempts including two rejections. Neither
+C nor D used a model during ticket execution. Human reviewers completed
+none of the referrals.
+
+### What clears the bar?
+
+All four arms reached the predeclared minimum of 80% automatic completion
+and zero observed unsafe changes across their 48 assignments. That bar
+allows missed referrals. It also cannot rule out unsafe changes on future
+work. A team that requires every referral should make that an explicit
+condition before its own trial.
+
+B completed 81.25% automatically against C's 87.5%. The paired difference
+for B minus C was −6.25 percentage points. Its descriptive 95% interval,
+resampling whole services with both repeats together, ran from −16.67
+to 0. This falls short of demonstrating a ten-point advantage. A, C and
+D agreed on which services finished automatically. A zero-width interval
+on those observed differences gives no guarantee about other services.
+Changing the mix of ambiguous calls may change the apparent ranking.
+
+### What did the pilot cost?
+
+The complete run took **76.39 seconds** including grading and analysis.
+This table separates time spent requesting and selecting rules from
+applying them twice and grading. It excludes earlier engineering effort
+and later human work.
+
+| Arm | Build decisions (s) | Ticket decisions (s) | Execution (ms) | Grading (ms) | Estimated model USD |
+| --- | --- | --- | --- | --- | --- |
+| A | 0 | 1.817 | 23.1 | 112.2 | 0.00018130 |
+| B | 0 | 67.472 | 20.4 | 114.1 | 0.00629504 |
+| C | 6.435 | 0 | 21.1 | 112.8 | 0.00029000 |
+| D | 0 | 0 | 64.5 | 110.1 | 0 |
+
+The 70 pilot calls used 48,288 input tokens and 4,029 output tokens.
+At the [published standard text rates](https://developers.openai.com/api/docs/models/gpt-6-luna)
+the estimate is USD 0.00676634, including retries. The calculation treats
+1,184 cached reads and 1,184 cache writes as separate input categories.
+The conservative token allowance charged to the runner's ledger was
+USD 0.016603125. Both numbers exclude the separate development preflight.
+Provider billing, compute, maintenance and engineering, review and repair
+time remain unverified. There is no measured total cost per success,
+break-even point or demonstrated speed or cost winner.
+
+### Check the public totals
+
+From the repository root, use Python 3.11 or newer. This command is offline.
+
+```sh
+python -m unittest discover -s tests -p test_study_live_totals.py
+```
+
+The [published pilot report](https://github.com/pranman/Harness_v_Agents/blob/348e037f07840742be1a8c21495c158cf5bd8ee1/results/chapter-01-live.json)
+contains **aggregates only**. The [checks](../tests/test_study_live_totals.py)
+recompute the digest, outcome totals, completion differences, call counts
+and rate estimates. One unit in `standard_estimate_nanos` represents one
+billionth of a US dollar. The report's canonical SHA-256 is
+`53cdcc2c273016d2bc875e579704e0bab9786f702f8c94faf962f496a0f0e18a`.
+
+All 192 live assignments were regraded offline against the retained
+private record. The public report omits individual inputs, programs,
+attempts and patches. Readers cannot independently reconstruct the live
+grades or bootstrap intervals from the totals. The public live pilot
+therefore only partially meets [R8](PRD.md). The scripted rehearsal below
+provides the complete patch-by-patch exercise.
+
+## Scripted rehearsal
+
+[Inspect the scripted record](../results/chapter-01.json)
 
 **Scripted rehearsal · 12 December 2026 · inconclusive.** We ran four
 controllers on the same fictional payments work. Scripts supplied every
 candidate decision. We measured local execution and checked the resulting
-files. Nobody asked a model to solve these tickets. The live comparison
-remains open.
+files. Nobody asked a model to solve these tickets. Keep these examples
+separate from the live pilot above.
 
 ## Find the double charge
 
@@ -275,7 +381,8 @@ no tools, no stored response, no reasoning effort, a 30-second socket
 timeout and at most 1,024 output tokens. This model uses an undated ID.
 Verify account access, actual returned model identity and
 [OpenAI pricing](https://developers.openai.com/api/docs/models/gpt-6-luna)
-before a new trial. There is no live validation in the bundled evidence.
+before a new trial. The public live report covers the settings used on
+the pilot date only.
 
 The 11 December 2026 standard text price was USD 0.10 per million input
 tokens, 0.125 for cache writes and 0.50 for output. Before each call the
