@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from .forecast import Costs, forecast
 from .provider import OpenAI
 from .runner import run, verify
 
@@ -18,12 +19,29 @@ def main(argv=None):
         if name == "live":
             command.add_argument("--allow-paid", action="store_true", required=True)
             command.add_argument("--budget-usd", required=True)
-    commands.add_parser("verify").add_argument("record", type=Path)
+    for name in ("verify", "report", "forecast"):
+        command = commands.add_parser(name)
+        command.add_argument("record", type=Path)
+    command.add_argument("--tickets", default=24, type=int)
+    command.add_argument("--monthly", default=10, type=int)
+    command.add_argument("--hourly", default=60, type=float)
+    for field in Costs.__dataclass_fields__:
+        command.add_argument("--" + field, action="append", default=[], metavar="ARM=VALUE")
     args = parser.parse_args(argv)
     try:
-        if args.command == "verify":
+        if args.command in ("verify", "report", "forecast"):
             record = json.loads(args.record.read_text(encoding="utf-8"))
-            print(f"Verified {verify(record)} assignments offline ({record['kind']}).")
+            count = verify(record)
+            if args.command == "verify":
+                print(f"Verified {count} assignments offline ({record['kind']}).")
+            elif args.command == "report":
+                print(json.dumps(dict(kind=record["kind"], decision=record["summary"]["decision"],
+                                      **record["analysis"]), indent=2))
+            else:
+                overrides = [(key, item) for key in Costs.__dataclass_fields__
+                             for item in getattr(args, key)]
+                result = forecast(args.tickets, args.monthly, args.hourly, overrides)
+                print(json.dumps(result, indent=2))
             return
         client = None
         if args.command == "live":

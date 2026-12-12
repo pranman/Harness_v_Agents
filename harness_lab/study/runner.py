@@ -8,6 +8,7 @@ from pathlib import Path
 import platform
 from time import perf_counter_ns
 
+from .analysis import analyse
 from .decisions import choose
 from .grading import apply_twice, classify, grade
 from .heldout import decode
@@ -102,6 +103,7 @@ def run(client=None, recipes=None, journal=lambda event: None):
                 journal(row)
 
     _grade_all(record["rows"], record["patches"])
+    record["summary"], record["analysis"] = analyse(record)
     record["elapsed_ns"] = perf_counter_ns() - started
     record["evidence_sha256"] = fingerprint(record)
     return record
@@ -160,6 +162,8 @@ def verify(record):
     replay = run(client, saved["recipes"])
     if fingerprint(_stable(replay)) != fingerprint(_stable(saved)):
         raise ValueError("Replayed attempts, patches or grades differ")
+    if analyse(saved) != (saved["summary"], saved["analysis"]):
+        raise ValueError("Reported totals differ from saved observations")
     # Only feed snapshots to the checker after proving they belong to this
     # bounded workload. An arbitrary JSON file cannot introduce new code here.
     for patch in saved["patches"].values():
