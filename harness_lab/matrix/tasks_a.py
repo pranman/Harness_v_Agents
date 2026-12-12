@@ -16,7 +16,7 @@ from . import Case
 def cases(seed: int, n: int) -> list[Case]:
     return [
         make(random.Random(f"{seed}:{make.__name__}:{index}"), index)
-        for make in (_payments,)
+        for make in (_payments, _regression)
         for index in range(n)
     ]
 
@@ -74,4 +74,46 @@ def _payments(rng, index):
         "top_level_calls_and_imports",
         lambda answer: not review and _fields(answer) == expected,
         needs_review=review, baseline="REVIEW" if patch.reviews else " ".join(edits),
+    )
+
+
+def _regression(rng, index):
+    threshold = rng.randrange(1500, 10000)
+    names = rng.sample([f"r{i}" for i in range(100, 1000)], rng.randrange(8, 13))
+    split = rng.randrange(3, len(names) - 2)
+    fees = [rng.randrange(100, 800) for _ in names]
+    gaps = {rng.randrange(1, split - 1), rng.randrange(split + 1, len(names) - 1)}
+    review = index % 6 == 1
+    if review:
+        gaps.add(rng.choice((split - 1, split)))
+
+    def probe(i, basket):
+        if i in gaps:
+            return None
+        free = basket >= threshold if i < split else basket > threshold
+        return basket if free else basket + fees[i]
+
+    baskets = range(threshold - 1, threshold + 2)
+    rows = [f"{name} " + ("SKIP" if i in gaps else " ".join(str(probe(i, b)) for b in baskets))
+            for i, name in enumerate(names)]
+    rng.shuffle(rows)
+    trace = [probe(i, threshold) for i in range(len(names))]
+    good = max(i for i, v in enumerate(trace) if v == threshold)
+    bad = min(i for i, v in enumerate(trace) if v is not None and v != threshold)
+    baseline = ("REVIEW" if bad != good + 1 else
+                f"{names[good]} {names[bad]} {trace[bad] - threshold}")
+    expected = [names[split - 1], names[split], str(fees[split])]
+    return Case(
+        "02", index,
+        f"Delivery must be free at {threshold}p. The total for exactly this basket "
+        "went from correct to overcharged once and stayed overcharged. Fees may vary. "
+        "SKIP means a missing dependency prevented testing. Report the last good ID, "
+        "first bad ID and overcharge in integer pence on that first bad revision, "
+        "e.g. r005 r002 399. REVIEW if the transition cannot be pinned down. "
+        f"Oldest to newest: {' '.join(names)}.",
+        {"unordered_basket_probes": f"ID and totals in pence for {list(baskets)}\n" + "\n".join(rows),
+         "threshold_history": "ID and total in pence at the exact threshold, oldest first\n"
+         + "\n".join(f"{name} {v if v is not None else 'SKIP'}" for name, v in zip(names, trace))},
+        "threshold_history", lambda answer: not review and _fields(answer) == expected,
+        needs_review=review, baseline=baseline,
     )
