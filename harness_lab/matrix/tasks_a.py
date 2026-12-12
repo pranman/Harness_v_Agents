@@ -7,8 +7,11 @@ baseline, where supplied, is an answer to score, never a tool observation.
 import ast
 import random
 import re
+import sqlite3
+from contextlib import closing
 from decimal import Decimal
 
+from .. import queries
 from ..payments.migrate import migrate
 from ..triage.views import Ticket, local_rules, lookup, starting_view
 from . import Case
@@ -17,7 +20,7 @@ from . import Case
 def cases(seed: int, n: int) -> list[Case]:
     return [
         make(random.Random(f"{seed}:{make.__name__}:{index}"), index)
-        for make in (_payments, _regression, _logs)
+        for make in (_payments, _regression, _logs, _queries)
         for index in range(n)
     ]
 
@@ -171,4 +174,66 @@ def _logs(rng, index):
         {"all_builds": lookup(ticket, "all"), "publish_dependencies": starting_view(ticket, "B")},
         "publish_dependencies", lambda answer: not review and sorted(_fields(answer)) == expected,
         needs_review=review, baseline=baseline,
+    )
+
+
+def _left_join(db):
+    response = {}
+    for order, sku in db.execute(
+        "SELECT o.id, l.sku FROM orders o LEFT JOIN lines l ON l.order_id=o.id "
+        "ORDER BY o.id, l.position"
+    ):
+        items = response.setdefault(order, [])
+        if sku is not None:
+            items.append(sku)
+    return list(response.items())
+
+
+def _queries(rng, index):
+    # Single-letter SKUs make the complete ordered responses compact enough to audit.
+    ids = sorted(rng.sample(range(11, 100), rng.randrange(4, 7)))
+    fixture = [(i, rng.choices("ABCD", k=rng.randrange(1, 4))) for i in ids]
+    fixture[0] = (ids[0], list(rng.choice(("DDA", "AAC", "BBC", "ABB", "CAA"))))
+    if index % 3:
+        fixture[-1] = (ids[-1], [])
+    budget = 1 if index % 2 else 2
+    plans = [
+        ("per parent", queries.per_order),
+        ("inner join", queries.inner_join),
+        ("left join", _left_join),
+        ("batch", queries.batched),
+        ("batch then sort SKUs", lambda db: [(i, sorted(v)) for i, v in queries.batched(db)]),
+        ("left join then deduplicate SKUs",
+         lambda db: [(i, list(dict.fromkeys(v))) for i, v in _left_join(db)]),
+    ]
+    rng.shuffle(plans)
+
+    def render(rows):
+        return " ".join(f"{i}={''.join(items) or '-'}" for i, items in rows)
+
+    expected, baseline, observations, methods = [], [], [], []
+    with closing(sqlite3.connect(":memory:")) as db:
+        queries.populate(db, 0)
+        db.executemany("INSERT INTO orders VALUES (?)", [(i,) for i in ids])
+        db.executemany("INSERT INTO lines VALUES (?,?,?)",
+                       [(i, p, sku) for i, v in fixture for p, sku in reversed(list(enumerate(v)))])
+        reference = queries.per_order(db)
+        for label, (name, read) in zip("abcdef", plans):
+            data, count = queries.measure(db, read)
+            observations.append(f"{label} {count} {render(data)}")
+            methods.append(f"{label} {count} {name}")
+            if count <= budget and data == fixture:
+                expected.append(f"{label}={count}")
+            if count <= budget and data == reference:
+                baseline.append(f"{label}={count}")
+    return Case(
+        "04", index,
+        f"Which SQLite reads fit at most {budget} SELECT(s) AND preserve the complete "
+        "ordered response on this fixture? Each letter is one SKU. Keep duplicates, "
+        f"positions and empty orders (-). Required response: {render(fixture)}. "
+        "List ALL eligible plan IDs with their SELECT counts, e.g. a=1 d=2.",
+        {"read_strategies": "Plan SELECTs strategy (ordered unless stated)\n" + "\n".join(methods),
+         "statement_counts_and_rows": "Plan SELECTs response\n" + "\n".join(observations)},
+        "statement_counts_and_rows", lambda answer: sorted(_fields(answer)) == expected,
+        baseline=" ".join(baseline),
     )

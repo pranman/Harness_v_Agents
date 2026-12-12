@@ -49,3 +49,17 @@ class DecisionTests(unittest.TestCase):
                 self.assertFalse(case.check(" ".join(case.baseline.split()[1:])))
         # At least one unfamiliar but answerable diagnostic should defeat the fixed rules.
         self.assertTrue(any(not c.needs_review and c.baseline == "REVIEW" for c in logs))
+
+    def test_sql_requires_full_ordered_data_and_budget(self):
+        for i in range(24):
+            case = tasks._queries(random.Random(i), i)
+            self.assertTrue(case.check(case.baseline))
+            self.assertFalse(case.check(""))
+            for row in case.tools["read_strategies"].splitlines()[1:]:
+                plan, count, name = row.split(" ", 2)
+                if name in ("per parent", "left join then deduplicate SKUs") or (
+                        name == "inner join" and i % 3):
+                    self.assertNotIn(f"{plan}={count}", case.baseline)
+                    self.assertFalse(case.check(f"{case.baseline} {plan}={count}"))
+                if name == "batch":
+                    self.assertEqual(f"{plan}=2" in case.baseline, i % 2 == 0)
