@@ -37,7 +37,7 @@ class ConfirmationTests(unittest.TestCase):
 
     def test_standalone_controls_all_four_steps(self):
         final = {"causes": [[4, "capacity"], [2, "invalid"]]}
-        meter = fake([{"trace": True}, {"search": "archive"}, {"causes": []}, final])
+        meter = fake([{"view": "trace"}, {"search": "archive"}, {"causes": []}, final])
         result = solve(TICKET, "A2", meter)
         self.assertEqual(result["actions"], ["trace", "search", "repair"])
         self.assertEqual(result["answer"], final)

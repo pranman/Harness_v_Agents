@@ -1,9 +1,11 @@
 """Controller for the registered Chapter 03 confirmation. Separate from the offline demo."""
 
 import argparse
+from collections import Counter
 from dataclasses import asdict
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import platform
 import re
@@ -25,6 +27,25 @@ PRACTICE = {
     "missing": ["no such file or directory", "requested archive vanished", "metadata absent from source tree"],
     "timeout": ["time limit exceeded", "transfer waited beyond cutoff", "download timed out"],
 }
+
+
+class RequestShapes:
+    """Count response shapes without persisting any text, error bodies or headers."""
+
+    def __init__(self):
+        self.counts = Counter()
+
+    def __call__(self, payload):
+        try:
+            reply = provider._request(payload)
+        except Exception:
+            self.counts["no_decoded_reply"] += 1
+            raise
+        parts = [part for item in reply.get("output", []) if item.get("type") == "message"
+                 for part in item.get("content", []) if part.get("type") == "output_text"]
+        key = "one_text" if len(parts) == 1 else "multiple_text" if parts else "no_text"
+        self.counts[key] += 1
+        return reply
 
 
 def workload(plan):
@@ -106,9 +127,13 @@ def main():
     if seal != plan["seal"]:
         cli.error("Source or cases changed")
     if args.action == "live":
-        meter = Meter(args.allow_paid, args.budget_usd)
+        if not os.environ.get("OPENAI_API_KEY"):
+            cli.error("No controller credential")
+        shapes = RequestShapes()
+        meter = Meter(args.allow_paid, args.budget_usd, shapes)
         with records.open("x", encoding="utf-8") as file:
             meta = run(cases, meter, file)
+        meta["reply_shapes"] = shapes.counts
         meta["date"] = datetime.now(timezone.utc).date().isoformat()
         with timings.open("x", encoding="utf-8") as file:
             json.dump(meta, file)

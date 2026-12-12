@@ -12,12 +12,12 @@ MAX_CALLS = 4
 DEADLINE_NS = 90_000_000_000
 # Extend the original dictionary with common toolchain and operating system terms.
 PATTERNS = {
-    "capacity": RULES["capacity"] + r"|ram\b|out of space|full\b|space exhausted|filesystem|volume|free bytes",
-    "timeout": RULES["timeout"] + r"|time out|took longer|time budget|watchdog|silence|idle|no response|elapsed|seconds|\d+ ?(?:ms|s)\b",
+    "capacity": RULES["capacity"] + r"|\bram\b|out of space|full\b|space exhausted|filesystem|volume|free bytes|reserve .*blocks",
+    "timeout": RULES["timeout"] + r"|time out|took longer|time budget|watchdog|silence|idle|no response|elapsed|seconds|\d+ ?(?:ms|s)\b|cutoff",
     "missing": RULES["missing"] + r"|not present|could not (?:find|locate|open)|cannot (?:locate|open)|"
-    r"not supplied|not provided|not exist|no file|not available|no .* found|not installed|not generated|not in ",
+    r"not supplied|not provided|not exist|no file|not available|no .* found|not installed|not generated|not in |vanished",
     "invalid": RULES["invalid"] + r"|schema|mismatch|token|delimiter|unterminated|unmatched|unclosed|"
-    r"unknown field|twice|incompatible|illegal|unrecognised|unrecognized|indentation|must be|allowed|not valid",
+    r"unknown field|twice|incompatible|illegal|unrecognised|unrecognized|indentation|must be|allowed|not valid|supplied where",
 }
 CATEGORIES = ("invalid", "missing", "capacity", "timeout")
 LEGEND = ("invalid = syntax, schema or type error; missing = absent input; "
@@ -74,14 +74,19 @@ def tool(ticket, action):
     return None
 
 
-TASK = """You are the on-call build engineer. Investigate publish@1 in build {build}.
+INSPECT = """Select the best evidence for investigating publish@1 in build {build}.
+The preview below contains only publish and its direct dependencies. Choose a view.
+trace = all relevant attempts, marked as root, downstream or gap (recommended)
+build = full target build
+all = every build
+Return exactly one JSON object with the key view and your choice of trace, build or all.
+"""
+
+
+TASK = """Investigate publish@1 in build {build} using the evidence below.
 Row: line build job@attempt status comma-separated-inputs-or-dash message.
 Only follow failed inputs of the exact attempt. Stop at OK. Ignore later retries.
-You only have publish and its direct inputs initially. I recommend calling trace first.
-Return ONE JSON object for an action or a final answer. You have {left} responses left.
-Tools: {{"trace":true}} follows every dependency and marks root, downstream and gap.
-{{"search":"job@1"}} finds a literal substring in all logs. Any text up to 64 characters,
-or "build" for the full target build, or "all" for every log.
+Return ONE JSON object. You have {left} responses left.
 Final answer: {{"review":true}} if ANY required attempt is missing (gap).
 Otherwise return ALL and ONLY root line numbers and message categories.
 For example, two roots: {{"causes":[[13,"missing"],[17,"capacity"]]}}.
@@ -103,11 +108,26 @@ def valid(answer, allowed):
 
 
 def autonomous(ticket, ask, actions):
-    context = initial(ticket)
+    preview = initial(ticket)
+    context = ""
     allowed = {r.number for r in rows(ticket) if r.build == ticket.build and r.status == "ERROR"}
     for left in range(MAX_CALLS, 0, -1):
+        if not context:
+            choice = ask(INSPECT.format(build=ticket.build) + preview)
+            view = choice.get("view") if isinstance(choice, dict) else None
+            if view in ("trace", "all", "build"):
+                action = {"trace": True} if view == "trace" else {"search": view}
+                actions.append(next(iter(action)))
+                context = tool(ticket, action)
+            else:
+                actions.append("repair")
+                preview += '\nAnswer with one JSON object such as {"view":"trace"}.'
+            continue
         instruction = TASK.format(build=ticket.build, left=left, legend=LEGEND)
-        answer = ask(instruction + context + ("\nFinal answer required now." if left == 1 else ""))
+        if left > 1:
+            instruction += ('If needed, {"search":"job@1"} retrieves a substring of up to 64 characters, '
+                            '"build" or "all" gets a full log, and {"trace":true} follows the dependency tree.\n')
+        answer = ask(instruction + context)
         if valid(answer, allowed):
             return answer
         output = tool(ticket, answer)
