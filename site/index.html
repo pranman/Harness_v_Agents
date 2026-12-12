@@ -88,13 +88,40 @@
         <p>If a build fails, I can ask an agent to go through the logs and tell me what’s gone wrong. Or, if I know which bits of the log I’d look at myself, I can write a little bit of code to pull those out and give them to the very same model. That bit of code is part of the harness.</p>
         <p>So I tried both. The model calls often cost fractions of a cent, so I’ve put them on the same scale. If I spent $10 on the agent, what would the harness cost me for the same work?</p>
       </div>
-      <section class="chooser" id="choose" aria-label="Compare one task">
+      <section class="chooser" id="choose" aria-label="Comparing the agent and the harness">
+        <table class="examples">
+          <caption>Correct decisions out of 24 and model costs per $10 spent on the agent</caption>
+          <thead>
+            <tr><th scope="col">Task and model</th><th scope="col">Agent</th><th scope="col">Harness</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="compare.html#sol-12"><span>Duplicate receipts</span> <small>Sol</small></a></th>
+              <td><b>20/24</b> $10.00</td>
+              <td><b>23/24</b> $5.71</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="compare.html#luna-04"><span>Database queries</span> <small>Luna</small></a></th>
+              <td><b>22/24</b> $10.00</td>
+              <td><b>23/24</b> $5.09</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="compare.html#sol-03"><span>Build logs</span> <small>Sol</small></a></th>
+              <td><b>24/24</b> $10.00</td>
+              <td><b>24/24</b> $5.64</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="see-results">
+          <p>Take the build logs. Sol got all 24 right either way. The agent made 51 model calls. The harness made 25.</p>
+          <a class="button" href="compare.html">Compare all 13 tasks <span aria-hidden="true">→</span></a>
+        </div>
         <div id="pick-controls" hidden>
           <label for="pick">Choose a task</label>
           <select id="pick"></select>
         </div>
         <div id="choice" aria-live="polite"></div>
-        <a id="all-tasks" href="compare.html">Compare all 13 tasks →</a>
+        <a id="all-tasks" href="compare.html">See this task in detail →</a>
       </section>
       <div class="copy">
         <p>I tried twelve synthetic tasks with three models. That gave me 36 comparisons, of which 23 were ties. The harness got more right in 11. The agent came out ahead twice, both times by one with Luna, on <a href="compare.html#luna-06">API compatibility</a> and <a href="compare.html#luna-10">reconciliation</a>.</p>

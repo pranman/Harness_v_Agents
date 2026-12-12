@@ -92,6 +92,32 @@ class ComparisonTests(unittest.TestCase):
         self.assertTrue(all(r["agent"]["cost_nanos"] > r["harness"]["cost_nanos"] for r in priced))
         self.assertIn(f"In all {len(priced)} where I had usage figures for both", page)
 
+    def test_essay_examples_link_to_the_same_measurements(self):
+        page = (SITE / "index.html").read_text(encoding="utf-8")
+        table = page.split('<table class="examples">')[1].split("</table>")[0]
+        self.assertIn('href="compare.html">Compare all 13 tasks', page)
+        rows = re.findall(r'<tr>\s*<th scope="row">(.+?)</tr>', table, re.S)
+        data = {f'{r["model"].lower()}-{r["chapter"]}': r for r in self.data["rows"]}
+        self.assertEqual(len(rows), 3)
+        for html, anchor in zip(rows, ["sol-12", "luna-04", "sol-03"]):
+            record = data[anchor]
+            with self.subTest(anchor=anchor):
+                self.assertIn(f'href="compare.html#{anchor}"', html)
+                self.assertIn(f'<small>{record["model"]}</small>', html)
+                self.assertIn(f'id="{anchor}"', self.page)
+                cells = re.findall(r"<td><b>(\d+/\d+)</b> (\$[\d.]+)</td>", html)
+                self.assertEqual(len(cells), 2)
+                for arm, (correct, price) in zip(("agent", "harness"), cells):
+                    actual = record[arm]
+                    self.assertEqual(correct, f'{actual["exact"]}/{record["n"]}')
+                    self.assertEqual(actual["unknown_calls"], 0)
+                    cost = Decimal(10) * actual["cost_nanos"] / record["agent"]["cost_nanos"]
+                    self.assertEqual(price, f'${cost.quantize(Decimal(".01"), rounding=ROUND_HALF_UP)}')
+        logs = data["sol-03"]
+        self.assertEqual(logs["agent"]["exact"], logs["harness"]["exact"])
+        self.assertIn(f'The agent made {logs["agent"]["calls"]} model calls.', page)
+        self.assertIn(f'The harness made {logs["harness"]["calls"]}.', page)
+
     def test_partial_usage_and_incomplete_pairs(self):
         self.assertIn("Unknown", self.page)
         data = json.loads(REPORT.read_text(encoding="utf-8"))
