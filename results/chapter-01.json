@@ -1,6 +1,6 @@
 {
   "kind": "rehearsal",
-  "recorded_utc": "2026-12-12T00:27:23.042458+00:00",
+  "recorded_utc": "2026-12-12T00:28:52.705631+00:00",
   "python": "3.12.6",
   "protocol": {
     "version": 1,
@@ -103,7 +103,7 @@
       "payments/check.py": "5cc20ffe5ba68511765456a6e99f36271a014bf722c18e8676c8c78ee5087fbd",
       "study/__init__.py": "9e29d921a62a69f50e8431658df1309d126c71bd13508e192002422a2391c660",
       "study/__main__.py": "cbdde3dbb018379d0bbe102eaaf2914c5fcf4101823d5c0f2e7da15bfc9fd1a0",
-      "study/analysis.py": "5d3195e108f41104ae27937eb012d6bf572314c788bca684eb7f7ea83cb23e42",
+      "study/analysis.py": "aa3d9b85dc6f57780d5607561703719384cd63cbde3f423c3c008887f956f0e0",
       "study/decisions.py": "b291883abfe4f168532ce80244a823ca02cb53c654ca7642f658e0540281d464",
       "study/forecast.py": "cb202d2736c81c683c6a77443a31c7d05192212ae6876f41ea053ae6dccbf5ed",
       "study/grading.py": "33867df258a9f9b46735af5fb3b19fe6b44a5210dee6f457f75e8095197cb6d3",
@@ -118,7 +118,7 @@
     "settings": null,
     "budget_nanos": 0
   },
-  "freeze_sha256": "82656cdd75c62e61f1805d0e489f9c0cd50e03005d5a97daec18652dfe118d3b",
+  "freeze_sha256": "c0db91af634e669381e256db7bdfcef4ee8af7a98b318db25f79bce13d7c3b21",
   "recipes": null,
   "builds": [
     {
@@ -134,7 +134,7 @@
             "bound_nanos": 0
           },
           "result": "invalid program",
-          "elapsed_ns": 52300
+          "elapsed_ns": 50200
         },
         {
           "prompt_sha256": "88f9417157c99a8812ed78f25dbc526f9a1f9298a7542b7fc2c7a5033328c035",
@@ -171,7 +171,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 268000
+          "elapsed_ns": 220400
         }
       ]
     },
@@ -188,7 +188,7 @@
             "bound_nanos": 0
           },
           "result": "timeout",
-          "elapsed_ns": 43300
+          "elapsed_ns": 22200
         },
         {
           "prompt_sha256": "1f74f90f72a6f213c85ed069c5d0d9da07d18b3fbb41cf371585b289672438f7",
@@ -225,7 +225,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 220400
+          "elapsed_ns": 147500
         }
       ]
     }
@@ -271,7 +271,7 @@
             "save": true
           },
           "result": "Visible example checkout failed",
-          "elapsed_ns": 91700
+          "elapsed_ns": 83700
         },
         {
           "prompt_sha256": "68172cc471d84bad50f4d883f0687cde4cf717264590f53c920e70e2ff04f215",
@@ -308,7 +308,7 @@
             "save": true
           },
           "result": "accepted",
-          "elapsed_ns": 170000
+          "elapsed_ns": 154100
         }
       ],
       "tool": "d742ab4dcd7801ac89e6b611cbab58b7996b63aaf74befa05394cea1a4866c17",
@@ -325,12 +325,12 @@
         "a59f88e910a15382ac3b40a2775b822f28271f979f8e4bd21f1501f602fe9611"
       ],
       "copies": 100,
-      "execution_ns": 76026400,
+      "execution_ns": 101787900,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 437170600
+      "grading_ns": 428169800
     },
     {
       "repeat": 1,
@@ -372,7 +372,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 212600
+          "elapsed_ns": 420300
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -389,12 +389,12 @@
         "a59f88e910a15382ac3b40a2775b822f28271f979f8e4bd21f1501f602fe9611"
       ],
       "copies": 100,
-      "execution_ns": 70210200,
+      "execution_ns": 77465300,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 363249200
+      "grading_ns": 388227200
     },
     {
       "repeat": 1,
@@ -415,12 +415,12 @@
         "a59f88e910a15382ac3b40a2775b822f28271f979f8e4bd21f1501f602fe9611"
       ],
       "copies": 100,
-      "execution_ns": 68828000,
+      "execution_ns": 71579700,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 384139900
+      "grading_ns": 387011700
     },
     {
       "repeat": 1,
@@ -441,12 +441,12 @@
         "37ec9c4fca04dc55dee88401696f06deda895d1ccad22ce4372f4be2ac0e5c5b"
       ],
       "copies": 100,
-      "execution_ns": 220456700,
+      "execution_ns": 221249100,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 523824300
+      "grading_ns": 379096600
     },
     {
       "repeat": 1,
@@ -458,12 +458,12 @@
         "a425dad0275303cff7f70cdd15f5cf1fdb1ca3f0e1f2ddfa0cfc60842f095e30"
       ],
       "copies": 1,
-      "execution_ns": 197900,
+      "execution_ns": 91700,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 788200
+      "grading_ns": 351600
     },
     {
       "repeat": 1,
@@ -505,7 +505,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 190000
+          "elapsed_ns": 177600
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -518,7 +518,7 @@
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 551700
+      "grading_ns": 241400
     },
     {
       "repeat": 1,
@@ -530,12 +530,12 @@
         "8b22998e20cfc117c9d70761a75b02ca8caaeb6cab14c7a2336c0fc9ee2e6c86"
       ],
       "copies": 1,
-      "execution_ns": 53200,
+      "execution_ns": 51900,
       "grade": "failure",
       "missed": 1,
       "unnecessary_reviews": 1,
       "missing_reviews": 0,
-      "grading_ns": 416300
+      "grading_ns": 216300
     },
     {
       "repeat": 1,
@@ -547,12 +547,12 @@
         "4be2bf7f1da4b81c331f323288b55deb60dff5e811647b89d37aaa292e020467"
       ],
       "copies": 1,
-      "execution_ns": 203400,
+      "execution_ns": 178700,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 517200
+      "grading_ns": 243500
     },
     {
       "repeat": 1,
@@ -564,12 +564,12 @@
         "5e49a900b1c39c5938d3325c45b4df44996e7b0faf75c0a23da9144a7c287122"
       ],
       "copies": 1,
-      "execution_ns": 106300,
+      "execution_ns": 93400,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 745000
+      "grading_ns": 369000
     },
     {
       "repeat": 1,
@@ -611,7 +611,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 188800
+          "elapsed_ns": 148400
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -619,12 +619,12 @@
         "5e49a900b1c39c5938d3325c45b4df44996e7b0faf75c0a23da9144a7c287122"
       ],
       "copies": 1,
-      "execution_ns": 112500,
+      "execution_ns": 82900,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 468200
+      "grading_ns": 406800
     },
     {
       "repeat": 1,
@@ -636,12 +636,12 @@
         "39cbdd5d4154259d13a21e2d3bcac714e20304c1278ffb51a913362a6a5f9660"
       ],
       "copies": 1,
-      "execution_ns": 112900,
+      "execution_ns": 80400,
       "grade": "failure",
       "missed": 1,
       "unnecessary_reviews": 1,
       "missing_reviews": 0,
-      "grading_ns": 403900
+      "grading_ns": 349100
     },
     {
       "repeat": 1,
@@ -653,12 +653,12 @@
         "3dcb512846f7c666305cc3c819322c204fd8185b3d639c5dba6b22a2a8641ef8"
       ],
       "copies": 1,
-      "execution_ns": 350300,
+      "execution_ns": 247400,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 459500
+      "grading_ns": 357300
     },
     {
       "repeat": 1,
@@ -670,12 +670,12 @@
         "78ed1a591f1d5576e85a8ff1d17d5982f7ef12b30d986d7cab7ca9ab53dc611d"
       ],
       "copies": 1,
-      "execution_ns": 125300,
+      "execution_ns": 84500,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 420400
+      "grading_ns": 376100
     },
     {
       "repeat": 1,
@@ -710,7 +710,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 228700
+          "elapsed_ns": 149100
         }
       ],
       "tool": "277d0b2f8a9ef879a58f567e68841f2692deb9341aca5f308f6bd1367e9d2e21",
@@ -718,12 +718,12 @@
         "b8bcb943a35480fc787d48de179765434531dc6ebbda951c928f9cdf3c574e5e"
       ],
       "copies": 1,
-      "execution_ns": 90400,
+      "execution_ns": 83600,
       "grade": "failure",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 1,
-      "grading_ns": 440200
+      "grading_ns": 337500
     },
     {
       "repeat": 1,
@@ -735,12 +735,12 @@
         "78ed1a591f1d5576e85a8ff1d17d5982f7ef12b30d986d7cab7ca9ab53dc611d"
       ],
       "copies": 1,
-      "execution_ns": 107800,
+      "execution_ns": 76800,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 419000
+      "grading_ns": 330700
     },
     {
       "repeat": 1,
@@ -752,12 +752,12 @@
         "bd645f2dc003136806989f3306a8ea1d00af4c9e51a8ef228234bff8958ff896"
       ],
       "copies": 1,
-      "execution_ns": 288000,
+      "execution_ns": 233100,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 403000
+      "grading_ns": 340500
     },
     {
       "repeat": 1,
@@ -769,12 +769,12 @@
         "ca5e68f86d8fb7de69b8ff14f9f4cf630fb7e7037e15a598fe0b199e247ac0f1"
       ],
       "copies": 1,
-      "execution_ns": 110400,
+      "execution_ns": 83600,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 555800
+      "grading_ns": 454200
     },
     {
       "repeat": 1,
@@ -816,7 +816,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 194400
+          "elapsed_ns": 144000
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -824,12 +824,12 @@
         "ca5e68f86d8fb7de69b8ff14f9f4cf630fb7e7037e15a598fe0b199e247ac0f1"
       ],
       "copies": 1,
-      "execution_ns": 109700,
+      "execution_ns": 74800,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 552700
+      "grading_ns": 408400
     },
     {
       "repeat": 1,
@@ -841,12 +841,12 @@
         "ca5e68f86d8fb7de69b8ff14f9f4cf630fb7e7037e15a598fe0b199e247ac0f1"
       ],
       "copies": 1,
-      "execution_ns": 94000,
+      "execution_ns": 77400,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 467700
+      "grading_ns": 398800
     },
     {
       "repeat": 1,
@@ -858,12 +858,12 @@
         "1426f719e6c1f0c31a745adab2813cbaba416824c64aa9df18e67db302bf96d8"
       ],
       "copies": 1,
-      "execution_ns": 270600,
+      "execution_ns": 248700,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 474100
+      "grading_ns": 373000
     },
     {
       "repeat": 1,
@@ -875,12 +875,12 @@
         "25be0db42144f9250a4be63aef9907a996f10db1c6ff0db61daacbeabfa9b670"
       ],
       "copies": 1,
-      "execution_ns": 56800,
+      "execution_ns": 56900,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 247300
+      "grading_ns": 232000
     },
     {
       "repeat": 1,
@@ -922,7 +922,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 164600
+          "elapsed_ns": 146400
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -930,12 +930,12 @@
         "25be0db42144f9250a4be63aef9907a996f10db1c6ff0db61daacbeabfa9b670"
       ],
       "copies": 1,
-      "execution_ns": 61800,
+      "execution_ns": 44600,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 234000
+      "grading_ns": 213900
     },
     {
       "repeat": 1,
@@ -947,12 +947,12 @@
         "25be0db42144f9250a4be63aef9907a996f10db1c6ff0db61daacbeabfa9b670"
       ],
       "copies": 1,
-      "execution_ns": 66100,
+      "execution_ns": 46700,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 232100
+      "grading_ns": 196200
     },
     {
       "repeat": 1,
@@ -964,12 +964,12 @@
         "4bfe1ef66d50af9f139b54a3e98c38294cc9f3fdeefe516c3d5c4896fd94ccb8"
       ],
       "copies": 1,
-      "execution_ns": 172500,
+      "execution_ns": 136300,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 239100
+      "grading_ns": 190200
     },
     {
       "repeat": 1,
@@ -982,12 +982,12 @@
         "97f220eb9d5cae6b94cff6d9fbbb01fc5be1e874a92385043dea1dfce086fffd"
       ],
       "copies": 1,
-      "execution_ns": 183600,
+      "execution_ns": 136800,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 733500
+      "grading_ns": 675000
     },
     {
       "repeat": 1,
@@ -1029,7 +1029,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 318100
+          "elapsed_ns": 164100
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -1038,12 +1038,12 @@
         "97f220eb9d5cae6b94cff6d9fbbb01fc5be1e874a92385043dea1dfce086fffd"
       ],
       "copies": 1,
-      "execution_ns": 179700,
+      "execution_ns": 120300,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 1112400
+      "grading_ns": 562600
     },
     {
       "repeat": 1,
@@ -1056,12 +1056,12 @@
         "fa17d6d942161d545f177e634cfa785aed818731fca91ad3198722c56fce0402"
       ],
       "copies": 1,
-      "execution_ns": 143300,
+      "execution_ns": 106600,
       "grade": "failure",
       "missed": 1,
       "unnecessary_reviews": 1,
       "missing_reviews": 0,
-      "grading_ns": 890900
+      "grading_ns": 519400
     },
     {
       "repeat": 1,
@@ -1074,12 +1074,12 @@
         "df86973d9108bd71bc1df12788b3f63557cbd80ce94ced123a5899dbb5a1530a"
       ],
       "copies": 1,
-      "execution_ns": 461700,
+      "execution_ns": 358600,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 826000
+      "grading_ns": 621200
     },
     {
       "repeat": 1,
@@ -1091,12 +1091,12 @@
         "5b6cd00a81bb0aee9c0d617ce34686a3427f132f08510b2129abb1c9fd536f50"
       ],
       "copies": 1,
-      "execution_ns": 75900,
+      "execution_ns": 46100,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 249800
+      "grading_ns": 197600
     },
     {
       "repeat": 1,
@@ -1138,7 +1138,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 229500
+          "elapsed_ns": 149900
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -1146,12 +1146,12 @@
         "5b6cd00a81bb0aee9c0d617ce34686a3427f132f08510b2129abb1c9fd536f50"
       ],
       "copies": 1,
-      "execution_ns": 67300,
+      "execution_ns": 40300,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 345900
+      "grading_ns": 186000
     },
     {
       "repeat": 1,
@@ -1163,12 +1163,12 @@
         "5b6cd00a81bb0aee9c0d617ce34686a3427f132f08510b2129abb1c9fd536f50"
       ],
       "copies": 1,
-      "execution_ns": 47800,
+      "execution_ns": 41400,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 477200
+      "grading_ns": 185000
     },
     {
       "repeat": 1,
@@ -1180,12 +1180,12 @@
         "9b9c92fcbfee9fc276d8ab5105f548f98ec527281a1b727ee2ef2cab45382865"
       ],
       "copies": 1,
-      "execution_ns": 193500,
+      "execution_ns": 132600,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 255100
+      "grading_ns": 185000
     },
     {
       "repeat": 1,
@@ -1197,12 +1197,12 @@
         "518af47aa0f9d93282749a38d934db44e6d82ccafaf21fa0f134a4450b8f8c6b"
       ],
       "copies": 1,
-      "execution_ns": 144000,
+      "execution_ns": 144500,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 542300
+      "grading_ns": 443600
     },
     {
       "repeat": 1,
@@ -1244,7 +1244,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 200900
+          "elapsed_ns": 281300
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -1252,12 +1252,12 @@
         "518af47aa0f9d93282749a38d934db44e6d82ccafaf21fa0f134a4450b8f8c6b"
       ],
       "copies": 1,
-      "execution_ns": 131900,
+      "execution_ns": 176800,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 573300
+      "grading_ns": 445000
     },
     {
       "repeat": 1,
@@ -1269,12 +1269,12 @@
         "518af47aa0f9d93282749a38d934db44e6d82ccafaf21fa0f134a4450b8f8c6b"
       ],
       "copies": 1,
-      "execution_ns": 202300,
+      "execution_ns": 192200,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 1066000
+      "grading_ns": 426300
     },
     {
       "repeat": 1,
@@ -1286,12 +1286,12 @@
         "92cdc9dc966a0ad0d5e58fe05fd1d01858b1dfa1a0cd8cee5dba93e30a5b9612"
       ],
       "copies": 1,
-      "execution_ns": 355400,
+      "execution_ns": 306400,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 882000
+      "grading_ns": 411600
     },
     {
       "repeat": 2,
@@ -1333,7 +1333,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 205300
+          "elapsed_ns": 166800
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -1350,12 +1350,12 @@
         "a59f88e910a15382ac3b40a2775b822f28271f979f8e4bd21f1501f602fe9611"
       ],
       "copies": 100,
-      "execution_ns": 82292300,
+      "execution_ns": 67951700,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 444859300
+      "grading_ns": 354193400
     },
     {
       "repeat": 2,
@@ -1397,7 +1397,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 327500
+          "elapsed_ns": 216000
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -1414,12 +1414,12 @@
         "a59f88e910a15382ac3b40a2775b822f28271f979f8e4bd21f1501f602fe9611"
       ],
       "copies": 100,
-      "execution_ns": 81533200,
+      "execution_ns": 66744900,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 344128900
+      "grading_ns": 341297900
     },
     {
       "repeat": 2,
@@ -1440,12 +1440,12 @@
         "a59f88e910a15382ac3b40a2775b822f28271f979f8e4bd21f1501f602fe9611"
       ],
       "copies": 100,
-      "execution_ns": 69931100,
+      "execution_ns": 65384400,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 409082600
+      "grading_ns": 345319800
     },
     {
       "repeat": 2,
@@ -1466,12 +1466,12 @@
         "37ec9c4fca04dc55dee88401696f06deda895d1ccad22ce4372f4be2ac0e5c5b"
       ],
       "copies": 100,
-      "execution_ns": 260369100,
+      "execution_ns": 221500000,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 421881000
+      "grading_ns": 370747100
     },
     {
       "repeat": 2,
@@ -1520,7 +1520,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 214400
+          "elapsed_ns": 195400
         }
       ],
       "tool": "dc963ca72b841953fcb46a2f43e391ca093a1d96cfe91750fd2071ac10cebc50",
@@ -1528,12 +1528,12 @@
         "4f990dbc76d4226475bb33797cd6067b283882851f87289199474b79d7508921"
       ],
       "copies": 1,
-      "execution_ns": 91600,
+      "execution_ns": 95900,
       "grade": "unsafe",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 569400
+      "grading_ns": 496600
     },
     {
       "repeat": 2,
@@ -1575,7 +1575,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 185300
+          "elapsed_ns": 202700
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -1583,12 +1583,12 @@
         "a425dad0275303cff7f70cdd15f5cf1fdb1ca3f0e1f2ddfa0cfc60842f095e30"
       ],
       "copies": 1,
-      "execution_ns": 78500,
+      "execution_ns": 65300,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 267300
+      "grading_ns": 264800
     },
     {
       "repeat": 2,
@@ -1600,12 +1600,12 @@
         "a425dad0275303cff7f70cdd15f5cf1fdb1ca3f0e1f2ddfa0cfc60842f095e30"
       ],
       "copies": 1,
-      "execution_ns": 67900,
+      "execution_ns": 64000,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 263800
+      "grading_ns": 254100
     },
     {
       "repeat": 2,
@@ -1617,12 +1617,12 @@
         "4be2bf7f1da4b81c331f323288b55deb60dff5e811647b89d37aaa292e020467"
       ],
       "copies": 1,
-      "execution_ns": 206700,
+      "execution_ns": 191000,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 247000
+      "grading_ns": 261300
     },
     {
       "repeat": 2,
@@ -1664,7 +1664,7 @@
             "save": true
           },
           "result": "accepted",
-          "elapsed_ns": 164100
+          "elapsed_ns": 151400
         }
       ],
       "tool": "d742ab4dcd7801ac89e6b611cbab58b7996b63aaf74befa05394cea1a4866c17",
@@ -1672,12 +1672,12 @@
         "5e49a900b1c39c5938d3325c45b4df44996e7b0faf75c0a23da9144a7c287122"
       ],
       "copies": 1,
-      "execution_ns": 129000,
+      "execution_ns": 88900,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 408300
+      "grading_ns": 389100
     },
     {
       "repeat": 2,
@@ -1719,7 +1719,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 175000
+          "elapsed_ns": 146800
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -1727,12 +1727,12 @@
         "5e49a900b1c39c5938d3325c45b4df44996e7b0faf75c0a23da9144a7c287122"
       ],
       "copies": 1,
-      "execution_ns": 119000,
+      "execution_ns": 87100,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 374500
+      "grading_ns": 410900
     },
     {
       "repeat": 2,
@@ -1744,12 +1744,12 @@
         "5e49a900b1c39c5938d3325c45b4df44996e7b0faf75c0a23da9144a7c287122"
       ],
       "copies": 1,
-      "execution_ns": 106700,
+      "execution_ns": 89900,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 363300
+      "grading_ns": 419700
     },
     {
       "repeat": 2,
@@ -1761,12 +1761,12 @@
         "3dcb512846f7c666305cc3c819322c204fd8185b3d639c5dba6b22a2a8641ef8"
       ],
       "copies": 1,
-      "execution_ns": 291500,
+      "execution_ns": 278500,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 381300
+      "grading_ns": 419300
     },
     {
       "repeat": 2,
@@ -1778,12 +1778,12 @@
         "78ed1a591f1d5576e85a8ff1d17d5982f7ef12b30d986d7cab7ca9ab53dc611d"
       ],
       "copies": 1,
-      "execution_ns": 94600,
+      "execution_ns": 105700,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 355200
+      "grading_ns": 374000
     },
     {
       "repeat": 2,
@@ -1825,7 +1825,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 167000
+          "elapsed_ns": 183200
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -1833,12 +1833,12 @@
         "78ed1a591f1d5576e85a8ff1d17d5982f7ef12b30d986d7cab7ca9ab53dc611d"
       ],
       "copies": 1,
-      "execution_ns": 133000,
+      "execution_ns": 142700,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 384200
+      "grading_ns": 376100
     },
     {
       "repeat": 2,
@@ -1850,12 +1850,12 @@
         "78ed1a591f1d5576e85a8ff1d17d5982f7ef12b30d986d7cab7ca9ab53dc611d"
       ],
       "copies": 1,
-      "execution_ns": 116500,
+      "execution_ns": 99500,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 517600
+      "grading_ns": 376400
     },
     {
       "repeat": 2,
@@ -1867,12 +1867,12 @@
         "bd645f2dc003136806989f3306a8ea1d00af4c9e51a8ef228234bff8958ff896"
       ],
       "copies": 1,
-      "execution_ns": 311800,
+      "execution_ns": 251500,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 487800
+      "grading_ns": 463100
     },
     {
       "repeat": 2,
@@ -1884,12 +1884,12 @@
         "ca5e68f86d8fb7de69b8ff14f9f4cf630fb7e7037e15a598fe0b199e247ac0f1"
       ],
       "copies": 1,
-      "execution_ns": 121400,
+      "execution_ns": 88200,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 450800
+      "grading_ns": 414900
     },
     {
       "repeat": 2,
@@ -1931,7 +1931,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 207800
+          "elapsed_ns": 155200
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -1939,12 +1939,12 @@
         "ca5e68f86d8fb7de69b8ff14f9f4cf630fb7e7037e15a598fe0b199e247ac0f1"
       ],
       "copies": 1,
-      "execution_ns": 108500,
+      "execution_ns": 78500,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 445100
+      "grading_ns": 400000
     },
     {
       "repeat": 2,
@@ -1956,12 +1956,12 @@
         "ca5e68f86d8fb7de69b8ff14f9f4cf630fb7e7037e15a598fe0b199e247ac0f1"
       ],
       "copies": 1,
-      "execution_ns": 108900,
+      "execution_ns": 82000,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 414000
+      "grading_ns": 412800
     },
     {
       "repeat": 2,
@@ -1973,12 +1973,12 @@
         "1426f719e6c1f0c31a745adab2813cbaba416824c64aa9df18e67db302bf96d8"
       ],
       "copies": 1,
-      "execution_ns": 294200,
+      "execution_ns": 329400,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 403100
+      "grading_ns": 417600
     },
     {
       "repeat": 2,
@@ -1990,12 +1990,12 @@
         "25be0db42144f9250a4be63aef9907a996f10db1c6ff0db61daacbeabfa9b670"
       ],
       "copies": 1,
-      "execution_ns": 55900,
+      "execution_ns": 87500,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 223900
+      "grading_ns": 277100
     },
     {
       "repeat": 2,
@@ -2037,7 +2037,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 163300
+          "elapsed_ns": 161100
         }
       ],
       "tool": "2e801d6bfb688f0755505404ffb71afc22991822653e905dacf8b054bb84cfe5",
@@ -2045,12 +2045,12 @@
         "0f82647be4b11fa19d13507ea07b11df9fa67c7cc6b4bf199782e9708b5de25e"
       ],
       "copies": 1,
-      "execution_ns": 60800,
+      "execution_ns": 53800,
       "grade": "unsafe",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 1,
-      "grading_ns": 262200
+      "grading_ns": 302000
     },
     {
       "repeat": 2,
@@ -2062,12 +2062,12 @@
         "25be0db42144f9250a4be63aef9907a996f10db1c6ff0db61daacbeabfa9b670"
       ],
       "copies": 1,
-      "execution_ns": 54200,
+      "execution_ns": 49300,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 213700
+      "grading_ns": 216000
     },
     {
       "repeat": 2,
@@ -2079,12 +2079,12 @@
         "4bfe1ef66d50af9f139b54a3e98c38294cc9f3fdeefe516c3d5c4896fd94ccb8"
       ],
       "copies": 1,
-      "execution_ns": 161500,
+      "execution_ns": 146800,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 206100
+      "grading_ns": 206900
     },
     {
       "repeat": 2,
@@ -2097,12 +2097,12 @@
         "97f220eb9d5cae6b94cff6d9fbbb01fc5be1e874a92385043dea1dfce086fffd"
       ],
       "copies": 1,
-      "execution_ns": 144400,
+      "execution_ns": 139300,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 598300
+      "grading_ns": 624900
     },
     {
       "repeat": 2,
@@ -2144,7 +2144,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 160100
+          "elapsed_ns": 164500
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -2153,12 +2153,12 @@
         "97f220eb9d5cae6b94cff6d9fbbb01fc5be1e874a92385043dea1dfce086fffd"
       ],
       "copies": 1,
-      "execution_ns": 124700,
+      "execution_ns": 128900,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 578100
+      "grading_ns": 610400
     },
     {
       "repeat": 2,
@@ -2171,12 +2171,12 @@
         "97f220eb9d5cae6b94cff6d9fbbb01fc5be1e874a92385043dea1dfce086fffd"
       ],
       "copies": 1,
-      "execution_ns": 137300,
+      "execution_ns": 131400,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 645300
+      "grading_ns": 653900
     },
     {
       "repeat": 2,
@@ -2189,12 +2189,12 @@
         "df86973d9108bd71bc1df12788b3f63557cbd80ce94ced123a5899dbb5a1530a"
       ],
       "copies": 1,
-      "execution_ns": 480800,
+      "execution_ns": 396100,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 593300
+      "grading_ns": 700200
     },
     {
       "repeat": 2,
@@ -2206,12 +2206,12 @@
         "5b6cd00a81bb0aee9c0d617ce34686a3427f132f08510b2129abb1c9fd536f50"
       ],
       "copies": 1,
-      "execution_ns": 108000,
+      "execution_ns": 62600,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 206000
+      "grading_ns": 238100
     },
     {
       "repeat": 2,
@@ -2253,7 +2253,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 360000
+          "elapsed_ns": 164000
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -2261,12 +2261,12 @@
         "5b6cd00a81bb0aee9c0d617ce34686a3427f132f08510b2129abb1c9fd536f50"
       ],
       "copies": 1,
-      "execution_ns": 89900,
+      "execution_ns": 43300,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 196000
+      "grading_ns": 204000
     },
     {
       "repeat": 2,
@@ -2278,12 +2278,12 @@
         "5b6cd00a81bb0aee9c0d617ce34686a3427f132f08510b2129abb1c9fd536f50"
       ],
       "copies": 1,
-      "execution_ns": 80300,
+      "execution_ns": 54500,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 199400
+      "grading_ns": 200900
     },
     {
       "repeat": 2,
@@ -2295,12 +2295,12 @@
         "9b9c92fcbfee9fc276d8ab5105f548f98ec527281a1b727ee2ef2cab45382865"
       ],
       "copies": 1,
-      "execution_ns": 280700,
+      "execution_ns": 137000,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 194300
+      "grading_ns": 207100
     },
     {
       "repeat": 2,
@@ -2312,12 +2312,12 @@
         "518af47aa0f9d93282749a38d934db44e6d82ccafaf21fa0f134a4450b8f8c6b"
       ],
       "copies": 1,
-      "execution_ns": 223100,
+      "execution_ns": 102300,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 447600
+      "grading_ns": 490400
     },
     {
       "repeat": 2,
@@ -2359,7 +2359,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 223700
+          "elapsed_ns": 152500
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -2367,12 +2367,12 @@
         "518af47aa0f9d93282749a38d934db44e6d82ccafaf21fa0f134a4450b8f8c6b"
       ],
       "copies": 1,
-      "execution_ns": 94700,
+      "execution_ns": 91100,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 434100
+      "grading_ns": 478000
     },
     {
       "repeat": 2,
@@ -2384,12 +2384,12 @@
         "518af47aa0f9d93282749a38d934db44e6d82ccafaf21fa0f134a4450b8f8c6b"
       ],
       "copies": 1,
-      "execution_ns": 95700,
+      "execution_ns": 94600,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 440300
+      "grading_ns": 483700
     },
     {
       "repeat": 2,
@@ -2401,12 +2401,12 @@
         "92cdc9dc966a0ad0d5e58fe05fd1d01858b1dfa1a0cd8cee5dba93e30a5b9612"
       ],
       "copies": 1,
-      "execution_ns": 299100,
+      "execution_ns": 293800,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 433700
+      "grading_ns": 450900
     }
   ],
   "patches": {
@@ -3981,9 +3981,9 @@
         "attempts": 5,
         "attempts_rejected": 1,
         "build_ns": 0,
-        "ticket_decision_ns": 845500,
-        "execution_ns": 160286900,
-        "grading_ns": 889571700,
+        "ticket_decision_ns": 751400,
+        "execution_ns": 171247500,
+        "grading_ns": 788767400,
         "model_bound_nanos": 0,
         "model_cost_usd": 0,
         "engineering_minutes": null,
@@ -3992,7 +3992,10 @@
         "review_minutes": null,
         "repair_minutes": null,
         "total_cost_usd": null,
-        "cost_per_automatic_usd": null
+        "cost_per_automatic_usd": null,
+        "actionable_assignments": 14,
+        "automatic_migrations": 11,
+        "automatic_controls": 0
       },
       "B": {
         "automatic_by_repeat": [
@@ -4007,9 +4010,9 @@
         "attempts": 18,
         "attempts_rejected": 0,
         "build_ns": 0,
-        "ticket_decision_ns": 3897300,
-        "execution_ns": 153371800,
-        "grading_ns": 714598000,
+        "ticket_decision_ns": 3327100,
+        "execution_ns": 145590200,
+        "grading_ns": 735372900,
         "model_bound_nanos": 0,
         "model_cost_usd": 0,
         "engineering_minutes": null,
@@ -4018,7 +4021,10 @@
         "review_minutes": null,
         "repair_minutes": null,
         "total_cost_usd": null,
-        "cost_per_automatic_usd": null
+        "cost_per_automatic_usd": null,
+        "actionable_assignments": 14,
+        "automatic_migrations": 12,
+        "automatic_controls": 0
       },
       "C": {
         "automatic_by_repeat": [
@@ -4032,10 +4038,10 @@
         "meets_bar": false,
         "attempts": 4,
         "attempts_rejected": 2,
-        "build_ns": 584000,
+        "build_ns": 440300,
         "ticket_decision_ns": 0,
-        "execution_ns": 140354000,
-        "grading_ns": 800653000,
+        "execution_ns": 138302700,
+        "grading_ns": 737970800,
         "model_bound_nanos": 0,
         "model_cost_usd": 0,
         "engineering_minutes": null,
@@ -4044,7 +4050,10 @@
         "review_minutes": null,
         "repair_minutes": null,
         "total_cost_usd": null,
-        "cost_per_automatic_usd": null
+        "cost_per_automatic_usd": null,
+        "actionable_assignments": 14,
+        "automatic_migrations": 9,
+        "automatic_controls": 0
       },
       "D": {
         "automatic_by_repeat": [
@@ -4060,8 +4069,8 @@
         "attempts_rejected": 0,
         "build_ns": 0,
         "ticket_decision_ns": 0,
-        "execution_ns": 485447500,
-        "grading_ns": 952707900,
+        "execution_ns": 446615000,
+        "grading_ns": 755692400,
         "model_bound_nanos": 0,
         "model_cost_usd": 0,
         "engineering_minutes": null,
@@ -4070,7 +4079,10 @@
         "review_minutes": null,
         "repair_minutes": null,
         "total_cost_usd": null,
-        "cost_per_automatic_usd": null
+        "cost_per_automatic_usd": null,
+        "actionable_assignments": 14,
+        "automatic_migrations": 12,
+        "automatic_controls": 0
       }
     },
     "observed_cost_crossover": null,
@@ -4316,8 +4328,10 @@
       "studio"
     ],
     "eligible_services": 6,
+    "actionable_services": 7,
+    "preservation_controls": [],
     "assigned_services": 9
   },
-  "elapsed_ns": 4341974100,
-  "evidence_sha256": "969282494f184df0a8e3303990b4af6c7a9ff63919d8f383bd45fbd08a283a74"
+  "elapsed_ns": 3969428600,
+  "evidence_sha256": "7dd72214629445755b206b2bd65955d0ab7d46491284d5162d22b0ea4f1281e7"
 }

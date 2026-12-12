@@ -5,6 +5,8 @@ from itertools import combinations
 from random import Random
 from statistics import mean
 
+from harness_lab.payments.check import check
+
 
 def _counts(rows):
     totals = Counter(row["grade"] for row in rows)
@@ -63,6 +65,16 @@ def analyse(record):
     plan = record["protocol"]
     tickets = [{k: t[k] for k in ("id", "files", "calls")} for t in plan["workload"]]
     outcomes = [{k: row[k] for k in ("repeat", "arm", "ticket", "grade")} for row in rows]
+    # Inspect originals independently of the proposed edits. An already migrated
+    # file can pass a preservation test without exercising a single rewrite.
+    patches = record["patches"]
+    originals = {p["before"] for p in patches.values()}
+    actionable = {src for src in originals if check(src, src, src).missed}
+    migrations = {r["ticket"] for r in rows
+                  if any(patches[k]["before"] in actionable for k in r["patches"])}
+    mandatory = {r["ticket"] for r in rows
+                 if any(patches[k]["verdict"]["reviews"] for k in r["patches"])}
+    controls = {t["id"] for t in tickets} - migrations - mandatory
     arms = {}
     accounts = {}
     for arm in "ABCD":
@@ -70,18 +82,24 @@ def analyse(record):
         builds = [row for row in record["builds"] if row["arm"] == arm]
         calls = sum(a["usage"]["calls"] for a in _attempts(builds + assigned))
         arms[arm] = dict(**_counts(assigned), assigned=len(assigned), model_calls=calls)
-        accounts[arm] = _account(assigned, builds, plan["quality"])
+        account = _account(assigned, builds, plan["quality"])
+        tasks = [row for row in assigned if row["ticket"] in migrations]
+        account["actionable_assignments"] = len(tasks)
+        account["automatic_migrations"] = _counts(tasks)["automatic"]
+        account["automatic_controls"] = sum(row["ticket"] in controls and row["grade"] == "automatic"
+                                            for row in assigned)
+        if not account["automatic_migrations"]:
+            account["meets_bar"] = False
+        accounts[arm] = account
     summary = dict(kind=record["kind"], repeats=plan["repeats"], tickets=tickets, arms=arms,
                    outcomes=outcomes, decision="inconclusive")
     groups = {"all": rows}
     if plan["cohort"] == "public replication":
         groups.update(scale=[r for r in rows if r["ticket"] == "batch"],
                       arrivals=[r for r in rows if r["ticket"] != "batch"])
-    mandatory = sorted({r["ticket"] for r in rows
-                        if any(record["patches"][key]["verdict"]["reviews"]
-                               for key in r["patches"])})
     analysis = dict(accounts=accounts, observed_cost_crossover=None, comparisons={},
-                    requires_review=mandatory, eligible_services=len(tickets) - len(mandatory),
+                    requires_review=sorted(mandatory), eligible_services=len(migrations - mandatory),
+                    actionable_services=len(migrations), preservation_controls=sorted(controls),
                     assigned_services=len(tickets))
     for name, group in groups.items():
         analysis["comparisons"][name] = {

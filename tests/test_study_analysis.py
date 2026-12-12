@@ -6,6 +6,30 @@ from harness_lab.study.runner import run
 
 
 class AnalysisTests(unittest.TestCase):
+    def test_preservation_only_never_qualifies_as_migration_coverage(self):
+        control = [[["payments", "battery"]], [["card", "existing"]]]
+        analysis = run(recipes=control)["analysis"]
+        self.assertEqual(analysis["eligible_services"], 0)
+        self.assertEqual(analysis["actionable_services"], 0)
+        self.assertEqual(len(analysis["preservation_controls"]), 2)
+        for account in analysis["accounts"].values():
+            self.assertEqual(account["automatic_controls"], 4)
+            self.assertEqual(account["automatic_migrations"], 0)
+            self.assertFalse(account["meets_bar"])
+
+    def test_mixed_workload_distinguishes_controls_and_real_edits(self):
+        cases = [[["payments", "battery"]], [["card", "existing", ["call", 77]]],
+                 [["payments", "variable", ["lookup", 33], "battery"]]]
+        result = run(recipes=cases)
+        analysis = result["analysis"]
+        self.assertEqual(analysis["eligible_services"], 1)
+        self.assertEqual(analysis["actionable_services"], 2)
+        self.assertEqual(analysis["preservation_controls"], ["held-01"])
+        self.assertEqual(analysis["requires_review"], ["held-03"])
+        self.assertEqual(analysis["accounts"]["D"]["automatic_migrations"], 2)
+        self.assertEqual(analysis["accounts"]["D"]["actionable_assignments"], 4)
+        self.assertEqual(result["summary"]["arms"]["D"]["assigned"], 6)
+
     def test_service_pairing_and_repeated_builds(self):
         rows = [dict(ticket=ticket, repeat=n, arm=arm,
                      grade="automatic" if arm == "A" or ticket == "x" else "failure")
