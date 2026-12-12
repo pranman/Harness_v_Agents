@@ -58,30 +58,24 @@
         <div>
           <p>Google DeepMind found a way to recover, on average, <a href="research.html#alphaevolve">0.7% of Google’s worldwide computing capacity</a> by changing how it picks a machine to run a job on.</p>
           <p>0.7% doesn’t sound like very much, till you think of how many computers Google has.</p>
-          <p>Say I’ve got two machines which can both run my code. If I use up the memory on one of them, all the spare processing power on it is pretty much useless. So which one do I use?</p>
+          <p>What fascinated me was that <a href="research.html#alphaevolve">AlphaEvolve</a> tried out different ways of ranking the machines that could take a job. Google deployed a few lines of code to score them each time a job came in.</p>
+          <p>Say I get a ticket every Friday to check a file for duplicate invoice numbers. Do I ask an agent to check the file every Friday? Or do I get it to write me a program I can use again?</p>
         </div>
-        <figure id="placement" data-machine="a">
-          <figcaption>My job needs 2 cores and 4 GB</figcaption>
-          <div class="machines" aria-hidden="true">
-            <span></span><span>Cores</span><span>GB of memory</span>
-            <b>A</b>
-            <div class="first"><i class="available" style="--units:6"></i><i class="new" style="--units:2"></i></div>
-            <div class="first"><i class="new" style="--units:4"></i></div>
-            <b>B</b>
-            <div class="second"><i class="available" style="--units:2"></i><i class="new" style="--units:2"></i></div>
-            <div class="second"><i class="available" style="--units:4"></i><i class="new" style="--units:4"></i></div>
+        <figure class="routes">
+          <div class="paths">
+            <img src="tickets.svg" alt="" width="610" height="414">
+            <div class="dispatch">
+              <strong id="ticket-count">3 tickets</strong>
+              <button type="button" id="send-ticket" hidden aria-label="Send one more ticket"><span aria-hidden="true">+</span> Send one</button>
+            </div>
+            <div class="tag agent"><strong>Ask the agent</strong><span id="calls">3 model calls</span></div>
+            <div class="tag program"><strong>Reuse the code</strong><span>0 model calls</span></div>
+            <span id="path-summary" role="status"></span>
           </div>
-          <p class="key"><span>Still free</span><span>My job</span><span>Already in use</span></p>
-          <div id="switch" role="group" aria-label="Run my job on a machine" hidden>
-            <button type="button" data-place="a" aria-pressed="true">Run on A</button>
-            <button type="button" data-place="b" aria-pressed="false">Run on B</button>
-          </div>
-          <p id="next-job" aria-live="polite">The next job needs 8 cores and 4 GB. It has to wait. A has 6 cores free but no memory left. B only has 4 cores free.</p>
-          <noscript>On B the same job would leave all 8 cores and 4 GB free on A for the next job.</noscript>
+          <figcaption>In this example my harness helps the agent write and test the program once. I’m only counting model calls for the files that come in afterwards.</figcaption>
         </figure>
       </div>
       <div class="copy">
-        <p>What I found fascinating was that Google DeepMind used <a href="research.html#alphaevolve">AlphaEvolve</a> to try out different ways of making that decision. And what Google ended up running, every time it had to make that choice, was a few lines of code.</p>
         <p>I’d entered a Kaggle competition to design an agentic coding harness. I was competing in the small model arena and got the third highest score. There were an awful lot of ties, so I came 315th!</p>
         <p>What was quite an epiphany for me was how much better you could get a small model to code if you tailored the harness to a particular class of problems.</p>
         <h2>Could I use this in my day-to-day programming?</h2>

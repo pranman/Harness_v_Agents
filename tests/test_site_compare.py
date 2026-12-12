@@ -66,13 +66,24 @@ class ComparisonTests(unittest.TestCase):
                                (2000, 1011, "$5.06"), (23416000, 13364000, "$5.71")]:
             self.assertEqual(relative_prices(a, h), {"agent": "$10.00", "harness": expected})
 
+    def test_ticket_illustration_survives_without_scripts(self):
+        page = (SITE / "index.html").read_text(encoding="utf-8")
+        figure = page.split('<figure class="routes">')[1].split("</figure>")[0]
+        self.assertIn("tickets.svg", ASSETS)
+        self.assertIn('src="tickets.svg"', figure)
+        self.assertIn('id="send-ticket" hidden', figure)
+        self.assertIn('id="path-summary" role="status"', figure)
+        self.assertIn('id="ticket-count">3 tickets', figure)
+        self.assertEqual(re.findall(r"(\d+) model calls", figure), ["3", "0"])
+        self.assertIn("In this example", figure)
+        self.assertIn("write and test the program once", figure)
+
     def test_homepage_example_and_totals_match_the_public_sample(self):
         page = (SITE / "index.html").read_text(encoding="utf-8")
         self.assertTrue({"article.css", "article.js"} <= set(ASSETS))
         self.assertIn('href="#choose"', page)
         self.assertIn('id="all-tasks" href="compare.html"', page)
         self.assertIn('href="guide/replicate.html"', page)
-        self.assertEqual(re.findall('data-place="(.)"', page), ["a", "b"])
         self.assertIn('src="measurements.js"', page)
         data = self.data["rows"]
         synthetic = [r for r in data if r["chapter"] != "15"]

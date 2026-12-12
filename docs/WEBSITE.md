@@ -67,7 +67,9 @@ Try a chapter through the workbench, follow its links back to the experiments an
 
 ## Check the opening essay
 
-Try both placements in the illustration. With the job on A the next job waits. With the job on B it can run immediately on A. Try reduced motion and check that the resource counts still change. Follow **Pick a task**, then select API compatibility. Luna’s agent got 13 out of 24 right and the harness got 12. The estimated cost of the agent’s calls was higher. Follow **Compare all 13 tasks** to the same decision. Without scripts the example explains both outcomes in text and the comparison link leads to a full table.
+On [the essay](../site/index.html), press **Send one** with a mouse, then with the keyboard. Starting from three tickets, the agent makes one model call for each new ticket. Reusing the saved program takes no extra calls in this illustration. The counts exclude writing and testing the program. With reduced motion the counts should still change while the diagram stays still. With JavaScript off, check that the two routes and initial counts remain visible and the send button is hidden.
+
+Follow **Pick a task**, then select API compatibility. Luna’s agent got 13 out of 24 right and the harness got 12. The estimated cost of the agent’s calls was higher. Follow **See this task in detail** to the same decision. Without scripts, the three examples and the **Compare all 13 tasks** link should still lead to the full tables.
 
 ## Check the programming comparisons
 

@@ -1,18 +1,19 @@
 (() => {
-  const figure = document.getElementById("placement");
-  const buttons = document.querySelectorAll("[data-place]");
-  const next = document.getElementById("next-job");
-  const waiting = next.textContent;
-  document.getElementById("switch").hidden = false;
-  for (const button of buttons) {
-    button.addEventListener("click", () => {
-      const place = button.dataset.place;
-      figure.dataset.machine = place;
-      for (const b of buttons) b.setAttribute("aria-pressed", b === button);
-      next.textContent = place === "a" ? waiting :
-        "The next job needs 8 cores and 4 GB. A still has all 8 cores and 4 GB free, so it can start straight away.";
-    });
-  }
+  const send = document.getElementById("send-ticket");
+  const diagram = send.closest(".paths");
+  const count = document.getElementById("ticket-count");
+  let tickets = parseInt(count.textContent, 10);
+  send.hidden = false;
+  send.addEventListener("click", () => {
+    tickets++;
+    count.textContent = tickets + " tickets";
+    document.getElementById("calls").textContent = tickets + " model calls";
+    document.getElementById("path-summary").textContent = tickets + " tickets. The agent made " +
+      tickets + " model calls. Running the saved program took no model calls.";
+    diagram.classList.remove("sending");
+    void diagram.offsetWidth; // Restart the ticket animation on repeated clicks.
+    diagram.classList.add("sending");
+  });
 
   const picker = document.getElementById("pick");
   const chart = document.getElementById("choice");
