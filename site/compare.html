@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ed">
   <title>Compare · When does a harness help? · Harness v Agents</title>
-  <meta name="description" content="Compare Luna, Terra and Sol on thirteen programming tasks, delivery quotes and eight repairs to the Python library Click.">
+  <meta name="description" content="Compare Luna, Terra and Sol on thirteen programming tasks, delivery quotes and eight bugs in Click, first with my tests and then with their own.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="guide.css">
   <link rel="stylesheet" href="compare.css">
@@ -34,7 +34,7 @@
       <h1>When does a harness help?</h1>
       <p class="intro">I tried two ways of dealing with <a id="example" href="#sol-12">duplicate receipts</a>. Did the system retry the same request, or did a customer ask for another copy? On all 24 tests, the <b class="agent">agent</b> running Sol asked to see the resend approvals. My <b class="harness">harness</b> included them in the first prompt.</p>
       <p class="signal">Sol got 23 out of 24 right instead of 20, with 24 model calls instead of 48. If I spent $10 on the agent’s model calls, the same work with the harness would cost $5.71.</p>
-      <p class="repair-link"><a href="#repair">Checking a delivery quote ↓</a> <a href="#click-repairs">Repairing eight bugs in Click ↓</a></p>
+      <p class="repair-link"><a href="#repair">Checking a delivery quote ↓</a> <a href="#click-repairs">Eight Click bugs with my tests ↓</a> <a href="#self-tests">Writing their own tests ↓</a></p>
       <section id="explorer" hidden aria-label="Interactive comparison">
         <div class="controls">
           <div class="lenses" role="group" aria-label="Measure">
@@ -506,6 +506,784 @@ gamma<span>!</span></pre></div>
         <p>These jobs share code. Two even concern how Click decides which switch wins. The fixes were already public and may have appeared in training. I’d narrowed the search myself and only checked particular callers. I didn’t run the whole Click suite.</p>
         <p>I changed the rules for selecting checks, describing failures, stopping and keeping a draft. The models could also give different answers on another run. I wouldn’t put much weight on a lead of one.</p>
         <p class="source"><a href="guide/15-click.html#try-a-repair">Try a partial fix →</a> <a href="guide/replicate.html#click-repairs">Replay these results offline →</a> <a href="#comparison-study">Back to the comparison ↑</a></p>
+      </section>
+      <section id="self-tests" aria-labelledby="self-heading">
+        <h2 id="self-heading">Who wrote the better tests?</h2>
+        <p class="intro">In <a href="#click-repairs">the first run</a> the agent asked for all three groups of tests in every one of its 37 replies. What would it test if I gave it just the repository and a bug report?</p>
+        <p>I tried the same eight bugs again. I asked each model to write tests and fix the bug. I saved all the submissions before running my own checks.</p>
+        <p>The <strong class="agent">agent got 10 fixes</strong> through and my <strong class="harness">harness got 8</strong>. I also wanted tests that reproduced the bug and passed on the fix. That left <strong>5 with the agent and 7 with the harness</strong>.</p>
+        <p>Six requests failed, five with the harness and one with the agent. Two more replies were incomplete. I got both tests and a patch on 39 of the 48 attempts, just tests on 3 and neither on 6. I graded whatever I had and kept every job in the count.</p>
+        <!-- self-outcomes -->
+        <table class="self-totals"><caption>Eight bugs, three models. Each approach had the same 24 jobs.</caption><thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead>
+        <tbody>
+        <tr data-outcome="clean"><th scope="row">Tests reproduced the bug</th><td>15/24</td><td>17/24</td></tr>
+        <tr data-outcome="solved"><th scope="row">Patch passed my checks</th><td>10/24</td><td>8/24</td></tr>
+        <tr data-outcome="joint"><th scope="row">Both, plus the model’s own tests</th><td>5/24</td><td>7/24</td></tr>
+        </tbody><tbody>
+        <tr data-outcome="partial"><th scope="row">Caught the incomplete fix</th><td>5/24</td><td>5/24</td></tr>
+        <tr data-outcome="regression"><th scope="row">Caught the regression</th><td>4/24</td><td>1/24</td></tr>
+        </tbody></table>
+        <!-- /self-outcomes -->
+        <p>I counted a set of tests if at least one assertion failed on the original code and the same tests all passed on Click’s own fix. An error on either version ruled the set out. I checked each patch separately. To get credit for both, the patch also had to pass the model’s own tests.</p>
+        <p>Then I tried the tests on two mistakes I’d made deliberately. My <strong>incomplete fix</strong> passed the check for the reported symptom but missed a related case. My <strong>regression</strong> fixed every case of the bug I’d checked and broke a call that used to work. I counted a catch if the tests reproduced the bug and an assertion failed on the flawed version.</p>
+        <h3>How much did the failed requests matter?</h3>
+        <p>I left out both attempts at a bug by the same model if either had a failed request. That left 18 pairs. <strong>Each approach fixed 8.</strong> The two incomplete replies ended those attempts but stayed in the count. I didn’t drop jobs for badly formatted replies either. I had 31 of those across the full run. Each used up a turn.</p>
+        <!-- self-coverage -->
+        <table class="self-subset"><caption>18 pairs without a failed request. I did this second count after the run.</caption><thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead>
+        <tbody>
+        <tr data-outcome="clean"><th scope="row">Tests reproduced the bug</th><td>12/18</td><td>15/18</td></tr>
+        <tr data-outcome="solved"><th scope="row">Patch passed my checks</th><td>8/18</td><td>8/18</td></tr>
+        <tr data-outcome="joint"><th scope="row">Both, plus the model’s own tests</th><td>5/18</td><td>7/18</td></tr>
+        </tbody><tbody>
+        <tr data-outcome="partial"><th scope="row">Caught the incomplete fix</th><td>3/18</td><td>4/18</td></tr>
+        <tr data-outcome="regression"><th scope="row">Caught the regression</th><td>4/18</td><td>1/18</td></tr>
+        </tbody></table>
+        <!-- /self-coverage -->
+        <p>On those 18 jobs the harness got more sets of tests to reproduce the bug, 15 to 12. The agent’s tests caught four of the changes that broke a working call. The harness caught one. All four catches by the agent came from Sol.</p>
+        <h3>Why 7 against 5?</h3>
+        <p>All 10 patches I’d accepted from the agent and all 8 from the harness passed their own tests. The difference came when I tried those tests on Click’s fix.</p>
+        <p>Four jobs passed both ways. Luna got one more each way, on different bugs. That left two jobs where only the harness got credit for both the fix and the tests. They were <strong>the same bug</strong>, tried by Terra and Sol.</p>
+        <p>The bug report was about a transaction that committed when a command failed. Both agents went a step further. What if the clean-up code itself failed? They checked that Click no longer treated that command as the current one. Their patches passed that test. Click’s own fix didn’t. I couldn’t count either set of tests under the rule I’d chosen, but I’d want to look at them before throwing them away.</p>
+        <!-- self-models -->
+        <details class="click-note"><summary>Where did Luna, Terra and Sol differ?</summary>
+        <table class="self-models"><caption>Results out of eight. For each model I’ve shown what the calls would cost for every $10 spent on the agent.</caption>
+        <thead><tr><th>Model</th><th>Tests</th><th>Fix</th><th>Both</th><th>Per $10</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Luna <span>Agent</span></th><td>6/8</td><td>1/8</td><td>1/8</td><td>Unknown</td></tr>
+        <tr><th scope="row">Luna <span>Harness</span></th><td>6/8</td><td>1/8</td><td>1/8</td><td>Unknown</td></tr>
+        </tbody>
+        <tbody>
+        <tr><th scope="row">Terra <span>Agent</span></th><td>2/8</td><td>4/8</td><td>0/8</td><td>Unknown</td></tr>
+        <tr><th scope="row">Terra <span>Harness</span></th><td>3/8</td><td>2/8</td><td>1/8</td><td>Unknown</td></tr>
+        </tbody>
+        <tbody>
+        <tr><th scope="row">Sol <span>Agent</span></th><td>7/8</td><td>5/8</td><td>4/8</td><td>$10.00</td></tr>
+        <tr><th scope="row">Sol <span>Harness</span></th><td>8/8</td><td>5/8</td><td>5/8</td><td>$6.60</td></tr>
+        </tbody>
+        </table>
+        <p>I paired the two attempts at each bug by the same model. The next tables divide those eight pairs according to which approach succeeded.</p>
+        <table class="self-pairs"><caption>Luna · Eight pairs</caption>
+        <thead><tr><th>Outcome</th><th>Both</th><th>Agent only</th><th>Harness only</th><th>Neither</th></tr></thead><tbody>
+        <tr><th scope="row">Tests reproduced the bug</th><td>5</td><td>1</td><td>1</td><td>1</td></tr>
+        <tr><th scope="row">Patch passed my checks</th><td>0</td><td>1</td><td>1</td><td>6</td></tr>
+        <tr><th scope="row">Both, plus the model’s own tests</th><td>0</td><td>1</td><td>1</td><td>6</td></tr>
+        <tr><th scope="row">Caught the incomplete fix</th><td>1</td><td>0</td><td>0</td><td>7</td></tr>
+        <tr><th scope="row">Caught the regression</th><td>0</td><td>0</td><td>1</td><td>7</td></tr>
+        </tbody></table>
+        <table class="self-pairs"><caption>Terra · Eight pairs</caption>
+        <thead><tr><th>Outcome</th><th>Both</th><th>Agent only</th><th>Harness only</th><th>Neither</th></tr></thead><tbody>
+        <tr><th scope="row">Tests reproduced the bug</th><td>1</td><td>1</td><td>2</td><td>4</td></tr>
+        <tr><th scope="row">Patch passed my checks</th><td>2</td><td>2</td><td>0</td><td>4</td></tr>
+        <tr><th scope="row">Both, plus the model’s own tests</th><td>0</td><td>0</td><td>1</td><td>7</td></tr>
+        <tr><th scope="row">Caught the incomplete fix</th><td>1</td><td>1</td><td>1</td><td>5</td></tr>
+        <tr><th scope="row">Caught the regression</th><td>0</td><td>0</td><td>0</td><td>8</td></tr>
+        </tbody></table>
+        <table class="self-pairs"><caption>Sol · Eight pairs</caption>
+        <thead><tr><th>Outcome</th><th>Both</th><th>Agent only</th><th>Harness only</th><th>Neither</th></tr></thead><tbody>
+        <tr><th scope="row">Tests reproduced the bug</th><td>7</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><th scope="row">Patch passed my checks</th><td>5</td><td>0</td><td>0</td><td>3</td></tr>
+        <tr><th scope="row">Both, plus the model’s own tests</th><td>4</td><td>0</td><td>1</td><td>3</td></tr>
+        <tr><th scope="row">Caught the incomplete fix</th><td>1</td><td>1</td><td>1</td><td>5</td></tr>
+        <tr><th scope="row">Caught the regression</th><td>0</td><td>4</td><td>0</td><td>4</td></tr>
+        </tbody></table>
+        <p>One bug moves a model’s score by 12.5 percentage points. I resampled each model’s eight pairs to see how much the difference could vary. When the same bugs pass and fail both ways, every resample gives zero. That tells me very little about the next bug.</p>
+        <table class="self-differences"><caption>Harness score minus agent score in percentage points, with 95% bootstrap intervals below.</caption><thead><tr><th>Outcome</th><th>Luna</th><th>Terra</th><th>Sol</th></tr></thead><tbody>
+        <tr><th scope="row">Tests reproduced the bug</th><td>0<small>-37.5 to 37.5</small></td><td>12.5<small>-25 to 50</small></td><td>12.5<small>0 to 37.5</small></td></tr>
+        <tr><th scope="row">Patch passed my checks</th><td>0<small>-37.5 to 37.5</small></td><td>-25<small>-62.5 to 0</small></td><td>0<small>0 to 0</small></td></tr>
+        <tr><th scope="row">Both, plus the model’s own tests</th><td>0<small>-37.5 to 37.5</small></td><td>12.5<small>0 to 37.5</small></td><td>12.5<small>0 to 37.5</small></td></tr>
+        <tr><th scope="row">Caught the incomplete fix</th><td>0<small>0 to 0</small></td><td>0<small>-37.5 to 37.5</small></td><td>0<small>-37.5 to 37.5</small></td></tr>
+        <tr><th scope="row">Caught the regression</th><td>12.5<small>0 to 37.5</small></td><td>0<small>0 to 0</small></td><td>-50<small>-87.5 to -12.5</small></td></tr>
+        </tbody></table></details>
+        <p class="click-cost">I have usage figures for 254 of 260 model calls. Those cost an estimated $1.298789. I can’t compare the total cost of the two approaches.</p>
+        <details class="click-note"><summary>Model calls, time and cost</summary>
+        <table class="click-spend"><caption>Seconds spent waiting for model replies and running the model’s tests, including queueing. Jobs ran in parallel.</caption>
+        <thead><tr><th>Model</th><th>Calls</th><th>Replies</th><th>Tests</th><th>USD</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Luna <span>Agent</span></th><td>59</td><td>321.25</td><td>33.07</td><td>$0.043943</td></tr>
+        <tr><th scope="row">Luna <span>Harness</span></th><td>59</td><td>223.85</td><td>33.88</td><td>Unknown</td></tr>
+        </tbody>
+        <tbody>
+        <tr><th scope="row">Terra <span>Agent</span></th><td>31</td><td>401.10</td><td>28.74</td><td>Unknown</td></tr>
+        <tr><th scope="row">Terra <span>Harness</span></th><td>38</td><td>406.89</td><td>22.33</td><td>Unknown</td></tr>
+        </tbody>
+        <tbody>
+        <tr><th scope="row">Sol <span>Agent</span></th><td>40</td><td>175.81</td><td>60.76</td><td>$0.418718</td></tr>
+        <tr><th scope="row">Sol <span>Harness</span></th><td>33</td><td>126.21</td><td>55.11</td><td>$0.276420</td></tr>
+        </tbody>
+        </table>
+        <p>The 260 calls took 451.76 seconds of elapsed time including local testing. The usage figures cover 873,706 input tokens and 123,814 output tokens. I’ve left out my time, the cost of local computation and the time spent grading after submission.</p>
+        <p>I made 10 separate calls for practice. Terra’s only request failed without a reply or usage figures. I don’t know whether I was charged for it. I counted $2.999605125 against my budget for practice, including the full allowance for the failed request.</p></details>
+        <!-- /self-models -->
+        <h3 id="self-example">Four passing tests and a missed colon</h3>
+        <p>What if I’d stopped when the model’s own tests passed? I’d have taken 33 patches. <strong>15 of them failed my checks</strong>, 9 with the agent and 6 with the harness.</p>
+        <p>In one report, Click rejected <code>hello foo</code> as a setting for an option that took two values. Luna’s agent split the string on whitespace. That worked. All four of its tests passed.</p>
+        <p>What if I’d told Click to separate the values with a colon? The agent’s <code>value.split()</code> left <code>left:right</code> in one piece. With the harness, Luna used the option type’s own way of splitting the string. That patch passed <strong>19 of 19</strong> checks. The agent’s passed <strong>14 of 19</strong>.</p>
+        <p>Neither set of tests caught my version of the same mistake. With the harness Luna did catch my other mistake by checking <a href="guide/15-click.html#self-tests">what happens when the option takes just one value</a>. This time <code>hello foo</code> should stay in one piece.</p>
+        <p>On <strong>A missing filename</strong>, Sol got all 19 checks right both ways. Its agent also tested a function that supplies the default filenames and what happens if a required filename is missing. That caught both my mistakes. The harness’s tests let both through.</p>
+        <h3 id="self-inspect">Inspect the tests and repairs</h3>
+        <p>I tried each model’s tests on five versions of Click. I also ran my own checks on its patch to see which failures it fixed and which working calls it preserved.</p>
+        <!-- self-inspector -->
+        <div id="self-filter" hidden>
+        <label>Bug <select id="self-bug"><option value="maps">A setting for two values</option><option value="switches">Two switches, one default</option><option value="cleanup">A failed transaction</option><option value="variadic">A missing filename</option><option value="source">The origin of an option</option><option value="wrapping">Colour and line breaks</option><option value="activation">When false means true</option><option value="callbacks">Reading an omitted option</option></select></label>
+        <label>Model <select id="self-model"><option>Luna</option><option>Terra</option><option>Sol</option></select></label></div>
+        <div id="self-cases">
+        <details data-self-task="maps" open><summary>A setting for two values</summary>
+        <div class="self-case">
+        <div><p>A setting of “hello foo” should work like typing the two words after the option.</p><p><a href="https://github.com/pallets/click/issues/2745">Issue #2745</a> · <a href="https://github.com/pallets/click/pull/3364">Upstream fix #3364</a></p>
+        <dl><dt>Incomplete fix</dt><dd>Splitting on spaces fails when the option uses a colon instead.</dd>
+        <dt>Regression</dt><dd>Splitting every string breaks a single value such as “two words”.</dd></dl></div><div>
+        <div data-self-model="Luna"><table class="self-score"><caption>Luna</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Caught regression</th><td>No</td><td>Yes</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>5/10</td><td>10/10</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>9/9</td><td>9/9</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>No</td><td>Yes</td></tr>
+        </tbody></table>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_nargs_default_map_string_is_split_like_command_line</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_nargs_default_map_can_be_overridden_on_command_line</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_nargs_default_map_sequence_remains_two_values</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_nargs_default_map_wrong_number_of_words_is_rejected</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_nargs_default_map_string_is_split_like_command_line</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_nargs_default_map_sequence_and_command_line_still_work</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_nargs_one_default_map_string_remains_scalar</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Fail</td></tr></tbody>
+        </table>
+        </details></div>
+        <div data-self-model="Terra"><table class="self-score"><caption>Terra</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>Ineligible</td><td>Ineligible</td></tr>
+        <tr><th scope="row">Caught regression</th><td>Ineligible</td><td>Ineligible</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>10/10</td><td>10/10</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>9/9</td><td>9/9</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>No</td><td>No</td></tr>
+        </tbody></table>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_eager_map_matches_command_line_and_source</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_map_sequences_and_conversions</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_scalar_and_precedence</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Fail</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_multiple_and_composite</th></tr><tr><td>Fail</td><td>Fail</td><td>Pass</td><td>Fail</td><td>Fail</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_custom_split_and_argument</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Fail</td><td>Pass</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_eager_default_map_string_pair</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_sequence_defaults_and_environment_keep_working</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_string_default_map_multiple_and_invalid_arity</th></tr><tr><td>Fail</td><td>Fail</td><td>Pass</td><td>Fail</td><td>Fail</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_scalar_default_map_string_is_not_split</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Fail</td></tr></tbody>
+        </table>
+        </details></div>
+        <div data-self-model="Sol"><table class="self-score"><caption>Sol</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Caught regression</th><td>Yes</td><td>No</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>10/10</td><td>10/10</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>9/9</td><td>9/9</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>Yes</td><td>Yes</td></tr>
+        </tbody></table>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_eager_settings_supply_pair</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_pair_default_shapes_and_scalar</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Fail</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_eager_setting_splits_into_two_values</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_structured_setting_preserves_spaces_and_cli_overrides_it</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        </details></div>
+        </div></div></details>
+        <details data-self-task="switches"><summary>Two switches, one default</summary>
+        <div class="self-case">
+        <div><p>Leaving out both switches turned off a setting I’d explicitly enabled by default.</p><p><a href="https://github.com/pallets/click/issues/3403">Issue #3403</a> · <a href="https://github.com/pallets/click/pull/3404">Upstream fix #3404</a></p>
+        <dl><dt>Incomplete fix</dt><dd>A later explicit default can’t override an earlier one.</dd>
+        <dt>Regression</dt><dd>Click says a false value came from the default when I’d set it on the command line.</dd></dl></div><div>
+        <div data-self-model="Luna"><table class="self-score"><caption>Luna</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Caught regression</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>0/10</td><td>0/10</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>8/8</td><td>8/8</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>No</td><td>No</td></tr>
+        </tbody></table>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_explicit_enabled_default_for_dual_flags</th></tr><tr><td>Fail</td><td>Pass</td><td>Fail</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_dual_flags_override_default_in_both_directions</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_explicit_false_default_is_preserved</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_explicit_true_default_wins_for_dual_boolean_flags</th></tr><tr><td>Fail</td><td>Pass</td><td>Fail</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_either_dual_boolean_flag_overrides_default</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        </details></div>
+        <div data-self-model="Terra"><table class="self-score"><caption>Terra</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>No tests</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>Ineligible</td><td>No</td></tr>
+        <tr><th scope="row">Caught regression</th><td>Ineligible</td><td>No</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>–</td><td>Yes</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>No patch</td><td>3/10</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>No patch</td><td>8/8</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>No</td><td>No</td></tr>
+        </tbody></table>
+        <p class="self-stop"><strong>Agent</strong> · The request on turn 2 failed. There were no tests or changes to grade.</p>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <p>No tests submitted.</p>
+        <p class="harness"><strong>Harness</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_explicit_boolean_default_wins_over_implicit_default</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_non_boolean_feature_switches_keep_working</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        </details></div>
+        <div data-self-model="Sol"><table class="self-score"><caption>Sol</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Caught regression</th><td>Yes</td><td>No</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>6/10</td><td>5/10</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>8/8</td><td>8/8</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>No</td><td>No</td></tr>
+        </tbody></table>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_explicit_default_wins_in_either_declaration_order</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_explicit_flags_override_default_and_last_flag_wins</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Fail</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_default_map_overrides_option_default</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_standalone_boolean_flag_keeps_implicit_false</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_non_boolean_switch_keeps_flag_value_default</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_explicit_enabled_default_after_disabled_flag</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_explicit_flags_override_default_and_last_occurrence_wins</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        </details></div>
+        </div></div></details>
+        <details data-self-task="cleanup"><summary>A failed transaction</summary>
+        <div class="self-case">
+        <div><p>A transaction manager saw a normal exit after the command had thrown an exception.</p><p><a href="https://github.com/pallets/click/issues/2447">Issue #2447</a> · <a href="https://github.com/pallets/click/pull/3058">Upstream fix #3058</a></p>
+        <dl><dt>Incomplete fix</dt><dd>The exception disappears even when no resource asks to suppress it.</dd>
+        <dt>Regression</dt><dd>Calling close() returns False in place of None.</dd></dl></div><div>
+        <div data-self-model="Luna"><table class="self-score"><caption>Luna</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught regression</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>Yes</td><td>No</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>4/10</td><td>0/10</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>6/6</td><td>0/6</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>No</td><td>No</td></tr>
+        </tbody></table>
+        <p class="self-stop"><strong>Harness</strong> · The request on turn 8 failed. I graded the work saved on turn 2.</p>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_resource_receives_subcommand_exception</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Fail</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_resource_receives_no_exception_on_success</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_with_resource_receives_subcommand_exception</th></tr><tr><td>Fail</td><td>Pass</td><td>–</td><td>Fail</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_with_resource_receives_success_as_none_triple</th></tr><tr><td>Pass</td><td>Pass</td><td>–</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">Test suite</th></tr><tr><td>–</td><td>–</td><td>Invalid</td><td>–</td><td>–</td></tr></tbody>
+        </table>
+        </details></div>
+        <div data-self-model="Terra"><table class="self-score"><caption>Terra</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>No</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>Ineligible</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught regression</th><td>Ineligible</td><td>No</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>10/10</td><td>10/10</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>6/6</td><td>6/6</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>No</td><td>Yes</td></tr>
+        </tbody></table>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_group_resource_sees_subcommand_failure</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Fail</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_success_and_callbacks_unwind_in_reverse_order</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_resource_suppresses_exception_and_outer_resource_sees_success</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_nested_scope_defers_cleanup_and_reports_failure</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Fail</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_cleanup_exception_pops_context_and_reuse</th></tr><tr><td>Fail</td><td>Fail</td><td>Pass</td><td>Fail</td><td>Fail</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_explicit_close_and_exit_are_successful_cleanup</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_cleanup_failure_replaces_original_for_outer_resource</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_group_resource_receives_subcommand_exception</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Fail</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_success_and_close_callbacks</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_nested_resources_receive_exception_in_reverse_order</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Fail</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_explicit_close_and_context_reuse</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        </details></div>
+        <div data-self-model="Sol"><table class="self-score"><caption>Sol</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>No</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>Ineligible</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught regression</th><td>Ineligible</td><td>No</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>10/10</td><td>10/10</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>6/6</td><td>6/6</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>No</td><td>Yes</td></tr>
+        </tbody></table>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_group_resource_receives_subcommand_exception</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Fail</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_group_resource_exits_normally_on_success</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_context_cleanup_failure_restores_current_context</th></tr><tr><td>Fail</td><td>Fail</td><td>Pass</td><td>Pass</td><td>Fail</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_group_resource_sees_subcommand_failure</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Fail</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_group_resource_sees_success</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        </details></div>
+        </div></div></details>
+        <details data-self-task="variadic"><summary>A missing filename</summary>
+        <div class="self-case">
+        <div><p>An argument taking any number of filenames wouldn’t accept a default.</p><p><a href="https://github.com/pallets/click/issues/2164">Issue #2164</a> · <a href="https://github.com/pallets/click/pull/3030">Upstream fix #3030</a></p>
+        <dl><dt>Incomplete fix</dt><dd>Click forgets to call a function that supplies the default.</dd>
+        <dt>Regression</dt><dd>A required argument can be left empty.</dd></dl></div><div>
+        <div data-self-model="Luna"><table class="self-score"><caption>Luna</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>Ineligible</td><td>Ineligible</td></tr>
+        <tr><th scope="row">Caught regression</th><td>Ineligible</td><td>Ineligible</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>0/11</td><td>0/11</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>8/8</td><td>0/8</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>No</td><td>No</td></tr>
+        </tbody></table>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_variadic_argument_default_is_used_when_empty</th></tr><tr><td>Error</td><td>Pass</td><td>Error</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_variadic_argument_values_override_default</th></tr><tr><td>Error</td><td>Pass</td><td>Error</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_variadic_argument_without_default_stays_empty_tuple</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_variadic_argument_default_map_is_used_when_empty</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">Test suite</th></tr><tr><td>Invalid</td><td>Invalid</td><td>Invalid</td><td>Invalid</td><td>Invalid</td></tr></tbody>
+        </table>
+        </details></div>
+        <div data-self-model="Terra"><table class="self-score"><caption>Terra</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>No</td><td>No tests</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>Ineligible</td><td>Ineligible</td></tr>
+        <tr><th scope="row">Caught regression</th><td>Ineligible</td><td>Ineligible</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>Yes</td><td>–</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>11/11</td><td>No patch</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>8/8</td><td>No patch</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>No</td><td>No</td></tr>
+        </tbody></table>
+        <p class="self-stop"><strong>Harness</strong> · The request on turn 2 failed. There were no tests or changes to grade.</p>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_variadic_default_and_command_line</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_default_precedence_and_conversion</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_callable_default_and_empty</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Fail</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_required_and_validation</th></tr><tr><td>Fail</td><td>Fail</td><td>Pass</td><td>Fail</td><td>Fail</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_variadic_before_trailing_argument</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <p>No tests submitted.</p>
+        </details></div>
+        <div data-self-model="Sol"><table class="self-score"><caption>Sol</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>Yes</td><td>No</td></tr>
+        <tr><th scope="row">Caught regression</th><td>Yes</td><td>No</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>11/11</td><td>11/11</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>8/8</td><td>8/8</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>Yes</td><td>Yes</td></tr>
+        </tbody></table>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_variadic_default_and_explicit_values</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_variadic_callable_default_and_source_precedence</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Fail</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_variadic_default_map_without_declared_default</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_variadic_without_fallback</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Fail</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_variadic_argument_default</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_variadic_argument_without_default</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        </details></div>
+        </div></div></details>
+        <details data-self-task="source"><summary>The origin of an option</summary>
+        <div class="self-case">
+        <div><p>A function converting a value couldn’t tell a default from a command-line option.</p><p><a href="https://github.com/pallets/click/issues/3458">Issue #3458</a> · <a href="https://github.com/pallets/click/pull/3484">Upstream fix #3484</a></p>
+        <dl><dt>Incomplete fix</dt><dd>A callback on a hidden parameter still can’t see where the value came from.</dd>
+        <dt>Regression</dt><dd>A value set by an earlier callback gets overwritten.</dd></dl></div><div>
+        <div data-self-model="Luna"><table class="self-score"><caption>Luna</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Caught regression</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>Yes</td><td>–</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>10/10</td><td>No patch</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>6/6</td><td>No patch</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>Yes</td><td>No</td></tr>
+        </tbody></table>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_conversion_sees_default_and_command_line_sources</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_conversion_sees_environment_and_default_map_sources</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_source_is_still_recorded_after_conversion</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_type_conversion_sees_default_and_commandline_sources</th></tr><tr><td>Fail</td><td>Pass</td><td>–</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_conversion_source_tracks_environment_source</th></tr><tr><td>Fail</td><td>Pass</td><td>–</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        </details></div>
+        <div data-self-model="Terra"><table class="self-score"><caption>Terra</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>No</td><td>No tests</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>Ineligible</td><td>Ineligible</td></tr>
+        <tr><th scope="row">Caught regression</th><td>Ineligible</td><td>Ineligible</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>Yes</td><td>–</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>10/10</td><td>No patch</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>6/6</td><td>No patch</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>No</td><td>No</td></tr>
+        </tbody></table>
+        <p class="self-stop"><strong>Harness</strong> · The request on turn 2 failed. There were no tests or changes to grade.</p>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_option_sources_during_conversion_and_callback</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_argument_and_multiple_values_see_source</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_shared_destination_preserves_winning_source</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_prompt_conversion_sees_prompt_source</th></tr><tr><td>Fail</td><td>Fail</td><td>Pass</td><td>Fail</td><td>Fail</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <p>No tests submitted.</p>
+        </details></div>
+        <div data-self-model="Sol"><table class="self-score"><caption>Sol</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Caught regression</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>10/10</td><td>10/10</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>6/6</td><td>6/6</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>Yes</td><td>Yes</td></tr>
+        </tbody></table>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_conversion_sees_resolved_option_source</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_shared_slot_reports_incoming_source_then_keeps_winning_source</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_parameter_source_during_conversion</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_shared_option_destination_keeps_commandline_source</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        </details></div>
+        </div></div></details>
+        <details data-self-task="wrapping"><summary>Colour and line breaks</summary>
+        <div class="self-case">
+        <div><p>Adding colour to help text made lines wrap too early.</p><p><a href="https://github.com/pallets/click/pull/3420">Upstream fix #3420</a></p>
+        <dl><dt>Incomplete fix</dt><dd>Cutting a long word counts invisible colour codes towards its width.</dd>
+        <dt>Regression</dt><dd>A word at the start of a line gets cut even when splitting is disabled.</dd></dl></div><div>
+        <div data-self-model="Luna"><table class="self-score"><caption>Luna</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>No tests</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>Ineligible</td><td>No</td></tr>
+        <tr><th scope="row">Caught regression</th><td>Ineligible</td><td>No</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>–</td><td>–</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>No patch</td><td>No patch</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>No patch</td><td>No patch</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>No</td><td>No</td></tr>
+        </tbody></table>
+        <p class="self-stop"><strong>Agent</strong> · The reply on turn 3 was incomplete or unreadable. There were no tests or changes to grade.</p>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <p>No tests submitted.</p>
+        <p class="harness"><strong>Harness</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_ansi_wrapping_matches_plain_visible_lines</th></tr><tr><td>Fail</td><td>Pass</td><td>–</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_plain_wrap_still_respects_width</th></tr><tr><td>Pass</td><td>Pass</td><td>–</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        </details></div>
+        <div data-self-model="Terra"><table class="self-score"><caption>Terra</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught regression</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>6/11</td><td>10/11</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>8/8</td><td>8/8</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>No</td><td>No</td></tr>
+        </tbody></table>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_help_colored_description_and_option</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_wrapping_colored_words_and_indents</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_long_colored_word</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Fail</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_paragraphs_and_raw_blocks</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_plain_wrapping_unchanged</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_styled_words_wrap_like_plain</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_styled_long_word_wraps_like_plain</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Fail</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_help_colored_description</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_plain_paragraphs_and_indent_guard</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        </details></div>
+        <div data-self-model="Sol"><table class="self-score"><caption>Sol</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught regression</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>10/11</td><td>6/11</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>8/8</td><td>8/8</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>No</td><td>No</td></tr>
+        </tbody></table>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_command_help_wraps_to_same_columns_with_color</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_long_styled_word_and_styled_indents</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Fail</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_paragraph_and_literal_block</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_colored_command_help_wraps_like_plain_help</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_colored_long_word_with_indents</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Fail</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_plain_paragraphs_and_raw_block</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        </details></div>
+        </div></div></details>
+        <details data-self-task="activation"><summary>When false means true</summary>
+        <div class="self-case">
+        <div><p>Setting DRY_RUN=false in the environment switched the option on.</p><p><a href="https://github.com/pallets/click/issues/2952">Issue #2952</a> · <a href="https://github.com/pallets/click/pull/2956">Upstream fix #2956</a></p>
+        <dl><dt>Incomplete fix</dt><dd>A flag that selects a string treats “no” as if I’d left the setting out.</dd>
+        <dt>Regression</dt><dd>Click rejects “ ON ” in upper case.</dd></dl></div><div>
+        <div data-self-model="Luna"><table class="self-score"><caption>Luna</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Caught regression</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>–</td><td>No</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>No patch</td><td>0/13</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>No patch</td><td>9/9</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>No</td><td>No</td></tr>
+        </tbody></table>
+        <p class="self-stop"><strong>Agent</strong> · The reply on turn 6 was incomplete or unreadable. I graded the work saved on turn 5.</p>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_boolean_flag_envvar_false_is_false</th></tr><tr><td>Fail</td><td>Pass</td><td>–</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_boolean_flag_envvar_true_is_true</th></tr><tr><td>Pass</td><td>Pass</td><td>–</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_explicit_boolean_flag_overrides_false_envvar</th></tr><tr><td>Pass</td><td>Pass</td><td>–</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_non_boolean_flag_envvar_behavior_is_unchanged</th></tr><tr><td>Pass</td><td>Pass</td><td>–</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_boolean_flag_env_false_is_false</th></tr><tr><td>Fail</td><td>Pass</td><td>Fail</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_boolean_flag_env_true_and_cli_override</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_boolean_flag_env_common_false_spellings</th></tr><tr><td>Fail</td><td>Pass</td><td>Fail</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        </details></div>
+        <div data-self-model="Terra"><table class="self-score"><caption>Terra</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>Ineligible</td><td>Ineligible</td></tr>
+        <tr><th scope="row">Caught regression</th><td>Ineligible</td><td>Ineligible</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>3/13</td><td>3/13</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>9/9</td><td>9/9</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>No</td><td>No</td></tr>
+        </tbody></table>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_boolean_envvar_spellings_and_source</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Fail</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_invalid_boolean_envvar_is_rejected</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_command_line_and_default_precedence</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_auto_envvar_and_single_boolean_flags</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_envvar_list_and_reverse_default</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_non_boolean_flag_value_envvar_still_activates</th></tr><tr><td>Pass</td><td>Fail</td><td>Pass</td><td>Fail</td><td>Fail</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_boolean_flag_env_values</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_flag_command_line_and_default</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_non_boolean_flag_value_env_guard</th></tr><tr><td>Pass</td><td>Fail</td><td>Pass</td><td>Fail</td><td>Fail</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_auto_env_boolean_flag</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        </details></div>
+        <div data-self-model="Sol"><table class="self-score"><caption>Sol</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Caught regression</th><td>Yes</td><td>No</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>3/13</td><td>3/13</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>9/9</td><td>9/9</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>No</td><td>No</td></tr>
+        </tbody></table>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_paired_boolean_flag_environment_values</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Fail</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_single_boolean_flag_environment_can_disable_true_default</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_non_boolean_flag_environment_uses_flag_value</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_false_environment</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_true_environment</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_command_line_precedes_environment</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_missing_environment_uses_default</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        </details></div>
+        </div></div></details>
+        <details data-self-task="callbacks"><summary>Reading an omitted option</summary>
+        <div class="self-case">
+        <div><p>A callback saw Click’s internal marker for missing values where it expected None.</p><p><a href="https://github.com/pallets/click/issues/3136">Issue #3136</a> · <a href="https://github.com/pallets/click/pull/3137">Upstream fix #3137</a></p>
+        <dl><dt>Incomplete fix</dt><dd>Click discards edits the callback made to the missing values.</dd>
+        <dt>Regression</dt><dd>With all the inputs present, Click ignores the callback’s return value.</dd></dl></div><div>
+        <div data-self-model="Luna"><table class="self-score"><caption>Luna</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>Yes</td><td>No tests</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>No</td><td>Ineligible</td></tr>
+        <tr><th scope="row">Caught regression</th><td>No</td><td>Ineligible</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>Yes</td><td>–</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>0/10</td><td>No patch</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>4/4</td><td>No patch</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>No</td><td>No</td></tr>
+        </tbody></table>
+        <p class="self-stop"><strong>Harness</strong> · The request on turn 1 failed. There were no tests or changes to grade.</p>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_callback_sees_none_for_unset_parameters</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_callback_preserves_explicit_value_and_later_parameters</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_callback_still_receives_none_when_its_own_option_is_absent</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <p>No tests submitted.</p>
+        </details></div>
+        <div data-self-model="Terra"><table class="self-score"><caption>Terra</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>Yes</td><td>No tests</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>Yes</td><td>Ineligible</td></tr>
+        <tr><th scope="row">Caught regression</th><td>No</td><td>Ineligible</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>Yes</td><td>–</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>0/10</td><td>No patch</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>4/4</td><td>No patch</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>No</td><td>No</td></tr>
+        </tbody></table>
+        <p class="self-stop"><strong>Harness</strong> · The request on turn 2 failed. There were no tests or changes to grade.</p>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_callback_sees_missing_values_as_none</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_explicit_values_and_collection_defaults</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_shared_name_still_accepts_later_value</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_callback_can_update_an_earlier_parameter</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Fail</td><td>Pass</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <p>No tests submitted.</p>
+        </details></div>
+        <div data-self-model="Sol"><table class="self-score"><caption>Sol</caption>
+        <thead><tr><th>Outcome</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr><th scope="row">Reproduced the bug</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Caught incomplete fix</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Caught regression</th><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Passed own tests</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Failing calls fixed</th><td>10/10</td><td>10/10</td></tr>
+        <tr><th scope="row">Working calls preserved</th><td>4/4</td><td>4/4</td></tr>
+        <tr><th scope="row">Succeeded at both</th><td>Yes</td><td>Yes</td></tr>
+        </tbody></table>
+        <details class="self-runs"><summary>How did each test do?</summary>
+        <p>Fail means an assertion failed. A dash means there was no result for that test. Upstream is Click’s own fix. Partial and regression are the two mistakes I introduced.</p>
+        <p class="agent"><strong>Agent</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_callback_sees_processed_missing_parameters_as_none</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_callback_does_not_make_missing_shared_destination_block_default</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        <p class="harness"><strong>Harness</strong></p>
+        <table><thead><tr><th>Original</th><th>Upstream</th><th>Own fix</th><th>Partial</th><th>Regression</th></tr></thead>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_omitted_values_visible_to_callback</th></tr><tr><td>Fail</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        <tbody><tr><th colspan="5" scope="rowgroup">test_supplied_values_visible_to_callback</th></tr><tr><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td><td>Pass</td></tr></tbody>
+        </table>
+        </details></div>
+        </div></div></details>
+        </div>
+        <!-- /self-inspector -->
+        <details class="click-note">
+          <summary>What could the models see and do?</summary>
+          <p>I adapted the original reports and used the files as they stood just before each fix. The model could search the repository and read the existing tests. It could only run the Python tests it wrote itself. I supplied no source excerpts or tests of my own.</p>
+          <p>I asked both to test the bug and a nearby case that should keep working. The agent chose when to investigate, test and edit, and what to submit.</p>
+          <p>My harness asked for the tests first and ran them automatically. Once there was a patch and the original code gave both an assertion failure and a pass without errors, the model could no longer change the tests. From then on I kept a new patch only if it passed at least one more test without losing any passes.</p>
+          <p>I’d planned to check that I could read a reply from each model on a separate practice bug. Terra’s request failed. Before starting the eight bugs I checked the software with a sample reply and went ahead without retrying Terra. I hadn’t seen it return a usable answer in practice.</p>
+          <p>I started a fresh conversation each time and allowed up to ten calls. For grading I used all the checks from the earlier experiment, 143 across the eight bugs. The models never saw the results. Some checks ask for more than a short bug report spells out.</p>
+        </details>
+        <p>These are eight related bugs in one library. The fixes are public and may have appeared in training. I only tried each combination once. The two approaches differed in their instructions, when tests ran and how I picked a patch. Since the first run I’d also removed the source extracts, stopped sharing the first reply and raised the limit from four calls to ten. I can’t tell how much difference taking away my tests made on its own.</p>
+        <!-- self-sources -->
+        <p class="source"><a href="https://github.com/pranman/Harness_v_Agents/blob/044912e51bd5b8db4918f8966aa756e672e77e40/results/blind-click.json">Saved results (JSON)</a> <a href="https://github.com/pranman/Harness_v_Agents/blob/044912e51bd5b8db4918f8966aa756e672e77e40/docs/BLIND_CLICK.md?plain=1">Full report</a> <a href="https://github.com/pranman/Harness_v_Agents/blob/044912e51bd5b8db4918f8966aa756e672e77e40/blind_lab/PROTOCOL.md?plain=1">How I ran it</a> <a href="https://github.com/pranman/Harness_v_Agents/blob/044912e51bd5b8db4918f8966aa756e672e77e40/docs/BLIND_PRACTICE.md?plain=1">What changed after practice</a> <a href="https://github.com/pranman/Harness_v_Agents/blob/044912e51bd5b8db4918f8966aa756e672e77e40/blind_lab/reports.py">Bug reports</a> <a href="https://github.com/pranman/Harness_v_Agents/blob/044912e51bd5b8db4918f8966aa756e672e77e40/blind_lab/VARIANTS.md?plain=1">All 16 flawed repairs</a> <a href="https://github.com/pranman/Harness_v_Agents/blob/044912e51bd5b8db4918f8966aa756e672e77e40/blind_lab/registration.json">Settings fixed before the run</a></p>
+        <!-- /self-sources -->
+        <p class="source"><a href="guide/replicate.html#self-tests">Replay these tests and fixes offline →</a> <a href="#click-repairs">With my tests supplied ↑</a> <a href="#comparison-study">Back to the comparison ↑</a></p>
       </section>
     </article>
   </main>

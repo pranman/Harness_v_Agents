@@ -224,7 +224,8 @@ if (typeof document !== "undefined") {
     }
 
     function restore() {
-      if (location.hash === "#repair" || location.hash.startsWith("#click-")) return;
+      if (location.hash === "#repair" || location.hash.startsWith("#click-") ||
+          location.hash.startsWith("#self-")) return;
       if (location.hash === "#numbers") {
         el("numbers").open = true;
         return;
@@ -287,6 +288,26 @@ if (typeof document !== "undefined") {
     filter();
   }
 
+  function loadSelfTests() {
+    const cases = el("self-cases");
+    const bug = el("self-bug");
+    const model = el("self-model");
+    function showPair() {
+      for (const task of cases.querySelectorAll("[data-self-task]")) {
+        task.hidden = task.dataset.selfTask !== bug.value;
+        task.open = !task.hidden;
+        for (const row of task.querySelectorAll("[data-self-model]")) {
+          row.hidden = row.dataset.selfModel !== model.value;
+        }
+      }
+    }
+    for (const choice of [bug, model]) choice.addEventListener("change", showPair);
+    showPair();
+    cases.classList.add("filtered");
+    el("self-filter").hidden = false;
+  }
+
   if (el("explorer")) loadPlot();
   if (el("click-filter")) loadClickRepairs();
+  if (el("self-filter")) loadSelfTests();
 }

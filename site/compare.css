@@ -109,14 +109,14 @@
 .repair-detail table { max-width: 650px; }
 .repair-detail tbody th { font-weight: 480; }
 
-#click-repairs { margin-top: 54px; padding-top: 36px; border-top: 1px solid var(--ink); }
-#click-repairs h3 { margin: 36px 0 14px; }
-#click-repairs > p { max-width: 43em; }
-#click-repairs table { max-width: 820px; white-space: normal; font-variant-numeric: tabular-nums; }
-#click-repairs :is(td, th) { padding: 10px 8px; }
-#click-repairs th:first-child { padding-left: 0; }
-#click-repairs :is(td, th):last-child { padding-right: 0; }
-#click-repairs caption { text-align: left; }
+:is(#click-repairs, #self-tests) { margin-top: 54px; padding-top: 36px; border-top: 1px solid var(--ink); }
+:is(#click-repairs, #self-tests) h3 { margin: 36px 0 14px; }
+:is(#click-repairs, #self-tests) > p { max-width: 43em; }
+:is(#click-repairs, #self-tests) table { max-width: 820px; white-space: normal; font-variant-numeric: tabular-nums; }
+:is(#click-repairs, #self-tests) :is(td, th) { padding: 10px 8px; }
+:is(#click-repairs, #self-tests) th:first-child { padding-left: 0; }
+:is(#click-repairs, #self-tests) :is(td, th):last-child { padding-right: 0; }
+:is(#click-repairs, #self-tests) caption { text-align: left; }
 .click-totals { margin-block: 16px; }
 .click-totals td { font: 540 clamp(19px, 2vw, 27px)/1.3 var(--serif); }
 .click-totals td:nth-child(3) { color: var(--rust); }
@@ -133,8 +133,8 @@
 .click-note { max-width: 820px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 p + .click-note { margin-top: 22px; border-top: 1px solid var(--line); }
 .click-note table { margin-block: 12px 20px; }
-.click-spend tbody th { font-weight: 550; }
-.click-spend th span { color: var(--muted); }
+:is(.click-spend, .self-models) tbody th { font-weight: 550; }
+:is(.click-spend, .self-models) th span { color: var(--muted); }
 #click-filter, #click-filter label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 16px; }
 #click-filter { margin: 18px 0 10px; column-gap: 28px; }
 #click-filter label { min-height: 44px; cursor: pointer; }
@@ -157,20 +157,65 @@ p + .click-note { margin-top: 22px; border-top: 1px solid var(--line); }
 .click-case td small { display: block; color: var(--muted); font-size: 14px; }
 .click-case .available, .public-only .full { display: none; }
 .public-only .available { display: inline; }
+
+.self-totals, .self-subset { margin-block: 18px 26px; }
+.self-totals td { font: 540 clamp(19px, 2vw, 26px)/1.25 var(--serif); }
+.self-subset td { font-weight: 620; }
+:is(.self-totals, .self-subset) td:nth-child(2) { color: var(--rust); }
+:is(.self-totals, .self-subset) td:nth-child(3) { color: var(--green); }
+.self-totals [data-outcome="joint"] { background: var(--soft); }
+:is(.self-totals, .self-subset, .self-pairs, .self-differences, .self-score) tbody th { font-weight: 510; }
+.self-totals [data-outcome="joint"] :is(th, td) { font-weight: 690; }
+.self-pairs caption, .self-score caption { font: 580 20px/1.2 var(--serif); color: var(--ink); }
+.self-differences td { width: 21%; font-weight: 670; }
+.self-differences small { display: block; color: var(--muted); font-weight: 440; }
+#self-tests .click-note + p { margin-top: 22px; }
+#self-filter { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-block: 16px 8px; }
+#self-filter label { font-size: 16px; display: flex; align-items: center; gap: 10px; min-width: 0; }
+#self-filter select { min-width: 0; min-height: 44px; padding: 0 8px; background: var(--paper); border: 1px solid var(--line); }
+#self-cases { margin-block: 18px 26px; border-top: 1px solid var(--ink); }
+#self-cases > details { border-bottom: 1px solid var(--line); padding-block: 14px; }
+#self-cases.filtered > details > summary { display: none; }
+.self-case { display: grid; grid-template-columns: 2fr minmax(0,3fr); gap: 6%; font-size: 17px; }
+.self-case > div:first-child { padding-block: 10px; }
+.self-case a { font-size: 16px; }
+.self-case dl { margin: 16px 0 0; }
+.self-case dt { font-size: 16px; font-weight: 680; }
+.self-case dd { margin: 0 0 14px; }
+.self-score { background: var(--soft); }
+#self-cases .self-score th:first-child { padding-left: 12px; }
+#self-cases .self-score :is(th, td):last-child { padding-right: 12px; }
+.self-score tr:last-child :is(th, td) { font-weight: 700; }
+.self-stop { margin-top: 12px; font-size: 16px; }
+.self-runs { margin: 14px 0; font-size: 16px; }
+.self-runs p { margin-block: 14px 6px; }
+#self-cases .self-runs :is(th, td) { text-align: left; padding: 6px 4px; }
+#self-cases .self-runs th[scope] { border: 0; padding-top: 12px; font: 14px/1.45 var(--mono); overflow-wrap: anywhere; }
+.self-runs table { table-layout: fixed; font-size: 14px; }
+.self-runs thead { color: var(--muted); }
 @media (max-width: 860px) {
-  .click-lead, .click-case { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .click-lead, .click-case, .self-case { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .self-case { gap: 0; }
+  .self-case > div:first-child { padding-bottom: 0; }
 }
 @media (max-width: 580px) {
-  #click-repairs table, #click-repairs caption { font-size: 14px; }
-  #click-repairs :is(td,th) { padding: 8px 3px; }
+  :is(#click-repairs, #self-tests) table, :is(#click-repairs, #self-tests) caption { font-size: 14px; }
+  :is(#click-repairs, #self-tests) :is(td,th) { padding: 8px 3px; }
+  #self-filter { display: grid; grid-template-columns: minmax(0, 1fr); }
+  #self-filter label { display: grid; grid-template-columns: 52px minmax(0, 1fr); }
+  #self-cases .self-runs table { table-layout: auto; font-size: 12px; }
+  #self-cases .self-runs :is(th,td) { padding-inline: 1px; }
+  #self-cases .self-score th:first-child { padding-left: 7px; }
+  #self-cases .self-score :is(th, td):last-child { padding-right: 7px; }
   .click-totals td { font-size: 17px; }
   .click-case td span { font-size: 16px; }
   .click-case td small { font-size: 12px; }
-  .click-spend th span { display: block; }
+  :is(.click-spend, .self-models) th span { display: block; }
   .click-call { padding: 16px; }
 }
 @media (max-width: 380px) {
-  #click-repairs table { font-size: 12px; }
+  :is(#click-repairs, #self-tests) table { font-size: 12px; }
+  #self-cases .self-runs table { font-size: 11px; }
   #click-repairs .click-case th:first-child { padding-left: 5px; }
   #click-repairs .click-case :is(td,th):last-child { padding-right: 5px; }
   .click-case td small { font-size: 11px; }

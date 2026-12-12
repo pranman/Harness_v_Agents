@@ -29,7 +29,7 @@
 <div class="reader-links"><a href="index.html">Guide</a> <span>Chapter 15 · Click release history</span> <a href="replicate.html#get-the-examples">Get the code</a> <a href="../compare.html#luna-15">Compare this task</a></div>
 <article class="lesson">
 <h1>Both records arrived. Why did the command fail?</h1>
-<details class="reader-toc"><summary>On this page</summary><ul><li><a href="#reading-a-file-and-answering-a-prompt">Reading a file and answering a prompt</a></li><li><a href="#run-the-investigation">Run the investigation</a></li><li><a href="#what-changed-between-releases">What changed between releases?</a></li><li><a href="#the-separator-my-first-fix-missed">The separator my first fix missed</a></li></ul></details>
+<details class="reader-toc"><summary>On this page</summary><ul><li><a href="#reading-a-file-and-answering-a-prompt">Reading a file and answering a prompt</a></li><li><a href="#run-the-investigation">Run the investigation</a></li><li><a href="#what-changed-between-releases">What changed between releases?</a></li><li><a href="#the-separator-my-first-fix-missed">The separator my first fix missed</a></li><li><a href="#two-tests-id-write-for-the-same-bug">Two tests I’d write for the same bug</a></li></ul></details>
 <p>A command reads a file from standard input and prints one line for each
 record. In a test, the two lines come back exactly as expected.</p>
 <pre tabindex="0"><code class="language-text">red
@@ -402,6 +402,62 @@ Terra (('plain', 'text'), 'DEFAULT_MAP')
 Sol raises BadParameter
 </code></pre>
 </details>
+<h2 id="two-tests-id-write-for-the-same-bug"><a id="self-tests"></a>Two tests I’d write for the same bug</h2>
+<p>In the first comparison I’d given the models seven checks for this
+bug. I tried again with the <a href="replicate.html#self-tests">report and the repo</a>.
+This time the models had to write their own tests.</p>
+<p>Here’s my own example to try after the experiment. The report I gave
+the models has a setting with two words, <code>"hello foo"</code>. The option
+expects <strong>two</strong> values. I’d check that Click returns the pair
+<code>("hello", "foo")</code>. Then I’d try a book title. <code>"The Sea"</code> has two
+words too, but this option takes <strong>one</strong> value.</p>
+<details>
+<summary>Run both tests on four versions of Click</summary>
+<p>Follow the <a href="replicate.html#self-tests-setup">setup for this run</a>.
+Type <code>python</code> at the root of the repo and paste this in. The empty list
+means I’m leaving the original code alone.</p>
+<pre tabindex="0"><code class="language-python">from blind_lab import pack
+
+tests = &quot;&quot;&quot;
+import click
+from click.testing import CliRunner
+
+def run(count, text):
+    @click.command()
+    @click.option(&quot;--name&quot;, nargs=count)
+    def cli(name):
+        click.echo(repr(name))
+    return CliRunner().invoke(cli, [], default_map={&quot;name&quot;: text})
+
+def test_pair():
+    result = run(2, &quot;hello foo&quot;)
+    assert result.exit_code == 0, result.output
+    assert result.output.strip() == &quot;('hello', 'foo')&quot;
+
+def test_title():
+    result = run(1, &quot;The Sea&quot;)
+    assert result.exit_code == 0
+    assert result.output.strip() == &quot;'The Sea'&quot;
+&quot;&quot;&quot;
+
+rows = pack.grade(&quot;maps&quot;, tests, [])[&quot;tests&quot;]
+for version in (&quot;base&quot;, &quot;fixed&quot;, &quot;partial&quot;, &quot;regression&quot;):
+    print(version, [r[&quot;status&quot;] for r in rows[version]])
+</code></pre>
+<p>Press Return on a blank line. Read the pair first and the title second.</p>
+<pre tabindex="0"><code class="language-text">base ['assertion', 'pass']
+fixed ['pass', 'pass']
+partial ['pass', 'pass']
+regression ['pass', 'assertion']
+</code></pre>
+</details>
+<p>The pair <strong>reproduces</strong> the bug. It fails on the original code and
+passes on Click’s fix. The title <strong>guards</strong> something that already
+worked. It catches a change that splits a single value into words.</p>
+<p>Both tests pass on a second bad fix, <code>partial</code>. That one splits on
+whitespace. I’d need the <a href="#try-a-repair">colon example</a> to catch it.
+I used these two bad fixes to check the models’ tests after they’d
+finished. Neither model workflow got to try them during the repair.</p>
 <h3 id="try-it-in-your-own-repo">Try it in your own repo</h3>
 <p>I’d pick one issue with an example I could run. Before asking for a
 fix, I’d check that the example failed for the reason in the issue.

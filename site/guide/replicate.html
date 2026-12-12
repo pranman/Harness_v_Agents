@@ -29,8 +29,8 @@
 <div class="reader-links"><a href="index.html">Guide</a></div>
 <article class="lesson">
 <h1>Replicate</h1>
-<details class="reader-toc"><summary>On this page</summary><ul><li><a href="#get-the-examples">Get the examples</a></li><li><a href="#click-repairs">Eight repairs to Click</a></li><li><a href="#the-delivery-quote">The delivery quote</a></li><li><a href="#which-error-would-you-fix">A seven-line build log</a></li><li><a href="#check-the-three-model-comparison">Check the three-model comparison</a></li><li><a href="#try-the-earlier-experiments">Earlier experiments</a></li><li><a href="#run-your-own-comparison">A new comparison</a></li></ul></details>
-<p>You can check the scores for eight repairs to Click, try a change to a delivery quote and recreate the 290 cases I used in an earlier comparison. You can do all three offline with Python once you’ve downloaded the repo. Running the Click patches themselves takes a few extra downloads. None of these checks needs an API key.</p>
+<details class="reader-toc"><summary>On this page</summary><ul><li><a href="#get-the-examples">Get the examples</a></li><li><a href="#click-repairs">Eight repairs to Click</a></li><li><a href="#self-tests">When the models wrote their own tests</a></li><li><a href="#the-delivery-quote">The delivery quote</a></li><li><a href="#which-error-would-you-fix">A seven-line build log</a></li><li><a href="#check-the-three-model-comparison">Check the three-model comparison</a></li><li><a href="#try-the-earlier-experiments">Earlier experiments</a></li><li><a href="#run-your-own-comparison">A new comparison</a></li></ul></details>
+<p>You can check both runs on eight bugs in Click, try a change to a delivery quote and recreate the 290 cases I used in an earlier comparison. You can do all three offline with Python once you’ve downloaded the repo. Running the Click tests and patches takes a few extra downloads. None of these checks needs an API key.</p>
 <h2 id="get-the-examples">Get the examples</h2>
 <p>On the <a href="https://github.com/pranman/Harness_v_Agents">GitHub project</a>, <strong>Code → Download ZIP</strong> gives you a copy of the repo. Unzip it and open a terminal in the folder containing <code>harness_lab</code>, <code>results</code> and <code>tests</code>.</p>
 <p>To get the code with Git, run these two commands.</p>
@@ -59,6 +59,32 @@ python -m public_lab rerun
 <p>The first command checks my examples against Click just before and just after each fix. Look for <code>maps {'base': 9, 'fixed': 19}</code>. Nine calls already worked. The fix got the other ten working too. You can <a href="15-click.html#try-a-repair">try a change that only fixes some of them</a>. The separate <code>hint</code> example was for practice.</p>
 <p>Across the eight bugs, the original code passed 58 checks and failed 85. The upstream fixes passed all 143. I wrote these checks for the comparison. Click’s own test suite covers more ground.</p>
 <p>The second command runs the saved patches and compares the results with the record. I kept 52 examples of the bugs and 40 examples of working behaviour out of the review. A patch had to pass those as well as all the public checks for its ticket. Look for <code>Verified in WASI</code> and the same hash you got from <code>verify</code>. Neither command asks a model for another answer.</p>
+<h2 id="self-tests">When the models wrote their own tests</h2>
+<p>I tried the same eight bugs again. This time I gave each model the repo as it stood before the fix and a <a href="https://github.com/pranman/Harness_v_Agents/blob/5aa331240e65fab5de6979bc084aebc7de11c7e1/blind_lab/reports.py">short bug report</a>. I left out my checks and the extracts that showed where to look. The models could read Click’s existing tests. They could run only the tests they wrote themselves, on the original code and their own changes.</p>
+<p>I adapted the reports to the versions of Click I’d picked. In <a href="https://github.com/pallets/click/issues/2745">one issue</a> the author had supplied one word for a pair of values. I used two words so I could check what the pair should be. The reports and fixes are public. A model may already know them.</p>
+<p>The two approaches started from scratch in separate conversations, with <a href="https://github.com/pranman/Harness_v_Agents/issues/111#issuecomment-7653404532">up to ten turns each</a>. The agent chose when to test and what to submit. The harness ran the model’s tests after each edit. It kept the tests fixed once it had a patch, a failed assertion and a passing test on the original code, with no errors. To replace the patch, a later one had to pass every test the earlier one passed and at least one more. I waited until the submissions were final before running my 143 checks across the eight bugs.</p>
+<p>You’ll see a message about a <a href="https://github.com/pranman/Harness_v_Agents/issues/111#issuecomment-7654210042">practice exception</a> when you replay this run. Terra’s only request on the separate practice bug failed. I couldn’t tell what it cost, so I kept the full $2.938188 reservation against the $45 limit. I kept the failure in the record and didn’t retry it. Before sending any of the eight bugs, I checked that the harness could read a sample reply offline.</p>
+<p>From the root of the repo, check <a href="../compare.html#self-tests">the figures</a> against <a href="https://github.com/pranman/Harness_v_Agents/blob/main/results/blind-click.json">the saved decisions, tests and patches</a>.</p>
+<pre tabindex="0"><code class="language-sh">python -m tools.blind_practice verify
+</code></pre>
+<p>This replays the choices and totals from the saved outcomes. It runs no submitted code. Expect <code>complete False</code>. Of 260 requests during the comparison, six ended in provider errors and two returned incomplete replies. Each failure ended that attempt. I graded whatever the model had saved up to that point.</p>
+<p>All 48 attempts count. I had both tests and a patch for 39, tests alone for three and neither for six. Read the next three counts for each model and workflow separately.</p>
+<ul>
+<li><code>clean</code> counts suites that fail at least one assertion on the original code, run without errors and pass every test on Click’s own fix.</li>
+<li><code>solved</code> counts patches that pass all my checks for that bug.</li>
+<li><code>joint</code> requires both, and the model’s tests must pass on its own patch too.</li>
+</ul>
+<p>I also tried each clean suite on two deliberately flawed fixes. <code>partial</code> counts the suites that caught an incomplete repair. <code>regression</code> counts those that caught a change to something that already worked. Both counts require a failed assertion.</p>
+<h3 id="self-tests-setup">Run the submitted tests and patches</h3>
+<p>You’ll need Git. Skip the first two commands if you’ve already installed Wasmtime and downloaded Python for the earlier run.</p>
+<pre tabindex="0"><code class="language-sh">python -m pip install wasmtime==51.0.0
+python -m public_lab.runtime --fetch
+python -m blind_lab.repository --fetch
+</code></pre>
+<p>With a full clone of Click you can use <code>python -m blind_lab.repository --repo ../click</code> for the last step. This prepares the original files for browsing as well as the code to run. Now you can disconnect.</p>
+<pre tabindex="0"><code class="language-sh">python -m tools.blind_practice rerun
+</code></pre>
+<p>This rebuilds the prompts, repeats the recorded test runs and grades the submissions again in WebAssembly. Look for the same hash as <code>verify</code>. To see what two passing tests can miss, <a href="15-click.html#self-tests">try the pair of words and a book title</a>. That example runs on its own.</p>
 <h2 id="the-delivery-quote"><a id="repair"></a>The delivery quote</h2>
 <p>The <a href="06-api.html#repair">practice ticket from chapter 06</a> has five examples of existing calls and eight more checks I used to try out a repair.</p>
 <pre tabindex="0"><code class="language-sh">python -m repair_lab

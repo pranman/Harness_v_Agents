@@ -200,6 +200,52 @@ class GuideReaderTests(unittest.TestCase):
         self.assertIn("maps/neighbors/3", chapter.html)
         self.assertIn("left:right", chapter.html)
 
+    def test_click_authored_tests_have_a_separate_replay_and_example(self):
+        from public_lab import runtime
+
+        index = self.pages[GUIDE / "index.html"]
+        page = self.pages[GUIDE / "replicate.html"]
+        chapter = self.pages[GUIDE / "15-click.html"]
+        for source in (index, chapter):
+            self.assertIn(("a", "replicate.html#self-tests"), source.references)
+        self.assertIn(("a", "replicate.html#self-tests-setup"), chapter.references)
+        self.assertIn(("a", "15-click.html#self-tests"), page.references)
+        self.assertIn(("a", "../compare.html#self-tests"), page.references)
+        block = page.html.split('<h2 id="self-tests">')[1].split("<h2 ")[0]
+        archive, rerun = block.split('<h3 id="self-tests-setup">')
+        self.assertIn("results/blind-click.json", archive)
+        self.assertIn("python -m tools.blind_practice verify", archive)
+        self.assertNotIn("tools.blind_practice rerun", archive)
+        self.assertIn("/issues/111#issuecomment-7653404532", archive)
+        self.assertIn("/issues/111#issuecomment-7654210042", archive)
+        self.assertIn("Terra’s only request", archive)
+        for key in ("clean", "solved", "joint", "partial", "regression"):
+            self.assertIn(f"<code>{key}</code>", archive)
+        for cmd in (f"pip install wasmtime=={runtime.WASMTIME}", "public_lab.runtime --fetch",
+                    "blind_lab.repository --fetch", "blind_lab.repository --repo ../click",
+                    "tools.blind_practice rerun"):
+            self.assertIn("python -m " + cmd, rerun)
+        example = unescape(chapter.html.split('<a id="self-tests"></a>')[1])
+        self.assertIn('pack.grade("maps", tests, [])', example)
+        self.assertIn("base ['assertion', 'pass']", example)
+        self.assertIn("regression ['pass', 'assertion']", example)
+
+    def test_click_authored_test_coverage_matches_saved_work(self):
+        report = json.loads((ROOT / "results/blind-click.json").read_bytes())
+        page = self.pages[GUIDE / "replicate.html"].html
+        block = page.split('<h2 id="self-tests">')[1].split("<h2 ")[0]
+        self.assertIn(f'<code>complete {report["complete"]}</code>', block)
+        events = report["frozen"]["events"]
+        self.assertIn(f"Of {len(events)} requests", block)
+        statuses = [e["bill"]["status"] for e in events]
+        self.assertEqual((statuses.count("provider_error"), statuses.count("incomplete")), (6, 2))
+        self.assertIn("six ended in provider errors and two returned incomplete replies", block)
+        work = [(bool(b["tests"]), bool(b["patch"])) for b in report["frozen"]["branches"]]
+        self.assertIn(f"All {len(work)} attempts count", block)
+        self.assertIn(f'both tests and a patch for {work.count((True, True))}', block)
+        self.assertEqual((work.count((True, False)), work.count((False, False))), (3, 6))
+        self.assertIn("tests alone for three and neither for six", block)
+
     def test_click_extra_example_uses_the_final_selections(self):
         from harness_lab.matrix.trial import digest
 

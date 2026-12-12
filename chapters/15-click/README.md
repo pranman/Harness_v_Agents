@@ -301,6 +301,75 @@ Sol raises BadParameter
 
 </details>
 
+## <a id="self-tests"></a>Two tests I’d write for the same bug
+
+In the first comparison I’d given the models seven checks for this
+bug. I tried again with the [report and the repo](../../tools/guide/replicate.md#self-tests).
+This time the models had to write their own tests.
+
+Here’s my own example to try after the experiment. The report I gave
+the models has a setting with two words, `"hello foo"`. The option
+expects **two** values. I’d check that Click returns the pair
+`("hello", "foo")`. Then I’d try a book title. `"The Sea"` has two
+words too, but this option takes **one** value.
+
+<details>
+<summary>Run both tests on four versions of Click</summary>
+
+Follow the [setup for this run](../../tools/guide/replicate.md#self-tests-setup).
+Type `python` at the root of the repo and paste this in. The empty list
+means I’m leaving the original code alone.
+
+```python
+from blind_lab import pack
+
+tests = """
+import click
+from click.testing import CliRunner
+
+def run(count, text):
+    @click.command()
+    @click.option("--name", nargs=count)
+    def cli(name):
+        click.echo(repr(name))
+    return CliRunner().invoke(cli, [], default_map={"name": text})
+
+def test_pair():
+    result = run(2, "hello foo")
+    assert result.exit_code == 0, result.output
+    assert result.output.strip() == "('hello', 'foo')"
+
+def test_title():
+    result = run(1, "The Sea")
+    assert result.exit_code == 0
+    assert result.output.strip() == "'The Sea'"
+"""
+
+rows = pack.grade("maps", tests, [])["tests"]
+for version in ("base", "fixed", "partial", "regression"):
+    print(version, [r["status"] for r in rows[version]])
+```
+
+Press Return on a blank line. Read the pair first and the title second.
+
+```text
+base ['assertion', 'pass']
+fixed ['pass', 'pass']
+partial ['pass', 'pass']
+regression ['pass', 'assertion']
+```
+
+</details>
+
+The pair **reproduces** the bug. It fails on the original code and
+passes on Click’s fix. The title **guards** something that already
+worked. It catches a change that splits a single value into words.
+
+Both tests pass on a second bad fix, `partial`. That one splits on
+whitespace. I’d need the [colon example](#try-a-repair) to catch it.
+I used these two bad fixes to check the models’ tests after they’d
+finished. Neither model workflow got to try them during the repair.
+
 ### Try it in your own repo
 
 I’d pick one issue with an example I could run. Before asking for a

@@ -1,6 +1,6 @@
 # Replicate
 
-You can check the scores for eight repairs to Click, try a change to a delivery quote and recreate the 290 cases I used in an earlier comparison. You can do all three offline with Python once you’ve downloaded the repo. Running the Click patches themselves takes a few extra downloads. None of these checks needs an API key.
+You can check both runs on eight bugs in Click, try a change to a delivery quote and recreate the 290 cases I used in an earlier comparison. You can do all three offline with Python once you’ve downloaded the repo. Running the Click tests and patches takes a few extra downloads. None of these checks needs an API key.
 
 ## Get the examples
 
@@ -53,6 +53,50 @@ The first command checks my examples against Click just before and just after ea
 Across the eight bugs, the original code passed 58 checks and failed 85. The upstream fixes passed all 143. I wrote these checks for the comparison. Click’s own test suite covers more ground.
 
 The second command runs the saved patches and compares the results with the record. I kept 52 examples of the bugs and 40 examples of working behaviour out of the review. A patch had to pass those as well as all the public checks for its ticket. Look for `Verified in WASI` and the same hash you got from `verify`. Neither command asks a model for another answer.
+
+## When the models wrote their own tests {#self-tests}
+
+I tried the same eight bugs again. This time I gave each model the repo as it stood before the fix and a [short bug report](https://github.com/pranman/Harness_v_Agents/blob/5aa331240e65fab5de6979bc084aebc7de11c7e1/blind_lab/reports.py). I left out my checks and the extracts that showed where to look. The models could read Click’s existing tests. They could run only the tests they wrote themselves, on the original code and their own changes.
+
+I adapted the reports to the versions of Click I’d picked. In [one issue](https://github.com/pallets/click/issues/2745) the author had supplied one word for a pair of values. I used two words so I could check what the pair should be. The reports and fixes are public. A model may already know them.
+
+The two approaches started from scratch in separate conversations, with [up to ten turns each](https://github.com/pranman/Harness_v_Agents/issues/111#issuecomment-7653404532). The agent chose when to test and what to submit. The harness ran the model’s tests after each edit. It kept the tests fixed once it had a patch, a failed assertion and a passing test on the original code, with no errors. To replace the patch, a later one had to pass every test the earlier one passed and at least one more. I waited until the submissions were final before running my 143 checks across the eight bugs.
+
+You’ll see a message about a [practice exception](https://github.com/pranman/Harness_v_Agents/issues/111#issuecomment-7654210042) when you replay this run. Terra’s only request on the separate practice bug failed. I couldn’t tell what it cost, so I kept the full $2.938188 reservation against the $45 limit. I kept the failure in the record and didn’t retry it. Before sending any of the eight bugs, I checked that the harness could read a sample reply offline.
+
+From the root of the repo, check [the figures](../../site/compare.html#self-tests) against [the saved decisions, tests and patches](../../results/blind-click.json).
+
+```sh
+python -m tools.blind_practice verify
+```
+
+This replays the choices and totals from the saved outcomes. It runs no submitted code. Expect `complete False`. Of 260 requests during the comparison, six ended in provider errors and two returned incomplete replies. Each failure ended that attempt. I graded whatever the model had saved up to that point.
+
+All 48 attempts count. I had both tests and a patch for 39, tests alone for three and neither for six. Read the next three counts for each model and workflow separately.
+
+- `clean` counts suites that fail at least one assertion on the original code, run without errors and pass every test on Click’s own fix.
+- `solved` counts patches that pass all my checks for that bug.
+- `joint` requires both, and the model’s tests must pass on its own patch too.
+
+I also tried each clean suite on two deliberately flawed fixes. `partial` counts the suites that caught an incomplete repair. `regression` counts those that caught a change to something that already worked. Both counts require a failed assertion.
+
+### Run the submitted tests and patches {#self-tests-setup}
+
+You’ll need Git. Skip the first two commands if you’ve already installed Wasmtime and downloaded Python for the earlier run.
+
+```sh
+python -m pip install wasmtime==51.0.0
+python -m public_lab.runtime --fetch
+python -m blind_lab.repository --fetch
+```
+
+With a full clone of Click you can use `python -m blind_lab.repository --repo ../click` for the last step. This prepares the original files for browsing as well as the code to run. Now you can disconnect.
+
+```sh
+python -m tools.blind_practice rerun
+```
+
+This rebuilds the prompts, repeats the recorded test runs and grades the submissions again in WebAssembly. Look for the same hash as `verify`. To see what two passing tests can miss, [try the pair of words and a book title](../../chapters/15-click/README.md#self-tests). That example runs on its own.
 
 ## <a id="repair"></a>The delivery quote
 
