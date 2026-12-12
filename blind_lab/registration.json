@@ -1,0 +1,401 @@
+{
+  "source_sha256": "73a5266d8bb58452a36eeb4ff0926871ff85c56c40e00cafdc3400db026d69de",
+  "tasks_sha256": "2d0cb05dd79cc9588d9eb8e3bd1214bdd9006b7334971f16227e497d71c09f9c",
+  "brief_sha256": {
+    "hint": {
+      "agent": "4a3631153676b42e66ce7c962af0498dca2395b616bbf7a2ef7622e62ca5fdd9",
+      "harness": "dd9284f34a2b18af0ee3779966e9bb112b55ee3b165fcf49c477951eb842de7f"
+    },
+    "switches": {
+      "agent": "638af84a851ae1331ee4e2df2e4c295e456b7cfd88cf952dd5e3a36a6af3ebd0",
+      "harness": "a5a8a9a115587f1b3d34366646d7c4162c8ac85af2c61bc0f76ae31d859b24f4"
+    },
+    "maps": {
+      "agent": "7ef546732d5f3998907ce7b9cb9ed59b3df5ab429b5a63490cca5ac9190c904a",
+      "harness": "00864f067c3ae284fe88ba5b5897862dd1dc8862671ac137c056f04775fadf96"
+    },
+    "cleanup": {
+      "agent": "02fcceeda84c0950fba91a2a7d31fbae418f5c55c57106eefeae9121f202aedc",
+      "harness": "f0db542f880c26c033622f76b1dfd078e965a61b79d68a0902f73dad04a9e905"
+    },
+    "variadic": {
+      "agent": "66bb2723ad738c9def98505ee75142cce565d45e52381f13646f162ffb73dda1",
+      "harness": "ee3b6ac5dabc06a4f878555b9bbf9223121ff632680a95ac2a36a9b1f8febb57"
+    },
+    "source": {
+      "agent": "2db5ce5e204426b5212dd7cb74699140d83e650b5b063f289d263330e954d98c",
+      "harness": "64e05a8be856bcdbcfa3e42dda6d6abebd4b424ec4ad0b36084b7e8b82a4c285"
+    },
+    "wrapping": {
+      "agent": "40d825424ea9fbf1c274f4fe75a399e20c091a8a501ca9e8c967b79e4259e08e",
+      "harness": "25442637de8e5a3c3a1c9761c6d636a94957d80e178b714b21f8a9b3e4ff08dd"
+    },
+    "activation": {
+      "agent": "4e3315191a6b819c2a896fb1b750cfd721d4577e6726a541a9a89b400eceeef5",
+      "harness": "fcf478e59068e35b6deeffa4fb86a03587196367c821718848b45d45099a7d30"
+    },
+    "callbacks": {
+      "agent": "c0f0401c7224ad164a30bc419f6c94c856a741dec01580fa8b94d2138ba28ae6",
+      "harness": "e4dd59006d9a2c09c9e45f9f30ac2af841d9fd9f370302bd56e1de0fd7bbee84"
+    }
+  },
+  "schedule": [
+    {
+      "model": "Luna",
+      "task": "switches",
+      "arm": "agent",
+      "lane": 0
+    },
+    {
+      "model": "Luna",
+      "task": "switches",
+      "arm": "harness",
+      "lane": 0
+    },
+    {
+      "model": "Luna",
+      "task": "maps",
+      "arm": "harness",
+      "lane": 0
+    },
+    {
+      "model": "Luna",
+      "task": "maps",
+      "arm": "agent",
+      "lane": 0
+    },
+    {
+      "model": "Luna",
+      "task": "cleanup",
+      "arm": "agent",
+      "lane": 0
+    },
+    {
+      "model": "Luna",
+      "task": "cleanup",
+      "arm": "harness",
+      "lane": 0
+    },
+    {
+      "model": "Luna",
+      "task": "variadic",
+      "arm": "harness",
+      "lane": 0
+    },
+    {
+      "model": "Luna",
+      "task": "variadic",
+      "arm": "agent",
+      "lane": 0
+    },
+    {
+      "model": "Luna",
+      "task": "source",
+      "arm": "agent",
+      "lane": 1
+    },
+    {
+      "model": "Luna",
+      "task": "source",
+      "arm": "harness",
+      "lane": 1
+    },
+    {
+      "model": "Luna",
+      "task": "wrapping",
+      "arm": "harness",
+      "lane": 1
+    },
+    {
+      "model": "Luna",
+      "task": "wrapping",
+      "arm": "agent",
+      "lane": 1
+    },
+    {
+      "model": "Luna",
+      "task": "activation",
+      "arm": "agent",
+      "lane": 1
+    },
+    {
+      "model": "Luna",
+      "task": "activation",
+      "arm": "harness",
+      "lane": 1
+    },
+    {
+      "model": "Luna",
+      "task": "callbacks",
+      "arm": "harness",
+      "lane": 1
+    },
+    {
+      "model": "Luna",
+      "task": "callbacks",
+      "arm": "agent",
+      "lane": 1
+    },
+    {
+      "model": "Terra",
+      "task": "variadic",
+      "arm": "agent",
+      "lane": 2
+    },
+    {
+      "model": "Terra",
+      "task": "variadic",
+      "arm": "harness",
+      "lane": 2
+    },
+    {
+      "model": "Terra",
+      "task": "source",
+      "arm": "harness",
+      "lane": 2
+    },
+    {
+      "model": "Terra",
+      "task": "source",
+      "arm": "agent",
+      "lane": 2
+    },
+    {
+      "model": "Terra",
+      "task": "wrapping",
+      "arm": "agent",
+      "lane": 2
+    },
+    {
+      "model": "Terra",
+      "task": "wrapping",
+      "arm": "harness",
+      "lane": 2
+    },
+    {
+      "model": "Terra",
+      "task": "activation",
+      "arm": "harness",
+      "lane": 2
+    },
+    {
+      "model": "Terra",
+      "task": "activation",
+      "arm": "agent",
+      "lane": 2
+    },
+    {
+      "model": "Terra",
+      "task": "callbacks",
+      "arm": "agent",
+      "lane": 3
+    },
+    {
+      "model": "Terra",
+      "task": "callbacks",
+      "arm": "harness",
+      "lane": 3
+    },
+    {
+      "model": "Terra",
+      "task": "switches",
+      "arm": "harness",
+      "lane": 3
+    },
+    {
+      "model": "Terra",
+      "task": "switches",
+      "arm": "agent",
+      "lane": 3
+    },
+    {
+      "model": "Terra",
+      "task": "maps",
+      "arm": "agent",
+      "lane": 3
+    },
+    {
+      "model": "Terra",
+      "task": "maps",
+      "arm": "harness",
+      "lane": 3
+    },
+    {
+      "model": "Terra",
+      "task": "cleanup",
+      "arm": "harness",
+      "lane": 3
+    },
+    {
+      "model": "Terra",
+      "task": "cleanup",
+      "arm": "agent",
+      "lane": 3
+    },
+    {
+      "model": "Sol",
+      "task": "activation",
+      "arm": "agent",
+      "lane": 4
+    },
+    {
+      "model": "Sol",
+      "task": "activation",
+      "arm": "harness",
+      "lane": 4
+    },
+    {
+      "model": "Sol",
+      "task": "callbacks",
+      "arm": "harness",
+      "lane": 4
+    },
+    {
+      "model": "Sol",
+      "task": "callbacks",
+      "arm": "agent",
+      "lane": 4
+    },
+    {
+      "model": "Sol",
+      "task": "switches",
+      "arm": "agent",
+      "lane": 4
+    },
+    {
+      "model": "Sol",
+      "task": "switches",
+      "arm": "harness",
+      "lane": 4
+    },
+    {
+      "model": "Sol",
+      "task": "maps",
+      "arm": "harness",
+      "lane": 4
+    },
+    {
+      "model": "Sol",
+      "task": "maps",
+      "arm": "agent",
+      "lane": 4
+    },
+    {
+      "model": "Sol",
+      "task": "cleanup",
+      "arm": "agent",
+      "lane": 5
+    },
+    {
+      "model": "Sol",
+      "task": "cleanup",
+      "arm": "harness",
+      "lane": 5
+    },
+    {
+      "model": "Sol",
+      "task": "variadic",
+      "arm": "harness",
+      "lane": 5
+    },
+    {
+      "model": "Sol",
+      "task": "variadic",
+      "arm": "agent",
+      "lane": 5
+    },
+    {
+      "model": "Sol",
+      "task": "source",
+      "arm": "agent",
+      "lane": 5
+    },
+    {
+      "model": "Sol",
+      "task": "source",
+      "arm": "harness",
+      "lane": 5
+    },
+    {
+      "model": "Sol",
+      "task": "wrapping",
+      "arm": "harness",
+      "lane": 5
+    },
+    {
+      "model": "Sol",
+      "task": "wrapping",
+      "arm": "agent",
+      "lane": 5
+    }
+  ],
+  "practice": [
+    {
+      "model": "Luna",
+      "task": "hint",
+      "arm": "agent",
+      "lane": 0
+    },
+    {
+      "model": "Terra",
+      "task": "hint",
+      "arm": "harness",
+      "lane": 1
+    },
+    {
+      "model": "Sol",
+      "task": "hint",
+      "arm": "agent",
+      "lane": 2
+    }
+  ],
+  "turns": 10,
+  "smoke_turns": 5,
+  "models": {
+    "Luna": "gpt-6-luna",
+    "Terra": "gpt-6.1-terra",
+    "Sol": "gpt-6.2-sol"
+  },
+  "settings": {
+    "service_tier": "default",
+    "store": false,
+    "tools": [],
+    "reasoning": {
+      "effort": "low"
+    },
+    "max_output_tokens": 6144,
+    "text": {
+      "format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "rates_nanos": {
+    "Luna": {
+      "ordinary": 100,
+      "read": 10,
+      "write": 125,
+      "output": 500
+    },
+    "Terra": {
+      "ordinary": 1000,
+      "read": 50,
+      "write": 1250,
+      "output": 5000
+    },
+    "Sol": {
+      "ordinary": 2000,
+      "read": 100,
+      "write": 2500,
+      "output": 10000
+    }
+  },
+  "timeout": 180,
+  "reserve_nanos": {
+    "Luna": 293818800,
+    "Terra": 2938188000,
+    "Sol": 5876376000
+  },
+  "cap_nanos": 45000000000,
+  "prior_bound_nanos": 10244499650
+}
