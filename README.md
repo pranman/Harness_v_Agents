@@ -12,6 +12,14 @@ You’ve just migrated 1,000 Python files to a new payments library. The tests p
 
 A patch fixes today’s checkout. A reusable program can inspect tomorrow’s branch, change the calls it understands and flag the rest. An **agent harness** gives a model context, tools and checks while it works. Sometimes the most useful thing the agent leaves behind is a program that runs on its own.
 
+## What happened on the next ticket?
+
+**Three approaches finished 42 of 48 assignments automatically. Only two flagged all six exceptions.** In our [live payments pilot](docs/STUDY.md#live-pilot), the program an agent wrote in advance and the conventional script both asked for review when needed. The agent that saved a tool on its first ticket missed six required referrals. The grader found no unsafe edits in this pilot.
+
+We tested 24 fictional services twice, using a small language for writing migration rules. Building a program in advance for each run took four model calls in total. Applying those programs took zero. The agent that saved a tool used just two calls across both runs. [Check the figures offline](#what-the-study-can-tell-us).
+
+**Try this on your own task.** Pick one input that must go to a person. Would your test fail if the tool left it untouched and said nothing?
+
 ## Start offline
 
 **In a browser**, open [site/index.html](site/index.html) from your local copy. Step through the payment change, try the cost calculator and download a test plan for your own ticket. No server or account is needed.
@@ -94,20 +102,30 @@ With **illustrative prices and equal quality**, the reusable program costs £360
 
 ## What the study can tell us
 
-| Approach | What happens when the next branch arrives? |
-| --- | --- |
-| A · General agent | The agent can use tools it saved from earlier work. |
-| B · Specialised harness | The same model gets a migration checklist and an inventory of calls. |
-| C · Agent-written program | Freeze the program the agent built during development. Run it unchanged without a model. |
-| D · Conventional automation | A script follows fixed rules without calling a model. Its development here was AI-assisted. |
+**Live pilot.** Each approach received 24 held-out fictional services in each of two runs, giving 192 assignments. Three services required review in each run.
 
-The [scripted rehearsal](results/chapter-01.json) has **72 assignments** across nine fictional tickets, four approaches and two repeats. Scripts supplied the decisions, with zero paid calls. Three tickets require review, so even a perfect tool can finish only six of nine automatically. The declared 80% target is out of reach on this mix. That finding matters before anyone compares costs.
+| Approach | How it works | Automatic | Review | Failed | Unsafe |
+| --- | --- | --- | --- | --- | --- |
+| A · General agent | The agent can save a tool for later tickets. | 42 | 0 | 6 | 0 |
+| B · Specialised harness | The same model gets a migration checklist and a call inventory on each ticket. | 39 | 1 | 8 | 0 |
+| C · Agent-written program | Freeze the program built on development examples and run it without a model. | 42 | 6 | 0 | 0 |
+| D · Conventional automation | A fixed script runs without a model. Its development was AI-assisted. | 42 | 6 | 0 | 0 |
+
+All four met the stated minimum of 80% automatic completion and zero unsafe edits. A missed referral counts as a failure. The sample is small, the rules are narrow and total costs are unknown. **The comparison is inconclusive.**
+
+Run this check on the [published totals](results/chapter-01-live.json). It verifies the arithmetic, including model calls and outcomes by run. The public summary omits individual patches, so readers cannot independently regrade the live assignments.
+
+```sh
+python -m unittest discover -s tests -p "test_study_live_totals.py"
+```
+
+**Scripted rehearsal.** The separate [practice record](results/chapter-01.json) has 72 assignments across nine fictional tickets, four approaches and two runs. Scripts supplied the decisions, with zero paid calls. Three of these nine tickets require review, putting the same 80% target out of reach. Try regrading every saved patch offline.
 
 ```sh
 python -m harness_lab.study verify results/chapter-01.json
 ```
 
-This command regrades the saved work offline. The rehearsal cannot establish a live winner or a human-only baseline. Read the [study and evidence](docs/STUDY.md) for the protocol, limitations and status of separate live trials.
+Read the [study report](docs/STUDY.md) for the protocol, measured results, limitations and illustrative cost assumptions.
 
 ## Where to go next
 

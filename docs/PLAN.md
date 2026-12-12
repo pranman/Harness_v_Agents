@@ -2,7 +2,7 @@
 
 Start with [the payments ticket](../README.md#try-the-first-ticket). All 14 teaching examples run offline. Use `python -m harness_lab` for the index, [open the field guide](../site/index.html) locally or [build your own tool](BUILD_YOUR_OWN.md).
 
-The [requirements and evidence](PRD.md#evidence-for-each-requirement) cover R1–R9. The [study report](STUDY.md) tracks the chapter 01 experiments, including the status of separate live trials. The larger question of when to invest in automation for unseen work remains open. Track changes in the [issue tracker](https://github.com/pranman/Harness_v_Agents/issues).
+The [requirements and evidence](PRD.md#evidence-for-each-requirement) cover R1–R9. The [study report](STUDY.md) separates the live pilot from the scripted rehearsal. The larger question of when to invest in automation for unseen work remains open. Track changes in the [issue tracker](https://github.com/pranman/Harness_v_Agents/issues).
 
 ## Milestone 1 · Run chapter 01 offline
 
@@ -53,7 +53,21 @@ The [public rehearsal](../results/chapter-01.json) has **72 scripted assignments
 
 ## Milestone 3 · Measure chapter 01
 
-**Open decision under R4–R8.** The rehearsal tests grading and accounting on scripted decisions. A claim of superiority still needs independent evidence on fresh services at matched quality. Use the [study report](STUDY.md) to distinguish scripted runs, public replications, any separate pilots and cost projections.
+**Live pilot completed. The investment decision remains open.** The [measured pilot](../results/chapter-01-live.json) used 24 held-out fictional services. All 24 contained work to migrate and three also required review. Each approach ran twice. Of 48 assignments per approach, A, C and D each finished 42 automatically and B finished 39. No unsafe edits were recorded.
+
+The automatic counts hide an important difference. A missed six required referrals. C and D each referred six assignments correctly. A saved a tool and used only two model calls across the trial. C used four calls during development and none on the tickets. Counting requests alone would miss both the quality difference and the cost of building and reviewing a solution.
+
+**Check the public totals** with the [arithmetic tests](../tests/test_study_live_totals.py).
+
+```sh
+python -m unittest discover -s tests -p "test_study_live_totals.py"
+```
+
+The published aggregates account for all 192 assignments. They support checks of the outcome counts, calls, rate estimates and differences in automatic completion. R8 remains partial. Regrading individual live patches or reconstructing the service-level uncertainty estimates requires data outside the public report. The pilot establishes no winner or measured break-even point.
+
+### What a stronger comparison still needs
+
+Both samples are retired. Use new service families and the following checks for any follow-up trial.
 
 - Require explicit opt-in and a spending limit for live OpenAI runs. Check the limit before each request and stop if another call could exceed it. Keep the offline exercise available throughout.
 - Compare a large single migration with a sequence of independently arriving tickets. Count a service or a late branch as one ticket. A batch of 1,000 files does not demonstrate 1,000 opportunities for reuse.
