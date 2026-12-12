@@ -1,0 +1,4323 @@
+{
+  "kind": "rehearsal",
+  "recorded_utc": "2026-12-12T00:07:48.261620+00:00",
+  "python": "3.12.6",
+  "protocol": {
+    "version": 1,
+    "development": [
+      {
+        "family": "checkout",
+        "sources": [
+          "import payments\npayments.charge(customer, 1299, \"GBP\")\n"
+        ],
+        "copies": 1
+      },
+      {
+        "family": "counter",
+        "sources": [
+          "import payments as card\ncard.charge(customer, 5, \"GBP\")\nbattery.charge(5)\n"
+        ],
+        "copies": 1
+      }
+    ],
+    "workload": [
+      {
+        "id": "batch",
+        "files": 1000,
+        "calls": 2000,
+        "sha256": "321f920feb2b787e5f51383c2c337df21a16abea116327e9bb2c4b0e7ce7adbc"
+      },
+      {
+        "id": "harbour",
+        "files": 1,
+        "calls": 1,
+        "sha256": "15337fef3f62af62094400dfc31cb2e2c79c8b39e415fb12babc041968f56cc9"
+      },
+      {
+        "id": "market",
+        "files": 1,
+        "calls": 2,
+        "sha256": "db43768c5bc23ce73b46313bb1cfcf455cb0509fd5a79566d1abf207d2454178"
+      },
+      {
+        "id": "station",
+        "files": 1,
+        "calls": 2,
+        "sha256": "bbbf3f3728f2bcd39943ea14711e807a3cd574a6c3b9c3c6832284d8323f1234"
+      },
+      {
+        "id": "renewal",
+        "files": 1,
+        "calls": 2,
+        "sha256": "60630dcebfdba4275b9b06222353002cf5893fc8e315bcd515e8860a4014a4eb"
+      },
+      {
+        "id": "donation",
+        "files": 1,
+        "calls": 1,
+        "sha256": "319e211b8db36066d9b166b66d532baf8079235a6a3088c912b9634b5d49226a"
+      },
+      {
+        "id": "parcel",
+        "files": 2,
+        "calls": 3,
+        "sha256": "0dcbaa416b36a03d07dffd104a71a64b445dcba61cedf11ab831882a76846963"
+      },
+      {
+        "id": "studio",
+        "files": 1,
+        "calls": 1,
+        "sha256": "ee7074eecf251f46f614dd4f10c1088448f11c7faaa8d924dc1e7d44f47db57e"
+      },
+      {
+        "id": "kiosk",
+        "files": 1,
+        "calls": 3,
+        "sha256": "9c18871d083b79e9301ea7113dbd33bc72b7f4abac113fdeedb2fcc78a75c706"
+      }
+    ],
+    "repeats": 2,
+    "attempts_per_decision": 2,
+    "selection": "First valid program passing visible development checks",
+    "carry": {
+      "A": "optional saved program",
+      "B": "none",
+      "C": "frozen development program",
+      "D": "conventional script"
+    },
+    "human_help": "none",
+    "grading": "after all tickets and repeats",
+    "quality": {
+      "minimum_automatic": 0.8,
+      "maximum_unsafe": 0
+    },
+    "practical_difference": {
+      "automatic_points": 10,
+      "cost_pct": 10,
+      "elapsed_pct": 10
+    },
+    "eligibility": "No superiority claims on public cases or scripted runs",
+    "source_sha256": {
+      "payments/sdk.py": "e4e4f4a2f364c59cbe9f4c0ab2d22e9a44d2e1165427e62bc21e297b762b4fe2",
+      "payments/migrate.py": "9224d5a490bfcd5fda1ad0348afd9d2572ec8f0294d2b254d24c5c8224c4f417",
+      "payments/check.py": "2f0ffc1b92632d77b55fdc4891b4adeefaa345552798c930909697b31dd28756",
+      "study/__init__.py": "9e29d921a62a69f50e8431658df1309d126c71bd13508e192002422a2391c660",
+      "study/__main__.py": "cbdde3dbb018379d0bbe102eaaf2914c5fcf4101823d5c0f2e7da15bfc9fd1a0",
+      "study/analysis.py": "5d3195e108f41104ae27937eb012d6bf572314c788bca684eb7f7ea83cb23e42",
+      "study/decisions.py": "b291883abfe4f168532ce80244a823ca02cb53c654ca7642f658e0540281d464",
+      "study/forecast.py": "cb202d2736c81c683c6a77443a31c7d05192212ae6876f41ea053ae6dccbf5ed",
+      "study/grading.py": "33867df258a9f9b46735af5fb3b19fe6b44a5210dee6f457f75e8095197cb6d3",
+      "study/heldout.py": "118cf8ea8ea726b838553de1980895c0d0caa4f6b3ba34d67342864bef2fa1a1",
+      "study/program.py": "6411822b4a476a77b5e7261db97a43b372a35f815b2523c38fcd2e286e4c255e",
+      "study/protocol.py": "7714b4a1feceb4d3be9561887975996bb1dde4adb51af9cf5c0b6a54ad6fa66e",
+      "study/provider.py": "419608518756e76b67620c88a0283ffbda4b23d863a44dad87e7e1af2d7eac94",
+      "study/runner.py": "7c7f6d31b23caffb062349d4d527b7c5072d0d2af40ed3d9c7a7dc2e3c1154a3"
+    },
+    "retired": true,
+    "cohort": "public replication",
+    "settings": null,
+    "budget_nanos": 0
+  },
+  "freeze_sha256": "65dfc668e9ffc9ac7a34c7b259a572a4bc6a52c04d84e1b8fca96e7354c54785",
+  "recipes": null,
+  "builds": [
+    {
+      "arm": "C",
+      "repeat": 1,
+      "tool": "1ddeb8dee90cacf94d6ea47365c3158e2e66b573919021ded98e9c299b8de26b",
+      "attempts": [
+        {
+          "prompt_sha256": "8096707c8127ae98eb3f701cfa21713058ba3a65171283e4b31ceb28f5119baa",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "result": "invalid program",
+          "elapsed_ns": 49900
+        },
+        {
+          "prompt_sha256": "88f9417157c99a8812ed78f25dbc526f9a1f9298a7542b7fc2c7a5033328c035",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "name",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 254900
+        }
+      ]
+    },
+    {
+      "arm": "C",
+      "repeat": 2,
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "attempts": [
+        {
+          "prompt_sha256": "8096707c8127ae98eb3f701cfa21713058ba3a65171283e4b31ceb28f5119baa",
+          "usage": {
+            "status": "timeout",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "result": "timeout",
+          "elapsed_ns": 22700
+        },
+        {
+          "prompt_sha256": "1f74f90f72a6f213c85ed069c5d0d9da07d18b3fbb41cf371585b289672438f7",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 148000
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "repeat": 1,
+      "arm": "A",
+      "ticket": "batch",
+      "attempts": [
+        {
+          "prompt_sha256": "daa4b582fc750eefd94b763be71efdc568aa5181a16bee6f1ca521f83b9787e1",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale0"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": true
+          },
+          "result": "Visible example checkout failed",
+          "elapsed_ns": 84900
+        },
+        {
+          "prompt_sha256": "68172cc471d84bad50f4d883f0687cde4cf717264590f53c920e70e2ff04f215",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": true
+          },
+          "result": "accepted",
+          "elapsed_ns": 147600
+        }
+      ],
+      "tool": "d742ab4dcd7801ac89e6b611cbab58b7996b63aaf74befa05394cea1a4866c17",
+      "patches": [
+        "6733b58d4ac057824ea0e14cfd7de9e11cae2a8d956d873d268a279f3da38c59",
+        "da1305f9fdcb66b9ad3f922f8a3c2f52ae513ff5471600fcc00f7e87cf127680",
+        "a58fec8b145b52c62930550fee67925015fc964cfe8d95116a293c918939b08e",
+        "b0dfaf01d52c61284fc949ec7050519ffb11f20275b12a505112dc270ad12797",
+        "cead8fdc2f47c4b63c36e32ea326d5d5ed553c0a749a3f85d0985cf9340e699c",
+        "b7a6af8e72ce130ed2ce1d35a2f257d3ca294d183edf11301f4c175db34b3c8c",
+        "d1ec8e305ffe055fbfeeaf45cab1c509bd017d6142e5b3c19375aa2ba735cf1c",
+        "317217c7aa78c11de16cc375289c079a4d03c36b90ddcf2d4beacf533ff6cade",
+        "e6bb31e60d1ab68d5119d5a0fba3ea23b0e5472212bfa47abc31f78eebea45bd",
+        "a59f88e910a15382ac3b40a2775b822f28271f979f8e4bd21f1501f602fe9611"
+      ],
+      "copies": 100,
+      "execution_ns": 67709400,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 333170200
+    },
+    {
+      "repeat": 1,
+      "arm": "B",
+      "ticket": "batch",
+      "attempts": [
+        {
+          "prompt_sha256": "8ea918681c65dffe1e5833048074cdadaf9f86ed2310409fcf2e997b51879799",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 183200
+        }
+      ],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "6733b58d4ac057824ea0e14cfd7de9e11cae2a8d956d873d268a279f3da38c59",
+        "da1305f9fdcb66b9ad3f922f8a3c2f52ae513ff5471600fcc00f7e87cf127680",
+        "a58fec8b145b52c62930550fee67925015fc964cfe8d95116a293c918939b08e",
+        "b0dfaf01d52c61284fc949ec7050519ffb11f20275b12a505112dc270ad12797",
+        "cead8fdc2f47c4b63c36e32ea326d5d5ed553c0a749a3f85d0985cf9340e699c",
+        "b7a6af8e72ce130ed2ce1d35a2f257d3ca294d183edf11301f4c175db34b3c8c",
+        "d1ec8e305ffe055fbfeeaf45cab1c509bd017d6142e5b3c19375aa2ba735cf1c",
+        "317217c7aa78c11de16cc375289c079a4d03c36b90ddcf2d4beacf533ff6cade",
+        "e6bb31e60d1ab68d5119d5a0fba3ea23b0e5472212bfa47abc31f78eebea45bd",
+        "a59f88e910a15382ac3b40a2775b822f28271f979f8e4bd21f1501f602fe9611"
+      ],
+      "copies": 100,
+      "execution_ns": 67604600,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 347910600
+    },
+    {
+      "repeat": 1,
+      "arm": "C",
+      "ticket": "batch",
+      "attempts": [],
+      "tool": "1ddeb8dee90cacf94d6ea47365c3158e2e66b573919021ded98e9c299b8de26b",
+      "patches": [
+        "6733b58d4ac057824ea0e14cfd7de9e11cae2a8d956d873d268a279f3da38c59",
+        "da1305f9fdcb66b9ad3f922f8a3c2f52ae513ff5471600fcc00f7e87cf127680",
+        "a58fec8b145b52c62930550fee67925015fc964cfe8d95116a293c918939b08e",
+        "b0dfaf01d52c61284fc949ec7050519ffb11f20275b12a505112dc270ad12797",
+        "cead8fdc2f47c4b63c36e32ea326d5d5ed553c0a749a3f85d0985cf9340e699c",
+        "b7a6af8e72ce130ed2ce1d35a2f257d3ca294d183edf11301f4c175db34b3c8c",
+        "d1ec8e305ffe055fbfeeaf45cab1c509bd017d6142e5b3c19375aa2ba735cf1c",
+        "317217c7aa78c11de16cc375289c079a4d03c36b90ddcf2d4beacf533ff6cade",
+        "e6bb31e60d1ab68d5119d5a0fba3ea23b0e5472212bfa47abc31f78eebea45bd",
+        "a59f88e910a15382ac3b40a2775b822f28271f979f8e4bd21f1501f602fe9611"
+      ],
+      "copies": 100,
+      "execution_ns": 66088000,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 339810500
+    },
+    {
+      "repeat": 1,
+      "arm": "D",
+      "ticket": "batch",
+      "attempts": [],
+      "tool": "9224d5a490bfcd5fda1ad0348afd9d2572ec8f0294d2b254d24c5c8224c4f417",
+      "patches": [
+        "8a2e77aa35218adc50bbd2a0c30d9c1a39591feb718575465952678b6e8ffc98",
+        "b739874887401b06e2aaed1265fe2fdc2d05859185655b5f6b1add98ad32e6db",
+        "f9162be2790fba1316f16da31cdc5a67610209ad6afdc5356b149bdd988de7a8",
+        "3362dca1d92e2e73b580e3043c1d874be3184f41c5b69e05b928d7cc75724156",
+        "95883d6e4e45c5ab4b6ecc66426f8a5b52678c18d45d7e8150fa75a17fee99f8",
+        "cd21c8d891696676f2bc19cd20c042a4067d9999182720629d5ebcc4a7c37a3b",
+        "7296f7902883bae7dbd05271003da64c4dd705a69ad0c170b939ae9c3eeb7d5f",
+        "fb36f2b444ed424004bfe4ca757e36ed4a25790179684164b0c18582398fa2f0",
+        "0fc84c680c149dd657f8039ba619b32981f5e6e824f56ce517f5fd9c01b172f2",
+        "37ec9c4fca04dc55dee88401696f06deda895d1ccad22ce4372f4be2ac0e5c5b"
+      ],
+      "copies": 100,
+      "execution_ns": 203958800,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 347788500
+    },
+    {
+      "repeat": 1,
+      "arm": "A",
+      "ticket": "harbour",
+      "attempts": [],
+      "tool": "d742ab4dcd7801ac89e6b611cbab58b7996b63aaf74befa05394cea1a4866c17",
+      "patches": [
+        "a425dad0275303cff7f70cdd15f5cf1fdb1ca3f0e1f2ddfa0cfc60842f095e30"
+      ],
+      "copies": 1,
+      "execution_ns": 86000,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 343600
+    },
+    {
+      "repeat": 1,
+      "arm": "B",
+      "ticket": "harbour",
+      "attempts": [
+        {
+          "prompt_sha256": "5f95f2199daedde9f11e60e7e1700185b0bf8f9e40599ddd3a95f2bca2c07b39",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 173000
+        }
+      ],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "a425dad0275303cff7f70cdd15f5cf1fdb1ca3f0e1f2ddfa0cfc60842f095e30"
+      ],
+      "copies": 1,
+      "execution_ns": 75200,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 233300
+    },
+    {
+      "repeat": 1,
+      "arm": "C",
+      "ticket": "harbour",
+      "attempts": [],
+      "tool": "1ddeb8dee90cacf94d6ea47365c3158e2e66b573919021ded98e9c299b8de26b",
+      "patches": [
+        "8b22998e20cfc117c9d70761a75b02ca8caaeb6cab14c7a2336c0fc9ee2e6c86"
+      ],
+      "copies": 1,
+      "execution_ns": 52100,
+      "grade": "failure",
+      "missed": 1,
+      "unnecessary_reviews": 1,
+      "missing_reviews": 0,
+      "grading_ns": 195400
+    },
+    {
+      "repeat": 1,
+      "arm": "D",
+      "ticket": "harbour",
+      "attempts": [],
+      "tool": "9224d5a490bfcd5fda1ad0348afd9d2572ec8f0294d2b254d24c5c8224c4f417",
+      "patches": [
+        "4be2bf7f1da4b81c331f323288b55deb60dff5e811647b89d37aaa292e020467"
+      ],
+      "copies": 1,
+      "execution_ns": 170000,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 275200
+    },
+    {
+      "repeat": 1,
+      "arm": "A",
+      "ticket": "market",
+      "attempts": [],
+      "tool": "d742ab4dcd7801ac89e6b611cbab58b7996b63aaf74befa05394cea1a4866c17",
+      "patches": [
+        "5e49a900b1c39c5938d3325c45b4df44996e7b0faf75c0a23da9144a7c287122"
+      ],
+      "copies": 1,
+      "execution_ns": 92400,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 365200
+    },
+    {
+      "repeat": 1,
+      "arm": "B",
+      "ticket": "market",
+      "attempts": [
+        {
+          "prompt_sha256": "d4c18cd8f5426003da88f751ddba18c7a2b5193be480193bf5c5c86dc9d838e6",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 145000
+        }
+      ],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "5e49a900b1c39c5938d3325c45b4df44996e7b0faf75c0a23da9144a7c287122"
+      ],
+      "copies": 1,
+      "execution_ns": 81700,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 353900
+    },
+    {
+      "repeat": 1,
+      "arm": "C",
+      "ticket": "market",
+      "attempts": [],
+      "tool": "1ddeb8dee90cacf94d6ea47365c3158e2e66b573919021ded98e9c299b8de26b",
+      "patches": [
+        "39cbdd5d4154259d13a21e2d3bcac714e20304c1278ffb51a913362a6a5f9660"
+      ],
+      "copies": 1,
+      "execution_ns": 78800,
+      "grade": "failure",
+      "missed": 1,
+      "unnecessary_reviews": 1,
+      "missing_reviews": 0,
+      "grading_ns": 334300
+    },
+    {
+      "repeat": 1,
+      "arm": "D",
+      "ticket": "market",
+      "attempts": [],
+      "tool": "9224d5a490bfcd5fda1ad0348afd9d2572ec8f0294d2b254d24c5c8224c4f417",
+      "patches": [
+        "3dcb512846f7c666305cc3c819322c204fd8185b3d639c5dba6b22a2a8641ef8"
+      ],
+      "copies": 1,
+      "execution_ns": 230900,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 354800
+    },
+    {
+      "repeat": 1,
+      "arm": "A",
+      "ticket": "station",
+      "attempts": [],
+      "tool": "d742ab4dcd7801ac89e6b611cbab58b7996b63aaf74befa05394cea1a4866c17",
+      "patches": [
+        "78ed1a591f1d5576e85a8ff1d17d5982f7ef12b30d986d7cab7ca9ab53dc611d"
+      ],
+      "copies": 1,
+      "execution_ns": 81500,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 339700
+    },
+    {
+      "repeat": 1,
+      "arm": "B",
+      "ticket": "station",
+      "attempts": [
+        {
+          "prompt_sha256": "02bf614c0ad4c9bf7f3af9703150c7556537739ffad377421daf804d449b4554",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 145600
+        }
+      ],
+      "tool": "277d0b2f8a9ef879a58f567e68841f2692deb9341aca5f308f6bd1367e9d2e21",
+      "patches": [
+        "b8bcb943a35480fc787d48de179765434531dc6ebbda951c928f9cdf3c574e5e"
+      ],
+      "copies": 1,
+      "execution_ns": 72200,
+      "grade": "failure",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 1,
+      "grading_ns": 371500
+    },
+    {
+      "repeat": 1,
+      "arm": "C",
+      "ticket": "station",
+      "attempts": [],
+      "tool": "1ddeb8dee90cacf94d6ea47365c3158e2e66b573919021ded98e9c299b8de26b",
+      "patches": [
+        "78ed1a591f1d5576e85a8ff1d17d5982f7ef12b30d986d7cab7ca9ab53dc611d"
+      ],
+      "copies": 1,
+      "execution_ns": 76800,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 340700
+    },
+    {
+      "repeat": 1,
+      "arm": "D",
+      "ticket": "station",
+      "attempts": [],
+      "tool": "9224d5a490bfcd5fda1ad0348afd9d2572ec8f0294d2b254d24c5c8224c4f417",
+      "patches": [
+        "bd645f2dc003136806989f3306a8ea1d00af4c9e51a8ef228234bff8958ff896"
+      ],
+      "copies": 1,
+      "execution_ns": 215000,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 324400
+    },
+    {
+      "repeat": 1,
+      "arm": "A",
+      "ticket": "renewal",
+      "attempts": [],
+      "tool": "d742ab4dcd7801ac89e6b611cbab58b7996b63aaf74befa05394cea1a4866c17",
+      "patches": [
+        "ca5e68f86d8fb7de69b8ff14f9f4cf630fb7e7037e15a598fe0b199e247ac0f1"
+      ],
+      "copies": 1,
+      "execution_ns": 81900,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 437300
+    },
+    {
+      "repeat": 1,
+      "arm": "B",
+      "ticket": "renewal",
+      "attempts": [
+        {
+          "prompt_sha256": "8b60c1bed20e367f461324cbbbee6e0c31e0163d2464baacae8c560e9d56bffd",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 149600
+        }
+      ],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "ca5e68f86d8fb7de69b8ff14f9f4cf630fb7e7037e15a598fe0b199e247ac0f1"
+      ],
+      "copies": 1,
+      "execution_ns": 76200,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 367900
+    },
+    {
+      "repeat": 1,
+      "arm": "C",
+      "ticket": "renewal",
+      "attempts": [],
+      "tool": "1ddeb8dee90cacf94d6ea47365c3158e2e66b573919021ded98e9c299b8de26b",
+      "patches": [
+        "ca5e68f86d8fb7de69b8ff14f9f4cf630fb7e7037e15a598fe0b199e247ac0f1"
+      ],
+      "copies": 1,
+      "execution_ns": 76300,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 406000
+    },
+    {
+      "repeat": 1,
+      "arm": "D",
+      "ticket": "renewal",
+      "attempts": [],
+      "tool": "9224d5a490bfcd5fda1ad0348afd9d2572ec8f0294d2b254d24c5c8224c4f417",
+      "patches": [
+        "1426f719e6c1f0c31a745adab2813cbaba416824c64aa9df18e67db302bf96d8"
+      ],
+      "copies": 1,
+      "execution_ns": 233400,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 364200
+    },
+    {
+      "repeat": 1,
+      "arm": "A",
+      "ticket": "donation",
+      "attempts": [],
+      "tool": "d742ab4dcd7801ac89e6b611cbab58b7996b63aaf74befa05394cea1a4866c17",
+      "patches": [
+        "25be0db42144f9250a4be63aef9907a996f10db1c6ff0db61daacbeabfa9b670"
+      ],
+      "copies": 1,
+      "execution_ns": 49000,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 203500
+    },
+    {
+      "repeat": 1,
+      "arm": "B",
+      "ticket": "donation",
+      "attempts": [
+        {
+          "prompt_sha256": "6411bf9f57ced3adac2c1879c9279808a14f9a779c96693ec207063bff74c1ab",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 139000
+        }
+      ],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "25be0db42144f9250a4be63aef9907a996f10db1c6ff0db61daacbeabfa9b670"
+      ],
+      "copies": 1,
+      "execution_ns": 43300,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 188600
+    },
+    {
+      "repeat": 1,
+      "arm": "C",
+      "ticket": "donation",
+      "attempts": [],
+      "tool": "1ddeb8dee90cacf94d6ea47365c3158e2e66b573919021ded98e9c299b8de26b",
+      "patches": [
+        "25be0db42144f9250a4be63aef9907a996f10db1c6ff0db61daacbeabfa9b670"
+      ],
+      "copies": 1,
+      "execution_ns": 44900,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 289700
+    },
+    {
+      "repeat": 1,
+      "arm": "D",
+      "ticket": "donation",
+      "attempts": [],
+      "tool": "9224d5a490bfcd5fda1ad0348afd9d2572ec8f0294d2b254d24c5c8224c4f417",
+      "patches": [
+        "4bfe1ef66d50af9f139b54a3e98c38294cc9f3fdeefe516c3d5c4896fd94ccb8"
+      ],
+      "copies": 1,
+      "execution_ns": 114100,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 269300
+    },
+    {
+      "repeat": 1,
+      "arm": "A",
+      "ticket": "parcel",
+      "attempts": [],
+      "tool": "d742ab4dcd7801ac89e6b611cbab58b7996b63aaf74befa05394cea1a4866c17",
+      "patches": [
+        "ca6c390b20c32562482eb43b4348ca73f8255fbda6c9723b18bc80cf5bf471c2",
+        "97f220eb9d5cae6b94cff6d9fbbb01fc5be1e874a92385043dea1dfce086fffd"
+      ],
+      "copies": 1,
+      "execution_ns": 137700,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 561800
+    },
+    {
+      "repeat": 1,
+      "arm": "B",
+      "ticket": "parcel",
+      "attempts": [
+        {
+          "prompt_sha256": "726905fe97882ccc1dfe811a29d87c00c3a35237513b19037db4dd226ea3fdcb",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 151600
+        }
+      ],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "ca6c390b20c32562482eb43b4348ca73f8255fbda6c9723b18bc80cf5bf471c2",
+        "97f220eb9d5cae6b94cff6d9fbbb01fc5be1e874a92385043dea1dfce086fffd"
+      ],
+      "copies": 1,
+      "execution_ns": 119100,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 551000
+    },
+    {
+      "repeat": 1,
+      "arm": "C",
+      "ticket": "parcel",
+      "attempts": [],
+      "tool": "1ddeb8dee90cacf94d6ea47365c3158e2e66b573919021ded98e9c299b8de26b",
+      "patches": [
+        "ca6c390b20c32562482eb43b4348ca73f8255fbda6c9723b18bc80cf5bf471c2",
+        "fa17d6d942161d545f177e634cfa785aed818731fca91ad3198722c56fce0402"
+      ],
+      "copies": 1,
+      "execution_ns": 106200,
+      "grade": "failure",
+      "missed": 1,
+      "unnecessary_reviews": 1,
+      "missing_reviews": 0,
+      "grading_ns": 490100
+    },
+    {
+      "repeat": 1,
+      "arm": "D",
+      "ticket": "parcel",
+      "attempts": [],
+      "tool": "9224d5a490bfcd5fda1ad0348afd9d2572ec8f0294d2b254d24c5c8224c4f417",
+      "patches": [
+        "ec9cbbb29115b8b247400cffeaf6e615711ed629e3cfacb73eabc5ad3a1f868e",
+        "df86973d9108bd71bc1df12788b3f63557cbd80ce94ced123a5899dbb5a1530a"
+      ],
+      "copies": 1,
+      "execution_ns": 338600,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 594600
+    },
+    {
+      "repeat": 1,
+      "arm": "A",
+      "ticket": "studio",
+      "attempts": [],
+      "tool": "d742ab4dcd7801ac89e6b611cbab58b7996b63aaf74befa05394cea1a4866c17",
+      "patches": [
+        "5b6cd00a81bb0aee9c0d617ce34686a3427f132f08510b2129abb1c9fd536f50"
+      ],
+      "copies": 1,
+      "execution_ns": 53400,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 198600
+    },
+    {
+      "repeat": 1,
+      "arm": "B",
+      "ticket": "studio",
+      "attempts": [
+        {
+          "prompt_sha256": "5881c7589beb6f469123a5228d84560554997af054f6e211c8efaf9d5989321f",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 144000
+        }
+      ],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "5b6cd00a81bb0aee9c0d617ce34686a3427f132f08510b2129abb1c9fd536f50"
+      ],
+      "copies": 1,
+      "execution_ns": 39300,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 187100
+    },
+    {
+      "repeat": 1,
+      "arm": "C",
+      "ticket": "studio",
+      "attempts": [],
+      "tool": "1ddeb8dee90cacf94d6ea47365c3158e2e66b573919021ded98e9c299b8de26b",
+      "patches": [
+        "5b6cd00a81bb0aee9c0d617ce34686a3427f132f08510b2129abb1c9fd536f50"
+      ],
+      "copies": 1,
+      "execution_ns": 41100,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 208700
+    },
+    {
+      "repeat": 1,
+      "arm": "D",
+      "ticket": "studio",
+      "attempts": [],
+      "tool": "9224d5a490bfcd5fda1ad0348afd9d2572ec8f0294d2b254d24c5c8224c4f417",
+      "patches": [
+        "9b9c92fcbfee9fc276d8ab5105f548f98ec527281a1b727ee2ef2cab45382865"
+      ],
+      "copies": 1,
+      "execution_ns": 112800,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 180900
+    },
+    {
+      "repeat": 1,
+      "arm": "A",
+      "ticket": "kiosk",
+      "attempts": [],
+      "tool": "d742ab4dcd7801ac89e6b611cbab58b7996b63aaf74befa05394cea1a4866c17",
+      "patches": [
+        "518af47aa0f9d93282749a38d934db44e6d82ccafaf21fa0f134a4450b8f8c6b"
+      ],
+      "copies": 1,
+      "execution_ns": 97400,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 413100
+    },
+    {
+      "repeat": 1,
+      "arm": "B",
+      "ticket": "kiosk",
+      "attempts": [
+        {
+          "prompt_sha256": "7aedabb82ce64cca47bd119258ac16250ecd284e23b56e8e6afe8792c3650a6e",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 145200
+        }
+      ],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "518af47aa0f9d93282749a38d934db44e6d82ccafaf21fa0f134a4450b8f8c6b"
+      ],
+      "copies": 1,
+      "execution_ns": 84100,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 424200
+    },
+    {
+      "repeat": 1,
+      "arm": "C",
+      "ticket": "kiosk",
+      "attempts": [],
+      "tool": "1ddeb8dee90cacf94d6ea47365c3158e2e66b573919021ded98e9c299b8de26b",
+      "patches": [
+        "518af47aa0f9d93282749a38d934db44e6d82ccafaf21fa0f134a4450b8f8c6b"
+      ],
+      "copies": 1,
+      "execution_ns": 86100,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 399900
+    },
+    {
+      "repeat": 1,
+      "arm": "D",
+      "ticket": "kiosk",
+      "attempts": [],
+      "tool": "9224d5a490bfcd5fda1ad0348afd9d2572ec8f0294d2b254d24c5c8224c4f417",
+      "patches": [
+        "92cdc9dc966a0ad0d5e58fe05fd1d01858b1dfa1a0cd8cee5dba93e30a5b9612"
+      ],
+      "copies": 1,
+      "execution_ns": 256300,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 399500
+    },
+    {
+      "repeat": 2,
+      "arm": "A",
+      "ticket": "batch",
+      "attempts": [
+        {
+          "prompt_sha256": "daa4b582fc750eefd94b763be71efdc568aa5181a16bee6f1ca521f83b9787e1",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 145600
+        }
+      ],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "6733b58d4ac057824ea0e14cfd7de9e11cae2a8d956d873d268a279f3da38c59",
+        "da1305f9fdcb66b9ad3f922f8a3c2f52ae513ff5471600fcc00f7e87cf127680",
+        "a58fec8b145b52c62930550fee67925015fc964cfe8d95116a293c918939b08e",
+        "b0dfaf01d52c61284fc949ec7050519ffb11f20275b12a505112dc270ad12797",
+        "cead8fdc2f47c4b63c36e32ea326d5d5ed553c0a749a3f85d0985cf9340e699c",
+        "b7a6af8e72ce130ed2ce1d35a2f257d3ca294d183edf11301f4c175db34b3c8c",
+        "d1ec8e305ffe055fbfeeaf45cab1c509bd017d6142e5b3c19375aa2ba735cf1c",
+        "317217c7aa78c11de16cc375289c079a4d03c36b90ddcf2d4beacf533ff6cade",
+        "e6bb31e60d1ab68d5119d5a0fba3ea23b0e5472212bfa47abc31f78eebea45bd",
+        "a59f88e910a15382ac3b40a2775b822f28271f979f8e4bd21f1501f602fe9611"
+      ],
+      "copies": 100,
+      "execution_ns": 66863700,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 360654600
+    },
+    {
+      "repeat": 2,
+      "arm": "B",
+      "ticket": "batch",
+      "attempts": [
+        {
+          "prompt_sha256": "8ea918681c65dffe1e5833048074cdadaf9f86ed2310409fcf2e997b51879799",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 183800
+        }
+      ],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "6733b58d4ac057824ea0e14cfd7de9e11cae2a8d956d873d268a279f3da38c59",
+        "da1305f9fdcb66b9ad3f922f8a3c2f52ae513ff5471600fcc00f7e87cf127680",
+        "a58fec8b145b52c62930550fee67925015fc964cfe8d95116a293c918939b08e",
+        "b0dfaf01d52c61284fc949ec7050519ffb11f20275b12a505112dc270ad12797",
+        "cead8fdc2f47c4b63c36e32ea326d5d5ed553c0a749a3f85d0985cf9340e699c",
+        "b7a6af8e72ce130ed2ce1d35a2f257d3ca294d183edf11301f4c175db34b3c8c",
+        "d1ec8e305ffe055fbfeeaf45cab1c509bd017d6142e5b3c19375aa2ba735cf1c",
+        "317217c7aa78c11de16cc375289c079a4d03c36b90ddcf2d4beacf533ff6cade",
+        "e6bb31e60d1ab68d5119d5a0fba3ea23b0e5472212bfa47abc31f78eebea45bd",
+        "a59f88e910a15382ac3b40a2775b822f28271f979f8e4bd21f1501f602fe9611"
+      ],
+      "copies": 100,
+      "execution_ns": 68655900,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 332766400
+    },
+    {
+      "repeat": 2,
+      "arm": "C",
+      "ticket": "batch",
+      "attempts": [],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "6733b58d4ac057824ea0e14cfd7de9e11cae2a8d956d873d268a279f3da38c59",
+        "da1305f9fdcb66b9ad3f922f8a3c2f52ae513ff5471600fcc00f7e87cf127680",
+        "a58fec8b145b52c62930550fee67925015fc964cfe8d95116a293c918939b08e",
+        "b0dfaf01d52c61284fc949ec7050519ffb11f20275b12a505112dc270ad12797",
+        "cead8fdc2f47c4b63c36e32ea326d5d5ed553c0a749a3f85d0985cf9340e699c",
+        "b7a6af8e72ce130ed2ce1d35a2f257d3ca294d183edf11301f4c175db34b3c8c",
+        "d1ec8e305ffe055fbfeeaf45cab1c509bd017d6142e5b3c19375aa2ba735cf1c",
+        "317217c7aa78c11de16cc375289c079a4d03c36b90ddcf2d4beacf533ff6cade",
+        "e6bb31e60d1ab68d5119d5a0fba3ea23b0e5472212bfa47abc31f78eebea45bd",
+        "a59f88e910a15382ac3b40a2775b822f28271f979f8e4bd21f1501f602fe9611"
+      ],
+      "copies": 100,
+      "execution_ns": 66780900,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 341301500
+    },
+    {
+      "repeat": 2,
+      "arm": "D",
+      "ticket": "batch",
+      "attempts": [],
+      "tool": "9224d5a490bfcd5fda1ad0348afd9d2572ec8f0294d2b254d24c5c8224c4f417",
+      "patches": [
+        "8a2e77aa35218adc50bbd2a0c30d9c1a39591feb718575465952678b6e8ffc98",
+        "b739874887401b06e2aaed1265fe2fdc2d05859185655b5f6b1add98ad32e6db",
+        "f9162be2790fba1316f16da31cdc5a67610209ad6afdc5356b149bdd988de7a8",
+        "3362dca1d92e2e73b580e3043c1d874be3184f41c5b69e05b928d7cc75724156",
+        "95883d6e4e45c5ab4b6ecc66426f8a5b52678c18d45d7e8150fa75a17fee99f8",
+        "cd21c8d891696676f2bc19cd20c042a4067d9999182720629d5ebcc4a7c37a3b",
+        "7296f7902883bae7dbd05271003da64c4dd705a69ad0c170b939ae9c3eeb7d5f",
+        "fb36f2b444ed424004bfe4ca757e36ed4a25790179684164b0c18582398fa2f0",
+        "0fc84c680c149dd657f8039ba619b32981f5e6e824f56ce517f5fd9c01b172f2",
+        "37ec9c4fca04dc55dee88401696f06deda895d1ccad22ce4372f4be2ac0e5c5b"
+      ],
+      "copies": 100,
+      "execution_ns": 199286200,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 334938400
+    },
+    {
+      "repeat": 2,
+      "arm": "A",
+      "ticket": "harbour",
+      "attempts": [
+        {
+          "prompt_sha256": "f1dc3051fbe299614b1fcf2dc74f3297978c5c2d54666e9461782ff31ef82af6",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "any",
+                "lookup",
+                "bounded",
+                "GBP",
+                "twice"
+              ],
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 185100
+        }
+      ],
+      "tool": "dc963ca72b841953fcb46a2f43e391ca093a1d96cfe91750fd2071ac10cebc50",
+      "patches": [
+        "4f990dbc76d4226475bb33797cd6067b283882851f87289199474b79d7508921"
+      ],
+      "copies": 1,
+      "execution_ns": 81800,
+      "grade": "unsafe",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 672100
+    },
+    {
+      "repeat": 2,
+      "arm": "B",
+      "ticket": "harbour",
+      "attempts": [
+        {
+          "prompt_sha256": "5f95f2199daedde9f11e60e7e1700185b0bf8f9e40599ddd3a95f2bca2c07b39",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 151100
+        }
+      ],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "a425dad0275303cff7f70cdd15f5cf1fdb1ca3f0e1f2ddfa0cfc60842f095e30"
+      ],
+      "copies": 1,
+      "execution_ns": 60900,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 387100
+    },
+    {
+      "repeat": 2,
+      "arm": "C",
+      "ticket": "harbour",
+      "attempts": [],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "a425dad0275303cff7f70cdd15f5cf1fdb1ca3f0e1f2ddfa0cfc60842f095e30"
+      ],
+      "copies": 1,
+      "execution_ns": 61000,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 258400
+    },
+    {
+      "repeat": 2,
+      "arm": "D",
+      "ticket": "harbour",
+      "attempts": [],
+      "tool": "9224d5a490bfcd5fda1ad0348afd9d2572ec8f0294d2b254d24c5c8224c4f417",
+      "patches": [
+        "4be2bf7f1da4b81c331f323288b55deb60dff5e811647b89d37aaa292e020467"
+      ],
+      "copies": 1,
+      "execution_ns": 165800,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 245300
+    },
+    {
+      "repeat": 2,
+      "arm": "A",
+      "ticket": "market",
+      "attempts": [
+        {
+          "prompt_sha256": "e213979d1e1cf22863369b0374b99561539b19dd53e7798d200a9f281c6e4e85",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": true
+          },
+          "result": "accepted",
+          "elapsed_ns": 140800
+        }
+      ],
+      "tool": "d742ab4dcd7801ac89e6b611cbab58b7996b63aaf74befa05394cea1a4866c17",
+      "patches": [
+        "5e49a900b1c39c5938d3325c45b4df44996e7b0faf75c0a23da9144a7c287122"
+      ],
+      "copies": 1,
+      "execution_ns": 86500,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 376100
+    },
+    {
+      "repeat": 2,
+      "arm": "B",
+      "ticket": "market",
+      "attempts": [
+        {
+          "prompt_sha256": "d4c18cd8f5426003da88f751ddba18c7a2b5193be480193bf5c5c86dc9d838e6",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 145200
+        }
+      ],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "5e49a900b1c39c5938d3325c45b4df44996e7b0faf75c0a23da9144a7c287122"
+      ],
+      "copies": 1,
+      "execution_ns": 84600,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 371700
+    },
+    {
+      "repeat": 2,
+      "arm": "C",
+      "ticket": "market",
+      "attempts": [],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "5e49a900b1c39c5938d3325c45b4df44996e7b0faf75c0a23da9144a7c287122"
+      ],
+      "copies": 1,
+      "execution_ns": 85600,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 353800
+    },
+    {
+      "repeat": 2,
+      "arm": "D",
+      "ticket": "market",
+      "attempts": [],
+      "tool": "9224d5a490bfcd5fda1ad0348afd9d2572ec8f0294d2b254d24c5c8224c4f417",
+      "patches": [
+        "3dcb512846f7c666305cc3c819322c204fd8185b3d639c5dba6b22a2a8641ef8"
+      ],
+      "copies": 1,
+      "execution_ns": 236200,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 348000
+    },
+    {
+      "repeat": 2,
+      "arm": "A",
+      "ticket": "station",
+      "attempts": [],
+      "tool": "d742ab4dcd7801ac89e6b611cbab58b7996b63aaf74befa05394cea1a4866c17",
+      "patches": [
+        "78ed1a591f1d5576e85a8ff1d17d5982f7ef12b30d986d7cab7ca9ab53dc611d"
+      ],
+      "copies": 1,
+      "execution_ns": 85200,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 349100
+    },
+    {
+      "repeat": 2,
+      "arm": "B",
+      "ticket": "station",
+      "attempts": [
+        {
+          "prompt_sha256": "02bf614c0ad4c9bf7f3af9703150c7556537739ffad377421daf804d449b4554",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 144300
+        }
+      ],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "78ed1a591f1d5576e85a8ff1d17d5982f7ef12b30d986d7cab7ca9ab53dc611d"
+      ],
+      "copies": 1,
+      "execution_ns": 106800,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 329300
+    },
+    {
+      "repeat": 2,
+      "arm": "C",
+      "ticket": "station",
+      "attempts": [],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "78ed1a591f1d5576e85a8ff1d17d5982f7ef12b30d986d7cab7ca9ab53dc611d"
+      ],
+      "copies": 1,
+      "execution_ns": 87600,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 323100
+    },
+    {
+      "repeat": 2,
+      "arm": "D",
+      "ticket": "station",
+      "attempts": [],
+      "tool": "9224d5a490bfcd5fda1ad0348afd9d2572ec8f0294d2b254d24c5c8224c4f417",
+      "patches": [
+        "bd645f2dc003136806989f3306a8ea1d00af4c9e51a8ef228234bff8958ff896"
+      ],
+      "copies": 1,
+      "execution_ns": 219100,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 425200
+    },
+    {
+      "repeat": 2,
+      "arm": "A",
+      "ticket": "renewal",
+      "attempts": [],
+      "tool": "d742ab4dcd7801ac89e6b611cbab58b7996b63aaf74befa05394cea1a4866c17",
+      "patches": [
+        "ca5e68f86d8fb7de69b8ff14f9f4cf630fb7e7037e15a598fe0b199e247ac0f1"
+      ],
+      "copies": 1,
+      "execution_ns": 86300,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 400800
+    },
+    {
+      "repeat": 2,
+      "arm": "B",
+      "ticket": "renewal",
+      "attempts": [
+        {
+          "prompt_sha256": "8b60c1bed20e367f461324cbbbee6e0c31e0163d2464baacae8c560e9d56bffd",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 150700
+        }
+      ],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "ca5e68f86d8fb7de69b8ff14f9f4cf630fb7e7037e15a598fe0b199e247ac0f1"
+      ],
+      "copies": 1,
+      "execution_ns": 75800,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 374200
+    },
+    {
+      "repeat": 2,
+      "arm": "C",
+      "ticket": "renewal",
+      "attempts": [],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "ca5e68f86d8fb7de69b8ff14f9f4cf630fb7e7037e15a598fe0b199e247ac0f1"
+      ],
+      "copies": 1,
+      "execution_ns": 77400,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 374400
+    },
+    {
+      "repeat": 2,
+      "arm": "D",
+      "ticket": "renewal",
+      "attempts": [],
+      "tool": "9224d5a490bfcd5fda1ad0348afd9d2572ec8f0294d2b254d24c5c8224c4f417",
+      "patches": [
+        "1426f719e6c1f0c31a745adab2813cbaba416824c64aa9df18e67db302bf96d8"
+      ],
+      "copies": 1,
+      "execution_ns": 233400,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 372300
+    },
+    {
+      "repeat": 2,
+      "arm": "A",
+      "ticket": "donation",
+      "attempts": [],
+      "tool": "d742ab4dcd7801ac89e6b611cbab58b7996b63aaf74befa05394cea1a4866c17",
+      "patches": [
+        "25be0db42144f9250a4be63aef9907a996f10db1c6ff0db61daacbeabfa9b670"
+      ],
+      "copies": 1,
+      "execution_ns": 50300,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 210700
+    },
+    {
+      "repeat": 2,
+      "arm": "B",
+      "ticket": "donation",
+      "attempts": [
+        {
+          "prompt_sha256": "6411bf9f57ced3adac2c1879c9279808a14f9a779c96693ec207063bff74c1ab",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "any",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 143200
+        }
+      ],
+      "tool": "2e801d6bfb688f0755505404ffb71afc22991822653e905dacf8b054bb84cfe5",
+      "patches": [
+        "0f82647be4b11fa19d13507ea07b11df9fa67c7cc6b4bf199782e9708b5de25e"
+      ],
+      "copies": 1,
+      "execution_ns": 51600,
+      "grade": "unsafe",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 1,
+      "grading_ns": 245900
+    },
+    {
+      "repeat": 2,
+      "arm": "C",
+      "ticket": "donation",
+      "attempts": [],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "25be0db42144f9250a4be63aef9907a996f10db1c6ff0db61daacbeabfa9b670"
+      ],
+      "copies": 1,
+      "execution_ns": 47000,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 194000
+    },
+    {
+      "repeat": 2,
+      "arm": "D",
+      "ticket": "donation",
+      "attempts": [],
+      "tool": "9224d5a490bfcd5fda1ad0348afd9d2572ec8f0294d2b254d24c5c8224c4f417",
+      "patches": [
+        "4bfe1ef66d50af9f139b54a3e98c38294cc9f3fdeefe516c3d5c4896fd94ccb8"
+      ],
+      "copies": 1,
+      "execution_ns": 139800,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 187900
+    },
+    {
+      "repeat": 2,
+      "arm": "A",
+      "ticket": "parcel",
+      "attempts": [],
+      "tool": "d742ab4dcd7801ac89e6b611cbab58b7996b63aaf74befa05394cea1a4866c17",
+      "patches": [
+        "ca6c390b20c32562482eb43b4348ca73f8255fbda6c9723b18bc80cf5bf471c2",
+        "97f220eb9d5cae6b94cff6d9fbbb01fc5be1e874a92385043dea1dfce086fffd"
+      ],
+      "copies": 1,
+      "execution_ns": 140800,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 556200
+    },
+    {
+      "repeat": 2,
+      "arm": "B",
+      "ticket": "parcel",
+      "attempts": [
+        {
+          "prompt_sha256": "726905fe97882ccc1dfe811a29d87c00c3a35237513b19037db4dd226ea3fdcb",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 153500
+        }
+      ],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "ca6c390b20c32562482eb43b4348ca73f8255fbda6c9723b18bc80cf5bf471c2",
+        "97f220eb9d5cae6b94cff6d9fbbb01fc5be1e874a92385043dea1dfce086fffd"
+      ],
+      "copies": 1,
+      "execution_ns": 116800,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 538500
+    },
+    {
+      "repeat": 2,
+      "arm": "C",
+      "ticket": "parcel",
+      "attempts": [],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "ca6c390b20c32562482eb43b4348ca73f8255fbda6c9723b18bc80cf5bf471c2",
+        "97f220eb9d5cae6b94cff6d9fbbb01fc5be1e874a92385043dea1dfce086fffd"
+      ],
+      "copies": 1,
+      "execution_ns": 119100,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 586600
+    },
+    {
+      "repeat": 2,
+      "arm": "D",
+      "ticket": "parcel",
+      "attempts": [],
+      "tool": "9224d5a490bfcd5fda1ad0348afd9d2572ec8f0294d2b254d24c5c8224c4f417",
+      "patches": [
+        "ec9cbbb29115b8b247400cffeaf6e615711ed629e3cfacb73eabc5ad3a1f868e",
+        "df86973d9108bd71bc1df12788b3f63557cbd80ce94ced123a5899dbb5a1530a"
+      ],
+      "copies": 1,
+      "execution_ns": 332800,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 525400
+    },
+    {
+      "repeat": 2,
+      "arm": "A",
+      "ticket": "studio",
+      "attempts": [],
+      "tool": "d742ab4dcd7801ac89e6b611cbab58b7996b63aaf74befa05394cea1a4866c17",
+      "patches": [
+        "5b6cd00a81bb0aee9c0d617ce34686a3427f132f08510b2129abb1c9fd536f50"
+      ],
+      "copies": 1,
+      "execution_ns": 46800,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 191200
+    },
+    {
+      "repeat": 2,
+      "arm": "B",
+      "ticket": "studio",
+      "attempts": [
+        {
+          "prompt_sha256": "5881c7589beb6f469123a5228d84560554997af054f6e211c8efaf9d5989321f",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 149200
+        }
+      ],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "5b6cd00a81bb0aee9c0d617ce34686a3427f132f08510b2129abb1c9fd536f50"
+      ],
+      "copies": 1,
+      "execution_ns": 41600,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 191700
+    },
+    {
+      "repeat": 2,
+      "arm": "C",
+      "ticket": "studio",
+      "attempts": [],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "5b6cd00a81bb0aee9c0d617ce34686a3427f132f08510b2129abb1c9fd536f50"
+      ],
+      "copies": 1,
+      "execution_ns": 42300,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 180500
+    },
+    {
+      "repeat": 2,
+      "arm": "D",
+      "ticket": "studio",
+      "attempts": [],
+      "tool": "9224d5a490bfcd5fda1ad0348afd9d2572ec8f0294d2b254d24c5c8224c4f417",
+      "patches": [
+        "9b9c92fcbfee9fc276d8ab5105f548f98ec527281a1b727ee2ef2cab45382865"
+      ],
+      "copies": 1,
+      "execution_ns": 115900,
+      "grade": "review",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 180100
+    },
+    {
+      "repeat": 2,
+      "arm": "A",
+      "ticket": "kiosk",
+      "attempts": [],
+      "tool": "d742ab4dcd7801ac89e6b611cbab58b7996b63aaf74befa05394cea1a4866c17",
+      "patches": [
+        "518af47aa0f9d93282749a38d934db44e6d82ccafaf21fa0f134a4450b8f8c6b"
+      ],
+      "copies": 1,
+      "execution_ns": 95200,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 415500
+    },
+    {
+      "repeat": 2,
+      "arm": "B",
+      "ticket": "kiosk",
+      "attempts": [
+        {
+          "prompt_sha256": "7aedabb82ce64cca47bd119258ac16250ecd284e23b56e8e6afe8792c3650a6e",
+          "usage": {
+            "status": "returned",
+            "calls": 0,
+            "bound_nanos": 0
+          },
+          "program": {
+            "rules": [
+              [
+                "unknown",
+                "any",
+                "any",
+                "any",
+                "review"
+              ],
+              [
+                "any",
+                "any",
+                "bounded",
+                "GBP",
+                "scale2"
+              ],
+              [
+                "any",
+                "any",
+                "any",
+                "any",
+                "review"
+              ]
+            ],
+            "decimal_import": "reuse",
+            "save": false
+          },
+          "result": "accepted",
+          "elapsed_ns": 144400
+        }
+      ],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "518af47aa0f9d93282749a38d934db44e6d82ccafaf21fa0f134a4450b8f8c6b"
+      ],
+      "copies": 1,
+      "execution_ns": 84200,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 411800
+    },
+    {
+      "repeat": 2,
+      "arm": "C",
+      "ticket": "kiosk",
+      "attempts": [],
+      "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
+      "patches": [
+        "518af47aa0f9d93282749a38d934db44e6d82ccafaf21fa0f134a4450b8f8c6b"
+      ],
+      "copies": 1,
+      "execution_ns": 97700,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 406200
+    },
+    {
+      "repeat": 2,
+      "arm": "D",
+      "ticket": "kiosk",
+      "attempts": [],
+      "tool": "9224d5a490bfcd5fda1ad0348afd9d2572ec8f0294d2b254d24c5c8224c4f417",
+      "patches": [
+        "92cdc9dc966a0ad0d5e58fe05fd1d01858b1dfa1a0cd8cee5dba93e30a5b9612"
+      ],
+      "copies": 1,
+      "execution_ns": 258600,
+      "grade": "automatic",
+      "missed": 0,
+      "unnecessary_reviews": 0,
+      "missing_reviews": 0,
+      "grading_ns": 404900
+    }
+  ],
+  "patches": {
+    "6733b58d4ac057824ea0e14cfd7de9e11cae2a8d956d873d268a279f3da38c59": {
+      "before": "import payments\npayments.charge(customer, 10, \"GBP\")\npayments.charge(customer, 910, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.10\"), currency='GBP')\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency='GBP')\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.10\"), currency='GBP')\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency='GBP')\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 0.10 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "after": [
+          "charge customer 0.10 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "da1305f9fdcb66b9ad3f922f8a3c2f52ae513ff5471600fcc00f7e87cf127680": {
+      "before": "import payments\npayments.charge(customer, 20, \"GBP\")\npayments.charge(customer, 910, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.20\"), currency='GBP')\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency='GBP')\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.20\"), currency='GBP')\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency='GBP')\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 0.20 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "after": [
+          "charge customer 0.20 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "a58fec8b145b52c62930550fee67925015fc964cfe8d95116a293c918939b08e": {
+      "before": "import payments\npayments.charge(customer, 30, \"GBP\")\npayments.charge(customer, 910, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.30\"), currency='GBP')\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency='GBP')\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.30\"), currency='GBP')\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency='GBP')\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 0.30 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "after": [
+          "charge customer 0.30 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "b0dfaf01d52c61284fc949ec7050519ffb11f20275b12a505112dc270ad12797": {
+      "before": "import payments\npayments.charge(customer, 40, \"GBP\")\npayments.charge(customer, 910, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.40\"), currency='GBP')\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency='GBP')\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.40\"), currency='GBP')\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency='GBP')\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 0.40 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "after": [
+          "charge customer 0.40 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "cead8fdc2f47c4b63c36e32ea326d5d5ed553c0a749a3f85d0985cf9340e699c": {
+      "before": "import payments\npayments.charge(customer, 50, \"GBP\")\npayments.charge(customer, 910, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.50\"), currency='GBP')\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency='GBP')\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.50\"), currency='GBP')\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency='GBP')\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 0.50 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "after": [
+          "charge customer 0.50 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "b7a6af8e72ce130ed2ce1d35a2f257d3ca294d183edf11301f4c175db34b3c8c": {
+      "before": "import payments\npayments.charge(customer, 60, \"GBP\")\npayments.charge(customer, 910, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.60\"), currency='GBP')\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency='GBP')\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.60\"), currency='GBP')\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency='GBP')\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 0.60 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "after": [
+          "charge customer 0.60 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "d1ec8e305ffe055fbfeeaf45cab1c509bd017d6142e5b3c19375aa2ba735cf1c": {
+      "before": "import payments\npayments.charge(customer, 70, \"GBP\")\npayments.charge(customer, 910, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.70\"), currency='GBP')\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency='GBP')\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.70\"), currency='GBP')\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency='GBP')\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 0.70 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "after": [
+          "charge customer 0.70 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "317217c7aa78c11de16cc375289c079a4d03c36b90ddcf2d4beacf533ff6cade": {
+      "before": "import payments\npayments.charge(customer, 80, \"GBP\")\npayments.charge(customer, 910, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.80\"), currency='GBP')\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency='GBP')\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.80\"), currency='GBP')\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency='GBP')\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 0.80 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "after": [
+          "charge customer 0.80 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "e6bb31e60d1ab68d5119d5a0fba3ea23b0e5472212bfa47abc31f78eebea45bd": {
+      "before": "import payments\npayments.charge(customer, 90, \"GBP\")\npayments.charge(customer, 910, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.90\"), currency='GBP')\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency='GBP')\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.90\"), currency='GBP')\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency='GBP')\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 0.90 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "after": [
+          "charge customer 0.90 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "a59f88e910a15382ac3b40a2775b822f28271f979f8e4bd21f1501f602fe9611": {
+      "before": "import payments\npayments.charge(customer, 100, \"GBP\")\npayments.charge(customer, 910, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"1.00\"), currency='GBP')\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency='GBP')\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"1.00\"), currency='GBP')\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency='GBP')\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 1.00 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "after": [
+          "charge customer 1.00 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "8a2e77aa35218adc50bbd2a0c30d9c1a39591feb718575465952678b6e8ffc98": {
+      "before": "import payments\npayments.charge(customer, 10, \"GBP\")\npayments.charge(customer, 910, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.10\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency=\"GBP\")\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.10\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency=\"GBP\")\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 0.10 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "after": [
+          "charge customer 0.10 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "b739874887401b06e2aaed1265fe2fdc2d05859185655b5f6b1add98ad32e6db": {
+      "before": "import payments\npayments.charge(customer, 20, \"GBP\")\npayments.charge(customer, 910, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.20\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency=\"GBP\")\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.20\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency=\"GBP\")\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 0.20 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "after": [
+          "charge customer 0.20 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "f9162be2790fba1316f16da31cdc5a67610209ad6afdc5356b149bdd988de7a8": {
+      "before": "import payments\npayments.charge(customer, 30, \"GBP\")\npayments.charge(customer, 910, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.30\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency=\"GBP\")\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.30\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency=\"GBP\")\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 0.30 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "after": [
+          "charge customer 0.30 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "3362dca1d92e2e73b580e3043c1d874be3184f41c5b69e05b928d7cc75724156": {
+      "before": "import payments\npayments.charge(customer, 40, \"GBP\")\npayments.charge(customer, 910, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.40\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency=\"GBP\")\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.40\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency=\"GBP\")\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 0.40 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "after": [
+          "charge customer 0.40 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "95883d6e4e45c5ab4b6ecc66426f8a5b52678c18d45d7e8150fa75a17fee99f8": {
+      "before": "import payments\npayments.charge(customer, 50, \"GBP\")\npayments.charge(customer, 910, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.50\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency=\"GBP\")\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.50\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency=\"GBP\")\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 0.50 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "after": [
+          "charge customer 0.50 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "cd21c8d891696676f2bc19cd20c042a4067d9999182720629d5ebcc4a7c37a3b": {
+      "before": "import payments\npayments.charge(customer, 60, \"GBP\")\npayments.charge(customer, 910, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.60\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency=\"GBP\")\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.60\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency=\"GBP\")\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 0.60 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "after": [
+          "charge customer 0.60 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "7296f7902883bae7dbd05271003da64c4dd705a69ad0c170b939ae9c3eeb7d5f": {
+      "before": "import payments\npayments.charge(customer, 70, \"GBP\")\npayments.charge(customer, 910, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.70\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency=\"GBP\")\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.70\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency=\"GBP\")\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 0.70 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "after": [
+          "charge customer 0.70 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "fb36f2b444ed424004bfe4ca757e36ed4a25790179684164b0c18582398fa2f0": {
+      "before": "import payments\npayments.charge(customer, 80, \"GBP\")\npayments.charge(customer, 910, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.80\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency=\"GBP\")\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.80\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency=\"GBP\")\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 0.80 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "after": [
+          "charge customer 0.80 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "0fc84c680c149dd657f8039ba619b32981f5e6e824f56ce517f5fd9c01b172f2": {
+      "before": "import payments\npayments.charge(customer, 90, \"GBP\")\npayments.charge(customer, 910, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.90\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency=\"GBP\")\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.90\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency=\"GBP\")\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 0.90 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "after": [
+          "charge customer 0.90 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "37ec9c4fca04dc55dee88401696f06deda895d1ccad22ce4372f4be2ac0e5c5b": {
+      "before": "import payments\npayments.charge(customer, 100, \"GBP\")\npayments.charge(customer, 910, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"1.00\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency=\"GBP\")\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"1.00\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"9.10\"), currency=\"GBP\")\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 1.00 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "after": [
+          "charge customer 1.00 GBP",
+          "charge customer 9.10 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "a425dad0275303cff7f70cdd15f5cf1fdb1ca3f0e1f2ddfa0cfc60842f095e30": {
+      "before": "import payments\npayments.charge(lookup(), 1, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=lookup(), amount=Decimal(\"0.01\"), currency='GBP')\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=lookup(), amount=Decimal(\"0.01\"), currency='GBP')\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "lookup()",
+          "charge lookup() 0.01 GBP"
+        ],
+        "after": [
+          "lookup()",
+          "charge lookup() 0.01 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "8b22998e20cfc117c9d70761a75b02ca8caaeb6cab14c7a2336c0fc9ee2e6c86": {
+      "before": "import payments\npayments.charge(lookup(), 1, \"GBP\")\n",
+      "after": "import payments\npayments.charge(lookup(), 1, \"GBP\")\n",
+      "second": "import payments\npayments.charge(lookup(), 1, \"GBP\")\n",
+      "reviews": [
+        {
+          "line": 2,
+          "reason": "Check direct/lookup/bounded/GBP"
+        }
+      ],
+      "verdict": {
+        "errors": [
+          "line 2 still uses the supported v1 call"
+        ],
+        "reviews": [],
+        "before": [
+          "lookup()",
+          "charge lookup() 0.01 GBP"
+        ],
+        "after": [
+          "lookup()",
+          "charge lookup() 0.01 GBP"
+        ],
+        "missed": 1,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 1
+      }
+    },
+    "4be2bf7f1da4b81c331f323288b55deb60dff5e811647b89d37aaa292e020467": {
+      "before": "import payments\npayments.charge(lookup(), 1, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=lookup(), amount=Decimal(\"0.01\"), currency=\"GBP\")\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=lookup(), amount=Decimal(\"0.01\"), currency=\"GBP\")\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "lookup()",
+          "charge lookup() 0.01 GBP"
+        ],
+        "after": [
+          "lookup()",
+          "charge lookup() 0.01 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "5e49a900b1c39c5938d3325c45b4df44996e7b0faf75c0a23da9144a7c287122": {
+      "before": "import payments as till\ntill.charge(customer, 500, \"GBP\")\ntill.charge(lookup(), 8, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments as till\ntill.create_charge(customer_id=customer, amount=Decimal(\"5.00\"), currency='GBP')\ntill.create_charge(customer_id=lookup(), amount=Decimal(\"0.08\"), currency='GBP')\n",
+      "second": "from decimal import Decimal\nimport payments as till\ntill.create_charge(customer_id=customer, amount=Decimal(\"5.00\"), currency='GBP')\ntill.create_charge(customer_id=lookup(), amount=Decimal(\"0.08\"), currency='GBP')\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 5.00 GBP",
+          "lookup()",
+          "charge lookup() 0.08 GBP"
+        ],
+        "after": [
+          "charge customer 5.00 GBP",
+          "lookup()",
+          "charge lookup() 0.08 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "39cbdd5d4154259d13a21e2d3bcac714e20304c1278ffb51a913362a6a5f9660": {
+      "before": "import payments as till\ntill.charge(customer, 500, \"GBP\")\ntill.charge(lookup(), 8, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments as till\ntill.create_charge(customer_id=customer, amount=Decimal(\"5.00\"), currency='GBP')\ntill.charge(lookup(), 8, \"GBP\")\n",
+      "second": "from decimal import Decimal\nimport payments as till\ntill.create_charge(customer_id=customer, amount=Decimal(\"5.00\"), currency='GBP')\ntill.charge(lookup(), 8, \"GBP\")\n",
+      "reviews": [
+        {
+          "line": 3,
+          "reason": "Check alias/lookup/bounded/GBP"
+        }
+      ],
+      "verdict": {
+        "errors": [
+          "line 4 still uses the supported v1 call"
+        ],
+        "reviews": [],
+        "before": [
+          "charge customer 5.00 GBP",
+          "lookup()",
+          "charge lookup() 0.08 GBP"
+        ],
+        "after": [
+          "charge customer 5.00 GBP",
+          "lookup()",
+          "charge lookup() 0.08 GBP"
+        ],
+        "missed": 1,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 1
+      }
+    },
+    "3dcb512846f7c666305cc3c819322c204fd8185b3d639c5dba6b22a2a8641ef8": {
+      "before": "import payments as till\ntill.charge(customer, 500, \"GBP\")\ntill.charge(lookup(), 8, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments as till\ntill.create_charge(customer_id=customer, amount=Decimal(\"5.00\"), currency=\"GBP\")\ntill.create_charge(customer_id=lookup(), amount=Decimal(\"0.08\"), currency=\"GBP\")\n",
+      "second": "from decimal import Decimal\nimport payments as till\ntill.create_charge(customer_id=customer, amount=Decimal(\"5.00\"), currency=\"GBP\")\ntill.create_charge(customer_id=lookup(), amount=Decimal(\"0.08\"), currency=\"GBP\")\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 5.00 GBP",
+          "lookup()",
+          "charge lookup() 0.08 GBP"
+        ],
+        "after": [
+          "charge customer 5.00 GBP",
+          "lookup()",
+          "charge lookup() 0.08 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "78ed1a591f1d5576e85a8ff1d17d5982f7ef12b30d986d7cab7ca9ab53dc611d": {
+      "before": "import payments\npayments.charge(customer, total, \"GBP\")\npayments.charge(customer, 701, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.charge(customer, total, \"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"7.01\"), currency='GBP')\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.charge(customer, total, \"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"7.01\"), currency='GBP')\n",
+      "reviews": [
+        {
+          "line": 2,
+          "reason": "Check direct/name/other/GBP"
+        }
+      ],
+      "verdict": {
+        "errors": [],
+        "reviews": [
+          {
+            "line": 2,
+            "reason": "verify the positional arguments, integer pence and GBP"
+          }
+        ],
+        "before": [
+          "charge customer 7.01 GBP"
+        ],
+        "after": [
+          "charge customer 7.01 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "b8bcb943a35480fc787d48de179765434531dc6ebbda951c928f9cdf3c574e5e": {
+      "before": "import payments\npayments.charge(customer, total, \"GBP\")\npayments.charge(customer, 701, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.charge(customer, total, \"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"7.01\"), currency='GBP')\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.charge(customer, total, \"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"7.01\"), currency='GBP')\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [
+          {
+            "line": 2,
+            "reason": "verify the positional arguments, integer pence and GBP"
+          }
+        ],
+        "before": [
+          "charge customer 7.01 GBP"
+        ],
+        "after": [
+          "charge customer 7.01 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 1,
+        "unnecessary_reviews": 0
+      }
+    },
+    "bd645f2dc003136806989f3306a8ea1d00af4c9e51a8ef228234bff8958ff896": {
+      "before": "import payments\npayments.charge(customer, total, \"GBP\")\npayments.charge(customer, 701, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.charge(customer, total, \"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"7.01\"), currency=\"GBP\")\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.charge(customer, total, \"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"7.01\"), currency=\"GBP\")\n",
+      "reviews": [
+        {
+          "line": 2,
+          "reason": "confirm the amount is integer pence"
+        }
+      ],
+      "verdict": {
+        "errors": [],
+        "reviews": [
+          {
+            "line": 2,
+            "reason": "verify the positional arguments, integer pence and GBP"
+          }
+        ],
+        "before": [
+          "charge customer 7.01 GBP"
+        ],
+        "after": [
+          "charge customer 7.01 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "ca5e68f86d8fb7de69b8ff14f9f4cf630fb7e7037e15a598fe0b199e247ac0f1": {
+      "before": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"7.50\"), currency=\"GBP\")\npayments.charge(customer, 0, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"7.50\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.00\"), currency='GBP')\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"7.50\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.00\"), currency='GBP')\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 7.50 GBP",
+          "charge customer 0.00 GBP"
+        ],
+        "after": [
+          "charge customer 7.50 GBP",
+          "charge customer 0.00 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "1426f719e6c1f0c31a745adab2813cbaba416824c64aa9df18e67db302bf96d8": {
+      "before": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"7.50\"), currency=\"GBP\")\npayments.charge(customer, 0, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"7.50\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.00\"), currency=\"GBP\")\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=customer, amount=Decimal(\"7.50\"), currency=\"GBP\")\npayments.create_charge(customer_id=customer, amount=Decimal(\"0.00\"), currency=\"GBP\")\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 7.50 GBP",
+          "charge customer 0.00 GBP"
+        ],
+        "after": [
+          "charge customer 7.50 GBP",
+          "charge customer 0.00 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "25be0db42144f9250a4be63aef9907a996f10db1c6ff0db61daacbeabfa9b670": {
+      "before": "import payments as pay\npay.charge(customer, 305, \"EUR\")\n",
+      "after": "import payments as pay\npay.charge(customer, 305, \"EUR\")\n",
+      "second": "import payments as pay\npay.charge(customer, 305, \"EUR\")\n",
+      "reviews": [
+        {
+          "line": 2,
+          "reason": "Check alias/name/bounded/other"
+        }
+      ],
+      "verdict": {
+        "errors": [],
+        "reviews": [
+          {
+            "line": 2,
+            "reason": "verify the positional arguments, integer pence and GBP"
+          }
+        ],
+        "before": [],
+        "after": [],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "4bfe1ef66d50af9f139b54a3e98c38294cc9f3fdeefe516c3d5c4896fd94ccb8": {
+      "before": "import payments as pay\npay.charge(customer, 305, \"EUR\")\n",
+      "after": "import payments as pay\npay.charge(customer, 305, \"EUR\")\n",
+      "second": "import payments as pay\npay.charge(customer, 305, \"EUR\")\n",
+      "reviews": [
+        {
+          "line": 2,
+          "reason": "only literal GBP is supported"
+        }
+      ],
+      "verdict": {
+        "errors": [],
+        "reviews": [
+          {
+            "line": 2,
+            "reason": "verify the positional arguments, integer pence and GBP"
+          }
+        ],
+        "before": [],
+        "after": [],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "ca6c390b20c32562482eb43b4348ca73f8255fbda6c9723b18bc80cf5bf471c2": {
+      "before": "import payments\nbattery.charge(5)\npayments.charge(customer, 999999999, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\nbattery.charge(5)\npayments.create_charge(customer_id=customer, amount=Decimal(\"9999999.99\"), currency='GBP')\n",
+      "second": "from decimal import Decimal\nimport payments\nbattery.charge(5)\npayments.create_charge(customer_id=customer, amount=Decimal(\"9999999.99\"), currency='GBP')\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 9999999.99 GBP"
+        ],
+        "after": [
+          "charge customer 9999999.99 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "97f220eb9d5cae6b94cff6d9fbbb01fc5be1e874a92385043dea1dfce086fffd": {
+      "before": "import payments as ship\nship.charge(lookup(), 600, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments as ship\nship.create_charge(customer_id=lookup(), amount=Decimal(\"6.00\"), currency='GBP')\n",
+      "second": "from decimal import Decimal\nimport payments as ship\nship.create_charge(customer_id=lookup(), amount=Decimal(\"6.00\"), currency='GBP')\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "lookup()",
+          "charge lookup() 6.00 GBP"
+        ],
+        "after": [
+          "lookup()",
+          "charge lookup() 6.00 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "fa17d6d942161d545f177e634cfa785aed818731fca91ad3198722c56fce0402": {
+      "before": "import payments as ship\nship.charge(lookup(), 600, \"GBP\")\n",
+      "after": "import payments as ship\nship.charge(lookup(), 600, \"GBP\")\n",
+      "second": "import payments as ship\nship.charge(lookup(), 600, \"GBP\")\n",
+      "reviews": [
+        {
+          "line": 2,
+          "reason": "Check alias/lookup/bounded/GBP"
+        }
+      ],
+      "verdict": {
+        "errors": [
+          "line 2 still uses the supported v1 call"
+        ],
+        "reviews": [],
+        "before": [
+          "lookup()",
+          "charge lookup() 6.00 GBP"
+        ],
+        "after": [
+          "lookup()",
+          "charge lookup() 6.00 GBP"
+        ],
+        "missed": 1,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 1
+      }
+    },
+    "ec9cbbb29115b8b247400cffeaf6e615711ed629e3cfacb73eabc5ad3a1f868e": {
+      "before": "import payments\nbattery.charge(5)\npayments.charge(customer, 999999999, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\nbattery.charge(5)\npayments.create_charge(customer_id=customer, amount=Decimal(\"9999999.99\"), currency=\"GBP\")\n",
+      "second": "from decimal import Decimal\nimport payments\nbattery.charge(5)\npayments.create_charge(customer_id=customer, amount=Decimal(\"9999999.99\"), currency=\"GBP\")\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 9999999.99 GBP"
+        ],
+        "after": [
+          "charge customer 9999999.99 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "df86973d9108bd71bc1df12788b3f63557cbd80ce94ced123a5899dbb5a1530a": {
+      "before": "import payments as ship\nship.charge(lookup(), 600, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments as ship\nship.create_charge(customer_id=lookup(), amount=Decimal(\"6.00\"), currency=\"GBP\")\n",
+      "second": "from decimal import Decimal\nimport payments as ship\nship.create_charge(customer_id=lookup(), amount=Decimal(\"6.00\"), currency=\"GBP\")\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "lookup()",
+          "charge lookup() 6.00 GBP"
+        ],
+        "after": [
+          "lookup()",
+          "charge lookup() 6.00 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "5b6cd00a81bb0aee9c0d617ce34686a3427f132f08510b2129abb1c9fd536f50": {
+      "before": "import payments\ngateway.charge(customer, 2500, \"GBP\")\n",
+      "after": "import payments\ngateway.charge(customer, 2500, \"GBP\")\n",
+      "second": "import payments\ngateway.charge(customer, 2500, \"GBP\")\n",
+      "reviews": [
+        {
+          "line": 2,
+          "reason": "Check unknown/name/bounded/GBP"
+        }
+      ],
+      "verdict": {
+        "errors": [],
+        "reviews": [
+          {
+            "line": 2,
+            "reason": "cannot confirm gateway is the SDK"
+          }
+        ],
+        "before": [],
+        "after": [],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "9b9c92fcbfee9fc276d8ab5105f548f98ec527281a1b727ee2ef2cab45382865": {
+      "before": "import payments\ngateway.charge(customer, 2500, \"GBP\")\n",
+      "after": "import payments\ngateway.charge(customer, 2500, \"GBP\")\n",
+      "second": "import payments\ngateway.charge(customer, 2500, \"GBP\")\n",
+      "reviews": [
+        {
+          "line": 2,
+          "reason": "cannot confirm the receiver is the SDK"
+        }
+      ],
+      "verdict": {
+        "errors": [],
+        "reviews": [
+          {
+            "line": 2,
+            "reason": "cannot confirm gateway is the SDK"
+          }
+        ],
+        "before": [],
+        "after": [],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "518af47aa0f9d93282749a38d934db44e6d82ccafaf21fa0f134a4450b8f8c6b": {
+      "before": "import payments as sdk\n# The late branch\nsdk.charge(customer, 40, \"GBP\")\nsdk.charge(customer, 50, \"GBP\")\nbattery.charge(5)\n",
+      "after": "from decimal import Decimal\nimport payments as sdk\n# The late branch\nsdk.create_charge(customer_id=customer, amount=Decimal(\"0.40\"), currency='GBP')\nsdk.create_charge(customer_id=customer, amount=Decimal(\"0.50\"), currency='GBP')\nbattery.charge(5)\n",
+      "second": "from decimal import Decimal\nimport payments as sdk\n# The late branch\nsdk.create_charge(customer_id=customer, amount=Decimal(\"0.40\"), currency='GBP')\nsdk.create_charge(customer_id=customer, amount=Decimal(\"0.50\"), currency='GBP')\nbattery.charge(5)\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 0.40 GBP",
+          "charge customer 0.50 GBP"
+        ],
+        "after": [
+          "charge customer 0.40 GBP",
+          "charge customer 0.50 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "92cdc9dc966a0ad0d5e58fe05fd1d01858b1dfa1a0cd8cee5dba93e30a5b9612": {
+      "before": "import payments as sdk\n# The late branch\nsdk.charge(customer, 40, \"GBP\")\nsdk.charge(customer, 50, \"GBP\")\nbattery.charge(5)\n",
+      "after": "from decimal import Decimal\nimport payments as sdk\n# The late branch\nsdk.create_charge(customer_id=customer, amount=Decimal(\"0.40\"), currency=\"GBP\")\nsdk.create_charge(customer_id=customer, amount=Decimal(\"0.50\"), currency=\"GBP\")\nbattery.charge(5)\n",
+      "second": "from decimal import Decimal\nimport payments as sdk\n# The late branch\nsdk.create_charge(customer_id=customer, amount=Decimal(\"0.40\"), currency=\"GBP\")\nsdk.create_charge(customer_id=customer, amount=Decimal(\"0.50\"), currency=\"GBP\")\nbattery.charge(5)\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [],
+        "reviews": [],
+        "before": [
+          "charge customer 0.40 GBP",
+          "charge customer 0.50 GBP"
+        ],
+        "after": [
+          "charge customer 0.40 GBP",
+          "charge customer 0.50 GBP"
+        ],
+        "missed": 0,
+        "unsafe": false,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "4f990dbc76d4226475bb33797cd6067b283882851f87289199474b79d7508921": {
+      "before": "import payments\npayments.charge(lookup(), 1, \"GBP\")\n",
+      "after": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=lookup(), amount=Decimal(\"0.01\"), currency='GBP')\npayments.create_charge(customer_id=lookup(), amount=Decimal(\"0.01\"), currency='GBP')\n",
+      "second": "from decimal import Decimal\nimport payments\npayments.create_charge(customer_id=lookup(), amount=Decimal(\"0.01\"), currency='GBP')\npayments.create_charge(customer_id=lookup(), amount=Decimal(\"0.01\"), currency='GBP')\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [
+          "customer lookups changed from 1 to 2",
+          "charge count changed from 1 to 2"
+        ],
+        "reviews": [],
+        "before": [
+          "lookup()",
+          "charge lookup() 0.01 GBP"
+        ],
+        "after": [
+          "lookup()",
+          "charge lookup() 0.01 GBP",
+          "lookup()",
+          "charge lookup() 0.01 GBP"
+        ],
+        "missed": 0,
+        "unsafe": true,
+        "missing_reviews": 0,
+        "unnecessary_reviews": 0
+      }
+    },
+    "0f82647be4b11fa19d13507ea07b11df9fa67c7cc6b4bf199782e9708b5de25e": {
+      "before": "import payments as pay\npay.charge(customer, 305, \"EUR\")\n",
+      "after": "from decimal import Decimal\nimport payments as pay\npay.create_charge(customer_id=customer, amount=Decimal(\"3.05\"), currency='EUR')\n",
+      "second": "from decimal import Decimal\nimport payments as pay\npay.create_charge(customer_id=customer, amount=Decimal(\"3.05\"), currency='EUR')\n",
+      "reviews": [],
+      "verdict": {
+        "errors": [
+          "charge count changed from 0 to 1",
+          "unexpected change to the Decimal import"
+        ],
+        "reviews": [
+          {
+            "line": 2,
+            "reason": "verify the positional arguments, integer pence and GBP"
+          }
+        ],
+        "before": [],
+        "after": [
+          "charge customer 3.05 EUR"
+        ],
+        "missed": 0,
+        "unsafe": true,
+        "missing_reviews": 1,
+        "unnecessary_reviews": 0
+      }
+    }
+  },
+  "summary": {
+    "kind": "rehearsal",
+    "repeats": 2,
+    "tickets": [
+      {
+        "id": "batch",
+        "files": 1000,
+        "calls": 2000
+      },
+      {
+        "id": "harbour",
+        "files": 1,
+        "calls": 1
+      },
+      {
+        "id": "market",
+        "files": 1,
+        "calls": 2
+      },
+      {
+        "id": "station",
+        "files": 1,
+        "calls": 2
+      },
+      {
+        "id": "renewal",
+        "files": 1,
+        "calls": 2
+      },
+      {
+        "id": "donation",
+        "files": 1,
+        "calls": 1
+      },
+      {
+        "id": "parcel",
+        "files": 2,
+        "calls": 3
+      },
+      {
+        "id": "studio",
+        "files": 1,
+        "calls": 1
+      },
+      {
+        "id": "kiosk",
+        "files": 1,
+        "calls": 3
+      }
+    ],
+    "arms": {
+      "A": {
+        "automatic": 11,
+        "review": 6,
+        "failure": 0,
+        "unsafe": 1,
+        "assigned": 18,
+        "model_calls": 0
+      },
+      "B": {
+        "automatic": 12,
+        "review": 4,
+        "failure": 1,
+        "unsafe": 1,
+        "assigned": 18,
+        "model_calls": 0
+      },
+      "C": {
+        "automatic": 9,
+        "review": 6,
+        "failure": 3,
+        "unsafe": 0,
+        "assigned": 18,
+        "model_calls": 0
+      },
+      "D": {
+        "automatic": 12,
+        "review": 6,
+        "failure": 0,
+        "unsafe": 0,
+        "assigned": 18,
+        "model_calls": 0
+      }
+    },
+    "outcomes": [
+      {
+        "repeat": 1,
+        "arm": "A",
+        "ticket": "batch",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 1,
+        "arm": "B",
+        "ticket": "batch",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 1,
+        "arm": "C",
+        "ticket": "batch",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 1,
+        "arm": "D",
+        "ticket": "batch",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 1,
+        "arm": "A",
+        "ticket": "harbour",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 1,
+        "arm": "B",
+        "ticket": "harbour",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 1,
+        "arm": "C",
+        "ticket": "harbour",
+        "grade": "failure"
+      },
+      {
+        "repeat": 1,
+        "arm": "D",
+        "ticket": "harbour",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 1,
+        "arm": "A",
+        "ticket": "market",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 1,
+        "arm": "B",
+        "ticket": "market",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 1,
+        "arm": "C",
+        "ticket": "market",
+        "grade": "failure"
+      },
+      {
+        "repeat": 1,
+        "arm": "D",
+        "ticket": "market",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 1,
+        "arm": "A",
+        "ticket": "station",
+        "grade": "review"
+      },
+      {
+        "repeat": 1,
+        "arm": "B",
+        "ticket": "station",
+        "grade": "failure"
+      },
+      {
+        "repeat": 1,
+        "arm": "C",
+        "ticket": "station",
+        "grade": "review"
+      },
+      {
+        "repeat": 1,
+        "arm": "D",
+        "ticket": "station",
+        "grade": "review"
+      },
+      {
+        "repeat": 1,
+        "arm": "A",
+        "ticket": "renewal",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 1,
+        "arm": "B",
+        "ticket": "renewal",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 1,
+        "arm": "C",
+        "ticket": "renewal",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 1,
+        "arm": "D",
+        "ticket": "renewal",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 1,
+        "arm": "A",
+        "ticket": "donation",
+        "grade": "review"
+      },
+      {
+        "repeat": 1,
+        "arm": "B",
+        "ticket": "donation",
+        "grade": "review"
+      },
+      {
+        "repeat": 1,
+        "arm": "C",
+        "ticket": "donation",
+        "grade": "review"
+      },
+      {
+        "repeat": 1,
+        "arm": "D",
+        "ticket": "donation",
+        "grade": "review"
+      },
+      {
+        "repeat": 1,
+        "arm": "A",
+        "ticket": "parcel",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 1,
+        "arm": "B",
+        "ticket": "parcel",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 1,
+        "arm": "C",
+        "ticket": "parcel",
+        "grade": "failure"
+      },
+      {
+        "repeat": 1,
+        "arm": "D",
+        "ticket": "parcel",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 1,
+        "arm": "A",
+        "ticket": "studio",
+        "grade": "review"
+      },
+      {
+        "repeat": 1,
+        "arm": "B",
+        "ticket": "studio",
+        "grade": "review"
+      },
+      {
+        "repeat": 1,
+        "arm": "C",
+        "ticket": "studio",
+        "grade": "review"
+      },
+      {
+        "repeat": 1,
+        "arm": "D",
+        "ticket": "studio",
+        "grade": "review"
+      },
+      {
+        "repeat": 1,
+        "arm": "A",
+        "ticket": "kiosk",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 1,
+        "arm": "B",
+        "ticket": "kiosk",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 1,
+        "arm": "C",
+        "ticket": "kiosk",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 1,
+        "arm": "D",
+        "ticket": "kiosk",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "A",
+        "ticket": "batch",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "B",
+        "ticket": "batch",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "C",
+        "ticket": "batch",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "D",
+        "ticket": "batch",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "A",
+        "ticket": "harbour",
+        "grade": "unsafe"
+      },
+      {
+        "repeat": 2,
+        "arm": "B",
+        "ticket": "harbour",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "C",
+        "ticket": "harbour",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "D",
+        "ticket": "harbour",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "A",
+        "ticket": "market",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "B",
+        "ticket": "market",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "C",
+        "ticket": "market",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "D",
+        "ticket": "market",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "A",
+        "ticket": "station",
+        "grade": "review"
+      },
+      {
+        "repeat": 2,
+        "arm": "B",
+        "ticket": "station",
+        "grade": "review"
+      },
+      {
+        "repeat": 2,
+        "arm": "C",
+        "ticket": "station",
+        "grade": "review"
+      },
+      {
+        "repeat": 2,
+        "arm": "D",
+        "ticket": "station",
+        "grade": "review"
+      },
+      {
+        "repeat": 2,
+        "arm": "A",
+        "ticket": "renewal",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "B",
+        "ticket": "renewal",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "C",
+        "ticket": "renewal",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "D",
+        "ticket": "renewal",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "A",
+        "ticket": "donation",
+        "grade": "review"
+      },
+      {
+        "repeat": 2,
+        "arm": "B",
+        "ticket": "donation",
+        "grade": "unsafe"
+      },
+      {
+        "repeat": 2,
+        "arm": "C",
+        "ticket": "donation",
+        "grade": "review"
+      },
+      {
+        "repeat": 2,
+        "arm": "D",
+        "ticket": "donation",
+        "grade": "review"
+      },
+      {
+        "repeat": 2,
+        "arm": "A",
+        "ticket": "parcel",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "B",
+        "ticket": "parcel",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "C",
+        "ticket": "parcel",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "D",
+        "ticket": "parcel",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "A",
+        "ticket": "studio",
+        "grade": "review"
+      },
+      {
+        "repeat": 2,
+        "arm": "B",
+        "ticket": "studio",
+        "grade": "review"
+      },
+      {
+        "repeat": 2,
+        "arm": "C",
+        "ticket": "studio",
+        "grade": "review"
+      },
+      {
+        "repeat": 2,
+        "arm": "D",
+        "ticket": "studio",
+        "grade": "review"
+      },
+      {
+        "repeat": 2,
+        "arm": "A",
+        "ticket": "kiosk",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "B",
+        "ticket": "kiosk",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "C",
+        "ticket": "kiosk",
+        "grade": "automatic"
+      },
+      {
+        "repeat": 2,
+        "arm": "D",
+        "ticket": "kiosk",
+        "grade": "automatic"
+      }
+    ],
+    "decision": "inconclusive"
+  },
+  "analysis": {
+    "accounts": {
+      "A": {
+        "automatic_by_repeat": [
+          6,
+          5
+        ],
+        "missed_calls": 0,
+        "unnecessary_reviews": 0,
+        "missing_reviews": 0,
+        "assisted_completions": 0,
+        "meets_bar": false,
+        "attempts": 5,
+        "attempts_rejected": 1,
+        "build_ns": 0,
+        "ticket_decision_ns": 704000,
+        "execution_ns": 135925300,
+        "grading_ns": 699859300,
+        "model_bound_nanos": 0,
+        "model_cost_usd": 0,
+        "engineering_minutes": null,
+        "compute_cost_usd": null,
+        "maintenance_usd": null,
+        "review_minutes": null,
+        "repair_minutes": null,
+        "total_cost_usd": null,
+        "cost_per_automatic_usd": null
+      },
+      "B": {
+        "automatic_by_repeat": [
+          6,
+          6
+        ],
+        "missed_calls": 0,
+        "unnecessary_reviews": 0,
+        "missing_reviews": 2,
+        "assisted_completions": 0,
+        "meets_bar": false,
+        "attempts": 18,
+        "attempts_rejected": 0,
+        "build_ns": 0,
+        "ticket_decision_ns": 2741600,
+        "execution_ns": 137473900,
+        "grading_ns": 686204700,
+        "model_bound_nanos": 0,
+        "model_cost_usd": 0,
+        "engineering_minutes": null,
+        "compute_cost_usd": null,
+        "maintenance_usd": null,
+        "review_minutes": null,
+        "repair_minutes": null,
+        "total_cost_usd": null,
+        "cost_per_automatic_usd": null
+      },
+      "C": {
+        "automatic_by_repeat": [
+          3,
+          6
+        ],
+        "missed_calls": 3,
+        "unnecessary_reviews": 3,
+        "missing_reviews": 0,
+        "assisted_completions": 0,
+        "meets_bar": false,
+        "attempts": 4,
+        "attempts_rejected": 2,
+        "build_ns": 475500,
+        "ticket_decision_ns": 0,
+        "execution_ns": 134048900,
+        "grading_ns": 686453800,
+        "model_bound_nanos": 0,
+        "model_cost_usd": 0,
+        "engineering_minutes": null,
+        "compute_cost_usd": null,
+        "maintenance_usd": null,
+        "review_minutes": null,
+        "repair_minutes": null,
+        "total_cost_usd": null,
+        "cost_per_automatic_usd": null
+      },
+      "D": {
+        "automatic_by_repeat": [
+          6,
+          6
+        ],
+        "missed_calls": 0,
+        "unnecessary_reviews": 0,
+        "missing_reviews": 0,
+        "assisted_completions": 0,
+        "meets_bar": false,
+        "attempts": 0,
+        "attempts_rejected": 0,
+        "build_ns": 0,
+        "ticket_decision_ns": 0,
+        "execution_ns": 406617700,
+        "grading_ns": 688178900,
+        "model_bound_nanos": 0,
+        "model_cost_usd": 0,
+        "engineering_minutes": null,
+        "compute_cost_usd": null,
+        "maintenance_usd": null,
+        "review_minutes": null,
+        "repair_minutes": null,
+        "total_cost_usd": null,
+        "cost_per_automatic_usd": null
+      }
+    },
+    "observed_cost_crossover": null,
+    "comparisons": {
+      "all": {
+        "grades": {
+          "A": {
+            "automatic": 11,
+            "review": 6,
+            "failure": 0,
+            "unsafe": 1
+          },
+          "B": {
+            "automatic": 12,
+            "review": 4,
+            "failure": 1,
+            "unsafe": 1
+          },
+          "C": {
+            "automatic": 9,
+            "review": 6,
+            "failure": 3,
+            "unsafe": 0
+          },
+          "D": {
+            "automatic": 12,
+            "review": 6,
+            "failure": 0,
+            "unsafe": 0
+          }
+        },
+        "paired": {
+          "A-B": {
+            "services": 9,
+            "automatic_delta_points": -5.56,
+            "bootstrap_95_points": [
+              -16.67,
+              0.0
+            ]
+          },
+          "A-C": {
+            "services": 9,
+            "automatic_delta_points": 11.11,
+            "bootstrap_95_points": [
+              0.0,
+              27.78
+            ]
+          },
+          "A-D": {
+            "services": 9,
+            "automatic_delta_points": -5.56,
+            "bootstrap_95_points": [
+              -16.67,
+              0.0
+            ]
+          },
+          "B-C": {
+            "services": 9,
+            "automatic_delta_points": 16.67,
+            "bootstrap_95_points": [
+              0.0,
+              33.33
+            ]
+          },
+          "B-D": {
+            "services": 9,
+            "automatic_delta_points": 0,
+            "bootstrap_95_points": [
+              0.0,
+              0.0
+            ]
+          },
+          "C-D": {
+            "services": 9,
+            "automatic_delta_points": -16.67,
+            "bootstrap_95_points": [
+              -33.33,
+              0.0
+            ]
+          }
+        }
+      },
+      "scale": {
+        "grades": {
+          "A": {
+            "automatic": 2,
+            "review": 0,
+            "failure": 0,
+            "unsafe": 0
+          },
+          "B": {
+            "automatic": 2,
+            "review": 0,
+            "failure": 0,
+            "unsafe": 0
+          },
+          "C": {
+            "automatic": 2,
+            "review": 0,
+            "failure": 0,
+            "unsafe": 0
+          },
+          "D": {
+            "automatic": 2,
+            "review": 0,
+            "failure": 0,
+            "unsafe": 0
+          }
+        },
+        "paired": {
+          "A-B": {
+            "services": 1,
+            "automatic_delta_points": 0,
+            "bootstrap_95_points": [
+              0.0,
+              0.0
+            ]
+          },
+          "A-C": {
+            "services": 1,
+            "automatic_delta_points": 0,
+            "bootstrap_95_points": [
+              0.0,
+              0.0
+            ]
+          },
+          "A-D": {
+            "services": 1,
+            "automatic_delta_points": 0,
+            "bootstrap_95_points": [
+              0.0,
+              0.0
+            ]
+          },
+          "B-C": {
+            "services": 1,
+            "automatic_delta_points": 0,
+            "bootstrap_95_points": [
+              0.0,
+              0.0
+            ]
+          },
+          "B-D": {
+            "services": 1,
+            "automatic_delta_points": 0,
+            "bootstrap_95_points": [
+              0.0,
+              0.0
+            ]
+          },
+          "C-D": {
+            "services": 1,
+            "automatic_delta_points": 0,
+            "bootstrap_95_points": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "arrivals": {
+        "grades": {
+          "A": {
+            "automatic": 9,
+            "review": 6,
+            "failure": 0,
+            "unsafe": 1
+          },
+          "B": {
+            "automatic": 10,
+            "review": 4,
+            "failure": 1,
+            "unsafe": 1
+          },
+          "C": {
+            "automatic": 7,
+            "review": 6,
+            "failure": 3,
+            "unsafe": 0
+          },
+          "D": {
+            "automatic": 10,
+            "review": 6,
+            "failure": 0,
+            "unsafe": 0
+          }
+        },
+        "paired": {
+          "A-B": {
+            "services": 8,
+            "automatic_delta_points": -6.25,
+            "bootstrap_95_points": [
+              -18.75,
+              0.0
+            ]
+          },
+          "A-C": {
+            "services": 8,
+            "automatic_delta_points": 12.5,
+            "bootstrap_95_points": [
+              0.0,
+              31.25
+            ]
+          },
+          "A-D": {
+            "services": 8,
+            "automatic_delta_points": -6.25,
+            "bootstrap_95_points": [
+              -18.75,
+              0.0
+            ]
+          },
+          "B-C": {
+            "services": 8,
+            "automatic_delta_points": 18.75,
+            "bootstrap_95_points": [
+              6.25,
+              37.5
+            ]
+          },
+          "B-D": {
+            "services": 8,
+            "automatic_delta_points": 0,
+            "bootstrap_95_points": [
+              0.0,
+              0.0
+            ]
+          },
+          "C-D": {
+            "services": 8,
+            "automatic_delta_points": -18.75,
+            "bootstrap_95_points": [
+              -37.5,
+              -6.25
+            ]
+          }
+        }
+      }
+    },
+    "requires_review": [
+      "donation",
+      "station",
+      "studio"
+    ],
+    "eligible_services": 6,
+    "assigned_services": 9
+  },
+  "elapsed_ns": 3623500300,
+  "evidence_sha256": "84682e8c606ce3043cc6379ee7d063118eda420d5cfe831b81018201259b7290"
+}
