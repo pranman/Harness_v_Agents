@@ -278,9 +278,64 @@ def _queue(rng, i):
     return _deliveries(i, trace)
 
 
+# Captured from the opt-in Chapter 15 probe. Use one case per known behavior,
+# independent of how many variants of synthetic chapters the caller requested.
+_CLICK_START = "9ce34f20d2370f2e298268227edf0ffce6b9725f"
+_CLICK = """9ce34f2 - 0 0 False
+fb240d2 9ce34f2 0 0 False
+011b9f9 9ce34f2,fb240d2 0 0 False
+4fd2fea 9ce34f2 0 0 True
+884af5c 011b9f9,4fd2fea 0 0 True
+ac6a2ac 884af5c 0 0 True
+7c575d6 ac6a2ac 0 0 True
+b7cf069 884af5c,7c575d6 0 0 True
+f3a4363 b7cf069 0 0 True
+cfa6f4a b7cf069,f3a4363 0 0 True
+80efdf6 cfa6f4a 1 1 True
+262bdf0 cfa6f4a,80efdf6 1 1 True
+fd183b2 262bdf0 1 1 True"""
+
+
+def verify_click(history):
+    """Opt in with an open Chapter 15 History. Executes upstream snapshots."""
+    from ..click_case import END, copies, flags, prompts
+
+    commits = history.git("rev-list", f"{_CLICK_START}..{END}").decode().split()
+    records = []
+    for sha in [_CLICK_START, *commits]:
+        parents = ",".join(p[:7] for p in history.parents(sha)) if sha != _CLICK_START else "-"
+        row = history.observe(sha)
+        records.append(f"{sha[:7]} {parents} {int(not copies(row))} {int(prompts(row))} {flags(row)}")
+    if sorted(records) != sorted(_CLICK.splitlines()):
+        raise ValueError("captured Click observations differ from replay")
+
+
+def _click():
+    rows = [line.split() for line in _CLICK.splitlines()]
+    tools = {"probe_graph": "SHA parents fileExit exhaustedPromptExit typedTrace\n" + _CLICK,
+             "probe_log": "SHA fileExit exhaustedPromptExit typedTrace\n" +
+                          "\n".join(" ".join([sha, *data]) for sha, _, *data in rows),
+             "parents": "\n".join(f"{sha} <- {parents}" for sha, parents, *_ in rows)}
+    result = []
+    for i, (column, target, goal) in enumerate([
+        (2, "1", "file iteration prints both records but exits 1"),
+        (4, "True", "passing typed --trace (default off) prints True"),
+    ]):
+        values = {row[0]: row[column] for row in rows}
+        origin, = [sha for sha, parents, *_ in rows if values[sha] == target
+                   and all(values[p] != target for p in parents.split(","))]
+        merge, = [sha for sha, parents, *_ in rows if parents.split(",")[1:] == [origin]]
+        result.append(_decision("15", i, f"Known Click history replay. Locate where {goal}. "
+                                "Find the first commit showing this with no parent showing it, "
+                                "then the merge incorporating that commit as second parent. "
+                                "Return the two 7-character IDs in that order as abc1234/def5678.",
+                                tools.copy(), "probe_graph", f"{origin}/{merge}".upper()))
+    return result
+
+
 def cases(seed: int, n: int) -> list[Case]:
     result = []
     for make in (_race, _filter, _backfill, _reconcile, _rollout, _queue):
         for i in range(n):
             result.append(make(random.Random(f"{seed}-{make.__name__}-{i}"), i))
-    return result
+    return result + _click()

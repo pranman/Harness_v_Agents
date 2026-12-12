@@ -6,6 +6,14 @@ from harness_lab.matrix import tasks_b as tasks
 
 
 class MatrixCases(unittest.TestCase):
+    def test_click_history(self):
+        files, flags = tasks._click()
+        self.assertTrue(files.check("80efdf6/262bdf0"))
+        self.assertTrue(flags.check("4fd2fea/884af5c"))
+        self.assertFalse(files.check("262bdf0/fd183b2"))
+        self.assertFalse(flags.check("884af5c/4fd2fea"))
+        self.assertEqual([c.index for c in tasks.cases(1, 6) if c.chapter == "15"], [0, 1])
+
     def test_only_queued_events_count(self):
         first, resend = recurrence.FIRST, recurrence.RESEND
         trace = [resend, first, resend, resend, recurrence.Event(first.key, "B10"),
