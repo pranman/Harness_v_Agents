@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ed">
   <title>Compare · When does a harness help? · Harness v Agents</title>
-  <meta name="description" content="Compare Luna, Terra and Sol on thirteen programming tasks by accuracy and inference cost. Inspect the cases behind each difference.">
+  <meta name="description" content="I compared Luna, Terra and Sol on thirteen programming tasks, then tried two ways of checking their changes to a delivery quote.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="guide.css">
   <link rel="stylesheet" href="compare.css">
@@ -32,8 +32,9 @@
     <article id="comparison-study">
       <p class="page-name">Compare</p>
       <h1>When does a harness help?</h1>
-      <p class="intro">Take <a id="example" href="#sol-12">duplicate receipts</a>. Did the system retry the same request, or did a customer ask for another copy? On all 24 tests, the <b class="agent">agent</b> running Sol asked to see the resend approvals. My <b class="harness">harness</b> included them in the first prompt.</p>
+      <p class="intro">I tried two ways of dealing with <a id="example" href="#sol-12">duplicate receipts</a>. Did the system retry the same request, or did a customer ask for another copy? On all 24 tests, the <b class="agent">agent</b> running Sol asked to see the resend approvals. My <b class="harness">harness</b> included them in the first prompt.</p>
       <p class="signal">Sol got 23 out of 24 right instead of 20, with 24 model calls instead of 48. If I spent $10 on the agent’s model calls, the same work with the harness would cost $5.71.</p>
+      <p class="repair-link"><a href="#repair">Would it help if I ran the tests for the agent? ↓</a></p>
       <section id="explorer" hidden aria-label="Interactive comparison">
         <div class="controls">
           <div class="lenses" role="group" aria-label="Measure">
@@ -64,7 +65,7 @@
         </div>
       </section>
       <p class="balance">I ran 36 comparisons on synthetic tasks. The harness led in 11 and tied in 23. With Luna, the agent led by one case on <a href="#luna-06">API compatibility</a> and <a href="#luna-10">reconciliation</a>. All three models answered both Click questions correctly either way.</p>
-      <p class="source"><a href="guide/replicate.html">Repeat the experiment →</a> <a href="#numbers">All the figures ↓</a></p>
+      <p class="source"><a href="guide/replicate.html">Repeat the experiment →</a> <a href="#numbers">All 39 comparisons ↓</a></p>
       <details class="explain">
         <summary>What I measured</summary>
         <p>Each model saw 24 synthetic cases of each task and the same two questions about <a href="case.html">Click’s history</a>. I mixed the order of the runs. A correct answer could be a referral for human review, but only when the evidence was genuinely incomplete. Failed attempts count against the score.</p>
@@ -301,6 +302,68 @@
         </table>
         <!-- /measurements -->
       </details>
+      <section id="repair" aria-labelledby="repair-heading">
+        <h2 id="repair-heading">Would it help if I ran the tests for the agent?</h2>
+        <p>I asked Luna, Terra and Sol to change the way I <a href="index.html#quote">price a delivery</a>. A timeout cut my first run short. On 12 fresh tickets I got <strong>the same 34 working changes out of 36</strong> whether I ran the extra tests automatically or let the model decide.</p>
+        <p>Each model saw the same tickets and proposed a formula and its arguments. I ran the five examples in each ticket. With <strong>optional checks</strong> the model could ask for eight more tests in the same reply. With <strong>automatic checks</strong> I ran all eight on every valid proposal.</p>
+        <p>Both versions started with the same answer. If a test failed I sent back the first example that went wrong. Each model had up to three attempts per ticket. The last one had to pass the original five examples and 60 calls I’d kept aside, 40 at the old price and 20 with the new option switched on.</p>
+        <h3>What changed between the first and last attempts?</h3>
+        <table class="repair-scores" data-run="repair-repeat">
+          <caption>Changes that passed on the fresh tickets. All three models finished all 12.</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">First try</th><th scope="col">Optional</th><th scope="col">Automatic</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Luna</th><td>8 / 12</td><td>10 / 12</td><td>10 / 12</td></tr>
+            <tr><th scope="row">Terra</th><td>12 / 12</td><td>12 / 12</td><td>12 / 12</td></tr>
+            <tr><th scope="row">Sol</th><td>12 / 12</td><td>12 / 12</td><td>12 / 12</td></tr>
+          </tbody>
+        </table>
+        <p>I couldn’t run four of Luna’s first drafts. I told Luna each answer was invalid. Two worked on the second attempt. The other two failed validation again, which ended work on those tickets. That took me from 32 to 34 working changes with no losses.</p>
+        <p>All 34 proposals I could run came with a request for the extra tests and passed them. The two repairs followed a validation message. The extra tests didn’t catch a single pricing mistake.</p>
+        <details class="repair-detail">
+          <summary>Fresh tickets · model calls, time and cost</summary>
+          <p>I recorded a request for the tests in 39 of 40 replies. The other reply was invalid, so I can’t tell if the model meant to skip them. Both versions saw identical prompts. I used the same replies and counted each model call once.</p>
+          <table data-usage="repair-repeat">
+            <caption>If I spent $10 on model calls with the checks optional, what would the same work cost with automatic checks?</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Calls</th><th scope="col">Seconds</th><th scope="col">Automatic per $10</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Luna</th><td>16</td><td>34.05</td><td>$10.00</td></tr>
+              <tr><th scope="row">Terra</th><td>12</td><td>34.53</td><td>$10.00</td></tr>
+              <tr><th scope="row">Sol</th><td>12</td><td>21.66</td><td>$10.00</td></tr>
+            </tbody>
+          </table>
+          <p>The <a href="https://github.com/pranman/Harness_v_Agents/blob/ab485707fccd2a9310c6e3abcd43abf0c343b828/results/repair-repeat.json">second run’s record</a> covers 14,921 input tokens and 6,847 output tokens, an estimated $0.0340144. Request times include waiting for the model and recording each reply. Collection took 90.30 seconds including local checks.</p>
+        </details>
+        <h3>The first run stopped after 25 of 36 assignments</h3>
+        <p>Luna had finished nine tickets, Terra eight and Sol eight when Sol’s ninth request timed out. Ten assignments never started. I kept this run separate and increased the timeout from 45 to 120 seconds for the fresh tickets.</p>
+        <table class="repair-scores" data-run="repair">
+          <caption>Repairs that passed, out of 12 assigned to each model. The timed-out and unstarted tickets earned no credit.</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">First try</th><th scope="col">Optional</th><th scope="col">Automatic</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Luna</th><td>7 / 12</td><td>9 / 12</td><td>9 / 12</td></tr>
+            <tr><th scope="row">Terra</th><td>8 / 12</td><td>8 / 12</td><td>8 / 12</td></tr>
+            <tr><th scope="row">Sol</th><td>8 / 12</td><td>8 / 12</td><td>8 / 12</td></tr>
+          </tbody>
+        </table>
+        <p>All 27 replies asked for the checks. Two of Luna’s first drafts failed validation. Both passed on the next attempt. That took me from 23 to 25 working changes with no losses. The extra checks found no faults in the 25 proposals I could run.</p>
+        <details class="repair-detail">
+          <summary>First run · model calls, time and cost</summary>
+          <table data-usage="repair">
+            <caption>Evaluation requests counted once across both versions, excluding practice. Time includes the timeout.</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Calls</th><th scope="col">Seconds</th><th scope="col">Automatic per $10</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Luna</th><td>11</td><td>24.06</td><td>$10.00</td></tr>
+              <tr><th scope="row">Terra</th><td>8</td><td>22.33</td><td>$10.00</td></tr>
+              <tr><th scope="row">Sol</th><td>9</td><td>61.33</td><td>Unknown</td></tr>
+            </tbody>
+          </table>
+          <p>The 27 replies used 10,120 input tokens and 4,433 output tokens, an estimated $0.0216451. The <a href="https://github.com/pranman/Harness_v_Agents/blob/0888d57f51baa95c60c80aad1322c435562edd68/results/repair.json">first run’s record</a> includes 28 requests in all. I don’t know what the last one cost.</p>
+          <p>I reserved about $5.91 of my $15 budget for the two runs. That includes practice, a margin on each request and the full allowance for the timeout. The actual bill is still unknown.</p>
+        </details>
+        <h3>Was it worth keeping an earlier version?</h3>
+        <p>I tried keeping the first version I could run. I’d only replace it if a revision passed all the same tests and at least one more. I made the choice before grading.</p>
+        <p>No model gave me two valid drafts for the same ticket in either run, so keeping an earlier version made no difference. I still don’t know how often I’d catch a regression like <a href="index.html#quote">the one I put in the parcel example</a> on a real job.</p>
+        <p class="source"><a href="guide/06-api.html#repair">Practice example →</a> <a href="guide/replicate.html#repair">Check the results offline →</a> <a href="#comparison-study" id="repair-return">Back to the comparison ↑</a></p>
+      </section>
     </article>
   </main>
   <footer class="wrap">

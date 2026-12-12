@@ -94,6 +94,24 @@
 #numbers tbody:target { background: var(--soft); }
 #numbers td:nth-last-child(2) { font-weight: 650; }
 #numbers tr:first-child td { border-color: #ddddd2; }
+.repair-link { margin-top: 16px; font-size: 16px; font-weight: 600; }
+#repair { padding-top: 36px; border-top: 1px solid var(--ink); max-width: 820px; }
+#repair h2 { margin-bottom: 20px; }
+#repair h3 { margin-block: 32px 14px; }
+#repair > p { max-width: 41em; }
+#repair table { margin-block: 22px; font-variant-numeric: tabular-nums; white-space: normal; }
+#repair thead th { font-size: 15px; }
+#repair details { margin-top: 22px; padding-block: 14px; border-top: 1px solid var(--line); }
+#repair details p { font-size: 16px; }
+.repair-scores td { font: 550 clamp(18px, 2.1vw, 26px)/1.2 var(--serif); }
+.repair-scores td:nth-child(3) { color: var(--rust); }
+.repair-scores td:nth-child(4) { color: var(--green); }
+.repair-detail table { max-width: 650px; }
+.repair-detail tbody th { font-weight: 480; }
+@media (max-width: 580px) {
+  #repair :is(td,th) { padding: 9px 3px; }
+  #repair table, #repair thead th { font-size: 14px; }
+}
 @media (max-width: 1100px) {
   .layout { gap: 3%; grid-template-columns: minmax(0,1fr) 35%; }
   #inspection { padding-inline: 16px; }

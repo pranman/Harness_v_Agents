@@ -122,7 +122,9 @@ if (typeof document !== "undefined") {
         '<p>' + interval + '</p><p>The agent saw the recommended view in ' + a.recommended +
         ' of ' + n + ' cases. Failed decisions count as misses. The agent had ' + a.failed +
         ' and the harness had ' + h.failed + '.</p></details>' +
-        '<a href="workbench.html#chapter-' + chapter + '">Try the task →</a>';
+        '<a href="workbench.html#chapter-' + chapter + '">Try the task →</a>' +
+        (chapter === "06" ? '<p><a href="#repair">Compare the repairs ↓</a></p>' : '');
+      el("repair-return").href = "#" + hash(chapter, name);
       inspector.querySelector("#close").addEventListener("click", () => {
         inspector.hidden = true;
         selected.setAttribute("aria-expanded", "false");
@@ -222,6 +224,7 @@ if (typeof document !== "undefined") {
     }
 
     function restore() {
+      if (location.hash === "#repair") return;
       if (location.hash === "#numbers") {
         el("numbers").open = true;
         return;
