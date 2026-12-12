@@ -1,0 +1,80 @@
+#results { border-top: 1px solid var(--line); }
+#results .intro { max-width: 870px; }
+#results .intro strong { font-weight: 680; }
+#results .section-head { margin-bottom: 16px; }
+#results .section-head h3 { font-size: clamp(24px, 2vw, 30px); margin: 0; }
+#repeat-filter { display: flex; flex-wrap: wrap; gap: 6px; }
+#repeat-filter button { padding-inline: 14px; }
+#repeat-filter [aria-pressed=true] { color: white; background: var(--ink); border-color: var(--ink); }
+:is(#pilot-totals, #pilot-repeats) caption { color: var(--muted); }
+:is(#pilot-totals, #pilot-repeats) td, :is(#pilot-totals, #pilot-repeats) tbody th { padding-block: 20px; font-size: 19px; }
+:is(#pilot-totals, #pilot-repeats) th:first-child { width: 41%; }
+:is(#pilot-totals, #pilot-repeats) th:nth-child(2), :is(#pilot-totals, #pilot-repeats) td:first-of-type { color: var(--blue); font-weight: 730; }
+.score-bar {
+  display: flex;
+  width: 100%;
+  height: 9px;
+  border-radius: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.score-bar span:nth-child(1) { background: var(--blue); }
+.score-bar span:nth-child(2) { background: repeating-linear-gradient(-45deg,#fc9b47 0 3px,#ffcd96 3px 6px); }
+.score-bar span:nth-child(3) { background: #646a78; }
+.score-bar span:nth-child(4) { background: #bc3c29; }
+#pilot-totals thead th:not(:first-child)::before {
+  display: inline-block;
+  content: "";
+  width: .65em;
+  height: .65em;
+  margin-right: .55em;
+  border-radius: 2px;
+  background: var(--blue);
+}
+#pilot-totals thead th:nth-child(3)::before { background: #fc9b47; }
+#pilot-totals thead th:nth-child(4)::before { background: #646a78; }
+#pilot-totals thead th:nth-child(5)::before { background: #bc3c29; }
+#results .note { max-width: 890px; margin: 18px 0 30px; }
+.reading { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; padding: 24px 0; }
+.reading strong { display: block; margin-bottom: 8px; font-size: 21px; line-height: 1.3; letter-spacing: -.02em; }
+#results details { border-top: 1px solid var(--line); padding: 20px 0; }
+#results details p:not(.sources) { max-width: 850px; }
+#results .sources { border-top: 1px solid var(--line); padding-top: 22px; margin-bottom: 0; }
+#results .sources a { display: inline-block; margin-right: 20px; }
+#results .scroll th:first-child { position: sticky; left: 0; background: var(--paper); padding-right: 16px; }
+#results code { overflow-wrap: anywhere; }
+#results details > code { display: block; margin-bottom: 18px; }
+@media (max-width: 880px) {
+  :is(#pilot-totals, #pilot-repeats) td, #pilot-totals thead th, :is(#pilot-totals, #pilot-repeats) tbody th { font-size: 16px; padding-inline: 6px; }
+  :is(#pilot-totals, #pilot-repeats) th:first-child { padding-left: 0; }
+}
+@media (max-width: 690px) {
+  #repeat-filter button { font-size: 14px; padding-inline: 10px; }
+  :is(#pilot-totals, #pilot-repeats) { display: block; }
+  :is(#pilot-totals, #pilot-repeats) caption { display: block; }
+  :is(#pilot-totals, #pilot-repeats) thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  :is(#pilot-totals, #pilot-repeats) tbody { display: block; }
+  :is(#pilot-totals, #pilot-repeats) tbody tr {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+    border-top: 1px solid var(--line);
+    padding: 16px 0;
+    row-gap: 10px;
+  }
+  :is(#pilot-totals, #pilot-repeats) th:first-child { grid-column: 1 / -1; width: 100%; font-size: 17px; }
+  :is(#pilot-totals, #pilot-repeats) td, :is(#pilot-totals, #pilot-repeats) tbody th { border-bottom: none; text-align: left; padding: 0; }
+  :is(#pilot-totals, #pilot-repeats) td::before { display: block; content: attr(data-grade); font-size: 12px; }
+  .reading { display: block; padding-top: 0; }
+  .reading strong { font-size: 19px; }
+  #results .scroll td, #results .scroll th { font-size: 14px; padding-inline: 8px; }
+}
+
+#pilot-repeats th:nth-child(4), #pilot-repeats td:last-child { font-weight: 730; }
+#pilot-repeats tbody th { height: 87px; }
+@media (max-width: 690px) {
+  #pilot-repeats tbody tr { grid-template-columns: repeat(3, 1fr); }
+  #pilot-repeats tbody th { height: auto; }
+}
+@media (max-width: 365px) {
+  #repeat-filter button { padding-inline: 8px; font-size: 13px; }
+}

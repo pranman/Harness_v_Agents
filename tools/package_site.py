@@ -11,8 +11,8 @@ from zipfile import ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = (
     "index.html", "mark.svg", "paths.svg",
-    "guide.css", "costs.css", "challenges.css",
-    "guide.js", "costs.js", "challenges.js", "evidence.js", "record.js",
+    "guide.css", "costs.css", "challenges.css", "pilot.css",
+    "guide.js", "costs.js", "challenges.js", "evidence.js", "record.js", "pilot.js",
     "fonts/dm-sans-latin-wght-normal.woff2", "fonts/dm-sans-OFL.txt",
     "fonts/source-serif-4-latin-wght-italic.woff2", "fonts/source-serif-4-OFL.txt",
 )

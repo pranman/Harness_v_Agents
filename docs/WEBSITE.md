@@ -34,11 +34,12 @@ Extract into a new, empty directory. Open the extracted `index.html` offline. Fo
 
 ## Check a release locally
 
-Run the following from the repository root. The first three checks use the Python standard library. The last uses Node.js with no packages. Node is only used to exercise the browser’s cost formulas during development.
+Run the following from the repository root. The Python checks use the standard library. Node.js only exercises the browser’s cost formulas during development and needs no packages.
 
 ```sh
 python -m unittest discover -s tests -p "test_site*.py"
 python tests/test_site.py --release
+python -m unittest discover -s tests -p test_study_live_totals.py
 python -m harness_lab.study verify results/chapter-01.json
 node tests/test_site_costs.cjs
 ```
@@ -51,7 +52,17 @@ node tests/test_site_costs.cjs
 6. In the challenge index, filter by topic. Choose a chapter and use its example to start a test plan. Try a one-off task and a high-impact decision. Download the plain text file and check the chosen test and advice. The browser creates this file locally. Reloading the page can discard the draft.
 7. Repeat against the local HTTP preview. Check the browser console, then reload with an empty cache. Every required asset should come from the preview itself.
 
-## Evidence and maintenance
+## Check the measured pilot
+
+Follow **See study results** to the [measured pilot](../site/index.html#results). Switch between **All outcomes** and **Automatic by repeat**. A and C each show 42 automatic completions across 48 assignments. A missed six required referrals. C made all six. Disable scripts and both tables should remain readable.
+
+The [public pilot report](../results/chapter-01-live.json) contains aggregates only. The site tests compare both tables, the six paired intervals, model call counts, charge estimates and phase timings against those figures. The separate [pilot checks](../tests/test_study_live_totals.py) verify the digest and arithmetic. Readers cannot independently regrade the live assignments or reconstruct the intervals. See the [method and limitations](STUDY.md#live-pilot).
+
+The HTML contains the reviewed aggregate tables. [pilot.js](../site/pilot.js) switches the view and draws bars from the displayed counts. Model charge bounds and estimates are in USD. The actual invoice, engineering, human review, compute and maintenance costs remain unknown. The calculator below the evidence uses a separate hypothetical GBP scenario.
+
+Keep the versioned links to the aggregate report and method aligned with these tables. Individual service data, attempts and private run files must stay out of the static bundle.
+
+## Maintain the scripted rehearsal
 
 The [public record](../results/chapter-01.json) is a **scripted rehearsal**. [record.js](../site/record.js) embeds just its summary so local files work without a fetch. [evidence.js](../site/evidence.js) counts all outcomes again and explains the individual cases. Each approach ran twice on each ticket with zero model calls. These results cannot establish live performance. Read the [study design](STUDY.md) before interpreting the counts.
 
