@@ -37,8 +37,11 @@ the command should exit successfully.
 The first command prints the brief offline with Python 3.11 or newer.
 
 ```sh
-python -m harness_lab.click_case
+python -m harness_lab 15
 ```
+
+The equivalent command is `python -m harness_lab.click_case`. Both
+entry points accept the same options.
 
 The following alternatives **execute historical Click code**. Use Git
 2.28 or newer and a source you trust. No package installation, model

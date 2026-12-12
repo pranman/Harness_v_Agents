@@ -1,6 +1,6 @@
 """Offline checks. The real Click replay requires a separate explicit command."""
 
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 from pathlib import Path
 import sys
@@ -8,11 +8,35 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, patch
 
+from harness_lab import __main__ as launcher
 from harness_lab import _click_history as git
 from harness_lab import click_case as case
 
 
 class ClickCaseTest(unittest.TestCase):
+    def test_launcher_lists_the_case_and_only_runs_the_brief_by_default(self):
+        self.assertEqual(list(launcher.LESSONS), [f"{number:02}" for number in range(1, 16)])
+        with patch.object(case, "repository") as repo:
+            for args, text in (([], "15  Click release history"), (["15"], "No upstream code")):
+                with patch.object(sys, "argv", ["launcher", *args]), redirect_stdout(StringIO()) as out:
+                    self.assertEqual(launcher.main(), 0)
+                    self.assertIn(text, out.getvalue())
+            repo.assert_not_called()
+
+    def test_launcher_preserves_offline_repo_option_and_rejects_unknown_chapters(self):
+        args = ["launcher", "15", "--repo", "local Click"]
+        with patch.object(sys, "argv", args), patch.object(case, "repository") as repo:
+            with patch.object(case, "replay") as replay:
+                self.assertEqual(launcher.main(), 0)
+                repo.assert_called_once_with(Path("local Click"))
+                replay.assert_called_once()
+                self.assertIs(sys.argv, args)
+        with patch.object(sys, "argv", ["launcher", "16"]), redirect_stderr(StringIO()) as err:
+            with self.assertRaises(SystemExit) as exit_info:
+                launcher.main()
+            self.assertEqual(exit_info.exception.code, 2)
+            self.assertIn("01 to 15", err.getvalue())
+
     def test_brief_is_offline(self):
         with patch.object(sys, "argv", ["click_case"]), patch.object(case, "repository") as repo:
             with redirect_stdout(StringIO()):

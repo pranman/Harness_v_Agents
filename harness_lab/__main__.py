@@ -1,4 +1,4 @@
-"""Choose a fictional ticket to investigate offline. No API key needed."""
+"""Choose a local exercise or investigate a historical Click release. No API key needed."""
 
 import argparse
 from importlib import import_module
@@ -20,6 +20,7 @@ LESSONS = {
     "12": ("recurrence", "Recurring defects", "Can a fix preserve a valid exception?"),
     "13": ("economics", "Economics", "When does the upfront cost pay off?"),
     "14": ("judgement", "When to stop", "Should you automate this at all?"),
+    "15": ("click_case", "Click release history", "Would rolling back fix both bugs?"),
 }
 
 
@@ -32,15 +33,17 @@ def main():
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
-            f"Offline lessons\n{index}\n\n"
+            f"Chapters\n{index}\n\n"
             "  python -m harness_lab 01              Start with the payments ticket\n"
             "  python -m harness_lab 13 --help       See what you can change\n"
-            "  python -m harness_lab 13 --monthly 1  Try one ticket per month\n\n"
+            "  python -m harness_lab 13 --monthly 1  Try one ticket per month\n"
+            "  python -m harness_lab 15              Read the Click case offline\n\n"
             "Use Python 3.11 or newer. Chapter 02 also needs Git 2.28+ on PATH.\n"
+            "The optional Chapter 15 replay needs Git and runs historical Click code.\n"
             "Open site/index.html for the field guide or chapters/ for walkthroughs."
         ),
     )
-    parser.add_argument("chapter", nargs="?", help="lesson number from 01 to 14")
+    parser.add_argument("chapter", nargs="?", help="chapter number from 01 to 15")
     parser.add_argument("options", nargs=argparse.REMAINDER, help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.chapter is None:
@@ -48,7 +51,7 @@ def main():
         return 0
     number = args.chapter.zfill(2)
     if number not in LESSONS:
-        parser.error("choose a chapter from 01 to 14 or run python -m harness_lab for the list")
+        parser.error("choose a chapter from 01 to 15 or run python -m harness_lab for the list")
 
     module = import_module(f"harness_lab.{LESSONS[number][0]}")
     # Each chapter owns its option parsing, help and exit status.
