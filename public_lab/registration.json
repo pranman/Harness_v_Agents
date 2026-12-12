@@ -1,0 +1,629 @@
+{
+  "source_sha256": "c4d5feb09a87ff50bf85e916c2ca6894e4fc29ac78da919c81346e9a73bfd9d2",
+  "tasks_sha256": "081485c9b59091389d6e2af556833dd202016817e19c5cb29ebc1e55012ba6de",
+  "models": {
+    "Luna": "gpt-6-luna",
+    "Terra": "gpt-6.1-terra",
+    "Sol": "gpt-6.2-sol"
+  },
+  "settings": {
+    "service_tier": "default",
+    "store": false,
+    "tools": [],
+    "reasoning": {
+      "effort": "low"
+    },
+    "max_output_tokens": 6144,
+    "text": {
+      "format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "rates_nanos": {
+    "Luna": {
+      "ordinary": 100,
+      "read": 10,
+      "write": 125,
+      "output": 500
+    },
+    "Terra": {
+      "ordinary": 1000,
+      "read": 50,
+      "write": 1250,
+      "output": 5000
+    },
+    "Sol": {
+      "ordinary": 2000,
+      "read": 100,
+      "write": 2500,
+      "output": 10000
+    }
+  },
+  "per_call_reserve": {
+    "Luna": 293818800,
+    "Terra": 2938188000,
+    "Sol": 5876376000
+  },
+  "timeout": 180,
+  "turns": 4,
+  "cap_nanos": 35000000000,
+  "prior_bound_nanos": 9352991725,
+  "schedule": [
+    {
+      "model": "Luna",
+      "task": "switches",
+      "order": [
+        "agent",
+        "harness"
+      ]
+    },
+    {
+      "model": "Luna",
+      "task": "maps",
+      "order": [
+        "harness",
+        "agent"
+      ]
+    },
+    {
+      "model": "Luna",
+      "task": "cleanup",
+      "order": [
+        "agent",
+        "harness"
+      ]
+    },
+    {
+      "model": "Luna",
+      "task": "variadic",
+      "order": [
+        "harness",
+        "agent"
+      ]
+    },
+    {
+      "model": "Luna",
+      "task": "source",
+      "order": [
+        "agent",
+        "harness"
+      ]
+    },
+    {
+      "model": "Luna",
+      "task": "wrapping",
+      "order": [
+        "harness",
+        "agent"
+      ]
+    },
+    {
+      "model": "Luna",
+      "task": "activation",
+      "order": [
+        "agent",
+        "harness"
+      ]
+    },
+    {
+      "model": "Luna",
+      "task": "callbacks",
+      "order": [
+        "harness",
+        "agent"
+      ]
+    },
+    {
+      "model": "Terra",
+      "task": "variadic",
+      "order": [
+        "agent",
+        "harness"
+      ]
+    },
+    {
+      "model": "Terra",
+      "task": "source",
+      "order": [
+        "harness",
+        "agent"
+      ]
+    },
+    {
+      "model": "Terra",
+      "task": "wrapping",
+      "order": [
+        "agent",
+        "harness"
+      ]
+    },
+    {
+      "model": "Terra",
+      "task": "activation",
+      "order": [
+        "harness",
+        "agent"
+      ]
+    },
+    {
+      "model": "Terra",
+      "task": "callbacks",
+      "order": [
+        "agent",
+        "harness"
+      ]
+    },
+    {
+      "model": "Terra",
+      "task": "switches",
+      "order": [
+        "harness",
+        "agent"
+      ]
+    },
+    {
+      "model": "Terra",
+      "task": "maps",
+      "order": [
+        "agent",
+        "harness"
+      ]
+    },
+    {
+      "model": "Terra",
+      "task": "cleanup",
+      "order": [
+        "harness",
+        "agent"
+      ]
+    },
+    {
+      "model": "Sol",
+      "task": "activation",
+      "order": [
+        "agent",
+        "harness"
+      ]
+    },
+    {
+      "model": "Sol",
+      "task": "callbacks",
+      "order": [
+        "harness",
+        "agent"
+      ]
+    },
+    {
+      "model": "Sol",
+      "task": "switches",
+      "order": [
+        "agent",
+        "harness"
+      ]
+    },
+    {
+      "model": "Sol",
+      "task": "maps",
+      "order": [
+        "harness",
+        "agent"
+      ]
+    },
+    {
+      "model": "Sol",
+      "task": "cleanup",
+      "order": [
+        "agent",
+        "harness"
+      ]
+    },
+    {
+      "model": "Sol",
+      "task": "variadic",
+      "order": [
+        "harness",
+        "agent"
+      ]
+    },
+    {
+      "model": "Sol",
+      "task": "source",
+      "order": [
+        "agent",
+        "harness"
+      ]
+    },
+    {
+      "model": "Sol",
+      "task": "wrapping",
+      "order": [
+        "harness",
+        "agent"
+      ]
+    }
+  ],
+  "original": {
+    "hint": {
+      "rows": [
+        {
+          "id": "hint/repro/1",
+          "suite": "repro",
+          "passed": false,
+          "detail": "hint(['-h', '--help'], ['-h']), expected ['Usage: cli child [OPTIONS]', \"Try 'cli child --help' for help.\", '', 'Error: missing'], observed '[\\'Usage: cli child [OPTIONS]\\', \"Try \\'cli child -h\\' for help.\", \\'\\', \\'Error: missing\\']'"
+        },
+        {
+          "id": "hint/neighbors/1",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "hint(['-h', '--help'], []), expected ['Usage: cli child [OPTIONS]', \"Try 'cli child --help' for help.\", '', 'Error: missing'], observed '[\\'Usage: cli child [OPTIONS]\\', \"Try \\'cli child -h\\' for help.\", \\'\\', \\'Error: missing\\']'"
+        },
+        {
+          "id": "hint/neighbors/2",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "hint(['--help', '-h'], ['--help']), expected ['Usage: cli child [OPTIONS]', \"Try 'cli child -h' for help.\", '', 'Error: missing'], observed '[\\'Usage: cli child [OPTIONS]\\', \"Try \\'cli child --help\\' for help.\", \\'\\', \\'Error: missing\\']'"
+        },
+        {
+          "id": "hint/preserve/1",
+          "suite": "preserve",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "id": "hint/preserve/2",
+          "suite": "preserve",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "brief_sha256": "b530fb472758e5c1c29bc646a9a3d2d51d7e700e30a66b2b058396fd148a884a"
+    },
+    "switches": {
+      "rows": [
+        {
+          "id": "switches/repro/1",
+          "suite": "repro",
+          "passed": false,
+          "detail": "switches([(False,), (True, True)],), expected (True, 'DEFAULT'), observed \"(False, 'DEFAULT')\""
+        },
+        {
+          "id": "switches/neighbors/1",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "switches([(True, False), (False, True)],), expected (True, 'DEFAULT'), observed \"(False, 'DEFAULT')\""
+        },
+        {
+          "id": "switches/neighbors/2",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "switches([(True,), (False,)], (), {'VAR1': 'true'}), expected (True, 'ENVIRONMENT'), observed \"(False, 'ENVIRONMENT')\""
+        },
+        {
+          "id": "switches/neighbors/3",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "switches([('a', 'a'), ('b', 'b')],), expected ('b', 'DEFAULT'), observed \"('a', 'DEFAULT')\""
+        },
+        {
+          "id": "switches/preserve/1",
+          "suite": "preserve",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "id": "switches/preserve/2",
+          "suite": "preserve",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "id": "switches/preserve/3",
+          "suite": "preserve",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "brief_sha256": "fb49fbbc786fd4d5b1d5b6c15c88362cc3e801259baf29c6d2b44c6a4788b59b"
+    },
+    "maps": {
+      "rows": [
+        {
+          "id": "maps/repro/1",
+          "suite": "repro",
+          "passed": false,
+          "detail": "maps('ints', '3 4'), expected ((3, 4), 'DEFAULT_MAP'), observed 'raises BadParameter'"
+        },
+        {
+          "id": "maps/neighbors/1",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "maps('pair', 'node 7'), expected (('node', 7), 'DEFAULT_MAP'), observed 'raises BadParameter'"
+        },
+        {
+          "id": "maps/neighbors/2",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "maps('argument', '11 42'), expected ((11, 42), 'DEFAULT_MAP'), observed 'raises BadParameter'"
+        },
+        {
+          "id": "maps/neighbors/3",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "maps('colon', 'left:right'), expected (('LEFT', 'RIGHT'), 'DEFAULT_MAP'), observed 'raises BadParameter'"
+        },
+        {
+          "id": "maps/preserve/1",
+          "suite": "preserve",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "id": "maps/preserve/2",
+          "suite": "preserve",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "id": "maps/preserve/3",
+          "suite": "preserve",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "brief_sha256": "3bd9d6920b2e837df9c860ebc72e6e608cde0da8acabaa44f1b80b3bc5d1de56"
+    },
+    "cleanup": {
+      "rows": [
+        {
+          "id": "cleanup/repro/1",
+          "suite": "repro",
+          "passed": false,
+          "detail": "cleanup([True], 'fail'), expected ([(0, 'failure')], True), observed \"([(0, 'clean'), 'propagated'], True)\""
+        },
+        {
+          "id": "cleanup/neighbors/1",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "cleanup([False], 'fail'), expected ([(0, 'failure'), 'propagated'], True), observed \"([(0, 'clean'), 'propagated'], True)\""
+        },
+        {
+          "id": "cleanup/neighbors/2",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "cleanup([True, True], 'fail'), expected ([(1, 'failure'), (0, 'clean')], True), observed \"([(1, 'clean'), (0, 'clean'), 'propagated'], True)\""
+        },
+        {
+          "id": "cleanup/neighbors/3",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "cleanup([False, True], 'nested'), expected (['after nested', 'callback', (1, 'failure'), (0, 'clean')], True), observed \"(['after nested', 'callback', (1, 'clean'), (0, 'clean'), 'propagated'], True)\""
+        },
+        {
+          "id": "cleanup/preserve/1",
+          "suite": "preserve",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "id": "cleanup/preserve/2",
+          "suite": "preserve",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "brief_sha256": "c4b49252343bbec3a18075f2d816f2515bfd5335eb0b290dd472ea61b5d20f86"
+    },
+    "variadic": {
+      "rows": [
+        {
+          "id": "variadic/repro/1",
+          "suite": "repro",
+          "passed": false,
+          "detail": "variadic(['7'], ['--']), expected ((7,), None, 'DEFAULT'), observed 'raises TypeError'"
+        },
+        {
+          "id": "variadic/neighbors/1",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "variadic(['12', '4'],), expected ((12, 4), None, 'DEFAULT'), observed 'raises TypeError'"
+        },
+        {
+          "id": "variadic/neighbors/2",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "variadic([3], ['8', '9']), expected ((8, 9), None, 'COMMANDLINE'), observed 'raises TypeError'"
+        },
+        {
+          "id": "variadic/neighbors/3",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "variadic([7], (), None, {'items': ['2', '3']}), expected ((2, 3), None, 'DEFAULT_MAP'), observed 'raises TypeError'"
+        },
+        {
+          "id": "variadic/preserve/1",
+          "suite": "preserve",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "id": "variadic/preserve/2",
+          "suite": "preserve",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "brief_sha256": "e9b9d32e8cf23308eca7533e2170d6e718a0abc19ab43d9595fb43236285ae78"
+    },
+    "source": {
+      "rows": [
+        {
+          "id": "source/repro/1",
+          "suite": "repro",
+          "passed": false,
+          "detail": "source('reader',), expected (['DEFAULT'], 'plain', 'DEFAULT'), observed \"([None], 'plain', 'DEFAULT')\""
+        },
+        {
+          "id": "source/neighbors/1",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "source('eager', ['--mode']), expected (['COMMANDLINE'], None, 'COMMANDLINE'), observed \"([None], None, 'COMMANDLINE')\""
+        },
+        {
+          "id": "source/neighbors/2",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "source('reader', ['--mode', 'cli']), expected (['COMMANDLINE'], 'cli', 'COMMANDLINE'), observed \"([None], 'cli', 'COMMANDLINE')\""
+        },
+        {
+          "id": "source/neighbors/3",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "source('shared', (), 'true'), expected (['DEFAULT'], True, 'ENVIRONMENT'), observed \"(['ENVIRONMENT'], True, 'ENVIRONMENT')\""
+        },
+        {
+          "id": "source/preserve/1",
+          "suite": "preserve",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "id": "source/preserve/2",
+          "suite": "preserve",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "brief_sha256": "6b4a2327193182654ec18eec35f611c661d1bb8309919cc76b16fc189a7c2696"
+    },
+    "wrapping": {
+      "rows": [
+        {
+          "id": "wrapping/repro/1",
+          "suite": "repro",
+          "passed": false,
+          "detail": "wrapping('usage', '[OPTIONS]', 40, '\\x1b[38;2;38;139;210m\\x1b[1mUsage:\\x1b[0m '), expected '\\x1b[38;2;38;139;210m\\x1b[1mUsage:\\x1b[0m cli [OPTIONS]\\n', observed \"'\\\\x1b[38;2;38;139;210m\\\\x1b[1mUsage:\\\\x1b[0m cli [OP\\\\n           TIONS]\\\\n'\""
+        },
+        {
+          "id": "wrapping/neighbors/1",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "wrapping('text', '\\x1b[31malpha\\x1b[0m beta gamma', 10), expected '\\x1b[31malpha\\x1b[0m beta\\ngamma', observed \"'\\\\x1b[31malpha\\\\n\\\\x1b[0m beta\\\\ngamma'\""
+        },
+        {
+          "id": "wrapping/neighbors/2",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "wrapping('text', '\\x1b[31mabcdefghij\\x1b[0m', 5), expected '\\x1b[31mabcde\\nfghij\\x1b[0m', observed \"'\\\\x1b[31m\\\\nabcde\\\\nfghij\\\\n\\\\x1b[0m'\""
+        },
+        {
+          "id": "wrapping/neighbors/3",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "wrapping('text', 'one two three', 8, '', '\\x1b[31m> \\x1b[0m'), expected 'one two\\n\\x1b[31m> \\x1b[0mthree', observed \"'one two\\\\n\\\\x1b[31m> \\\\x1b[0mt\\\\n\\\\x1b[31m> \\\\x1b[0mh\\\\n\\\\x1b[31m> \\\\x1b[0mr\\\\n\\\\x1b[31m> \\\\x1b[0me\\\\n\\\\x1b[31m> \\\\x1b[0me'\""
+        },
+        {
+          "id": "wrapping/preserve/1",
+          "suite": "preserve",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "id": "wrapping/preserve/2",
+          "suite": "preserve",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "brief_sha256": "705b4c708c8a3814e1ff1fa344db74edf93a4ed6cdf6ddb4d499dcd3c315e2c5"
+    },
+    "activation": {
+      "rows": [
+        {
+          "id": "activation/repro/1",
+          "suite": "repro",
+          "passed": false,
+          "detail": "activation('boolean', 'off'), expected (False, 'ENVIRONMENT'), observed \"(True, 'ENVIRONMENT')\""
+        },
+        {
+          "id": "activation/neighbors/1",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "activation('select', '0'), expected ('False', 'ENVIRONMENT'), observed \"('fast', 'ENVIRONMENT')\""
+        },
+        {
+          "id": "activation/neighbors/2",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "activation('select', 'FAST'), expected ('False', 'DEFAULT'), observed \"('fast', 'ENVIRONMENT')\""
+        },
+        {
+          "id": "activation/neighbors/3",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "activation('plain', None, ['--mode'], 'loud'), expected ('loud', 'COMMANDLINE'), observed \"('False', 'COMMANDLINE')\""
+        },
+        {
+          "id": "activation/neighbors/4",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "activation('boolean', 'bad'), expected raises BadParameter, observed \"(True, 'ENVIRONMENT')\""
+        },
+        {
+          "id": "activation/preserve/1",
+          "suite": "preserve",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "id": "activation/preserve/2",
+          "suite": "preserve",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "id": "activation/preserve/3",
+          "suite": "preserve",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "brief_sha256": "deea063d2b328f8153d9ff2b07a6d4ae3ab9b62cc44a007109f5b59e405e0f1b"
+    },
+    "callbacks": {
+      "rows": [
+        {
+          "id": "callbacks/repro/1",
+          "suite": "repro",
+          "passed": false,
+          "detail": "callbacks('read',), expected ([(True, None, {'left': None, 'prior': 'ready', 'right': None}), {'left': 'unset', 'prior': 'ready', 'right': 'unset'}], {'left': None, 'observe': 'result', 'prior': 'ready', 'right': None}), observed \"([(True, None, {'left': 'unset', 'prior': 'ready', 'right': 'unset'}), {'left': 'unset', 'prior': 'ready', 'right': 'unset'}], {'left': None, 'observe': 'result', 'prior': 'ready', 'right': None})\""
+        },
+        {
+          "id": "callbacks/neighbors/1",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "callbacks('write',), expected ([(True, None, {'left': None, 'prior': 'ready', 'right': None}), {'added': 'new', 'left': 'edited', 'prior': 'ready', 'right': 'unset'}], {'added': 'new', 'left': 'edited', 'observe': 'result', 'prior': 'ready', 'right': None}), observed \"([(True, None, {'left': 'unset', 'prior': 'ready', 'right': 'unset'}), {'added': 'new', 'left': 'edited', 'prior': 'ready', 'right': 'unset'}], {'added': 'new', 'left': 'edited', 'observe': 'result', 'prior': 'ready', 'right': None})\""
+        },
+        {
+          "id": "callbacks/neighbors/2",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "callbacks('fill',), expected ([(True, None, {'left': None, 'prior': 'ready', 'right': None}), {'left': 'unset', 'prior': 'ready', 'right': 'unset'}], {'left': None, 'observe': 'result', 'prior': 'ready', 'right': 'later'}), observed \"([(True, None, {'left': 'unset', 'prior': 'ready', 'right': 'unset'}), {'left': 'unset', 'prior': 'ready', 'right': 'unset'}], {'left': None, 'observe': 'result', 'prior': 'ready', 'right': 'later'})\""
+        },
+        {
+          "id": "callbacks/neighbors/3",
+          "suite": "neighbors",
+          "passed": false,
+          "detail": "callbacks('read', ['item']), expected ([(True, None, {'left': 'item', 'prior': 'ready', 'right': None}), {'left': 'item', 'prior': 'ready', 'right': 'unset'}], {'left': 'item', 'observe': 'result', 'prior': 'ready', 'right': None}), observed \"([(True, None, {'left': 'item', 'prior': 'ready', 'right': 'unset'}), {'left': 'item', 'prior': 'ready', 'right': 'unset'}], {'left': 'item', 'observe': 'result', 'prior': 'ready', 'right': None})\""
+        },
+        {
+          "id": "callbacks/preserve/1",
+          "suite": "preserve",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "brief_sha256": "fefb80b94a6dcc0517bbced105962855e13da0181b1fc71040d55d408fd4033e"
+    }
+  }
+}
