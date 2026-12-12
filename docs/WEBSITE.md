@@ -12,9 +12,25 @@ python -m http.server 8000 --bind 127.0.0.1 --directory site
 
 Open [the local preview](http://127.0.0.1:8000/) and stop it with Ctrl+C. The same relative links work at a path prefix such as `/guide/` when the server returns `index.html` for the directory.
 
-For a release, copy **only the contents of `site/`** into the static host’s document root or a dedicated directory. Keep the `fonts/` subdirectory and both licence files. Select `index.html` as the directory index. Serve HTML, CSS and JavaScript as UTF-8, SVG as `image/svg+xml` and WOFF2 as `font/woff2`. Keep filenames unchanged and revalidate on updates, since assets use stable names. Test the public path with its trailing slash. There is no build command, service worker, backend, CDN, telemetry, account, model connection or deployment workflow.
+For a release, use **only the contents of `site/`** in the static host’s document root or a dedicated directory. Keep the `fonts/` subdirectory and both licence files. Select `index.html` as the directory index. Serve HTML, CSS and JavaScript as UTF-8, SVG as `image/svg+xml` and WOFF2 as `font/woff2`. Keep filenames unchanged and revalidate on updates, since assets use stable names. Test the public path with its trailing slash. The site requires no build, service worker, backend, CDN, telemetry, account, model connection or deployment workflow.
 
 The proposed host is `harnesses.pranman.com`. Publishing and DNS setup are separate decisions. Never publish the repository root, a practice directory, private runs or credentials.
+
+## Make a standalone ZIP
+
+Run the release checks below in a clean checkout. Then run these commands from the repository root with Git and Python 3.11 or newer. Choose a new output path in a writable directory outside the checkout. The packager refuses to overwrite an existing file.
+
+```sh
+python tools/package_site.py ../harness-v-agents-site.zip
+python -m zipfile -l ../harness-v-agents-site.zip
+python -m zipfile -t ../harness-v-agents-site.zip
+```
+
+The [packager](../tools/package_site.py) reads the committed `site/` files at `HEAD`. It ignores working edits and untracked files. A missing or unexpected tracked file, a symlink or an executable stops the release. Review any intentional change to the file list in `ASSETS`. Review the contents too, since an approved filename cannot guarantee that the text is safe to share.
+
+Check that `index.html` is at the ZIP root and both font licences appear under `fonts/`. The packager compares every entry with its Git contents and prints the commit and ZIP SHA-256. Two runs with the same committed files and packager should produce the same hash.
+
+Extract into a new, empty directory. Open the extracted `index.html` offline. For a subdirectory test, extract into a folder called `guide` inside an otherwise empty preview directory. Run `python -m http.server 8000 --bind 127.0.0.1` from that preview directory and open [the nested guide](http://127.0.0.1:8000/guide/). Repeat the browser checks below. Stop the server with Ctrl+C.
 
 ## Check a release locally
 

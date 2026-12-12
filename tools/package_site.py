@@ -1,0 +1,69 @@
+"""Package the static guide from a single commit without reading working files."""
+
+import argparse
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path
+import subprocess
+from zipfile import ZipFile, ZipInfo
+
+
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = (
+    "index.html", "mark.svg", "paths.svg",
+    "guide.css", "costs.css", "challenges.css",
+    "guide.js", "costs.js", "challenges.js", "evidence.js", "record.js",
+    "fonts/dm-sans-latin-wght-normal.woff2", "fonts/dm-sans-OFL.txt",
+    "fonts/source-serif-4-latin-wght-italic.woff2", "fonts/source-serif-4-OFL.txt",
+)
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT)
+
+
+def build(revision):
+    entries = git("ls-tree", "-r", "-z", f"{revision}:site").split(b"\0")
+    blobs = {}
+    for entry in filter(None, entries):
+        metadata, path = entry.split(b"\t", 1)
+        mode, kind, oid = metadata.split()
+        if mode != b"100644" or kind != b"blob":
+            raise ValueError("Expected regular, non-executable files under site/")
+        blobs[path.decode()] = oid.decode()
+    if set(blobs) != set(ASSETS):
+        raise ValueError("Review the tracked site files against ASSETS before packaging")
+
+    files = {name: git("cat-file", "blob", blobs[name]) for name in ASSETS}
+    buffer = BytesIO()
+    with ZipFile(buffer, "w") as archive:
+        for name, content in files.items():
+            # Pin timestamps, permissions and platform for identical bytes on each OS.
+            info = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, content)
+    with ZipFile(buffer) as archive:
+        if archive.namelist() != list(ASSETS) or any(
+            archive.read(name) != data for name, data in files.items()
+        ):
+            raise ValueError("The ZIP does not match the committed guide")
+    return buffer.getvalue()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path, help="new ZIP path outside the checkout")
+    args = parser.parse_args()
+    revision = git("rev-parse", "--verify", "HEAD").decode().strip()
+    try:
+        data = build(revision)
+        with args.output.open("xb") as output:
+            output.write(data)
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
+    print(f"Commit {revision}\nFiles {len(ASSETS)}\nSHA-256 {sha256(data).hexdigest()}")
+
+
+if __name__ == "__main__":
+    main()
