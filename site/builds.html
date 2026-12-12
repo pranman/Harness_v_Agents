@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ed">
+  <title>The build log experiment · Harness v Agents</title>
+  <meta name="description" content="How filtering errors, tracing dependencies and applying fixed rules performed on the same 48 synthetic builds.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="builds.css">
+  <script src="navigation.js" defer></script>
+  <script src="builds.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html">Essay</a>
+        <a href="builds.html" aria-current="page">Experiments</a>
+        <a href="research.html">Research</a>
+        <a href="costs.html">Costs</a>
+        <a href="workbench.html">Workbench</a>
+        <a href="https://github.com/pranman/Harness_v_Agents">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <article>
+      <div class="studies"><strong>Build logs</strong> <a href="results.html">Payments migration</a></div>
+      <h1>The error in the wrong job</h1>
+      <p class="intro">A build can fail in several places. Which error blocked the release? On 48 synthetic builds, a model got eight decisions right from an error list and 32 with a dependency trace. A script got 37.</p>
+      <section id="trace">
+        <h2>Why did publish@1 fail?</h2>
+        <p>This example reproduces the two starting views. Each job carries an attempt number. Build 42 is the one under investigation.</p>
+        <div id="views" role="group" aria-label="Visible log lines" hidden>
+          <button aria-pressed="true">Full log</button>
+          <button aria-pressed="false">Error list</button>
+          <button aria-pressed="false">Dependency trace</button>
+        </div>
+        <ol class="log">
+          <li value="1"><code>42 cache@1 ERROR - mirror timed out</code></li>
+          <li value="2"><code>41 schema@1 ERROR - disk full</code></li>
+          <li value="3"><code>42 cache@2 OK - retry succeeded</code></li>
+          <li value="4"><code>42 schema@1 ERROR - duplicate field order_id</code></li>
+          <li value="5"><code>42 preview@1 ERROR - screenshot missing</code></li>
+          <li value="6"><code>42 package@1 ERROR schema@1,cache@2 generated client missing</code></li>
+          <li value="7"><code>42 schema@2 OK - duplicate removed</code></li>
+          <li value="8"><code>42 publish@1 ERROR package@1 archive unavailable</code></li>
+        </ol>
+        <p id="log-status" role="status">Each line shows the build, attempt, status, inputs and diagnostic. A dash means no inputs.</p>
+        <details>
+          <summary>Follow the failure back to its source</summary>
+          <p>Line 8 depends on the package from line 6. That package used the successful cache retry on line 3 and the <em>first</em> schema attempt on line 4. The duplicate field blocked the package. The successful retry on line 7 arrived too late.</p>
+          <p>Without line 4, the right decision changes to a referral. The missing attempt could have failed for any number of reasons. The offline example tries both versions.</p>
+          <code>python -m harness_lab.triage</code>
+          <noscript><p>The error list kept lines 1, 4, 5, 6 and 8 plus the successful attempt IDs. The trace kept lines 3, 4, 6 and 8.</p></noscript>
+        </details>
+      </section>
+      <section id="outcomes">
+        <h2>One change to the harness</h2>
+        <p>The model, instructions and tools stayed fixed. Only the initial view changed. Both versions could ask once for more records, including the entire log. The script used the same trace as B and classified errors with fixed English patterns.</p>
+        <p>A correct decision required every blocking line and the type of error on each, or a request for review when records were missing. Twelve builds needed review.</p>
+        <table id="build-outcomes">
+        <caption>Exact decisions include both correct diagnoses and required referrals.</caption>
+        <thead><tr><th scope="col">Approach</th><th scope="col">Diagnosed</th><th scope="col">Referred correctly</th><th scope="col">Exact</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A · Error list</th><td>2</td><td>6</td><td>8 / 48</td></tr>
+          <tr><th scope="row">B · Dependency trace</th><td>23</td><td>9</td><td>32 / 48</td></tr>
+          <tr><th scope="row">D · Fixed rules</th><td>25</td><td>12</td><td>37 / 48</td></tr>
+        </tbody>
+      </table>
+        <p><strong>The harness cleared the reliability threshold.</strong> On 27 builds B got the answer right and A missed it. On three the reverse happened. That puts B 50 percentage points ahead. The paired 95% bootstrap interval ran from +33.3 to +66.7 points, above the predeclared 10-point margin.</p>
+        <p>D had the highest observed score. The predeclared comparison covered A and B only. D also sent 11 solvable builds to a person, more than either model did.</p>
+        <details>
+          <summary>Failures, missing responses and uncertainty</summary>
+          <div class="scroll" role="region" tabindex="0" aria-label="Failures by approach">
+            <table id="build-errors">
+        <caption>Every failed assignment remained in the denominator.</caption>
+        <thead><tr><th scope="col">Approach</th><th scope="col">Wrong diagnosis</th><th scope="col">Guess</th><th scope="col">Unneeded referral</th><th scope="col">No usable decision</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A</th><td>18</td><td>1</td><td>7</td><td>14</td></tr>
+          <tr><th scope="row">B</th><td>3</td><td>0</td><td>9</td><td>4</td></tr>
+          <tr><th scope="row">D</th><td>0</td><td>0</td><td>11</td><td>0</td></tr>
+        </tbody>
+      </table>
+          </div>
+          <p>Nine requests in A and three in B logged token usage without a usable single text response. The reason is unknown. Those failures make it harder to attribute the entire difference to the harness. Excluding affected pairs after the fact left A with 5 of 36 correct and B with 23. Those counts come from private records.</p>
+          <p>We resampled paired builds 10,000 times within four equal groups. That estimates uncertainty within this workload. A new model run, unfamiliar diagnostics or a different mix of jobs could change the result. Neither agent could save a tool between builds.</p>
+        </details>
+        <details>
+          <summary>Where fixed rules fell short</summary>
+          <div class="scroll" role="region" tabindex="0" aria-label="Results by log type">
+            <table id="build-groups">
+        <caption>Correct decisions out of 12 in each group</caption>
+        <thead><tr><th scope="col">Approach</th><th scope="col">Short</th><th scope="col">Busy</th><th scope="col">Two blockers</th><th scope="col">Missing evidence</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A</th><td>1</td><td>1</td><td>0</td><td>6</td></tr>
+          <tr><th scope="row">B</th><td>8</td><td>8</td><td>7</td><td>9</td></tr>
+          <tr><th scope="row">D</th><td>10</td><td>9</td><td>6</td><td>12</td></tr>
+        </tbody>
+      </table>
+          </div>
+          <p>B got one more two-blocker case right than D. A change as small as rephrasing “duplicate field” as “field occurs more than once” can defeat the script’s patterns. One subgroup tells us little about how either approach will fare on the next log format.</p>
+        </details>
+        <details>
+          <summary>Model usage and the failed cost test</summary>
+          <p>Both used <code>gpt-6-luna</code> with reasoning off. B used 16,899 input tokens against A’s 59,510. The estimated token charge for the 106 requests was $0.009740475. D made no model calls.</p>
+          <p>Neither model reached the required 90% accuracy. A guessed with missing evidence and had only two correct diagnoses. Some resamples had none, so we couldn’t calculate the required savings interval. The study establishes no saving at equal quality. Engineering, maintenance and review costs remain unknown.</p>
+        </details>
+        <details>
+          <summary>Verify the arithmetic offline</summary>
+          <p>From the repository root, run the following with Python 3.11 or later. The check verifies the published totals and decision rule. Individual logs and model responses are private, so readers can’t independently regrade the assignments or recompute the paired interval.</p>
+          <code>python -m unittest discover -s tests -p test_triage_totals.py</code>
+        </details>
+        <p class="sources"><a href="https://github.com/pranman/Harness_v_Agents/blob/88f7d760ca8ef70b9d5d7d85c039e8bae75c32ff/results/chapter-03-live.json">Published totals ↗</a> · <a href="https://github.com/pranman/Harness_v_Agents/blob/b22430c048c2609935df60f61997662df9d189a9/docs/BUILD_LOGS.md">Method and limits ↗</a></p>
+      </section>
+    </article>
+  </main>
+  <footer class="wrap">
+    <a href="index.html"><img src="mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+    <a href="https://github.com/pranman/Harness_v_Agents/blob/main/CONTRIBUTING.md">Contribute ↗</a>
+    <a href="#top">Top ↑</a>
+  </footer>
+</body>
+</html>

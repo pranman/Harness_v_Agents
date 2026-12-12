@@ -20,7 +20,7 @@
       <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
       <nav id="navigation" aria-label="Main">
         <a href="index.html">Essay</a>
-        <a href="results.html" aria-current="page">Experiments</a>
+        <a href="builds.html" aria-current="page">Experiments</a>
         <a href="research.html">Research</a>
         <a href="costs.html">Costs</a>
         <a href="workbench.html">Workbench</a>
@@ -30,9 +30,26 @@
   </header>
   <main class="wrap" id="main">
     <section id="results">
+      <div class="studies"><a href="builds.html">Build logs</a> <strong>Payments migration</strong></div>
       <h1>The payments experiment</h1>
       <p class="intro">We ran the same migration twice on 24 fictional services. The specialised harness made 64 model calls and completed 39 assignments. The general agent made two calls and completed 42. Neither caught every case that needed review.</p>
       <p class="finding"><strong>Inconclusive.</strong> All four met the agreed minimum of 80% automatic completion with no unsafe edits. Only the two programs fixed in advance flagged every exception. We don’t know the total cost of any approach.</p>
+      <figure class="print">
+          <div class="strands">
+            <div class="entrance">
+              <p>General agent</p>
+              <p>Agent-written<br> program</p>
+            </div>
+            <img src="paths.svg" alt="Each line represents six assignments, grouped by outcome. The agent missed all six referrals. The frozen program flagged all six." width="750" height="345">
+            <div class="exit">
+              <p><b>6</b> missed</p>
+              <p><b>42</b> automatic</p>
+              <p><b>42</b> automatic</p>
+              <p><b>6</b> flagged</p>
+            </div>
+          </div>
+          <figcaption><span>24 fictional services tested twice. Each line represents six assignments.</span> <a href="review.html">Inspect the migration →</a></figcaption>
+        </figure>
       <div class="section-head">
         <h2>Outcomes by approach</h2>
         <div id="repeat-filter" role="group" aria-label="Show outcomes for each repeat" hidden>

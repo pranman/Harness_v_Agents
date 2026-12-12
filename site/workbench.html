@@ -20,7 +20,7 @@
       <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
       <nav id="navigation" aria-label="Main">
         <a href="index.html">Essay</a>
-        <a href="results.html">Experiments</a>
+        <a href="builds.html">Experiments</a>
         <a href="research.html">Research</a>
         <a href="costs.html">Costs</a>
         <a href="workbench.html" aria-current="page">Workbench</a>
@@ -70,7 +70,7 @@
         <details id="chapter-03" class="chapter" data-topic="Debugging">
           <summary><span class="mono">03</span><strong>Build logs</strong><span>Which error caused the failure?</span></summary>
           <div class="brief">
-            <p>A build retries a cache request successfully. Starting with the first red line would send someone to investigate a recovered job.</p>
+            <p><a href="builds.html">Open the build log experiment →</a></p><p>A build retries a cache request successfully. Starting with the first red line would send someone to investigate a recovered job.</p>
             <p class="check"><b>Check</b> Trace publish → package → schema. The missing client follows a duplicate field in the schema.</p>
             <p class="fresh"><b>Next ticket</b> Remove the upstream log line. Report missing evidence instead of inferring a cause.</p>
             <div class="actions"><code>python -m harness_lab 03</code>

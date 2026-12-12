@@ -1,0 +1,32 @@
+#trace, #outcomes { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--ink); }
+#trace p, #outcomes p { max-width: 780px; }
+#trace h2, #outcomes h2 { margin-bottom: 18px; }
+#views { display: flex; gap: 8px; margin-top: 24px; }
+#views button { padding-inline: 16px; }
+#views [aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.log {
+  color: var(--paper);
+  background: var(--ink);
+  padding: 20px 12px 20px 3.2em;
+  margin: 16px 0;
+  font: clamp(15px, 1.45vw, 19px)/1.58 var(--mono);
+}
+.log li { padding-left: .65em; white-space: pre-wrap; }
+.log li::marker { color: #9fc8b4; }
+#log-status, #outcomes .sources { font-size: 16px; margin-block: 20px; }
+#trace details, #outcomes details { padding-block: 18px; border-top: 1px solid var(--line); }
+#outcomes p + details { margin-top: 36px; }
+#build-outcomes { margin-block: 26px; white-space: normal; font-size: 18px; }
+#build-outcomes :is(td, th):last-child { color: var(--green); font-weight: 660; white-space: nowrap; }
+@media (max-width: 660px) {
+  #build-outcomes { font-size: 14px; }
+  #build-outcomes :is(td, th) { padding: 8px 4px; }
+  #views { gap: 4px; }
+  #views button { font-size: 14px; padding-inline: 9px; }
+  .log { font-size: 14px; padding-left: 2.3em; }
+  .log li { padding-block: 4px; }
+}
+@media (max-width: 370px) {
+  #build-outcomes { font-size: 13px; }
+  #build-outcomes :is(th,td) { padding-inline: 2px; }
+}

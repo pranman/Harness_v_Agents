@@ -118,6 +118,25 @@ th { font-weight: 620; }
   #reading h2 { margin-bottom: 16px; }
 }
 
+.studies { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 18px; font-size: 16px; }
+.studies strong { font-weight: 650; }
+.marks { position: absolute; }
+.score { display: grid; align-items: center; grid-template-columns: 19% 1fr 12%; gap: 4%; margin-top: 24px; }
+.score svg { width: 100%; }
+.score p { margin: 0; font-size: clamp(17px, 1.56vw, 21px); line-height: 1.25; font-weight: 540; letter-spacing: -.03em; }
+.score p:last-child { white-space: nowrap; text-align: right; }
+.score b { font: 540 2.42em/1 var(--serif); letter-spacing: -.06em; }
+.score:nth-of-type(1) { color: var(--rust); }
+.score:nth-of-type(2) { color: var(--green); }
+.score p:first-child { color: var(--ink); }
+@media (max-width: 840px) {
+  .score { grid-template-columns: 1fr auto; gap: 9px; }
+  .score p:first-child br { display: none; }
+  .score svg { grid-row: 2; grid-column: 1 / -1; }
+  .score b { font-size: 1.65em; }
+  .score p { font-size: 16px; }
+}
+
 .cover h1 { font-size: min(6.8vw, 88px); line-height: 1.02; }
 .deck { max-width: 36em; font-size: clamp(21px, 2vw, 26px); letter-spacing: -.025em; line-height: 1.42; margin-top: .95em; }
 .print { margin: clamp(32px, 3.8vw, 46px) 0 54px; }

@@ -88,13 +88,13 @@ class SiteTests(unittest.TestCase):
             for key in fragments:
                 self.assertIn(f'id="{key}" href="{slug}.html#{key}"', read_page("index.html"))
 
-    def test_cover_lines_each_represent_six_assignments(self):
+    def test_payment_lines_each_represent_six_assignments(self):
         figure = ElementTree.parse(SITE / "paths.svg")
         self.assertEqual(len(figure.findall(".//{*}use")), 2)
         strokes = figure.findall(".//{*}path")
         self.assertEqual(len(strokes) * 6, 48)
         self.assertEqual(sum(p.get("stroke") == "currentColor" for p in strokes), 1)
-        self.assertIn("Each line represents six assignments", read_page("index.html"))
+        self.assertIn("Each line represents six assignments", read_page("results.html"))
 
     def test_research_links_lead_to_the_primary_sources(self):
         links = {urlsplit(url).path for tag, url in self.pages["research.html"].references if tag == "a"}

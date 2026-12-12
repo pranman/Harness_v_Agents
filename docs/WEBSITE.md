@@ -52,6 +52,12 @@ node tests/test_site_costs.cjs
 6. In the [workbench](../site/workbench.html), filter by topic. Choose a chapter and use its example to start a test plan. Try a one-off task and a high-impact decision. Download the plain text file and check the chosen test and advice. The browser creates this file locally. Reloading the page can discard the draft.
 7. Repeat against the local HTTP preview. Check the browser console, then reload with an empty cache. Every required asset should come from the preview itself.
 
+## Check the build experiment
+
+Open the [build logs](../site/builds.html). In the error list, the original line numbers should be 1, 4, 5, 6 and 8. The dependency trace should show 3, 4, 6 and 8. Compare those views with the offline command in the disclosure.
+
+The homepage figure counts correct decisions, including accurate referrals. Each inked stroke stands for one such decision. Compare its labels and the tables against the [public aggregate](../results/chapter-03-live.json). Run `python -m unittest discover -s tests -p test_triage_totals.py` from the repository root. The totals cannot reproduce the paired interval or individual decisions. Keep the practice log separate from the study data.
+
 ## Check the measured pilot
 
 Open the [measured pilot](../site/results.html). Switch between **All outcomes** and **Automatic by repeat**. A and C each show 42 automatic completions across 48 assignments. A missed six required referrals. C made all six. Disable scripts and both tables should remain readable.
