@@ -180,3 +180,31 @@ reproduce the individual grades, paired intervals or post hoc counts.
 Treat the sample as retired. A new evaluation needs new builds and
 diagnostics. The [payment pilot](STUDY.md) remains a separate experiment
 with different rules and a different outcome.
+
+## Can we check the accuracy interval without the logs?
+
+Yes. The limit above applies to replaying the original 10,000 random
+draws. For this trial we can [count every possible resample](../tools/check_build_interval.py)
+using only the published totals. Run this from the repository root.
+
+```sh
+python tools/check_build_interval.py
+```
+
+A got eight decisions right, three of them alone. That leaves **five
+builds both got right**. The four numbers on each output line show one
+way to split those five across short, busy, two-blocker and missing
+evidence builds. Only four splits fit all the published counts.
+
+Take the short logs. A got one right and B got eight. If both got the
+same one right, drawing a build at random gives seven chances in 12
+of adding one to B’s lead and five chances of a tie. If they never
+agreed on a correct answer, there are eight chances of adding one,
+one of subtracting one and three ties.
+
+For 12 draws with replacement from each group, the check counts the
+ways to reach each possible lead after each draw. For all four
+splits the 2.5th and 97.5th percentiles are 16 and 32 builds out of 48,
+or **+33.3 to +66.7 percentage points**. This independently checks the
+reported endpoints. It cannot tell us whether each decision was graded
+correctly or how much each build cost.
