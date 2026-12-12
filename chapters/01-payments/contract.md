@@ -36,3 +36,26 @@ This is the rule sheet for approach D, specified by Codex from the project
 requirements and [issue #8](https://github.com/pranman/Harness_v_Agents/issues/8).
 It is an AI-assisted teaching example. The project has no unassisted human
 baseline from this exercise.
+
+## Inspect D on one file
+
+From the repository root, run either command with Python 3.11 or newer.
+The script prints the proposed source to standard output and referrals to
+standard error. It leaves the input alone.
+
+```sh
+python -m harness_lab.payments.migrate harness_lab/payments/fixtures/checkout.py
+python -m harness_lab.payments.migrate harness_lab/payments/fixtures/exceptions.py
+```
+
+Codex wrote and tested [the script](../../harness_lab/payments/migrate.py)
+directly from the rules in commit `9344381`. No search over generated
+programs, approach C output, or hidden grading feedback was used. The
+development work included the rules, one implementation, unit tests,
+manual inspection of the two commands and a revision to copy source
+spans in one pass. The interval between the preceding checker commit
+(23:59:34 UTC on 11 December 2026) and the first passing script checks
+(00:00:46 UTC the next day) was 72 seconds. This includes unrelated issue
+administration and excludes later review and revisions. Total effort,
+human minutes and generation cost were not metered. Leave those inputs
+unknown in cost comparisons. Running D makes zero model calls.
