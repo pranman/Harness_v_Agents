@@ -30,10 +30,23 @@ def main():
         # A default keeps old versions from waiting indefinitely at EOF.
         return [run(ask, data=data) for data in ("", "\n", "weekly\n")]
 
+    def flags(kind):
+        def pair(default):
+            @click.command()
+            @click.option("--trace", is_flag=True, type=kind, default=default)
+            def launch(trace):
+                click.echo(str(trace))
+
+            return [run(launch), run(launch, ["--trace"])]
+
+        return [pair(False), pair(True)]
+
     print(json.dumps({
         "files": [run(copy, ["-"], text) for text in ("red\nblue\n", "", "line one\n\nlast")],
         "visible": question(False),
         "hidden": question(True),
+        "typed": flags(click.BOOL),
+        "inferred": flags(None),
     }))
 
 

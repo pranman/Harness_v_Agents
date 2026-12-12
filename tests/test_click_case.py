@@ -65,6 +65,23 @@ class ClickCaseTest(unittest.TestCase):
         with self.assertRaises(git.Inconclusive):
             git.bisect(history, changed.__getitem__)
 
+    def test_typed_flag_requires_an_effect_and_controls_for_the_default(self):
+        off, on = [0, "False\n", ""], [0, "True\n", ""]
+        row = {"typed": [[off, off], [on, on]], "inferred": [[off, on], [on, off]]}
+        self.assertFalse(case.flags(row))
+        case.check_flags(row, enabled=False, default_on=False)
+        row["typed"] = [[off, on], [on, off]]
+        self.assertTrue(case.flags(row))
+        case.check_flags(row, enabled=True, default_on=False)
+        row["typed"][1] = [on, on]
+        with self.assertRaises(git.Inconclusive):
+            case.check_flags(row, enabled=True, default_on=True)
+        row["inferred"][1] = [on, on]
+        case.check_flags(row, enabled=True, default_on=True)
+        row["typed"][0] = [on, on]
+        with self.assertRaises(git.Inconclusive):
+            case.flags(row)
+
     def test_unstable_process_and_unexpected_blobs_stop_replay(self):
         with TemporaryDirectory() as tmp:
             history = git.History(Mock(), Path(tmp), {})
