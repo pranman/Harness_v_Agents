@@ -2,6 +2,7 @@
 
 from html import unescape
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -167,3 +168,55 @@ class GuideReaderTests(unittest.TestCase):
             offline, paid = html.split(f'<h2 id="{section}">')
             self.assertNotIn("--allow-paid", offline)
             self.assertIn("--allow-paid", paid)
+
+    def test_click_replay_distinguishes_saved_outcomes_and_execution(self):
+        from public_lab import cases, runtime
+
+        index = self.pages[GUIDE / "index.html"]
+        page = self.pages[GUIDE / "replicate.html"]
+        chapter = self.pages[GUIDE / "15-click.html"]
+        self.assertIn(("a", "15-click.html#try-a-repair"), index.references)
+        self.assertIn(("a", "replicate.html#click-repairs"), index.references)
+        self.assertIn(("a", "replicate.html#click-setup"), chapter.references)
+        self.assertIn(("a", "../compare.html#click-repairs"), page.references)
+        self.assertIn("results/public-click.json", page.html)
+        saved, execution = page.html.split('<h3 id="click-setup">')
+        self.assertIn("python -m public_lab verify", saved)
+        self.assertNotIn("public_lab rerun", saved)
+        for cmd in (f"pip install wasmtime=={runtime.WASMTIME}", "public_lab.runtime --fetch",
+                    "public_lab.cases --fetch", "public_lab.cases --check", "public_lab rerun"):
+            self.assertIn("python -m " + cmd, execution)
+
+        suites = [cases.INPUTS[t] for t in cases.task_ids()]
+        fixed = sum(sum(map(len, task.values())) for task in suites)
+        base = sum(len(task["preserve"]) + len(task["preservation"]) for task in suites)
+        self.assertIn(f"passed {base} checks and failed {fixed - base}", execution)
+        self.assertIn(f"passed all {fixed}", execution)
+        self.assertIn(f'{sum(len(t["correction"]) for t in suites)} examples of the bugs', execution)
+        self.assertIn(f'{sum(len(t["preservation"]) for t in suites)} examples of working', execution)
+        maps = cases.INPUTS["maps"]
+        self.assertIn("maps " + str(dict(base=len(maps["preserve"]) + len(maps["preservation"]),
+                                         fixed=sum(map(len, maps.values())))), unescape(execution))
+        self.assertIn("maps/neighbors/3", chapter.html)
+        self.assertIn("left:right", chapter.html)
+
+    def test_click_extra_example_uses_the_final_selections(self):
+        from harness_lab.matrix.trial import digest
+
+        result = json.loads((ROOT / "results/public-click.json").read_bytes())
+        pairs = [p for p in result["frozen"]["pairs"] if p["task"] == "maps"]
+        self.assertEqual([p["model"] for p in pairs], ["Luna", "Terra", "Sol"])
+        selected = set()
+        for pair in pairs:
+            for arm in ("agent", "harness"):
+                self.assertEqual(pair[arm]["selected"], 1)
+                edits = pair[arm]["steps"][0]["candidate"]
+                key = digest(["maps", edits])
+                selected.add(key)
+                mask = result["masks"][key]
+                self.assertEqual(len(mask["preservation"]), 6)
+                self.assertEqual([hit for checks in mask.values() for hit in checks], [1] * 19)
+        self.assertEqual(len(selected), 3)
+        chapter = self.pages[GUIDE / "15-click.html"].html
+        self.assertIn("A call I tried after scoring the repairs", chapter)
+        self.assertIn("all 19 checks on this ticket", chapter)

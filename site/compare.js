@@ -224,7 +224,7 @@ if (typeof document !== "undefined") {
     }
 
     function restore() {
-      if (location.hash === "#repair") return;
+      if (location.hash === "#repair" || location.hash.startsWith("#click-")) return;
       if (location.hash === "#numbers") {
         el("numbers").open = true;
         return;
@@ -269,5 +269,24 @@ if (typeof document !== "undefined") {
     if (location.hash) restore();
   }
 
+  function loadClickRepairs() {
+    const model = el("click-model");
+    const onlyPublic = el("click-public");
+    const cases = el("click-cases");
+    function filter() {
+      for (const row of cases.querySelectorAll("[data-click-model]")) {
+        row.hidden = Boolean(model.value && row.dataset.clickModel !== model.value);
+      }
+      cases.classList.toggle("public-only", onlyPublic.checked);
+      const scope = onlyPublic.checked ? "public checks only" : "all checks, including the calls I kept back";
+      el("click-scope").textContent = "Showing " + scope + " for " + (model.value || "all three models") + ".";
+    }
+    model.addEventListener("change", filter);
+    onlyPublic.addEventListener("change", filter);
+    el("click-filter").hidden = false;
+    filter();
+  }
+
   if (el("explorer")) loadPlot();
+  if (el("click-filter")) loadClickRepairs();
 }

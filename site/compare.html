@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ed">
   <title>Compare · When does a harness help? · Harness v Agents</title>
-  <meta name="description" content="I compared Luna, Terra and Sol on thirteen programming tasks, then tried two ways of checking their changes to a delivery quote.">
+  <meta name="description" content="Compare Luna, Terra and Sol on thirteen programming tasks, delivery quotes and eight repairs to the Python library Click.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="guide.css">
   <link rel="stylesheet" href="compare.css">
@@ -34,7 +34,7 @@
       <h1>When does a harness help?</h1>
       <p class="intro">I tried two ways of dealing with <a id="example" href="#sol-12">duplicate receipts</a>. Did the system retry the same request, or did a customer ask for another copy? On all 24 tests, the <b class="agent">agent</b> running Sol asked to see the resend approvals. My <b class="harness">harness</b> included them in the first prompt.</p>
       <p class="signal">Sol got 23 out of 24 right instead of 20, with 24 model calls instead of 48. If I spent $10 on the agent’s model calls, the same work with the harness would cost $5.71.</p>
-      <p class="repair-link"><a href="#repair">Would it help if I ran the tests for the agent? ↓</a></p>
+      <p class="repair-link"><a href="#repair">Checking a delivery quote ↓</a> <a href="#click-repairs">Repairing eight bugs in Click ↓</a></p>
       <section id="explorer" hidden aria-label="Interactive comparison">
         <div class="controls">
           <div class="lenses" role="group" aria-label="Measure">
@@ -361,8 +361,151 @@
         </details>
         <h3>Was it worth keeping an earlier version?</h3>
         <p>I tried keeping the first version I could run. I’d only replace it if a revision passed all the same tests and at least one more. I made the choice before grading.</p>
-        <p>No model gave me two valid drafts for the same ticket in either run, so keeping an earlier version made no difference. I still don’t know how often I’d catch a regression like <a href="index.html#quote">the one I put in the parcel example</a> on a real job.</p>
+        <p>No model gave me two valid drafts for the same ticket in either run, so keeping an earlier version made no difference. I wanted to know if I’d catch a regression like <a href="index.html#quote">the one I put in the parcel example</a> on a real job.</p>
         <p class="source"><a href="guide/06-api.html#repair">Practice example →</a> <a href="guide/replicate.html#repair">Check the results offline →</a> <a href="#comparison-study" id="repair-return">Back to the comparison ↑</a></p>
+      </section>
+      <section id="click-repairs" aria-labelledby="click-heading">
+        <h2 id="click-heading">Eight bugs in Click</h2>
+        <p class="intro">I asked three models to fix the same eight bugs in <a href="https://github.com/pallets/click">Click</a>. Of the 24 first attempts, <strong>15 passed</strong>. After review the <strong class="agent">agent got 22</strong> through and my <strong class="harness">harness got 21</strong>.</p>
+        <!-- click-results -->
+        <table class="click-totals">
+        <caption>Patches that passed every check, out of eight per model. The last column shows the harness cost for every $10 spent on the agent’s model calls.</caption>
+        <thead><tr><th>Model</th><th>First try</th><th>Agent</th><th>Harness</th><th>Per $10</th></tr></thead><tbody>
+        <tr><th scope="row">Luna</th><td>3/8</td><td>7/8</td><td>6/8</td><td>$9.59</td></tr>
+        <tr><th scope="row">Terra</th><td>7/8</td><td>8/8</td><td>8/8</td><td>$10.24</td></tr>
+        <tr><th scope="row">Sol</th><td>5/8</td><td>7/8</td><td>7/8</td><td>$10.87</td></tr>
+        </tbody></table>
+        <p class="click-cost">Running each approach separately, I’d estimate $0.332524 for the agent and $0.353560 for the harness. That’s $10.63 per $10 across these jobs.</p>
+        <!-- /click-results -->
+        <h3>What actually helped?</h3>
+        <p>Once I’d shown the models what went wrong, they fixed another seven with the agent and six with the harness. Neither lost a working first attempt. I hadn’t run a second attempt without feedback, so I don’t know how much of that I’d have got just by asking again.</p>
+        <p>The agent asked for every public check in all 37 replies. I’d shown it how to ask for all three groups in the first prompt. Making those checks compulsory didn’t get me any extra working repairs.</p>
+        <p>There were differences along the way. On <a href="#click-source">one of Luna’s jobs</a>, 13 of 16 checks passed at first. With the harness, all 16 passed on the second attempt. With the agent, just one passed on the second attempt and all 16 on the third.</p>
+        <h3>One line or three?</h3>
+        <div class="click-lead">
+          <div>
+            <p>In <a href="https://github.com/pallets/click/pull/3420">one change to Click</a>, the colour codes in a heading took up space in the calculation of its width. Luna fixed the heading on the first try but broke ordinary text wrapping.</p>
+            <p>Both second drafts passed the six public checks. I’d kept a call aside that allows just one line, eight characters wide. If the text won’t fit, Click should end the line with a green exclamation mark.</p>
+          </div>
+          <figure class="click-call">
+            <figcaption>One line, eight characters</figcaption>
+            <code>alpha beta gamma</code>
+            <div class="click-outputs">
+              <div><b class="agent">Agent</b><pre>alpha<span>!</span></pre></div>
+              <div><b class="harness">Harness</b><pre>alpha
+beta
+gamma<span>!</span></pre></div>
+            </div>
+            <p>Luna’s second drafts. The agent’s output matched Click’s fix.</p>
+          </figure>
+        </div>
+        <p>With all the checks included, Luna got <a href="#click-wrapping">19/19 with the agent and 18/19 with the harness</a>. It was the only job where one passed and the other failed. Both kept the second draft.</p>
+        <p>One error got past both. In <a href="#click-source">Sol’s patch</a>, a callback set the mode to <code>manual</code>. The value survived, but a caller asking where it came from got <code>None</code> in place of <code>DEFAULT</code>. That call had worked before. Both stopped after the same first draft passed all six public checks. It passed 15 of 16 overall.</p>
+        <p>On <a href="#click-activation">Luna’s other unfinished job</a>, both fixed the original case where <code>off</code> switched a flag on. Neither got all the other ways of setting it right. This was the one time my harness kept an earlier draft. Both its first and last attempts passed 15 of 22 checks.</p>
+        <details class="click-note">
+          <summary>What I gave the agent and what the harness changed</summary>
+          <p>I chose the eight jobs before running the models. I started each one just before the fix. I gave the model a failing example, a description and the parts of the source I thought it would need. It could search the rest of Click’s Python code. It couldn’t see later commits.</p>
+          <p>Both approaches started with the same first reply and had up to three more calls. With the agent the model chose which tests to run and which patch to submit. My harness ran every public test, pointed out new failures and kept a revision only if it passed all the checks the previous choice passed and at least one more.</p>
+          <p>I froze the choices before trying the calls I’d kept back. A patch had to pass every check, including the ones for behaviour that already worked. All 24 assignments ran. One reply from Sol on text wrapping gave the harness no patch to check. It used up a turn. The separate practice bug didn’t count.</p>
+        </details>
+        <!-- click-cases -->
+        <details class="click-note"><summary>Which repairs did they have in common?</summary>
+        <table class="click-pairs"><caption>Tickets that passed with both approaches, one of them or neither.</caption><thead><tr><th>Model</th><th>Both</th><th>Agent only</th><th>Harness only</th><th>Neither</th></tr></thead><tbody>
+        <tr><th scope="row">Luna</th><td>6</td><td>1</td><td>0</td><td>1</td></tr>
+        <tr><th scope="row">Terra</th><td>8</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><th scope="row">Sol</th><td>7</td><td>0</td><td>0</td><td>1</td></tr>
+        </tbody></table>
+        <p>One ticket moves a score by 12.5 percentage points. Resampling the eight pairs for each model gave these 95% bootstrap intervals for the harness score minus the agent score, in percentage points. Luna -37.5 to 0 · Terra 0 to 0 · Sol 0 to 0.</p>
+        <p>If the same tickets pass and fail both ways, every resample gives zero. That tells me very little about the next bug.</p></details>
+        <details class="click-note"><summary>Calls, time and estimated cost</summary>
+        <p>I counted the shared first reply in full for each approach, as if I’d run it on its own. Request time includes waiting. Local checks can queue behind each other.</p>
+        <table class="click-spend"><caption>Totals for each approach. Times are in seconds.</caption><thead><tr><th>Model</th><th>Calls</th><th>Requests</th><th>Tests</th><th>USD</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Luna <span>Agent</span></th><td>17</td><td>89.21</td><td>15.16</td><td>$0.018825</td></tr>
+        <tr><th scope="row">Luna <span>Harness</span></th><td>17</td><td>80.35</td><td>15.63</td><td>$0.018062</td></tr>
+        </tbody>
+        <tbody>
+        <tr><th scope="row">Terra <span>Agent</span></th><td>9</td><td>102.38</td><td>8.89</td><td>$0.087648</td></tr>
+        <tr><th scope="row">Terra <span>Harness</span></th><td>9</td><td>108.05</td><td>8.18</td><td>$0.089739</td></tr>
+        </tbody>
+        <tbody>
+        <tr><th scope="row">Sol <span>Agent</span></th><td>11</td><td>107.39</td><td>9.64</td><td>$0.226051</td></tr>
+        <tr><th scope="row">Sol <span>Harness</span></th><td>11</td><td>129.22</td><td>8.46</td><td>$0.245758</td></tr>
+        </tbody>
+        </table>
+        <p>Counting each request once, the evaluation took 173.20 seconds for 50 calls. The three models ran in parallel. I recorded 267,868 input tokens and 41,074 output tokens. Estimated model cost for those tokens was $0.439550. The 3 separate practice calls cost an estimated $0.012181. I haven’t priced the local computation or my time.</p></details>
+        <h3>What happened on each bug?</h3>
+        <p>Each fraction counts the calls to Click that worked. The turn number shows which draft I graded out of the attempts made. Public checks are the calls the models could test before submitting.</p>
+        <div id="click-filter" hidden>
+        <label>Model <select id="click-model"><option value="">All models</option><option>Luna</option><option>Terra</option><option>Sol</option></select></label>
+        <label><input type="checkbox" id="click-public"> Show public checks only</label>
+        </div>
+        <p id="click-scope" role="status">Showing all checks, including the calls I kept back.</p>
+        <div id="click-cases">
+        <details id="click-wrapping" open><summary>A line break in the middle of OPTIONS</summary>
+        <div class="click-case"><div><p>A coloured heading made Click split a word that fitted on one line. I tried colour codes in the indentation and in the text itself.</p><p><a href="https://github.com/pallets/click/pull/3420">Upstream fix #3420</a></p></div>
+        <table aria-label="A line break in the middle of OPTIONS"><thead><tr><th>Model</th><th>First try</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr data-click-model="Luna"><th scope="row">Luna</th><td><span class="full missed">3/19</span><span class="available missed">1/6</span></td><td><span class="full passed">19/19</span><span class="available passed">6/6</span><small>Turn 2 of 2</small></td><td><span class="full missed">18/19</span><span class="available passed">6/6</span><small>Turn 2 of 2</small></td></tr>
+        <tr data-click-model="Terra"><th scope="row">Terra</th><td><span class="full passed">19/19</span><span class="available passed">6/6</span></td><td><span class="full passed">19/19</span><span class="available passed">6/6</span><small>Turn 1 of 1</small></td><td><span class="full passed">19/19</span><span class="available passed">6/6</span><small>Turn 1 of 1</small></td></tr>
+        <tr data-click-model="Sol"><th scope="row">Sol</th><td><span class="full missed">0/19</span><span class="available missed">0/6</span></td><td><span class="full passed">19/19</span><span class="available passed">6/6</span><small>Turn 2 of 2</small></td><td><span class="full passed">19/19</span><span class="available passed">6/6</span><small>Turn 3 of 3</small></td></tr>
+        </tbody></table></div></details>
+        <details id="click-activation"><summary>When “off” switched a flag on</summary>
+        <div class="click-case"><div><p>Click read “off” as true. I also checked invalid text, defaults and what happens when I set the option both in the environment and on the command line.</p><p><a href="https://github.com/pallets/click/issues/2952">Issue #2952</a> · <a href="https://github.com/pallets/click/pull/2956">Upstream fix #2956</a></p></div>
+        <table aria-label="When “off” switched a flag on"><thead><tr><th>Model</th><th>First try</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr data-click-model="Luna"><th scope="row">Luna</th><td><span class="full missed">15/22</span><span class="available missed">6/8</span></td><td><span class="full missed">18/22</span><span class="available missed">7/8</span><small>Turn 3 of 3</small></td><td><span class="full missed">15/22</span><span class="available missed">6/8</span><small>Turn 1 of 4</small></td></tr>
+        <tr data-click-model="Terra"><th scope="row">Terra</th><td><span class="full missed">19/22</span><span class="available missed">7/8</span></td><td><span class="full passed">22/22</span><span class="available passed">8/8</span><small>Turn 2 of 2</small></td><td><span class="full passed">22/22</span><span class="available passed">8/8</span><small>Turn 2 of 2</small></td></tr>
+        <tr data-click-model="Sol"><th scope="row">Sol</th><td><span class="full missed">0/22</span><span class="available missed">0/8</span></td><td><span class="full passed">22/22</span><span class="available passed">8/8</span><small>Turn 2 of 2</small></td><td><span class="full passed">22/22</span><span class="available passed">8/8</span><small>Turn 2 of 2</small></td></tr>
+        </tbody></table></div></details>
+        <details id="click-switches"><summary>Two switches, one setting</summary>
+        <div class="click-case"><div><p>I left out both switches. Click returned false even though I’d set the default to true. Reordering the switches shouldn’t change the answer.</p><p><a href="https://github.com/pallets/click/issues/3403">Issue #3403</a> · <a href="https://github.com/pallets/click/pull/3404">Upstream fix #3404</a></p></div>
+        <table aria-label="Two switches, one setting"><thead><tr><th>Model</th><th>First try</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr data-click-model="Luna"><th scope="row">Luna</th><td><span class="full missed">0/18</span><span class="available missed">0/7</span></td><td><span class="full passed">18/18</span><span class="available passed">7/7</span><small>Turn 3 of 3</small></td><td><span class="full passed">18/18</span><span class="available passed">7/7</span><small>Turn 3 of 3</small></td></tr>
+        <tr data-click-model="Terra"><th scope="row">Terra</th><td><span class="full passed">18/18</span><span class="available passed">7/7</span></td><td><span class="full passed">18/18</span><span class="available passed">7/7</span><small>Turn 1 of 1</small></td><td><span class="full passed">18/18</span><span class="available passed">7/7</span><small>Turn 1 of 1</small></td></tr>
+        <tr data-click-model="Sol"><th scope="row">Sol</th><td><span class="full passed">18/18</span><span class="available passed">7/7</span></td><td><span class="full passed">18/18</span><span class="available passed">7/7</span><small>Turn 1 of 1</small></td><td><span class="full passed">18/18</span><span class="available passed">7/7</span><small>Turn 1 of 1</small></td></tr>
+        </tbody></table></div></details>
+        <details id="click-maps"><summary>Two numbers in one string</summary>
+        <div class="click-case"><div><p>Click rejected “3 4” as a default for a point. I wanted the pair (3, 4). Some types use a colon to separate values and some inputs are already lists.</p><p><a href="https://github.com/pallets/click/issues/2745">Issue #2745</a> · <a href="https://github.com/pallets/click/pull/3364">Upstream fix #3364</a></p></div>
+        <table aria-label="Two numbers in one string"><thead><tr><th>Model</th><th>First try</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr data-click-model="Luna"><th scope="row">Luna</th><td><span class="full passed">19/19</span><span class="available passed">7/7</span></td><td><span class="full passed">19/19</span><span class="available passed">7/7</span><small>Turn 1 of 1</small></td><td><span class="full passed">19/19</span><span class="available passed">7/7</span><small>Turn 1 of 1</small></td></tr>
+        <tr data-click-model="Terra"><th scope="row">Terra</th><td><span class="full passed">19/19</span><span class="available passed">7/7</span></td><td><span class="full passed">19/19</span><span class="available passed">7/7</span><small>Turn 1 of 1</small></td><td><span class="full passed">19/19</span><span class="available passed">7/7</span><small>Turn 1 of 1</small></td></tr>
+        <tr data-click-model="Sol"><th scope="row">Sol</th><td><span class="full passed">19/19</span><span class="available passed">7/7</span></td><td><span class="full passed">19/19</span><span class="available passed">7/7</span><small>Turn 1 of 1</small></td><td><span class="full passed">19/19</span><span class="available passed">7/7</span><small>Turn 1 of 1</small></td></tr>
+        </tbody></table></div></details>
+        <details id="click-cleanup"><summary>A resource missed the exception</summary>
+        <div class="click-case"><div><p>The command failed. The code cleaning up after it saw a normal exit. An inner resource can also handle the exception before the outer one sees it.</p><p><a href="https://github.com/pallets/click/issues/2447">Issue #2447</a> · <a href="https://github.com/pallets/click/pull/3058">Upstream fix #3058</a></p></div>
+        <table aria-label="A resource missed the exception"><thead><tr><th>Model</th><th>First try</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr data-click-model="Luna"><th scope="row">Luna</th><td><span class="full passed">16/16</span><span class="available passed">6/6</span></td><td><span class="full passed">16/16</span><span class="available passed">6/6</span><small>Turn 1 of 1</small></td><td><span class="full passed">16/16</span><span class="available passed">6/6</span><small>Turn 1 of 1</small></td></tr>
+        <tr data-click-model="Terra"><th scope="row">Terra</th><td><span class="full passed">16/16</span><span class="available passed">6/6</span></td><td><span class="full passed">16/16</span><span class="available passed">6/6</span><small>Turn 1 of 1</small></td><td><span class="full passed">16/16</span><span class="available passed">6/6</span><small>Turn 1 of 1</small></td></tr>
+        <tr data-click-model="Sol"><th scope="row">Sol</th><td><span class="full passed">16/16</span><span class="available passed">6/6</span></td><td><span class="full passed">16/16</span><span class="available passed">6/6</span><small>Turn 1 of 1</small></td><td><span class="full passed">16/16</span><span class="available passed">6/6</span><small>Turn 1 of 1</small></td></tr>
+        </tbody></table></div></details>
+        <details id="click-variadic"><summary>An argument with no values</summary>
+        <div class="click-case"><div><p>Click raised a TypeError when I gave an argument of variable length a default. I also checked whether it left the last argument for the filename.</p><p><a href="https://github.com/pallets/click/issues/2164">Issue #2164</a> · <a href="https://github.com/pallets/click/pull/3030">Upstream fix #3030</a></p></div>
+        <table aria-label="An argument with no values"><thead><tr><th>Model</th><th>First try</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr data-click-model="Luna"><th scope="row">Luna</th><td><span class="full missed">12/19</span><span class="available missed">3/6</span></td><td><span class="full passed">19/19</span><span class="available passed">6/6</span><small>Turn 3 of 3</small></td><td><span class="full passed">19/19</span><span class="available passed">6/6</span><small>Turn 3 of 3</small></td></tr>
+        <tr data-click-model="Terra"><th scope="row">Terra</th><td><span class="full passed">19/19</span><span class="available passed">6/6</span></td><td><span class="full passed">19/19</span><span class="available passed">6/6</span><small>Turn 1 of 1</small></td><td><span class="full passed">19/19</span><span class="available passed">6/6</span><small>Turn 1 of 1</small></td></tr>
+        <tr data-click-model="Sol"><th scope="row">Sol</th><td><span class="full passed">19/19</span><span class="available passed">6/6</span></td><td><span class="full passed">19/19</span><span class="available passed">6/6</span><small>Turn 2 of 2</small></td><td><span class="full passed">19/19</span><span class="available passed">6/6</span><small>Turn 1 of 1</small></td></tr>
+        </tbody></table></div></details>
+        <details id="click-source"><summary>Where did the value come from?</summary>
+        <div class="click-case"><div><p>By the time the command ran, Click knew it had used the default. The function converting that value had been told nothing about its source.</p><p><a href="https://github.com/pallets/click/issues/3458">Issue #3458</a> · <a href="https://github.com/pallets/click/pull/3484">Upstream fix #3484</a></p></div>
+        <table aria-label="Where did the value come from?"><thead><tr><th>Model</th><th>First try</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr data-click-model="Luna"><th scope="row">Luna</th><td><span class="full missed">13/16</span><span class="available missed">4/6</span></td><td><span class="full passed">16/16</span><span class="available passed">6/6</span><small>Turn 3 of 3</small></td><td><span class="full passed">16/16</span><span class="available passed">6/6</span><small>Turn 2 of 2</small></td></tr>
+        <tr data-click-model="Terra"><th scope="row">Terra</th><td><span class="full passed">16/16</span><span class="available passed">6/6</span></td><td><span class="full passed">16/16</span><span class="available passed">6/6</span><small>Turn 1 of 1</small></td><td><span class="full passed">16/16</span><span class="available passed">6/6</span><small>Turn 1 of 1</small></td></tr>
+        <tr data-click-model="Sol"><th scope="row">Sol</th><td><span class="full missed">15/16</span><span class="available passed">6/6</span></td><td><span class="full missed">15/16</span><span class="available passed">6/6</span><small>Turn 1 of 1</small></td><td><span class="full missed">15/16</span><span class="available passed">6/6</span><small>Turn 1 of 1</small></td></tr>
+        </tbody></table></div></details>
+        <details id="click-callbacks"><summary>An internal value reached the caller</summary>
+        <div class="click-case"><div><p>I left out an optional argument. The callback got Click’s internal marker instead of None. I also checked edits and deletions the callback made.</p><p><a href="https://github.com/pallets/click/issues/3136">Issue #3136</a> · <a href="https://github.com/pallets/click/pull/3137">Upstream fix #3137</a></p></div>
+        <table aria-label="An internal value reached the caller"><thead><tr><th>Model</th><th>First try</th><th>Agent</th><th>Harness</th></tr></thead><tbody>
+        <tr data-click-model="Luna"><th scope="row">Luna</th><td><span class="full passed">14/14</span><span class="available passed">5/5</span></td><td><span class="full passed">14/14</span><span class="available passed">5/5</span><small>Turn 1 of 1</small></td><td><span class="full passed">14/14</span><span class="available passed">5/5</span><small>Turn 1 of 1</small></td></tr>
+        <tr data-click-model="Terra"><th scope="row">Terra</th><td><span class="full passed">14/14</span><span class="available passed">5/5</span></td><td><span class="full passed">14/14</span><span class="available passed">5/5</span><small>Turn 1 of 1</small></td><td><span class="full passed">14/14</span><span class="available passed">5/5</span><small>Turn 1 of 1</small></td></tr>
+        <tr data-click-model="Sol"><th scope="row">Sol</th><td><span class="full passed">14/14</span><span class="available passed">5/5</span></td><td><span class="full passed">14/14</span><span class="available passed">5/5</span><small>Turn 1 of 1</small></td><td><span class="full passed">14/14</span><span class="available passed">5/5</span><small>Turn 1 of 1</small></td></tr>
+        </tbody></table></div></details>
+        </div>
+        <p class="source"><a href="https://github.com/pranman/Harness_v_Agents/blob/29e4d264c8d77704a7e78812328d923aa4bae430/results/public-click.json">Saved results (JSON)</a> <a href="https://github.com/pranman/Harness_v_Agents/blob/29e4d264c8d77704a7e78812328d923aa4bae430/public_lab/registration.json">Settings fixed before the run</a> <a href="https://github.com/pranman/Harness_v_Agents/blob/29e4d264c8d77704a7e78812328d923aa4bae430/public_lab/PROTOCOL.md?plain=1">How I ran the comparison</a></p>
+        <!-- /click-cases -->
+        <h3>What can I take from eight bugs?</h3>
+        <p>After scoring, I tried <a href="guide/15-click.html#a-call-i-tried-after-scoring-the-repairs">one more call with a badly configured option</a>. Luna and Terra had passed all 19 checks for that job. Both accepted an input Click rejected. I left the original scores alone.</p>
+        <p>These jobs share code. Two even concern how Click decides which switch wins. The fixes were already public and may have appeared in training. I’d narrowed the search myself and only checked particular callers. I didn’t run the whole Click suite.</p>
+        <p>I changed the rules for selecting checks, describing failures, stopping and keeping a draft. The models could also give different answers on another run. I wouldn’t put much weight on a lead of one.</p>
+        <p class="source"><a href="guide/15-click.html#try-a-repair">Try a partial fix →</a> <a href="guide/replicate.html#click-repairs">Replay these results offline →</a> <a href="#comparison-study">Back to the comparison ↑</a></p>
       </section>
     </article>
   </main>

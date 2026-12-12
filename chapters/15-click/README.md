@@ -167,3 +167,150 @@ This is a replay of public history with independently written probes.
 The issue and repair were known when the experiment was designed.
 The probes cover these specific commands under `CliRunner`. They give
 no estimate of model accuracy, engineering time saved or total cost.
+
+## <a id="try-a-repair"></a>The separator my first fix missed
+
+I went back to Click for a separate experiment. This time I wanted
+to see whether a model could fix a bug I’d already located.
+
+Take [Click #2745](https://github.com/pallets/click/issues/2745).
+Suppose a command takes a pair of coordinates. You can pass
+`--point 3 4` on the command line. If you put `"3 4"` in a dictionary
+of defaults called `default_map`, the same command raises
+`BadParameter`. I wanted the pair of integers `(3, 4)` either way.
+
+I tried a deliberately incomplete fix. If the option takes two values
+and the default is a string, split it on whitespace.
+
+| What I tried | What I expected | With my change |
+| --- | --- | --- |
+| The default `"3 4"` | `(3, 4)` | Pass |
+| The default `[1, 2]` | `(1, 2)` | Pass |
+| The default `"3 4"` with `--point 9 8` | `(9, 8)` | Pass |
+| A type that splits `"left:right"` on a colon and capitalises both words | `("LEFT", "RIGHT")` | `BadParameter` |
+
+That last call was the only one of the seven public checks that
+still failed. Click already lets each type decide how to split text
+from an environment variable. [The upstream fix](https://github.com/pallets/click/pull/3364)
+uses the same rule for a string in the defaults.
+
+<details>
+<summary>Try my change on the original code</summary>
+
+Follow the [setup instructions](../../tools/guide/replicate.md#click-setup).
+From the root of the repo, type `python` and paste the following.
+The two line numbers identify the single line I’m replacing in
+this version of Click. The change stays inside the experiment.
+
+```python
+import json
+from public_lab.cases import PUBLIC, evaluate
+
+change = [
+    "                value = default_map_value",
+    "                if self.nargs == 2 and isinstance(value, str):",
+    "                    value = value.split()",
+]
+patch = [["core.py", 2356, 2356, "\n".join(change)]]
+for edits in ([], patch):
+    rows = evaluate("maps", json.dumps(edits), PUBLIC)
+    print([r["id"] for r in rows if not r["passed"]])
+```
+
+Press Return on a blank line. You should see four failures on
+the original version and one after my change.
+
+```text
+['maps/repro/1', 'maps/neighbors/1', 'maps/neighbors/2', 'maps/neighbors/3']
+['maps/neighbors/3']
+```
+
+Type `exit()` to close Python. You can also
+[replay the models’ own attempts](../../tools/guide/replicate.md#click-repairs).
+
+</details>
+
+### A call I tried after scoring the repairs
+
+All three models passed all 19 checks on this ticket. For each model,
+the agent and the harness both kept the first patch. That left me
+with three different patches to try.
+
+I’d tested a repeatable option with a list of defaults. What I hadn’t
+tried was giving it a single string. This option takes **one** value
+each time it appears. With no command line arguments, I tried
+`multiple=True` and `default_map={"point": "plain text"}`.
+
+[Click before the fix](https://github.com/pallets/click/blob/8a2b48901a08b3d2ec3a9bbd151948a9765368c6/src/click/core.py#L2418-L2421)
+and [Click after it](https://github.com/pallets/click/blob/c8da1fcc2cb4523c1fb5bef7f0ca82394dde1efd/src/click/core.py#L2359-L2362)
+both rejected that configuration with `BadParameter`. Sol did too.
+Luna and Terra accepted it as two values, `("plain", "text")`.
+
+The difference is in how they handle a **bad configuration**.
+[Click documented the split](https://github.com/pallets/click/pull/3364/files)
+for options that take several values at once. Here I could repeat
+the option, but each occurrence still took just one value.
+The six checks I’d kept aside to catch changes to existing behaviour
+missed this one. I’ve left the scores as they were.
+
+<details>
+<summary>Run that extra call on the three selected patches</summary>
+
+After [setting up the replay](../../tools/guide/replicate.md#click-setup),
+paste this into Python at the root of the repo. It reads the
+[saved patches](../../results/public-click.json), checks that both reviews
+selected the same one and runs the extra call inside WebAssembly.
+
+```python
+import json
+from pathlib import Path
+from public_lab import cases, probes, runtime, trial
+
+path = Path("results/public-click.json")
+run = json.loads(path.read_bytes())["frozen"]
+call = probes.driver("maps", [("repeat", "plain text")])
+
+def show(label, files):
+    result = json.loads(runtime.execute(files, call))
+    print(label, result[0])
+
+def selected(review):
+    step = review["steps"][review["selected"] - 1]
+    return step["candidate"]
+
+base = cases.sources("maps")
+show("Before", base)
+show("After", cases.snapshot("maps", "fixed"))
+for pair in run["pairs"]:
+    if pair["task"] == "maps":
+        edits = selected(pair["agent"])
+        assert edits == selected(pair["harness"])
+        changed = cases.apply_patch(base, trial.compact(edits))
+        show(pair["model"], changed)
+```
+
+Press Return on a blank line to finish the loop.
+
+```text
+Before raises BadParameter
+After raises BadParameter
+Luna (('plain', 'text'), 'DEFAULT_MAP')
+Terra (('plain', 'text'), 'DEFAULT_MAP')
+Sol raises BadParameter
+```
+
+</details>
+
+### Try it in your own repo
+
+I’d pick one issue with an example I could run. Before asking for a
+fix, I’d check that the example failed for the reason in the issue.
+Then I’d find two callers that already worked. In this example I’d
+keep the list of two numbers and the command that overrides the default.
+
+Save the first patch. Give the agent the failing example and let it
+revise the patch. Run the same checks against both versions, including
+the calls that worked before. Finally, try a case you kept to yourself.
+For this bug I’d try a point with **three** coordinates. My change
+only handles pairs, so I’d have another failing example for the
+next attempt.

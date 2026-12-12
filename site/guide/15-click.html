@@ -29,7 +29,7 @@
 <div class="reader-links"><a href="index.html">Guide</a> <span>Chapter 15 · Click release history</span> <a href="replicate.html#get-the-examples">Get the code</a> <a href="../compare.html#luna-15">Compare this task</a></div>
 <article class="lesson">
 <h1>Both records arrived. Why did the command fail?</h1>
-
+<details class="reader-toc"><summary>On this page</summary><ul><li><a href="#reading-a-file-and-answering-a-prompt">Reading a file and answering a prompt</a></li><li><a href="#run-the-investigation">Run the investigation</a></li><li><a href="#what-changed-between-releases">What changed between releases?</a></li><li><a href="#the-separator-my-first-fix-missed">The separator my first fix missed</a></li></ul></details>
 <p>A command reads a file from standard input and prints one line for each
 record. In a test, the two lines come back exactly as expected.</p>
 <pre tabindex="0"><code class="language-text">red
@@ -272,6 +272,147 @@ prompt aborts and the explicit flag can turn tracing on.</p>
 The issue and repair were known when the experiment was designed.
 The probes cover these specific commands under <code>CliRunner</code>. They give
 no estimate of model accuracy, engineering time saved or total cost.</p>
+<h2 id="the-separator-my-first-fix-missed"><a id="try-a-repair"></a>The separator my first fix missed</h2>
+<p>I went back to Click for a separate experiment. This time I wanted
+to see whether a model could fix a bug I’d already located.</p>
+<p>Take <a href="https://github.com/pallets/click/issues/2745">Click #2745</a>.
+Suppose a command takes a pair of coordinates. You can pass
+<code>--point 3 4</code> on the command line. If you put <code>"3 4"</code> in a dictionary
+of defaults called <code>default_map</code>, the same command raises
+<code>BadParameter</code>. I wanted the pair of integers <code>(3, 4)</code> either way.</p>
+<p>I tried a deliberately incomplete fix. If the option takes two values
+and the default is a string, split it on whitespace.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>What I tried</th>
+<th>What I expected</th>
+<th>With my change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The default <code>"3 4"</code></td>
+<td><code>(3, 4)</code></td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>The default <code>[1, 2]</code></td>
+<td><code>(1, 2)</code></td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>The default <code>"3 4"</code> with <code>--point 9 8</code></td>
+<td><code>(9, 8)</code></td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>A type that splits <code>"left:right"</code> on a colon and capitalises both words</td>
+<td><code>("LEFT", "RIGHT")</code></td>
+<td><code>BadParameter</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>That last call was the only one of the seven public checks that
+still failed. Click already lets each type decide how to split text
+from an environment variable. <a href="https://github.com/pallets/click/pull/3364">The upstream fix</a>
+uses the same rule for a string in the defaults.</p>
+<details>
+<summary>Try my change on the original code</summary>
+<p>Follow the <a href="replicate.html#click-setup">setup instructions</a>.
+From the root of the repo, type <code>python</code> and paste the following.
+The two line numbers identify the single line I’m replacing in
+this version of Click. The change stays inside the experiment.</p>
+<pre tabindex="0"><code class="language-python">import json
+from public_lab.cases import PUBLIC, evaluate
+
+change = [
+    &quot;                value = default_map_value&quot;,
+    &quot;                if self.nargs == 2 and isinstance(value, str):&quot;,
+    &quot;                    value = value.split()&quot;,
+]
+patch = [[&quot;core.py&quot;, 2356, 2356, &quot;\n&quot;.join(change)]]
+for edits in ([], patch):
+    rows = evaluate(&quot;maps&quot;, json.dumps(edits), PUBLIC)
+    print([r[&quot;id&quot;] for r in rows if not r[&quot;passed&quot;]])
+</code></pre>
+<p>Press Return on a blank line. You should see four failures on
+the original version and one after my change.</p>
+<pre tabindex="0"><code class="language-text">['maps/repro/1', 'maps/neighbors/1', 'maps/neighbors/2', 'maps/neighbors/3']
+['maps/neighbors/3']
+</code></pre>
+<p>Type <code>exit()</code> to close Python. You can also
+<a href="replicate.html#click-repairs">replay the models’ own attempts</a>.</p>
+</details>
+<h3 id="a-call-i-tried-after-scoring-the-repairs">A call I tried after scoring the repairs</h3>
+<p>All three models passed all 19 checks on this ticket. For each model,
+the agent and the harness both kept the first patch. That left me
+with three different patches to try.</p>
+<p>I’d tested a repeatable option with a list of defaults. What I hadn’t
+tried was giving it a single string. This option takes <strong>one</strong> value
+each time it appears. With no command line arguments, I tried
+<code>multiple=True</code> and <code>default_map={"point": "plain text"}</code>.</p>
+<p><a href="https://github.com/pallets/click/blob/8a2b48901a08b3d2ec3a9bbd151948a9765368c6/src/click/core.py#L2418-L2421">Click before the fix</a>
+and <a href="https://github.com/pallets/click/blob/c8da1fcc2cb4523c1fb5bef7f0ca82394dde1efd/src/click/core.py#L2359-L2362">Click after it</a>
+both rejected that configuration with <code>BadParameter</code>. Sol did too.
+Luna and Terra accepted it as two values, <code>("plain", "text")</code>.</p>
+<p>The difference is in how they handle a <strong>bad configuration</strong>.
+<a href="https://github.com/pallets/click/pull/3364/files">Click documented the split</a>
+for options that take several values at once. Here I could repeat
+the option, but each occurrence still took just one value.
+The six checks I’d kept aside to catch changes to existing behaviour
+missed this one. I’ve left the scores as they were.</p>
+<details>
+<summary>Run that extra call on the three selected patches</summary>
+<p>After <a href="replicate.html#click-setup">setting up the replay</a>,
+paste this into Python at the root of the repo. It reads the
+<a href="https://github.com/pranman/Harness_v_Agents/blob/main/results/public-click.json">saved patches</a>, checks that both reviews
+selected the same one and runs the extra call inside WebAssembly.</p>
+<pre tabindex="0"><code class="language-python">import json
+from pathlib import Path
+from public_lab import cases, probes, runtime, trial
+
+path = Path(&quot;results/public-click.json&quot;)
+run = json.loads(path.read_bytes())[&quot;frozen&quot;]
+call = probes.driver(&quot;maps&quot;, [(&quot;repeat&quot;, &quot;plain text&quot;)])
+
+def show(label, files):
+    result = json.loads(runtime.execute(files, call))
+    print(label, result[0])
+
+def selected(review):
+    step = review[&quot;steps&quot;][review[&quot;selected&quot;] - 1]
+    return step[&quot;candidate&quot;]
+
+base = cases.sources(&quot;maps&quot;)
+show(&quot;Before&quot;, base)
+show(&quot;After&quot;, cases.snapshot(&quot;maps&quot;, &quot;fixed&quot;))
+for pair in run[&quot;pairs&quot;]:
+    if pair[&quot;task&quot;] == &quot;maps&quot;:
+        edits = selected(pair[&quot;agent&quot;])
+        assert edits == selected(pair[&quot;harness&quot;])
+        changed = cases.apply_patch(base, trial.compact(edits))
+        show(pair[&quot;model&quot;], changed)
+</code></pre>
+<p>Press Return on a blank line to finish the loop.</p>
+<pre tabindex="0"><code class="language-text">Before raises BadParameter
+After raises BadParameter
+Luna (('plain', 'text'), 'DEFAULT_MAP')
+Terra (('plain', 'text'), 'DEFAULT_MAP')
+Sol raises BadParameter
+</code></pre>
+</details>
+<h3 id="try-it-in-your-own-repo">Try it in your own repo</h3>
+<p>I’d pick one issue with an example I could run. Before asking for a
+fix, I’d check that the example failed for the reason in the issue.
+Then I’d find two callers that already worked. In this example I’d
+keep the list of two numbers and the command that overrides the default.</p>
+<p>Save the first patch. Give the agent the failing example and let it
+revise the patch. Run the same checks against both versions, including
+the calls that worked before. Finally, try a case you kept to yourself.
+For this bug I’d try a point with <strong>three</strong> coordinates. My change
+only handles pairs, so I’d have another failing example for the
+next attempt.</p>
 </article>
 <nav class="turn-page" aria-label="Chapter navigation">
   <a rel="prev" href="14-judgement.html">← Human judgement</a>

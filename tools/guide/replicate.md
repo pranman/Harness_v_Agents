@@ -1,6 +1,6 @@
 # Replicate
 
-I’ve included the code to try a change to a delivery quote, replay the proposals I got back and recreate the 290 cases I used in an earlier comparison. The commands on this page run offline once you’ve downloaded the code. They use the Python standard library and don’t need an API key.
+You can check the scores for eight repairs to Click, try a change to a delivery quote and recreate the 290 cases I used in an earlier comparison. You can do all three offline with Python once you’ve downloaded the repo. Running the Click patches themselves takes a few extra downloads. None of these checks needs an API key.
 
 ## Get the examples
 
@@ -14,6 +14,45 @@ cd Harness_v_Agents
 ```
 
 The examples need Python 3.11 or later. I used 3.12.6 for the comparison. On some systems the command is `python3` or `py -3` in place of `python`.
+
+## Eight repairs to Click {#click-repairs}
+
+I gave Luna, Terra and Sol the same eight bugs in [Click](https://github.com/pallets/click). I included a failing example and numbered extracts from the relevant files. Each model could ask to see more of the code. I’d already narrowed down where to look, and the models may have seen these public fixes before.
+
+For each bug I took the model’s first attempt and tried two ways of reviewing it. In one, the agent chose which checks to run and which patch to submit. In the other, the harness ran all the public checks. It kept the earlier patch unless the new one passed every check the earlier one passed and at least one more.
+
+To check [the scores](../../site/compare.html#click-repairs) from [the saved record](../../results/public-click.json), run this from the root of the repo.
+
+```sh
+python -m public_lab verify
+```
+
+Look for `Verified from the record`, a hash and one line for each model. Read across from `first` to `agent` and `harness` to see how many repairs worked at each stage. The last few counts tell you when both approaches succeeded, when just one did and when neither did.
+
+This command uses the stored test outcomes to check the choices, scores and estimated model charges. It leaves the patches unexecuted. I’ve also published [the order, model settings and original failures](https://github.com/pranman/Harness_v_Agents/blob/f18ed0d4193309887bbf032f26ce4bc92b26a6f2/public_lab/registration.json) I recorded before asking for a repair.
+
+### Run the patches yourself {#click-setup}
+
+I used WebAssembly to run each patch in a fresh copy of Python with no network access. You’ll need Git and a Python environment that supports Wasmtime. The next three commands install Wasmtime, download Python for WebAssembly and fetch [the versions of Click I used](https://github.com/pranman/Harness_v_Agents/blob/76c91f6c02b8b2793a578ff125ad74a489138e82/public_lab/pins.json).
+
+```sh
+python -m pip install wasmtime==51.0.0
+python -m public_lab.runtime --fetch
+python -m public_lab.cases --fetch
+```
+
+If you already have a full clone of Click, you can replace the last command with `python -m public_lab.cases --repo ../click`. The downloads stay in `.study-local/wasi` and `.study-local/public-click`. From here you can disconnect.
+
+```sh
+python -m public_lab.cases --check
+python -m public_lab rerun
+```
+
+The first command checks my examples against Click just before and just after each fix. Look for `maps {'base': 9, 'fixed': 19}`. Nine calls already worked. The fix got the other ten working too. You can [try a change that only fixes some of them](../../chapters/15-click/README.md#try-a-repair). The separate `hint` example was for practice.
+
+Across the eight bugs, the original code passed 58 checks and failed 85. The upstream fixes passed all 143. I wrote these checks for the comparison. Click’s own test suite covers more ground.
+
+The second command runs the saved patches and compares the results with the record. I kept 52 examples of the bugs and 40 examples of working behaviour out of the review. A patch had to pass those as well as all the public checks for its ticket. Look for `Verified in WASI` and the same hash you got from `verify`. Neither command asks a model for another answer.
 
 ## <a id="repair"></a>The delivery quote
 

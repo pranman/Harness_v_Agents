@@ -158,6 +158,9 @@ for a job you’d like to try in your own repo. The example I’ve used is a sup
 <ol class="chapter-list" role="list">
 {items}</ol>
 <h2>How I ran the experiments</h2>
+<p class="reader-lead">I gave three models eight bugs from Click’s history.
+You can <a href="15-click.html#try-a-repair">try a repair that misses a case</a>
+or <a href="replicate.html#click-repairs">run the saved patches yourself</a>.</p>
 <p class="reader-lead">I’ve described what I gave the agent and how I checked its answers
 in the <a href="methods.html">three-model comparison</a>. I’ve included the earlier
 <a href="build-logs.html">trial with 48 build logs</a>, the <a href="build-confirmation.html">follow-up

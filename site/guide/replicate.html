@@ -29,8 +29,8 @@
 <div class="reader-links"><a href="index.html">Guide</a></div>
 <article class="lesson">
 <h1>Replicate</h1>
-<details class="reader-toc"><summary>On this page</summary><ul><li><a href="#get-the-examples">Get the examples</a></li><li><a href="#the-delivery-quote">The delivery quote</a></li><li><a href="#which-error-would-you-fix">A seven-line build log</a></li><li><a href="#check-the-three-model-comparison">Check the three-model comparison</a></li><li><a href="#try-the-earlier-experiments">Earlier experiments</a></li><li><a href="#run-your-own-comparison">A new comparison</a></li></ul></details>
-<p>I’ve included the code to try a change to a delivery quote, replay the proposals I got back and recreate the 290 cases I used in an earlier comparison. The commands on this page run offline once you’ve downloaded the code. They use the Python standard library and don’t need an API key.</p>
+<details class="reader-toc"><summary>On this page</summary><ul><li><a href="#get-the-examples">Get the examples</a></li><li><a href="#click-repairs">Eight repairs to Click</a></li><li><a href="#the-delivery-quote">The delivery quote</a></li><li><a href="#which-error-would-you-fix">A seven-line build log</a></li><li><a href="#check-the-three-model-comparison">Check the three-model comparison</a></li><li><a href="#try-the-earlier-experiments">Earlier experiments</a></li><li><a href="#run-your-own-comparison">A new comparison</a></li></ul></details>
+<p>You can check the scores for eight repairs to Click, try a change to a delivery quote and recreate the 290 cases I used in an earlier comparison. You can do all three offline with Python once you’ve downloaded the repo. Running the Click patches themselves takes a few extra downloads. None of these checks needs an API key.</p>
 <h2 id="get-the-examples">Get the examples</h2>
 <p>On the <a href="https://github.com/pranman/Harness_v_Agents">GitHub project</a>, <strong>Code → Download ZIP</strong> gives you a copy of the repo. Unzip it and open a terminal in the folder containing <code>harness_lab</code>, <code>results</code> and <code>tests</code>.</p>
 <p>To get the code with Git, run these two commands.</p>
@@ -38,6 +38,27 @@
 cd Harness_v_Agents
 </code></pre>
 <p>The examples need Python 3.11 or later. I used 3.12.6 for the comparison. On some systems the command is <code>python3</code> or <code>py -3</code> in place of <code>python</code>.</p>
+<h2 id="click-repairs">Eight repairs to Click</h2>
+<p>I gave Luna, Terra and Sol the same eight bugs in <a href="https://github.com/pallets/click">Click</a>. I included a failing example and numbered extracts from the relevant files. Each model could ask to see more of the code. I’d already narrowed down where to look, and the models may have seen these public fixes before.</p>
+<p>For each bug I took the model’s first attempt and tried two ways of reviewing it. In one, the agent chose which checks to run and which patch to submit. In the other, the harness ran all the public checks. It kept the earlier patch unless the new one passed every check the earlier one passed and at least one more.</p>
+<p>To check <a href="../compare.html#click-repairs">the scores</a> from <a href="https://github.com/pranman/Harness_v_Agents/blob/main/results/public-click.json">the saved record</a>, run this from the root of the repo.</p>
+<pre tabindex="0"><code class="language-sh">python -m public_lab verify
+</code></pre>
+<p>Look for <code>Verified from the record</code>, a hash and one line for each model. Read across from <code>first</code> to <code>agent</code> and <code>harness</code> to see how many repairs worked at each stage. The last few counts tell you when both approaches succeeded, when just one did and when neither did.</p>
+<p>This command uses the stored test outcomes to check the choices, scores and estimated model charges. It leaves the patches unexecuted. I’ve also published <a href="https://github.com/pranman/Harness_v_Agents/blob/f18ed0d4193309887bbf032f26ce4bc92b26a6f2/public_lab/registration.json">the order, model settings and original failures</a> I recorded before asking for a repair.</p>
+<h3 id="click-setup">Run the patches yourself</h3>
+<p>I used WebAssembly to run each patch in a fresh copy of Python with no network access. You’ll need Git and a Python environment that supports Wasmtime. The next three commands install Wasmtime, download Python for WebAssembly and fetch <a href="https://github.com/pranman/Harness_v_Agents/blob/76c91f6c02b8b2793a578ff125ad74a489138e82/public_lab/pins.json">the versions of Click I used</a>.</p>
+<pre tabindex="0"><code class="language-sh">python -m pip install wasmtime==51.0.0
+python -m public_lab.runtime --fetch
+python -m public_lab.cases --fetch
+</code></pre>
+<p>If you already have a full clone of Click, you can replace the last command with <code>python -m public_lab.cases --repo ../click</code>. The downloads stay in <code>.study-local/wasi</code> and <code>.study-local/public-click</code>. From here you can disconnect.</p>
+<pre tabindex="0"><code class="language-sh">python -m public_lab.cases --check
+python -m public_lab rerun
+</code></pre>
+<p>The first command checks my examples against Click just before and just after each fix. Look for <code>maps {'base': 9, 'fixed': 19}</code>. Nine calls already worked. The fix got the other ten working too. You can <a href="15-click.html#try-a-repair">try a change that only fixes some of them</a>. The separate <code>hint</code> example was for practice.</p>
+<p>Across the eight bugs, the original code passed 58 checks and failed 85. The upstream fixes passed all 143. I wrote these checks for the comparison. Click’s own test suite covers more ground.</p>
+<p>The second command runs the saved patches and compares the results with the record. I kept 52 examples of the bugs and 40 examples of working behaviour out of the review. A patch had to pass those as well as all the public checks for its ticket. Look for <code>Verified in WASI</code> and the same hash you got from <code>verify</code>. Neither command asks a model for another answer.</p>
 <h2 id="the-delivery-quote"><a id="repair"></a>The delivery quote</h2>
 <p>The <a href="06-api.html#repair">practice ticket from chapter 06</a> has five examples of existing calls and eight more checks I used to try out a repair.</p>
 <pre tabindex="0"><code class="language-sh">python -m repair_lab

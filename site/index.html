@@ -168,6 +168,10 @@
         <p>That’s a replay of a few calls from the <a href="guide/06-api.html#repair">Python example in the Guide</a>. I picked them because I knew which mistakes I’d made. On a new ticket I’d have to decide <a href="research.html#checks">which tests I could rely on</a>.</p>
         <p>I asked Luna, Terra and Sol to make changes like this. On the build logs, asking for more information took a model call. Here the model could ask for tests in the same reply as its proposed change. Would I gain anything by running the tests automatically?</p>
         <p>A timeout cut my first run short. On a fresh set of tickets I got <a href="compare.html#repair">the same 34 working changes out of 36 either way</a>. Every proposal I could run already came with a request for the tests.</p>
+        <h2>Had I made it too easy?</h2>
+        <p>Terra and Sol each got all 12 right on the first attempt. How was I going to find out whether the harness helped with a second attempt?</p>
+        <p>I went looking through the history of Click, a Python library for writing command line tools. I found a version where I could set an option to <code>off</code> and it would switch on. I gave each model the code as it stood just before the fix. Could it put that right without breaking any of the other ways of setting the option?</p>
+        <p>I tried eight bugs with all three models. Of the 24 first attempts, 15 passed. With feedback and up to three more tries, the agent got 22 through and my harness got 21. <a href="compare.html#click-repairs">The one case that separated them came down to a line break →</a></p>
         <h2>How much of this could I do in code?</h2>
         <p>In <a href="confirmation.html">an earlier experiment with build logs</a> I’d gone a bit further. If I could recognise a familiar error in code, I could save the model call for the ones I wasn’t sure about.</p>
       </div>
