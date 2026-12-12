@@ -1,6 +1,7 @@
-#trace, #outcomes { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--ink); }
-#trace p, #outcomes p { max-width: 780px; }
-#trace h2, #outcomes h2 { margin-bottom: 18px; }
+.follow { max-width: 780px; }
+#trace, #outcomes, #cost { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--ink); }
+#trace p, #outcomes p, #cost p { max-width: 780px; }
+#trace h2, #outcomes h2, #cost h2 { margin-bottom: 18px; }
 #views { display: flex; gap: 8px; margin-top: 24px; }
 #views button { padding-inline: 16px; }
 #views [aria-pressed=true] { background: var(--ink); color: var(--paper); }
@@ -13,9 +14,9 @@
 }
 .log li { padding-left: .65em; white-space: pre-wrap; }
 .log li::marker { color: #9fc8b4; }
-#log-status, #outcomes .sources { font-size: 16px; margin-block: 20px; }
-#trace details, #outcomes details { padding-block: 18px; border-top: 1px solid var(--line); }
-#outcomes p + details { margin-top: 36px; }
+#log-status, #outcomes .sources, #cost .sources { font-size: 16px; margin-block: 20px; }
+#trace details, #outcomes details, #cost details { padding-block: 18px; border-top: 1px solid var(--line); }
+#outcomes p + details, #cost p + details { margin-top: 36px; }
 #build-outcomes { margin-block: 26px; white-space: normal; font-size: 18px; }
 #build-outcomes :is(td, th):last-child { color: var(--green); font-weight: 660; white-space: nowrap; }
 @media (max-width: 660px) {
@@ -29,4 +30,18 @@
 @media (max-width: 370px) {
   #build-outcomes { font-size: 13px; }
   #build-outcomes :is(th,td) { padding-inline: 2px; }
+}
+#decisions { margin-top: 34px; }
+#decisions :is(th, td):nth-child(4) { color: var(--green); font-weight: 700; }
+#decisions caption { max-width: 800px; }
+@media (min-width: 1000px) {
+  #decisions :is(th,td) { padding-block: 15px; font-size: 18px; }
+}
+@media (max-width: 840px) {
+  #decisions, #decisions tbody, #decisions caption { display: block; }
+  #decisions thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  #decisions tbody tr { display: grid; grid-template-columns: 1.2fr 1fr 1fr .6fr; row-gap: 8px; border-block-start: 1px solid var(--line); padding-block: 13px; }
+  #decisions tbody th { grid-column: 1 / -1; }
+  #decisions :is(th,td) { border: none; text-align: left; padding: 0; }
+  #decisions td::before { content: attr(data-grade); display: block; font-size: 12px; }
 }

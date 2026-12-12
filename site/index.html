@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ed">
   <title>What an agent leaves behind · Harness v Agents</title>
-  <meta name="description" content="How a dependency trace changed the results on 48 build logs, and what a reusable program missed on a payments migration.">
+  <meta name="description" content="A standalone agent and a specialised harness investigated 60 failed builds. One got five more decisions right with 110 fewer model calls.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="guide.css">
   <script src="navigation.js" defer></script>
@@ -18,7 +18,7 @@
       <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
       <nav id="navigation" aria-label="Main">
         <a href="index.html" aria-current="page">Essay</a>
-        <a href="builds.html">Experiments</a>
+        <a href="confirmation.html">Experiments</a>
         <a href="case.html">Click regression</a>
         <a href="research.html">Research</a>
         <a href="costs.html">Costs</a>
@@ -52,53 +52,55 @@
     <a class="moved" id="chapter-15" href="workbench.html#chapter-15">Open the workbench →</a>
     <article class="cover">
       <h1>What an agent leaves behind</h1>
-      <p class="deck">We asked a model why 48 builds failed. With an error list, it got eight right. A <strong>harness</strong> that traced each failed job’s inputs raised that to 32. The same trace with fixed rules got 37 without a model.</p>
-      <figure class="print" id="scores">
+      <p class="deck">A standalone agent made 122 model calls to investigate 60 failed builds. A harness traced each failure in code and sent the model only the messages it couldn’t classify. It made 12 calls and got five more decisions right.</p>
+      <figure class="print" id="comparison">
         <svg class="marks" width="0" height="0" aria-hidden="true">
-          <defs><path id="strokes" d="M7.5 10.0 v60 M22.5 11.2 v60 M37.5 12.4 v60 M52.5 13.5 v60 M67.5 14.6 v60 M82.5 15.6 v60 M97.5 16.5 v60 M112.5 17.2 v60 M127.5 17.9 v60 M142.5 18.4 v60 M157.5 18.8 v60 M172.5 19.0 v60 M187.5 19.0 v60 M202.5 18.9 v60 M217.5 18.6 v60 M232.5 18.2 v60 M247.5 17.6 v60 M262.5 16.9 v60 M277.5 16.0 v60 M292.5 15.1 v60 M307.5 14.1 v60 M322.5 13.0 v60 M337.5 11.8 v60 M352.5 10.6 v60 M367.5 9.4 v60 M382.5 8.2 v60 M397.5 7.0 v60 M412.5 5.9 v60 M427.5 4.9 v60 M442.5 4.0 v60 M457.5 3.1 v60 M472.5 2.4 v60 M487.5 1.8 v60 M502.5 1.4 v60 M517.5 1.1 v60 M532.5 1.0 v60 M547.5 1.0 v60 M562.5 1.2 v60 M577.5 1.6 v60 M592.5 2.1 v60 M607.5 2.8 v60 M622.5 3.5 v60 M637.5 4.4 v60 M652.5 5.4 v60 M667.5 6.5 v60 M682.5 7.6 v60 M697.5 8.8 v60 M712.5 10.0 v60"/></defs>
+          <defs><path id="strokes" d="M6 10.0 v60 M18 11.0 v60 M30 11.9 v60 M42 12.8 v60 M54 13.7 v60 M66 14.6 v60 M78 15.4 v60 M90 16.1 v60 M102 16.8 v60 M114 17.4 v60 M126 17.9 v60 M138 18.3 v60 M150 18.6 v60 M162 18.8 v60 M174 19.0 v60 M186 19.0 v60 M198 18.9 v60 M210 18.7 v60 M222 18.5 v60 M234 18.1 v60 M246 17.6 v60 M258 17.1 v60 M270 16.4 v60 M282 15.7 v60 M294 15.0 v60 M306 14.1 v60 M318 13.3 v60 M330 12.4 v60 M342 11.4 v60 M354 10.5 v60 M366 9.5 v60 M378 8.6 v60 M390 7.6 v60 M402 6.7 v60 M414 5.9 v60 M426 5.0 v60 M438 4.3 v60 M450 3.6 v60 M462 2.9 v60 M474 2.4 v60 M486 1.9 v60 M498 1.5 v60 M510 1.3 v60 M522 1.1 v60 M534 1.0 v60 M546 1.0 v60 M558 1.2 v60 M570 1.4 v60 M582 1.7 v60 M594 2.1 v60 M606 2.6 v60 M618 3.2 v60 M630 3.9 v60 M642 4.6 v60 M654 5.4 v60 M666 6.3 v60 M678 7.2 v60 M690 8.1 v60 M702 9.0 v60 M714 10.0 v60"/></defs>
         </svg>
+        <div class="columns" aria-hidden="true"><span>Approach</span><span>Correct decisions</span><span>Model calls</span></div>
         <div class="score">
-          <p>Model with<br> error list</p>
+          <p>Standalone agent</p>
           <svg viewBox="0 0 720 82" fill="none" aria-hidden="true">
-            <clipPath id="filtered"><rect width="120" height="82"/></clipPath>
+            <clipPath id="A2"><rect width="660" height="82"/></clipPath>
             <use href="#strokes" stroke="#969d91" stroke-width="2"/>
-            <use href="#strokes" stroke="currentColor" stroke-width="10" clip-path="url(#filtered)"/>
+            <use href="#strokes" stroke="currentColor" stroke-width="8" clip-path="url(#A2)"/>
           </svg>
-          <p><b>8</b> / 48</p>
+          <p><b>55</b> / 60<span> correct</span></p>
+          <p><b>122</b><span> calls</span></p>
         </div>
         <div class="score">
-          <p>Model with<br> dependency trace</p>
+          <p>Specialised harness</p>
           <svg viewBox="0 0 720 82" fill="none" aria-hidden="true">
-            <clipPath id="traced"><rect width="480" height="82"/></clipPath>
+            <clipPath id="B2"><rect width="720" height="82"/></clipPath>
             <use href="#strokes" stroke="#969d91" stroke-width="2"/>
-            <use href="#strokes" stroke="currentColor" stroke-width="10" clip-path="url(#traced)"/>
+            <use href="#strokes" stroke="currentColor" stroke-width="8" clip-path="url(#B2)"/>
           </svg>
-          <p><b>32</b> / 48</p>
+          <p><b>60</b> / 60<span> correct</span></p>
+          <p><b>12</b><span> calls</span></p>
         </div>
         <div class="score">
-          <p>Trace with<br> fixed rules</p>
+          <p>Fixed rules only</p>
           <svg viewBox="0 0 720 82" fill="none" aria-hidden="true">
-            <clipPath id="rules"><rect width="555" height="82"/></clipPath>
+            <clipPath id="D2"><rect width="588" height="82"/></clipPath>
             <use href="#strokes" stroke="#969d91" stroke-width="2"/>
-            <use href="#strokes" stroke="currentColor" stroke-width="10" clip-path="url(#rules)"/>
+            <use href="#strokes" stroke="currentColor" stroke-width="8" clip-path="url(#D2)"/>
           </svg>
-          <p><b>37</b> / 48</p>
+          <p><b>49</b> / 60<span> correct</span></p>
+          <p><b>0</b><span> calls</span></p>
         </div>
-        <figcaption><span>48 synthetic builds. Each filled mark is a correct diagnosis or referral.</span> <a href="builds.html">Inspect the logs and results →</a></figcaption>
+        <figcaption><span>60 synthetic builds. Each filled mark is a correct diagnosis or referral.</span> <a href="confirmation.html">Read the comparison →</a></figcaption>
       </figure>
       <div class="copy">
-        <p>In 18 wrong diagnoses the model cited a genuine error in the right build. The error belonged to a job the failed release didn’t depend on.</p>
-        <p>A harness is the software that gives a model its tools and context. Ours followed the chain of inputs back from the failed job. Both versions of the agent could ask for the entire log. The difference was which lines they saw first.</p>
-        <p>The improved harness beat the error list on our reliability test. Nine requests returned no usable text in the first group and three in the second. Neither model setup met the quality bar for a cost comparison. And the script, despite its higher score, sent <a href="builds.html#outcomes">11 solvable builds</a> to a human.</p>
+        <p>Twelve logs were missing a record. Both approaches flagged all twelve for human review. Of the 48 builds left to diagnose, the agent got 43 right. The harness got all 48.</p>
+        <p>The lead fell short of the reliability margin we set before the trial. The harness did pass a second test. Its estimated <a href="confirmation.html#cost">model spend per correct diagnosis</a> was 97.19% lower. Across all 60 builds the saving came to less than half a US cent. We didn’t measure what it cost to write or maintain the code.</p>
         <h2>The part worth keeping</h2>
         <p>Google DeepMind’s <a href="research.html#alphaevolve">AlphaEvolve</a> found a short formula for ranking machines in Google’s scheduler. DeepMind reports that the change recovered an average of 0.7% of Google’s worldwide computing capacity. Finding the formula took a search. Using it takes a little arithmetic.</p>
-        <p>On a smaller scale, our <a href="results.html">earlier payments experiment</a> showed why it’s worth letting an agent save its work. It wrote a tool on its first ticket and reused it for the rest of the run. A specialised harness that went back to the model on every ticket did worse.</p>
-        <p>But the saved tool also missed every required referral. Imagine a migration from pence to pounds that encounters <code>charge(customer, quote(), "GBP")</code>. Leaving the call untouched avoids guessing the units. Staying silent leaves a developer thinking the job is done.</p>
-        <h2>What a rollback costs</h2>
-        <p>In a real <a href="case.html">Click regression</a>, a command printed every expected record and then exited with an error. Rolling back fixed the exit code and quietly broke a flag. A small program can check both behaviours on every revision. The difficult part is deciding what to check.</p>
-        <h2>On the next ticket</h2>
-        <p>I’d start by saving the part I can check independently, such as the chain of jobs that supplied a missing file. Then I’d hold back a case where the chain breaks. Does the tool name the missing input and ask for help?</p>
-        <p>Once it can do that, the investment depends on how often the job returns. A thousand files in one migration buy one use of a program. A branch that reintroduces the old library buys another.</p>
+        <p>For a failed build, the reusable part was a dependency trace. A <strong>harness</strong> is the software that gives a model tools and context. In our <a href="builds.html">first trial on 48 builds</a>, starting with the trace raised the model’s score from 8 to 32. Following the same trace with fixed rules got 37.</p>
+        <p>That left an obvious objection. What if the agent could request the trace itself? On 60 fresh builds, it chose the trace every time. The new harness ran that step automatically and worked through 49 builds without a model call. On the other 11 it needed help interpreting a message.</p>
+        <h2>What counts as finished?</h2>
+        <p>In our <a href="results.html">payments experiment</a>, an agent saved a tool on its first ticket and reused it for the rest of the run. It also missed every required referral. A migration from pence to pounds can leave an ambiguous call untouched and still fail the developer who believes the work is done.</p>
+        <p>In a real <a href="case.html">Click regression</a>, a command printed every expected record and then exited with an error. Rolling back fixed the exit code and quietly broke a flag. A small program can check both behaviours on every revision.</p>
+        <p>For a recurring job, I’d keep a case like that out of the development set. If the tool catches it, the next question is economic. A thousand files in one migration buy one use of a program. A branch that reintroduces the old library buys another.</p>
         <p><a href="costs.html">Estimate the break-even point →</a></p>
       </div>
     </article>

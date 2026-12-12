@@ -120,11 +120,14 @@ th { font-weight: 620; }
 
 .studies { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 18px; font-size: 16px; }
 .studies strong { font-weight: 650; }
+@media (max-width: 390px) {
+  .studies { font-size: 14px; gap: 13px; }
+}
 .marks { position: absolute; }
 .score { display: grid; align-items: center; grid-template-columns: 19% 1fr 12%; gap: 4%; margin-top: 24px; }
 .score svg { width: 100%; }
 .score p { margin: 0; font-size: clamp(17px, 1.56vw, 21px); line-height: 1.25; font-weight: 540; letter-spacing: -.03em; }
-.score p:last-child { white-space: nowrap; text-align: right; }
+.score p:not(:first-child) { white-space: nowrap; text-align: right; }
 .score b { font: 540 2.42em/1 var(--serif); letter-spacing: -.06em; }
 .score:nth-of-type(1) { color: var(--rust); }
 .score:nth-of-type(2) { color: var(--green); }
@@ -135,6 +138,38 @@ th { font-weight: 620; }
   .score svg { grid-row: 2; grid-column: 1 / -1; }
   .score b { font-size: 1.65em; }
   .score p { font-size: 16px; }
+}
+
+#comparison .columns, #comparison .score {
+  display: grid;
+  grid-template-columns: 20% 1fr 15% 12%;
+  gap: 2%;
+}
+#comparison .score p span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#comparison .columns { font-size: 15px; color: var(--muted); }
+#comparison .columns span:nth-child(2) { grid-column: 2 / 4; }
+#comparison .columns span:not(:first-child) { text-align: right; }
+#comparison .score:nth-of-type(2) { color: var(--rust); }
+#comparison .score:nth-of-type(3) { color: var(--green); }
+#comparison .score:nth-of-type(4) { color: var(--ink); }
+@media (max-width: 840px) {
+  #comparison .columns { display: none; }
+  #comparison .score { grid-template-columns: 1fr auto auto; gap: 8px 16px; }
+  #comparison .score p { font-size: 15px; }
+  #comparison .score p:last-child span { position: static; clip-path: none; margin-left: .15em; }
+}
+@media (max-width: 510px) {
+  #comparison .score { grid-template-columns: 1fr auto; }
+  #comparison .score p:first-child { grid-column: 1 / -1; font-weight: 630; font-size: 17px; }
+  #comparison .score p:nth-child(3) { text-align: left; }
+  #comparison .score p span { position: static; clip-path: none; }
+  #comparison .score p:not(:first-child) { font-size: 14px; }
 }
 
 .cover h1 { font-size: min(6.8vw, 88px); line-height: 1.02; }
@@ -166,6 +201,11 @@ th { font-weight: 620; }
 .copy h2 { margin: 1.14em 0 .55em; }
 .copy code { font-size: .84em; }
 
+@media (min-width: 1041px) and (max-width: 1199px) {
+  nav { gap: 18px; }
+  nav a { font-size: 15px; }
+  .brand { font-size: 21px; gap: 10px; }
+}
 @media (max-width: 1040px) {
   .mast { min-height: 72px; flex-wrap: wrap; }
   .brand { font-size: 20px; gap: 10px; }

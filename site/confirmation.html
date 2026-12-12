@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ed">
+  <title>The build log follow-up · Harness v Agents</title>
+  <meta name="description" content="The standalone agent and specialised harness could both trace dependencies. How much work still needed a model?">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="builds.css">
+  <script src="navigation.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html">Essay</a>
+        <a href="confirmation.html" aria-current="page">Experiments</a>
+        <a href="case.html">Click regression</a>
+        <a href="research.html">Research</a>
+        <a href="costs.html">Costs</a>
+        <a href="workbench.html">Workbench</a>
+        <a href="https://github.com/pranman/Harness_v_Agents">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <article>
+      <div class="studies" role="navigation" aria-label="Experiments"><strong>Follow-up</strong> <a href="builds.html">First trial</a> <a href="results.html">Payments</a></div>
+      <h1>Give the agent the same tool</h1>
+      <p class="intro">In the <a href="builds.html">first trial</a>, a dependency trace helped a model find which job blocked a release. This time the standalone agent could request that trace itself. It did so on all 60 builds.</p>
+      <p class="intro">The specialised harness ran the trace automatically, classified familiar errors locally and sent only ambiguous messages to the same model. It handled 49 builds without a model call. The other 11 needed 12 calls between them.</p>
+      <table id="decisions">
+        <caption>60 fresh synthetic builds per approach. A correct referral means the log lacked evidence for a diagnosis.</caption>
+        <thead><tr><th scope="col">Approach</th><th scope="col">Correct diagnoses</th><th scope="col">Correct referrals</th><th scope="col">Total right</th><th scope="col">Model calls</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A2 · Standalone agent</th><td data-grade="Diagnoses">43</td><td data-grade="Referred">12</td><td data-grade="Total right">55 / 60</td><td data-grade="Calls">122</td></tr>
+          <tr><th scope="row">B2 · Specialised harness</th><td data-grade="Diagnoses">48</td><td data-grade="Referred">12</td><td data-grade="Total right">60 / 60</td><td data-grade="Calls">12</td></tr>
+          <tr><th scope="row">D2 · Fixed rules only</th><td data-grade="Diagnoses">37</td><td data-grade="Referred">12</td><td data-grade="Total right">49 / 60</td><td data-grade="Calls">0</td></tr>
+          <tr><th scope="row">B1 · First harness</th><td data-grade="Diagnoses">42</td><td data-grade="Referred">9</td><td data-grade="Total right">51 / 60</td><td data-grade="Calls">65</td></tr>
+        </tbody>
+      </table>
+      <section id="outcomes">
+        <h2>Five decisions apart</h2>
+        <p>The agent gave four wrong diagnoses and referred one solvable case. The harness got those five right and matched the agent on the other 55. Neither guessed when a record was missing.</p>
+        <p><strong>The primary reliability test fell short.</strong> The observed lead was 8.33 percentage points. The paired 95% bootstrap interval ran from +1.67 to +15.00 points. We required its lower end to exceed +10 points, with at least 54 correct decisions for the harness and no guesses on incomplete logs.</p>
+        <details>
+          <summary>What changed after the first trial?</summary>
+          <p>Starting from an error list left the original agent looking at failures in unrelated jobs. In the follow-up, the agent could request a trace marking root failures and missing inputs. Choosing a view took a model call. The harness made that choice in code. The agent couldn’t write its own tools or retain state between builds.</p>
+          <p>Both could use up to four requests per build with <code>gpt-6-luna</code>. Their prompts and decision rules differed. This tests the two workflows as a whole. The comparison can’t isolate the effect of any single change.</p>
+          <p>The fixed script shared the new harness’s rules. When the rules were inconclusive it referred the case, which left 11 solvable builds for a person. We also reran the original harness on these new logs. Only the standalone agent and new harness were in the primary comparison.</p>
+          <p>We used ten separate practice builds to develop the controllers. The first practice stopped when a response lacked usage data. After revising the agent, we repeated practice and froze the comparison before testing on fresh logs.</p>
+        </details>
+        <details>
+          <summary>Log types, unanswered requests and uncertainty</summary>
+          <div class="scroll" role="region" tabindex="0" aria-label="Correct decisions by log type">
+            <table id="confirmation-groups">
+              <caption>Correct decisions out of 12 per group</caption>
+              <thead><tr><th>Approach</th><th>Short</th><th>Wide</th><th>Shared cause</th><th>Two blockers</th><th>Missing evidence</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">A2</th><td>11</td><td>10</td><td>11</td><td>11</td><td>12</td></tr>
+                <tr><th scope="row">B2</th><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td></tr>
+                <tr><th scope="row">D2</th><td>10</td><td>8</td><td>10</td><td>9</td><td>12</td></tr>
+                <tr><th scope="row">B1</th><td>12</td><td>7</td><td>11</td><td>12</td><td>9</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Every build counted. Twice the provider returned multiple text parts where the agent expected one. The agent recovered both times. On the other 58 pairs the harness got 58 right and the agent 53. The first harness lost two decisions to the same issue.</p>
+          <p>We resampled whole build pairs within each group 10,000 times. These intervals describe this mix of logs. A different vocabulary, another model run or an agent allowed to write its own tools could change the result.</p>
+        </details>
+      </section>
+      <section id="cost">
+        <h2>What 110 fewer calls bought</h2>
+        <p><strong>The secondary efficiency test passed.</strong> Estimated model spend per correct diagnosis fell 97.19%, with a paired 95% interval of 95.70% to 98.56%. The estimated charge for all 60 builds fell from $0.0048655 to $0.0001526. The entire difference was less than half a US cent.</p>
+        <p>We didn’t measure the engineering, review or maintenance bills. A team building this for its own logs would still need to <a href="costs.html">price that work</a>.</p>
+        <details>
+          <summary>How we counted the cost</summary>
+          <p>We specified this test after practice and before the 60 new builds. We counted all requests, including evidence selection, failures and referrals. We divided the estimated token charge by correct diagnoses only, 43 for the agent and 48 for the harness. The agent used 39,560 input tokens against 806 for the harness.</p>
+          <p>Both needed at least 54 correct decisions. The harness also had to match or exceed the agent’s score, avoid guessing across gaps and clear a 20% saving at the lower end of the interval. This secondary result has no adjustment for multiple comparisons.</p>
+        </details>
+        <details>
+          <summary>Reproduce the example and check the totals</summary>
+          <p>From the checkout with Python 3.11 or later, the first command traces two failures offline. A fixed rule handles a repeated field. A scripted model reply identifies the second message as a capacity problem. The second command checks the published figures and decision rules.</p>
+          <code>python -m harness_lab.confirmation</code>
+          <code>python -m unittest discover -s tests -p test_confirmation_totals.py</code>
+          <p>The published aggregates omit individual answers and per-build charges. A separate calculation from the group counts checks the accuracy interval endpoints. Individual grades, the original random draws and the savings interval can’t be recovered from the totals.</p>
+        </details>
+        <p class="sources"><a href="https://github.com/pranman/Harness_v_Agents/blob/7305d48e72c23f664aa81db826c7b7a9c35fccac/results/chapter-03-confirmation.json">Published totals ↗</a> · <a href="https://github.com/pranman/Harness_v_Agents/blob/1986eb79b373b07f10f243a33f85332e88d3d242/docs/BUILD_CONFIRMATION.md">Method and limits ↗</a></p>
+      </section>
+    </article>
+  </main>
+  <footer class="wrap">
+    <a href="index.html"><img src="mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+    <a href="https://github.com/pranman/Harness_v_Agents/blob/main/CONTRIBUTING.md">Contribute ↗</a>
+    <a href="#top">Top ↑</a>
+  </footer>
+</body>
+</html>

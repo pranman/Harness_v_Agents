@@ -56,11 +56,17 @@ node tests/test_site_costs.cjs
 
 Open the [Click case](../site/case.html), select two revisions with the keyboard and compare the three probes. The release and repair panels open independently without JavaScript. The figures come from the [pinned history](../chapters/15-click/README.md). The browser does not fetch history or run Click. In the workbench, chapter 15 should populate the plan with the same three checks.
 
-## Check the build experiment
+## Check the 60-build follow-up
+
+Open the [follow-up](../site/confirmation.html) via Experiments. Cross-check the homepage chart and the four table rows against the [published aggregate](../results/chapter-03-confirmation.json). On the 60 fresh logs the two main workflows got 55 and 60 decisions right, including 12 required referrals each. They made 122 and 12 model calls respectively. The primary reliability threshold and the secondary cost threshold have different outcomes.
+
+Run `python -m unittest discover -s tests -p test_confirmation_totals.py` from the checkout. Verify that both the [first trial](../site/builds.html) and the [payments pilot](../site/results.html) remain accessible through the experiment links, including with scripts disabled.
+
+## Check the first build experiment
 
 Open the [build logs](../site/builds.html). In the error list, the original line numbers should be 1, 4, 5, 6 and 8. The dependency trace should show 3, 4, 6 and 8. Compare those views with the offline command in the disclosure.
 
-The homepage figure counts correct decisions, including accurate referrals. Each inked stroke stands for one such decision. Compare its labels and the tables against the [public aggregate](../results/chapter-03-live.json). Run `python -m unittest discover -s tests -p test_triage_totals.py` from the repository root. For these 48 builds, run `python tools/check_build_interval.py` to verify both endpoints by [exact enumeration](BUILD_LOGS.md#can-we-check-the-accuracy-interval-without-the-logs). The original random draws and individual decisions remain private. Keep the practice log separate from the study data.
+The first build experiment’s figure counts correct decisions, including accurate referrals. Each inked stroke stands for one such decision. Compare its labels and the tables against the [public aggregate](../results/chapter-03-live.json). Run `python -m unittest discover -s tests -p test_triage_totals.py` from the repository root. For these 48 builds, run `python tools/check_build_interval.py` to verify both endpoints by [exact enumeration](BUILD_LOGS.md#can-we-check-the-accuracy-interval-without-the-logs). The original random draws and individual decisions remain private. Keep the practice log separate from the study data.
 
 ## Check the measured pilot
 

@@ -20,7 +20,7 @@
       <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
       <nav id="navigation" aria-label="Main">
         <a href="index.html">Essay</a>
-        <a href="builds.html" aria-current="page">Experiments</a>
+        <a href="confirmation.html" aria-current="location">Experiments</a>
         <a href="case.html">Click regression</a>
         <a href="research.html">Research</a>
         <a href="costs.html">Costs</a>
@@ -31,9 +31,43 @@
   </header>
   <main class="wrap" id="main">
     <article>
-      <div class="studies"><strong>Build logs</strong> <a href="results.html">Payments migration</a></div>
+      <div class="studies" role="navigation" aria-label="Experiments"><a href="confirmation.html">Follow-up</a> <strong>First trial</strong> <a href="results.html">Payments</a></div>
       <h1>The error in the wrong job</h1>
       <p class="intro">A build can fail in several places. Which error blocked the release? On 48 synthetic builds, a model got eight decisions right from an error list and 32 with a dependency trace. A script got 37.</p>
+      <figure class="print" id="scores">
+        <svg class="marks" width="0" height="0" aria-hidden="true">
+          <defs><path id="strokes" d="M7.5 10.0 v60 M22.5 11.2 v60 M37.5 12.4 v60 M52.5 13.5 v60 M67.5 14.6 v60 M82.5 15.6 v60 M97.5 16.5 v60 M112.5 17.2 v60 M127.5 17.9 v60 M142.5 18.4 v60 M157.5 18.8 v60 M172.5 19.0 v60 M187.5 19.0 v60 M202.5 18.9 v60 M217.5 18.6 v60 M232.5 18.2 v60 M247.5 17.6 v60 M262.5 16.9 v60 M277.5 16.0 v60 M292.5 15.1 v60 M307.5 14.1 v60 M322.5 13.0 v60 M337.5 11.8 v60 M352.5 10.6 v60 M367.5 9.4 v60 M382.5 8.2 v60 M397.5 7.0 v60 M412.5 5.9 v60 M427.5 4.9 v60 M442.5 4.0 v60 M457.5 3.1 v60 M472.5 2.4 v60 M487.5 1.8 v60 M502.5 1.4 v60 M517.5 1.1 v60 M532.5 1.0 v60 M547.5 1.0 v60 M562.5 1.2 v60 M577.5 1.6 v60 M592.5 2.1 v60 M607.5 2.8 v60 M622.5 3.5 v60 M637.5 4.4 v60 M652.5 5.4 v60 M667.5 6.5 v60 M682.5 7.6 v60 M697.5 8.8 v60 M712.5 10.0 v60"/></defs>
+        </svg>
+        <div class="score">
+          <p>Model with<br> error list</p>
+          <svg viewBox="0 0 720 82" fill="none" aria-hidden="true">
+            <clipPath id="filtered"><rect width="120" height="82"/></clipPath>
+            <use href="#strokes" stroke="#969d91" stroke-width="2"/>
+            <use href="#strokes" stroke="currentColor" stroke-width="10" clip-path="url(#filtered)"/>
+          </svg>
+          <p><b>8</b> / 48</p>
+        </div>
+        <div class="score">
+          <p>Model with<br> dependency trace</p>
+          <svg viewBox="0 0 720 82" fill="none" aria-hidden="true">
+            <clipPath id="traced"><rect width="480" height="82"/></clipPath>
+            <use href="#strokes" stroke="#969d91" stroke-width="2"/>
+            <use href="#strokes" stroke="currentColor" stroke-width="10" clip-path="url(#traced)"/>
+          </svg>
+          <p><b>32</b> / 48</p>
+        </div>
+        <div class="score">
+          <p>Trace with<br> fixed rules</p>
+          <svg viewBox="0 0 720 82" fill="none" aria-hidden="true">
+            <clipPath id="rules"><rect width="555" height="82"/></clipPath>
+            <use href="#strokes" stroke="#969d91" stroke-width="2"/>
+            <use href="#strokes" stroke="currentColor" stroke-width="10" clip-path="url(#rules)"/>
+          </svg>
+          <p><b>37</b> / 48</p>
+        </div>
+        <figcaption><span>48 synthetic builds. Each filled mark is a correct diagnosis or referral.</span> <a href="#outcomes">Compare the outcomes ↓</a></figcaption>
+      </figure>
+      <p class="follow">In the <a href="confirmation.html">follow-up on 60 fresh builds</a>, the standalone agent could request the same dependency trace as the harness.</p>
       <section id="trace">
         <h2>Why did publish@1 fail?</h2>
         <p>This example reproduces the two starting views. Each job carries an attempt number. Build 42 is the one under investigation.</p>
