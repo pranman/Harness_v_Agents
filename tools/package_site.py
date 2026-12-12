@@ -10,6 +10,7 @@ from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = (
+    "compare.html", "compare.css", "compare.js", "measurements.js",
     "index.html", "results.html", "research.html", "evidence.html", "review.html", "workbench.html", "costs.html",
     "case.html", "case.css", "confirmation.html", "builds.html", "builds.css", "builds.js",
     "mark.svg", "paths.svg", "navigation.js", "review.css",

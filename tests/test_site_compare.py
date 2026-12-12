@@ -1,0 +1,63 @@
+"""Check every number used in the chart and in the script-free reference tables."""
+
+import json
+import re
+import unittest
+
+from tools.package_site import ASSETS
+from tools.render_comparison import REPORT, SITE, bundle, project, reference
+
+
+class ComparisonTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads(REPORT.read_text(encoding="utf-8"))
+        cls.page = (SITE / "compare.html").read_text(encoding="utf-8")
+        cls.script = (SITE / "measurements.js").read_text(encoding="utf-8")
+
+    def test_rebuild_matches_release(self):
+        tasks = project(self.data)
+        self.assertEqual(self.script, bundle(tasks))
+        self.assertEqual(self.page.count(reference(tasks)), 1)
+        self.assertTrue({"compare.html", "compare.css", "compare.js", "measurements.js"} <= set(ASSETS))
+        self.assertRegex(self.page, r"/blob/[a-f0-9]{40}/results/matrix\.json")
+        self.assertIn('id="numbers" open', self.page)
+
+    def test_displayed_counts_spend_and_uncertainty(self):
+        tasks = json.loads(self.script.split("const measurements = ")[1].strip().removesuffix(";"))
+        self.assertEqual(len(tasks), 13)
+        self.assertEqual(self.page.count("<tbody id="), 39)
+        for row in self.data["rows"]:
+            with self.subTest(chapter=row["chapter"], model=row["model"]):
+                key = row["chapter"]
+                model = row["model"]
+                task = tasks[key]
+                self.assertEqual(task["n"], row["n"])
+                self.assertEqual(task["reviews"], row["needs_review"])
+                self.assertEqual(task["fixed"], (row["baseline"] or {}).get("exact"))
+                self.assertIn("workbench.html#chapter-" + key, self.page)
+                score = task["scores"][model]
+                self.assertEqual(score["pair"], row["paired"])
+                marker = f'<tbody id="{model.lower()}-{key}">'
+                body = self.page.split(marker)[1].split("</tbody>")[0]
+                rows = re.findall("<tr>(.*?)</tr>", body)
+                self.assertEqual(len(rows), 2)
+                for index, arm in enumerate(("agent", "harness")):
+                    actual = row[arm]
+                    for field in ("exact", "failed", "correct_reviews", "calls",
+                                  "unknown_calls", "cost_nanos", "recommended"):
+                        self.assertEqual(score[arm][field], actual[field])
+                    price = "Unknown" if actual["unknown_calls"] else f'{actual["cost_nanos"] / 1e9:.6f}'
+                    self.assertEqual(re.findall("<td>(.*?)</td>", rows[index]), [
+                        str(actual["exact"]), str(row["paired"][arm + "_only"]), str(actual["calls"]), price,
+                    ])
+
+    def test_partial_usage_and_incomplete_pairs(self):
+        self.assertIn("Unknown", self.page)
+        data = json.loads(REPORT.read_text(encoding="utf-8"))
+        arm = next(row["agent"] for row in data["rows"] if row["agent"]["unknown_calls"])
+        arm["cost_nanos"] = arm["metered_nanos"]
+        with self.assertRaises(ValueError):
+            project(data)
+        with self.assertRaises(ValueError):
+            project({**data, "rows": data["rows"][:-1]})

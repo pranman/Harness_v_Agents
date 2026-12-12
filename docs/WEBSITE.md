@@ -42,6 +42,7 @@ python tests/test_site.py --release
 python -m unittest discover -s tests -p test_study_live_totals.py
 python -m harness_lab.study verify results/chapter-01.json
 node tests/test_site_costs.cjs
+node tests/test_site_compare.cjs
 ```
 
 1. With the network off, open the local file. Try widths of 320, 390, 768 and 1440 pixels. Use Tab, Enter, Space and the arrow keys. Check for clipped controls, visible focus and movement with reduced motion enabled.
@@ -51,6 +52,21 @@ node tests/test_site_costs.cjs
 5. At 24 tickets the **illustrative** costs should be £528, £414, £360 and £416 for A through D. Select C and reduce the workload to one ticket. Then move review time to 60 minutes. Check the difference between a later crossover and never catching up. Reset the example and compare with `python -m harness_lab.study forecast results/chapter-01.json`.
 6. In the [workbench](../site/workbench.html), filter by topic. Choose a chapter and use its example to start a test plan. Try a one-off task and a high-impact decision. Download the plain text file and check the chosen test and advice. The browser creates this file locally. Reloading the page can discard the draft.
 7. Repeat against the local HTTP preview. Check the browser console, then reload with an empty cache. Every required asset should come from the preview itself.
+
+## Check the programming comparisons
+
+Open [Compare](../site/compare.html) with the network off. Filter by task type and by model, then switch between accuracy and cost. A mark on the left favours the agent for that measure. A mark on the right favours the harness. Confirm the direction and dollar totals against the [aggregate](../results/matrix.json). A missing meter record for Luna on mutation testing means the cost is unknown. The two related Click questions have their own label. Select a comparison, open its disagreement counts and check Back. With scripts disabled, all 39 pairs should remain in the reference tables.
+
+To refresh the checked-in tables and browser data from an intentional update to the public report, run the following from the repository root.
+
+```sh
+python -m unittest discover -s tests -p test_matrix_totals.py
+python tools/render_comparison.py
+python -m unittest discover -s tests -p test_site_compare.py
+node tests/test_site_compare.cjs
+```
+
+Review the generated diff, the model and task descriptions and the pinned report URL. [The renderer](../tools/render_comparison.py) reads only the public aggregate and exports selected fields. There is no request for data when viewing the chart.
 
 ## Check the Click replay
 
