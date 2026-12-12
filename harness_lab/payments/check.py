@@ -105,13 +105,19 @@ def _observe(source):
     trace.layout.extend(t.string for t in tokens if t.type == tokenize.COMMENT)
 
     bindings = []
+    decimal_read = False
     for node in ast.walk(tree):
         if isinstance(node, ast.alias):
             bindings.append(node.asname or node.name.split(".")[0])
         if isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
             bindings.append(node.id)
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+        if isinstance(node, ast.Name) and node.id == "Decimal" and isinstance(node.ctx, ast.Load):
+            decimal_read = True
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef,
+                             ast.MatchAs, ast.MatchStar, ast.ExceptHandler)):
             bindings.append(node.name)
+        if isinstance(node, ast.MatchMapping):
+            bindings.append(node.rest)
     names = set()
     for stmt in tree.body:
         if isinstance(stmt, ast.Import):
@@ -124,7 +130,7 @@ def _observe(source):
                     if method in ("charge", "create_charge"):
                 if name in names and bindings.count(name) == 1 and "*" not in bindings:
                     try:
-                        if bindings.count("Decimal") > trace.decimals:
+                        if bindings.count("Decimal") > trace.decimals or (decimal_read and not trace.decimals):
                             raise ValueError("Decimal binding needs review")
                         trace.record(call, name, method)
                         continue

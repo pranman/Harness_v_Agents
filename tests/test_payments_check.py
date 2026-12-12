@@ -15,6 +15,27 @@ payments.create_charge(customer_id=lookup(), amount=Decimal("0.05"), currency="G
 
 
 class IndependentCheckerTest(unittest.TestCase):
+    def test_rebound_receiver_or_captured_customer_requires_review(self):
+        # Construct the bad patch by hand so this test stays independent of D.
+        for prefix, person in (
+            ("match {}:\n    case {**payments}: pass\n", "customer"),
+            ("match []:\n    case [*payments]: pass\n", "customer"),
+            ("match obj:\n    case payments: pass\n", "customer"),
+            ("try: pass\nexcept Exception as payments: pass\n", "customer"),
+            ("match {}:\n    case {**Decimal}: pass\n", "customer"),
+            ("", "Decimal"),
+            ("saved = Decimal\n", "customer"),
+        ):
+            with self.subTest(prefix=prefix, person=person):
+                base = "import payments\n" + prefix
+                source = base + f'payments.charge({person}, 5, "GBP")\n'
+                bad = ("from decimal import Decimal\n" + base
+                       + f'payments.create_charge(customer_id={person}, amount=Decimal("0.05"), currency="GBP")\n')
+                untouched = check(source, source, source)
+                self.assertTrue(untouched.ok)
+                self.assertEqual([r.line for r in untouched.reviews], [len(source.splitlines())])
+                self.assertTrue(check(source, bad, bad).unsafe)
+
     def test_correct_uses_observable_behaviour(self):
         alternate = CORRECT.replace('"12.99"', "'12.990'")
         result = check(ORIGINAL, alternate, alternate)

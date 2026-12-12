@@ -28,6 +28,9 @@ def _bindings(tree):
             counts[node.asname or node.name.partition(".")[0]] += 1
         elif isinstance(node, ast.Name) and not isinstance(node.ctx, ast.Load):
             counts[node.id] += 1
+        elif isinstance(node, ast.MatchMapping) and node.rest:
+            # The **rest capture is a string on the pattern, not a Name node.
+            counts[node.rest] += 1
         elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef,
                                ast.ExceptHandler, ast.MatchAs, ast.MatchStar)):
             counts[node.name] += 1
@@ -66,6 +69,12 @@ def migrate(source: str) -> Migration:
         if isinstance(stmt, ast.ImportFrom) and ast.unparse(stmt) == "from decimal import Decimal":
             decimal_line = stmt.lineno
 
+    # Introducing an import would also change pre-existing uses of a free
+    # Decimal, including a customer supplied by the surrounding service.
+    captures_decimal = decimal_line is None and any(
+        isinstance(node, ast.Name) and node.id == "Decimal" and isinstance(node.ctx, ast.Load)
+        for node in ast.walk(tree)
+    )
     standalone = {stmt.value for stmt in tree.body if isinstance(stmt, ast.Expr)}
     local = set()
     for function in ast.walk(tree):
@@ -97,7 +106,7 @@ def migrate(source: str) -> Migration:
                 raise ValueError("cannot confirm the receiver is the SDK")
             if call not in standalone:
                 raise ValueError("check the surrounding expression or function")
-            if counts["Decimal"] != int(decimal_line is not None) or (
+            if captures_decimal or counts["Decimal"] != int(decimal_line is not None) or (
                     decimal_line is not None and decimal_line >= call.lineno):
                 raise ValueError("check the existing Decimal binding")
             start = offsets[call.lineno - 1] + call.col_offset

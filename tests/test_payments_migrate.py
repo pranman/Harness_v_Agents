@@ -6,6 +6,26 @@ from harness_lab.payments.migrate import migrate
 
 
 class ConventionalScriptTest(unittest.TestCase):
+    def test_refer_pattern_and_exception_bindings(self):
+        for capture in ("match {}:\n    case {**p}: pass",
+                        "match []:\n    case [*p]: pass",
+                        "match obj:\n    case p: pass",
+                        "try: pass\nexcept Exception as p: pass",
+                        "match {}:\n    case {**Decimal}: pass"):
+            with self.subTest(capture=capture):
+                source = f'import payments as p\n{capture}\np.charge(customer, 5, "GBP")\n'
+                result = migrate(source)
+                self.assertEqual(result.source, source)
+                self.assertEqual([r.line for r in result.reviews], [4])
+
+    def test_decimal_import_must_not_capture_customer_or_other_reads(self):
+        for statement in ('payments.charge(Decimal, 5, "GBP")',
+                          'saved = Decimal\npayments.charge(customer, 5, "GBP")'):
+            source = "import payments\n" + statement
+            result = migrate(source)
+            self.assertEqual(result.source, source)
+            self.assertIn("Decimal", result.reviews[0].reason)
+
     def test_entire_project_including_next_ticket(self):
         for name, before in starting_files(late=True).items():
             with self.subTest(name=name):
