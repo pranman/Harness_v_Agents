@@ -98,8 +98,8 @@ def _filter(rng, i):
     return _decision("08", i, "Choose a shipment filter preserving all allowed lines in request "
                      "order, including duplicates, on EVERY replay. Synthetic times in us. "
                      f"Score = {weights[0]} x median small + {weights[1]} x median large. "
-                     "Include setup on each call. Return lowest eligible letter and score "
-                     "as B:75 (alphabetical tie-break).",
+                     "Include setup on each call. Among correct filters minimize score, "
+                     "breaking ties alphabetically. Reply with letter and score, e.g. B:75.",
                      {"raw_trials": checks + "\nSmall then large (setup,lookup)\n" + raw,
                       "whole_call_trials": checks + "\nSmall then large totals per call\n" + combined},
                      "whole_call_trials", _winner(reference, outputs, times, weights))

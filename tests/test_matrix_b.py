@@ -46,6 +46,8 @@ class MatrixCases(unittest.TestCase):
                  "C": [[(6, 2)] * 3, [(6, 5), (6, 4), (6, 80)]]}
         self.assertEqual(tasks._winner(reference, outputs, times, [5, 1]), "B:43")
         self.assertEqual(tasks._winner(reference, outputs, times, [1, 4]), "C:52")
+        times["C"] = times["B"]
+        self.assertEqual(tasks._winner(reference, outputs, times, [1, 4]), "B:115")
 
     def test_interleavings(self):
         for order in intermittent.SCHEDULES:
