@@ -77,7 +77,7 @@ python -m unittest discover -s tests -p test_confirmation_totals.py
 python -m unittest discover -s tests -p test_triage_totals.py
 ```
 
-**Want to write one?** [Build a small tool and a test that catches a bad answer](docs/BUILD_YOUR_OWN.md). You’ll rename a supplier’s column, protect a near match and extend the rules for a second supplier.
+**For a recurring task**, try [a prompt for Codex or Claude Code](docs/BUILD_YOUR_OWN.md). The worked example checks a supplier’s column names and catches a bad rename. You can run it offline with Python alone.
 
 ## Try the first ticket
 

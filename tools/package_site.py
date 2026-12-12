@@ -17,7 +17,7 @@ ASSETS = (
     "mark.svg", "paths.svg", "navigation.js", "review.css",
     "guide.css", "costs.css", "challenges.css", "pilot.css",
     "guide.js", "costs.js", "challenges.js", "evidence.js", "record.js", "pilot.js",
-    "guide/index.html", "guide/reader.css",
+    "guide/index.html", "guide/reader.css", "guide/prompt.js",
     "guide/01-payments.html", "guide/02-regression.html", "guide/03-build-logs.html",
     "guide/04-queries.html", "guide/05-mutation.html", "guide/06-api.html",
     "guide/07-intermittent.html", "guide/08-performance.html", "guide/09-migration.html",

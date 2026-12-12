@@ -57,10 +57,24 @@
   color: var(--ink);
   padding: 0;
 }
-.lesson pre :is(.language-sh, .language-text) {
+.lesson pre :is(.language-sh, .language-text, .language-prompt, .language-reply) {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.lesson pre :is(.language-prompt, .language-reply) {
+  font: 440 clamp(16px, 1.4vw, 18px)/1.5 var(--sans);
+  user-select: all;
+}
+.prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6em 1em;
+  margin-top: 1.3em;
+  color: var(--green);
+  font: 550 16px/1.4 var(--sans);
+}
+.prompt-actions + pre { margin-top: .65em; }
 .reader-table { overflow-x: auto; margin-block: 1.4em; }
 .reader-table table { white-space: normal; line-height: 1.42; }
 .reader-table th, .reader-table td {

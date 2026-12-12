@@ -4,6 +4,9 @@ from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 import re
+import subprocess
+import sys
+import tempfile
 import unittest
 from urllib.parse import urlsplit
 
@@ -54,7 +57,51 @@ class GuideReaderTests(unittest.TestCase):
                 self.assertIn(f'href="../compare.html#luna-{i:02d}"', chapter)
         assets = [path for path in package_site.ASSETS if path.startswith("guide/")]
         expected = [f"guide/{slug}.html" for slug in render_guide.SOURCES]
-        self.assertCountEqual(assets, ["guide/index.html", "guide/reader.css", *expected])
+        self.assertCountEqual(assets, ["guide/index.html", "guide/reader.css",
+                                       "guide/prompt.js", *expected])
+
+    def test_prompt_and_worked_reply_are_available_without_scripts(self):
+        html = self.pages[GUIDE / "build.html"].html
+        self.assertIn('<script src="prompt.js" defer>', html)
+        for kind in ("prompt", "reply"):
+            blocks = re.findall(rf'<code class="language-{kind}">(.+?)</code>', html, re.S)
+            self.assertEqual(len(blocks), 1)
+        self.assertIn('href="build.html"', self.pages[GUIDE / "index.html"].html)
+        intro = (SITE / "workbench.html").read_text(encoding="utf-8").split('id="chapters"')[0]
+        self.assertIn('href="guide/build.html"', intro)
+
+    def test_published_supplier_example_and_extension(self):
+        html = self.pages[GUIDE / "build.html"].html
+
+        def blocks(language):
+            return [unescape(text) for text in re.findall(
+                rf'<code class="language-{language}">(.*?)</code>', html, re.S)]
+
+        original, checks, more_cases, extended = blocks("python")
+        expected, more_output = blocks("text")[:2]
+        with tempfile.TemporaryDirectory() as folder:
+            tool = Path(folder) / "rename_column.py"
+            check = Path(folder) / "check.py"
+
+            def run():
+                return subprocess.run([sys.executable, "-B", "check.py"], cwd=folder,
+                                      capture_output=True, text=True)
+
+            tool.write_text(original, encoding="utf-8")
+            check.write_text(checks, encoding="utf-8")
+            first = run()
+            self.assertEqual(first.returncode, 0, first.stderr)
+            self.assertEqual(first.stdout, expected)
+
+            check.write_text(checks.replace("\n]", "\n" + more_cases + "]", 1), encoding="utf-8")
+            failed = run()
+            self.assertNotEqual(failed.returncode, 0)
+            self.assertIn("FAIL ('sku', 'units')", failed.stderr)
+
+            tool.write_text(extended, encoding="utf-8")
+            last = run()
+            self.assertEqual(last.returncode, 0, last.stderr)
+            self.assertEqual(last.stdout, expected + more_output)
 
     def test_headers_and_commands_are_present_verbatim(self):
         for slug, source in render_guide.SOURCES.items():

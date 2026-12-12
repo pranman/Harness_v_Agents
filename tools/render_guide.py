@@ -74,7 +74,8 @@ FOOTER = """<footer class="wrap">
 </footer>"""
 
 
-def page(title, body):
+def page(title, body, *, script=None):
+    extra = f'\n  <script src="{script}" defer></script>' if script else ""
     return f"""<!doctype html>
 <!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
 <html lang="en-GB">
@@ -85,7 +86,7 @@ def page(title, body):
   <link rel="icon" href="../mark.svg">
   <link rel="stylesheet" href="../guide.css">
   <link rel="stylesheet" href="reader.css">
-  <script src="../navigation.js" defer></script>
+  <script src="../navigation.js" defer></script>{extra}
 </head>
 <body id="top">
 {HEADER}
@@ -143,7 +144,7 @@ def index(titles):
 <p class="reader-lead">Pick a problem you recognise. Each chapter gives you a small example to run
 and a way to catch a plausible wrong answer. You can start anywhere.</p>
 <p class="reader-links"><a href="replicate.html">Get the code</a>
-<a href="build.html">Build your own tool</a>
+<a href="build.html">A prompt for Codex or Claude Code</a>
 <a href="../workbench.html#plan">Plan a test</a></p>
 <ol class="chapter-list" role="list">
 {items}</ol>
@@ -195,7 +196,7 @@ def article(slug, title, text):
 {contents}
 {html}
 </article>
-{after}""")
+{after}""", script="prompt.js" if slug == "build" else None)
 
 
 def pages():

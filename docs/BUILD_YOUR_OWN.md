@@ -1,10 +1,34 @@
-# Build a tool you can hand to a teammate
+# A prompt for Codex or Claude Code
 
-A supplier sends a price list with a `qty` column. Your importer expects `quantity`. You fix Monday’s file by hand. On Tuesday another supplier sends `sku,qty,qty_note`. A global replacement would silently rename the notes column too.
+For a weekly report, a recurring edit or a build that keeps failing, I’d like to come away with a command I can run next time.
 
-**Your job is to propose a new header and decide when to stop.** Work in a new scratch folder with Python 3.11 or newer. The examples use tuples, which keep column names in order and preserve duplicates. No files are imported into a shop.
+Set aside one example and the result you expect, outside the agent’s workspace. Give the agent a different example to work with. Open a copy of your project in Codex or Claude Code and paste this in.
 
-## 1. Write down the decision
+```prompt
+Help me automate a recurring job. Ask me what I do and for an example with the result I expect. Find out what must stay unchanged and when a person should decide. Wait for my reply.
+
+Look for code or tests we can reuse. Put the repeatable steps in a small local command. Tell me where a model would help, if anywhere. Work on disposable copies and flag ambiguous cases for review.
+
+Write and run a test that catches a plausible wrong answer. If it fails, fix the tool and rerun the test. Show me the output and give me the command to try on a fresh example myself.
+```
+
+## An example from a supplier’s price list
+
+The importer expects a column called `quantity`. One supplier calls it `qty`. A search and replace would also rename `qty_note`, a separate field that the importer needs.
+
+To try this example, start in an empty folder with Python 3.11 or newer. Here’s how I’d reply to the prompt.
+
+```reply
+I check the column names on incoming price lists. For sku,qty,qty_note I want sku,quantity,qty_note. Only change an exact match for qty. Keep the order, spelling and case of everything else.
+
+Write propose(header) in rename_column.py. Take a tuple of names and return the decision and a tuple. Return "change" for one qty or "keep" for one quantity. If neither appears or there’s more than one across both names, return "review" with the original header.
+
+Use the Python standard library. Work with tuples in memory. Leave the files from suppliers alone.
+```
+
+## Checking the answer
+
+I’d write down these five decisions independently so I can check the agent’s code against them.
 
 | Header | Decision | Proposed header |
 | --- | --- | --- |
@@ -14,13 +38,7 @@ A supplier sends a price list with a `qty` column. Your importer expects `quanti
 | `sku,qty,qty` | Ask why the column appears twice | Original header |
 | `sku,qty_note` | Ask where the required quantity is | Original header |
 
-The rule covers **one** quantity column. Preserve every other name and position. Spelling and case matter. This check says nothing about values in the rows.
-
-If you use an agent, give it this table and ask for a function named `propose`. Require it to return a decision (`change`, `keep` or `review`) and a tuple of headers. Keep file access and imports out of the function. Review any generated code before running it. You can do the whole exercise offline with the version below.
-
-## 2. Save the reusable part
-
-Create `rename_column.py` in your scratch folder.
+If you’ve used an agent, review its `rename_column.py` before running it. To follow along entirely offline, save this version as `rename_column.py`.
 
 ```python
 def propose(header):
@@ -32,11 +50,7 @@ def propose(header):
     return "change", updated
 ```
 
-Only the header goes in. The function can propose a change without writing to anyone’s file. A colleague can call it tomorrow without starting an agent.
-
-## 3. Give the tool a test it can fail
-
-Create `check.py` beside it. The expected answers come from the table. Calculating them with `propose` itself would let the same mistake appear on both sides of the comparison.
+Save this as `check.py` beside it. This is the test harness. It supplies the headers, compares what comes back with the table and runs each proposed header through the function again.
 
 ```python
 from rename_column import propose
@@ -59,7 +73,7 @@ for before, decision, expected in cases:
     print(decision, ",".join(expected))
 ```
 
-Run `python check.py` from that folder. Compare all five lines with this output.
+Run `python check.py` in that folder. You should get these five lines.
 
 ```text
 change sku,quantity,qty_note
@@ -69,21 +83,30 @@ review sku,qty,qty
 review sku,qty_note
 ```
 
-Three referrals passed their tests. They still need a person. Counting five automatic imports would be wrong.
+Three of the five headers still need a person to look at them. This check says nothing about the values in the rows.
 
-**Prove the check works.** In `rename_column.py` replace the `updated =` line with `updated = tuple(name.replace("qty", "quantity") for name in header)`. Run the check again. It should stop on the first case with `quantity_note` in the actual answer. Undo that one edit and run the check again. A clean second pass alone would have missed this bug.
+## When the check fails
 
-## 4. Try the next supplier
+Try the search and replace in a copy of the example. Change the `updated =` line to `updated = tuple(name.replace("qty", "quantity") for name in header)`. Run `python check.py` again. It stops on the first case. Here’s the feedback I’d give the agent.
 
-Keep the tool unchanged. Predict what it will do with a column in a different position. Try this command in the scratch folder.
+> The first case returned `quantity_note` where I expected `qty_note`. Match the whole column name. Keep the expected answers as they are and run the check again.
+
+The offline fix is to restore the original line. A second pass alone would have missed this bug. After the first rename there’s a `quantity` column, so the function leaves the incorrect header alone.
+
+## The next file
+
+For the next supplier, the quantity comes first. Once the five checks pass, you can try a different header with one command.
 
 ```sh
 python -c "from rename_column import propose; print(propose(('qty', 'sku', 'price')))"
 ```
 
-Expect `('change', ('quantity', 'sku', 'price'))`. This is a practice case. You can already see the answer.
+This prints `('change', ('quantity', 'sku', 'price'))`. Python can make that decision without another model call.
 
-**Your turn.** A supplier confirms that `units` also means quantity. Add these entries inside the `cases` list, then run `python check.py` before changing the tool.
+<details>
+<summary>What if a supplier calls the column units?</summary>
+
+Once a supplier confirms that `units` also means quantity, add these entries inside the `cases` list. Run `python check.py` before changing the tool.
 
 ```python
     (("sku", "units"), "change", ("sku", "quantity")),
@@ -91,12 +114,7 @@ Expect `('change', ('quantity', 'sku', 'price'))`. This is a practice case. You 
     (("units_note", "units"), "change", ("units_note", "quantity")),
 ```
 
-The first new case fails because the old rule sends `units` for review. Make the smallest change that passes all eight cases. Which rule prevents two columns from being renamed to the same thing?
-
-<details>
-<summary>Check one solution</summary>
-
-Replace the function in `rename_column.py` with this version.
+The first new case fails because the old rule sends `units` for review. Here’s one way to extend `propose` in `rename_column.py`.
 
 ```python
 def propose(header):
@@ -119,13 +137,16 @@ change units_note,quantity
 
 </details>
 
-## 5. Take the idea to work
+## Trying it on your own work
 
-The tool proposes. The test harness supplies examples, checks the answers and runs the tool again. An agent harness can also supply context and tools to a model while it works. For this exact rule a script and tests are enough.
+For a failed build, I’d give the agent a short, anonymised log and the line I think caused the failure. I’d ask it to trace the steps the failed job depended on and pull out those lines. If the reason still needs interpreting, those lines could go to a model. That’s the idea behind the [build log experiment](../site/confirmation.html).
 
-For an honest trial, ask a teammate to reserve a different supplier’s fictional format and write the expected decision first. Keep it outside the development examples and the agent’s workspace. Freeze the tool and the checks, then compare the old process and the tool on separate copies. Have your teammate grade both. A fix after seeing the result creates a new version that needs another fresh case.
+Now run the command on a copy of the example you kept back. Compare the result with the answer you wrote down, including anything that needed review. If it’s wrong, save the failure as a test. After a fix, try another fresh example.
 
-Copy these prompts or fill in the [test plan in the local field guide](../site/workbench.html#plan).
+For a longer trial, use the [test plan](../site/workbench.html#plan) to compare the old and new approaches on the same jobs. Include time spent on setup, reviews and repairs in the [cost comparison](../chapters/13-economics/README.md). If the expected answer is hard to agree on, [chapter 14](../chapters/14-judgement/README.md) looks at decisions that need human judgement.
+
+<details>
+<summary>A worksheet for a longer trial</summary>
 
 ```text
 One ticket arrives when ...
@@ -140,6 +161,6 @@ I expect ... tickets per month. Setup takes ... minutes.
 Per ticket I will record the decision, errors, review time and repairs.
 ```
 
-Count each independently arriving job once. Record the time spent on failures and referrals too. Stop on an unsafe edit and find out why it slipped through. If quality matches, vary the costs in [chapter 13](../chapters/13-economics/README.md). If nobody can agree on the expected answer, start with [chapter 14](../chapters/14-judgement/README.md).
+</details>
 
 [Back to the lesson index](../README.md)
