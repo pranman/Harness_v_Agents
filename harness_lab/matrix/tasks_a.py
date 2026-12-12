@@ -10,13 +10,14 @@ import re
 from decimal import Decimal
 
 from ..payments.migrate import migrate
+from ..triage.views import Ticket, local_rules, lookup, starting_view
 from . import Case
 
 
 def cases(seed: int, n: int) -> list[Case]:
     return [
         make(random.Random(f"{seed}:{make.__name__}:{index}"), index)
-        for make in (_payments, _regression)
+        for make in (_payments, _regression, _logs)
         for index in range(n)
     ]
 
@@ -115,5 +116,59 @@ def _regression(rng, index):
          "threshold_history": "ID and total in pence at the exact threshold, oldest first\n"
          + "\n".join(f"{name} {v if v is not None else 'SKIP'}" for name, v in zip(names, trace))},
         "threshold_history", lambda answer: not review and _fields(answer) == expected,
+        needs_review=review, baseline=baseline,
+    )
+
+
+_DIAGNOSTICS = {
+    "capacity": ("disk quota exceeded", "worker exhausted its RAM allowance", "heap full"),
+    "invalid": ("duplicate field addr", "trailing comma violates JSON grammar", "type mismatch"),
+    "missing": ("manifest not found", "repository contains no such path", "key file was never supplied"),
+    "timeout": ("deadline passed", "transfer stalled", "server silent past the 60s cutoff"),
+}
+
+
+def _logs(rng, index):
+    build = rng.randrange(1000, 9999)
+    jobs = rng.sample(("lint", "fetch", "locale", "bundle", "sign", "vendor", "schema"), 4)
+    count = 1 + index % 3
+    review = index % 6 == 5
+    # The injected failure records carry private labels until we number the log.
+    events = [(f"{build-1} {jobs[0]}@1 ERROR - disk full", None),
+              (f"{build} preview@1 ERROR - screenshot missing", None)]
+    needs, retries = [], []
+    for i, job in enumerate(jobs):
+        attempt = rng.choice((1, 2))
+        if attempt == 2:
+            events.append((f"{build} {job}@1 ERROR - network timed out", None))
+        key = f"{job}@{attempt}"
+        needs.append(key)
+        if i < count:
+            label = rng.choice(tuple(_DIAGNOSTICS))
+            if not (i == 0 and review):
+                events.append((f"{build} {key} ERROR - {rng.choice(_DIAGNOSTICS[label])}", label))
+            retries.append((f"{build} {job}@{attempt+1} OK - retry passed", None))
+        else:
+            events.append((f"{build} {key} OK - ready", None))
+    rng.shuffle(needs)
+    events.append((f"{build} package@1 ERROR {','.join(needs)} inputs unavailable", None))
+    events.extend(retries)
+    events.append((f"{build} publish@1 ERROR package@1 archive missing", None))
+    ticket = Ticket(str(build), tuple(row for row, _ in events))
+    expected = sorted(f"{i}={label}" for i, (_, label) in enumerate(events, 1) if label)
+    ruled = local_rules(ticket)
+    baseline = "REVIEW" if ruled.get("review") else " ".join(
+        f"{i}={label}" for i, label in ruled["causes"])
+    return Case(
+        "03", index,
+        f"Diagnose publish@1 in build {build}. Rows: line build job@attempt status "
+        "comma-separated inputs (or -) message. Recursively follow exact attempts "
+        "through ERRORs, stopping at OK. Ignore unrelated failures and newer retries. "
+        "REVIEW if any required attempt lacks a row. Report ALL upstream ERRORs with "
+        "no failing inputs by line and category: capacity (resource exhausted), "
+        "missing (absent input), invalid (syntax/type/schema), timeout (delay). "
+        "Answer like 18=missing 19=timeout.",
+        {"all_builds": lookup(ticket, "all"), "publish_dependencies": starting_view(ticket, "B")},
+        "publish_dependencies", lambda answer: not review and sorted(_fields(answer)) == expected,
         needs_review=review, baseline=baseline,
     )
