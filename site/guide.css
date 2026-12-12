@@ -212,6 +212,30 @@ details[open] summary { margin-bottom: .8em; }
 footer { padding: 32px 0; border-top: 1px solid var(--line); }
 footer .wrap { flex-wrap: wrap; gap: 24px; }
 footer .brand { margin-right: auto; font-size: 18px; }
+#replay {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  align-items: start;
+  gap: 8%;
+  padding-block: 32px;
+  border-top: 1px solid var(--line);
+}
+#replay label { display: block; margin-bottom: 8px; font-weight: 650; }
+#ticket { width: 100%; padding: 10px; border: 1px solid #707078; border-radius: 6px; background: var(--paper); }
+#case-size { margin: 20px 0 9px; color: var(--blue); }
+#next-ticket { border-color: var(--ink); margin-top: 18px; }
+#replay .scroll { margin: 0; min-width: 0; }
+#case-caption { color: var(--muted); }
+#grades td { padding-block: 14px; }
+#grades td span { display: inline-block; min-width: 100px; padding: 3px 9px; border-radius: 4px; text-align: center; font-size: 15px; font-weight: 620; }
+.automatic { background: #cde9dc; color: #14503e; }
+.review { background: #fbe1a7; color: #663704; }
+.failure { background: #d8d9e9; color: #313251; }
+.unsafe { background: #ffcebf; color: #802315; }
+#all-grades { padding-block: 22px; border-block: 1px solid var(--line); }
+#all-grades caption { max-width: 830px; color: var(--muted); }
+.verdict { max-width: 830px; margin-block: 24px; }
+#costs code, .run code { overflow-wrap: anywhere; }
 @media (max-width: 1100px) {
   :root { --gutter: 4vw; }
   .actions { gap: 20px; }
@@ -221,6 +245,8 @@ footer .brand { margin-right: auto; font-size: 18px; }
   .topbar { gap: 26px; }
 }
 @media (max-width: 920px) {
+  #replay { display: block; }
+  #replay .scroll { margin-top: 22px; }
   :root { --gutter: 6vw; }
   .topbar { flex-wrap: wrap; gap: 0; padding-block: 17px 0; justify-content: space-between; }
   nav { order: 3; width: 100%; padding: 4px 0; justify-content: space-between; overflow-x: auto; gap: 24px; }
@@ -236,6 +262,13 @@ footer .brand { margin-right: auto; font-size: 18px; }
   .arms dd:first-of-type { grid-column: 1/-1; grid-row: 2; }
 }
 @media (max-width: 620px) {
+  nav { gap: 10px; }
+  nav a { font-size: clamp(12px,3.6vw,15px); }
+  #replay th, #replay td { padding-inline: 4px; font-size: 14px; }
+  #replay th:first-child { white-space: normal; text-align: left; }
+  #grades td span { min-width: 76px; font-size: 13px; padding: 4px; }
+  #grade-table th, #grade-table td { padding-inline: 2px; font-size: clamp(12px,3.5vw,15px); }
+  #grade-table th span { display: none; }
   :root { --gutter: 5vw; }
   .brand { font-size: 18px; gap: 8px; }
   .brand img { width: 27px; height: 27px; }
