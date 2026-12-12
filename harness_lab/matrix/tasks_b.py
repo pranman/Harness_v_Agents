@@ -3,10 +3,12 @@
 import random
 import sqlite3
 from contextlib import closing
+from pathlib import Path
 from statistics import median
+from tempfile import TemporaryDirectory
 
 from . import Case
-from .. import performance
+from .. import migration, performance
 
 
 def _decision(chapter, i, task, tools, recommended, expected, baseline=None):
@@ -103,9 +105,51 @@ def _filter(rng, i):
                      "whole_call_trials", _winner(reference, outputs, times, weights))
 
 
+def _restart(source, size, stop, split):
+    """Drive the chapter's actual SQLite worker with a fresh immutable source."""
+    with TemporaryDirectory() as temp:
+        path = Path(temp) / "orders.db"
+        migration.prepare(path)
+        with closing(sqlite3.connect(path)) as db, db:
+            db.execute("DELETE FROM orders")
+            db.executemany("INSERT INTO orders VALUES (?,?)", source)
+        try:
+            migration.backfill(path, size, interrupt=stop, unsafe=split)
+        except migration.Interrupted:
+            cursor, saved = migration.snapshot(path)
+        else:
+            raise ValueError("interruption never happened")
+        count = migration.backfill(path, size, unsafe=split)
+        final = migration.snapshot(path)
+        if migration.backfill(path, size, unsafe=split) or final != migration.snapshot(path):
+            raise RuntimeError("retry changed receipts")
+        receipts = {k: int(amount.replace(".", "")) for k, amount in final[1]}
+        gaps = [str(k) for k, pence in source if receipts.get(k) != pence]
+        return cursor, saved, f"{count}/" + (",".join(gaps) or "NONE")
+
+
+def _backfill(rng, i):
+    keys = sorted(rng.sample(range(1, 100), rng.randint(7, 14)))
+    source = [(k, rng.randrange(1000)) for k in keys]
+    size = rng.randint(2, 5)
+    stop = rng.randint(1, (len(keys) - 1) // size + 1)
+    cursor, saved, answer = _restart(source, size, stop, i % 3 != 0)
+    durable = [k for k, _ in saved]
+    ledger = f"orders(pence) {source}\nreceipts(GBP) {list(saved)}"
+    return _decision("09", i, f"After an interrupted SQLite backfill, last_id={cursor}. "
+                     f"Resume in batches of {size} until exhausted, then retry once. Each batch "
+                     "inserts receipts for the next source IDs strictly greater than last_id "
+                     "in ascending order and moves last_id to the batch end. "
+                     "Return total new inserts across both runs / source IDs still missing "
+                     "in ascending order. Use 5/13,18 or 6/NONE format.",
+                     {"database_dump": ledger,
+                      "index_scan": f"source IDs {keys}\ndurable receipt IDs {durable}"},
+                     "index_scan", answer)
+
+
 def cases(seed: int, n: int) -> list[Case]:
     result = []
-    for make in (_race, _filter):
+    for make in (_race, _filter, _backfill):
         for i in range(n):
             result.append(make(random.Random(f"{seed}-{make.__name__}-{i}"), i))
     return result

@@ -6,6 +6,12 @@ from harness_lab.matrix import tasks_b as tasks
 
 
 class MatrixCases(unittest.TestCase):
+    def test_checkpoint_durability(self):
+        source = [(2, 0), (5, 7), (14, 7), (17, 901), (32, 2)]
+        self.assertEqual(tasks._restart(source, 2, 3, True)[2], "0/32")
+        self.assertEqual(tasks._restart(source, 2, 2, True)[2], "1/14,17")
+        self.assertEqual(tasks._restart(source, 2, 2, False)[2], "3/NONE")
+
     def test_optimization(self):
         reference = [[3, 1, 3]]
         outputs = {"A": [[3, 1]], "B": reference, "C": reference, "D": [[1, 3, 3]]}
