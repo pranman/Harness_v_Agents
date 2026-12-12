@@ -104,13 +104,37 @@ class SiteTests(unittest.TestCase):
         self.assertIn("/research/building-effective-agents", links)
         self.assertTrue(any(path.endswith("/AlphaEvolve.pdf") for path in links))
 
+    def test_click_replay_matches_the_published_checks(self):
+        from harness_lab._click_history import START, END, REPAIR
+
+        chapter = (SITE.parent / "chapters/15-click/README.md").read_text(encoding="utf-8")
+        case = read_page("case.html")
+        for revision in (START, END, REPAIR):
+            with self.subTest(revision=revision):
+                summary = re.search(rf'<details id="pin-{revision[:7]}">(.*?)</details>', case, re.S)[1]
+                self.assertIn(f"/commit/{revision}", summary)
+                file_row = next(line for line in chapter.splitlines() if revision in line and line.startswith("|"))
+                _, rev, output, err, status, prompt, _ = file_row.replace("`", "").split("|")
+                label = "Input repair" if revision == REPAIR else rev.split("]")[0].strip("[ ")
+                flag_row = next(line for line in chapter.splitlines()
+                                if line.startswith(f"| {label} | False |"))
+                flag = flag_row.split("|")[3].strip(" *")
+                actual = re.findall(r"<dd>(.*?)</dd>", summary)
+                self.assertEqual([re.sub(r"<.*?>", "", v) for v in actual],
+                                 [value.strip() for value in (output, err, status, prompt, flag)])
+        self.assertIn("/issues/2939", case)
+        self.assertIn("/issues/2897", case)
+        self.assertIn("/pull/2940", case)
+        self.assertIn("python -m harness_lab 15", case)
+
     def test_walkthrough_in_reading_order(self):
         self.assertEqual(self.pages["review.html"].steps, ["Ticket", "Patch", "Grader", "Review", "Late branch"])
 
     def test_all_challenges_have_distinct_deep_links_and_commands(self):
         html = read_page("workbench.html")
         chapters = re.findall(r'<details id="chapter-(\d+)".*?>(.*?)</details>', html, re.S)
-        self.assertEqual([num for num, _ in chapters], [f"{n:02d}" for n in range(1, 15)])
+        numbers = sorted(p.name[:2] for p in (SITE.parent / "chapters").glob("[0-9][0-9]-*"))
+        self.assertEqual([num for num, _ in chapters], numbers)
         for num, brief in chapters:
             with self.subTest(chapter=num):
                 self.assertEqual(re.findall(r"<code>python -m harness_lab (\d+)</code>", brief), [num])

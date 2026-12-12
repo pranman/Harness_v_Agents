@@ -166,7 +166,7 @@ th { font-weight: 620; }
 .copy h2 { margin: 1.14em 0 .55em; }
 .copy code { font-size: .84em; }
 
-@media (max-width: 880px) {
+@media (max-width: 1040px) {
   .mast { min-height: 72px; flex-wrap: wrap; }
   .brand { font-size: 20px; gap: 10px; }
   .brand img { width: 34px; }

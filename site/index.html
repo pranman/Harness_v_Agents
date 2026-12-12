@@ -19,6 +19,7 @@
       <nav id="navigation" aria-label="Main">
         <a href="index.html" aria-current="page">Essay</a>
         <a href="builds.html">Experiments</a>
+        <a href="case.html">Click regression</a>
         <a href="research.html">Research</a>
         <a href="costs.html">Costs</a>
         <a href="workbench.html">Workbench</a>
@@ -48,6 +49,7 @@
     <a class="moved" id="chapter-12" href="workbench.html#chapter-12">Open the workbench →</a>
     <a class="moved" id="chapter-13" href="workbench.html#chapter-13">Open the workbench →</a>
     <a class="moved" id="chapter-14" href="workbench.html#chapter-14">Open the workbench →</a>
+    <a class="moved" id="chapter-15" href="workbench.html#chapter-15">Open the workbench →</a>
     <article class="cover">
       <h1>What an agent leaves behind</h1>
       <p class="deck">We asked a model why 48 builds failed. With an error list, it got eight right. A <strong>harness</strong> that traced each failed job’s inputs raised that to 32. The same trace with fixed rules got 37 without a model.</p>
@@ -92,6 +94,8 @@
         <p>Google DeepMind’s <a href="research.html#alphaevolve">AlphaEvolve</a> found a short formula for ranking machines in Google’s scheduler. DeepMind reports that the change recovered an average of 0.7% of Google’s worldwide computing capacity. Finding the formula took a search. Using it takes a little arithmetic.</p>
         <p>On a smaller scale, our <a href="results.html">earlier payments experiment</a> showed why it’s worth letting an agent save its work. It wrote a tool on its first ticket and reused it for the rest of the run. A specialised harness that went back to the model on every ticket did worse.</p>
         <p>But the saved tool also missed every required referral. Imagine a migration from pence to pounds that encounters <code>charge(customer, quote(), "GBP")</code>. Leaving the call untouched avoids guessing the units. Staying silent leaves a developer thinking the job is done.</p>
+        <h2>What a rollback costs</h2>
+        <p>In a real <a href="case.html">Click regression</a>, a command printed every expected record and then exited with an error. Rolling back fixed the exit code and quietly broke a flag. A small program can check both behaviours on every revision. The difficult part is deciding what to check.</p>
         <h2>On the next ticket</h2>
         <p>I’d start by saving the part I can check independently, such as the chain of jobs that supplied a missing file. Then I’d hold back a case where the chain breaks. Does the tool name the missing input and ask for help?</p>
         <p>Once it can do that, the investment depends on how often the job returns. A thousand files in one migration buy one use of a program. A branch that reintroduces the old library buys another.</p>

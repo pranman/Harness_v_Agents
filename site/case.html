@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ed">
+  <title>Two regressions in Click · Harness v Agents</title>
+  <meta name="description" content="Use three checks to choose between two Click releases and an upstream repair. Inspect real outcomes at pinned revisions.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="case.css">
+  <script src="navigation.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html">Essay</a>
+        <a href="builds.html">Experiments</a>
+        <a href="case.html" aria-current="page">Click regression</a>
+        <a href="research.html">Research</a>
+        <a href="costs.html">Costs</a>
+        <a href="workbench.html">Workbench</a>
+        <a href="https://github.com/pranman/Harness_v_Agents">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <article id="click">
+      <p class="back">Pallets / Click · A replay of public history</p>
+      <h1>Both lines printed. The job failed.</h1>
+      <p class="deck">A command reads two records from standard input. Click’s test runner prints both, then exits with status 1. Would you roll back?</p>
+      <div class="dilemma">
+        <div>
+          <h2>The release decision</h2>
+          <p>The failure appeared in <a href="https://github.com/pallets/click/issues/2939">Click 8.2.1</a>. The previous version read the file correctly. But another user reported that an <a href="https://github.com/pallets/click/issues/2897">explicitly typed boolean flag</a> could be ignored even when the command exited successfully.</p>
+          <p>The file should finish cleanly, an unanswered prompt should abort, and passing <code>--trace</code>, declared with <code>type=click.BOOL</code> and off by default, should turn tracing on.</p>
+        </div>
+        <div class="pins">
+          <h2>Compare revisions</h2>
+          <p>Open any revision to inspect the three commands we ran against it. Every revision printed the same two lines.</p>
+          <details id="pin-219206a">
+            <summary>Roll back to 8.2.0</summary>
+            <dl>
+              <div><dt>File output</dt><dd><code>red\nblue\n</code></dd></div>
+              <div><dt>Standard error</dt><dd><code>Empty</code></dd></div>
+              <div><dt>File exit code</dt><dd>0</dd></div>
+              <div><dt>No prompt input</dt><dd>Accepted daily</dd></div>
+              <div><dt>With <code>--trace</code></dt><dd>False</dd></div>
+            </dl>
+            <p>File iteration finishes normally. But the unanswered prompt accepts the default, and explicitly asking for tracing leaves it off. <a href="https://github.com/pallets/click/commit/219206a18666624072fdbb803901e5eb7ce575a1">View 219206a ↗</a></p>
+          </details>
+          <details id="pin-fd183b2">
+            <summary>Stay on 8.2.1</summary>
+            <dl>
+              <div><dt>File output</dt><dd><code>red\nblue\n</code></dd></div>
+              <div><dt>Standard error</dt><dd><code>\nAborted!\n</code></dd></div>
+              <div><dt>File exit code</dt><dd>1</dd></div>
+              <div><dt>No prompt input</dt><dd>Aborted</dd></div>
+              <div><dt>With <code>--trace</code></dt><dd>True</dd></div>
+            </dl>
+            <p>The flag and prompt behave as intended. Reading a file prints both records and then aborts. A test that compares only standard output would pass. <a href="https://github.com/pallets/click/commit/fd183b2ced1cb5857784fe7fb22f4982f671f098">View fd183b2 ↗</a></p>
+          </details>
+          <details id="pin-2a0e3ba">
+            <summary>Try the upstream repair</summary>
+            <dl>
+              <div><dt>File output</dt><dd><code>red\nblue\n</code></dd></div>
+              <div><dt>Standard error</dt><dd><code>Empty</code></dd></div>
+              <div><dt>File exit code</dt><dd>0</dd></div>
+              <div><dt>No prompt input</dt><dd>Aborted</dd></div>
+              <div><dt>With <code>--trace</code></dt><dd>True</dd></div>
+            </dl>
+            <p>This revision passes all three checks. A blank line still selects the default. Exhausting the input before an answer now aborts the prompt without breaking file iteration. <a href="https://github.com/pallets/click/commit/2a0e3ba907927ade6951d5732b775f11b54cb766">View 2a0e3ba ↗</a></p>
+          </details>
+        </div>
+      </div>
+      <div class="copy">
+        <h2>Two changes in 35 commits</h2>
+        <p>We searched the same history twice. One search looked for the first revision that broke file input. The other looked for the first one that fixed the flag. Both took five steps after checking the releases. The searches shared two revisions.</p>
+        <p>At <a href="https://github.com/pallets/click/commit/884af5c20fdc95c9c7352df35c37273391464fb9">884af5c</a>, both the flag and the file worked. So the search for the flag fix went backwards. The search for the broken reader went forwards.</p>
+        <details>
+          <summary>What changed in the code?</summary>
+          <p>Click used to set the flag’s value while inferring its type. Declaring the type explicitly skipped both steps. <a href="https://github.com/pallets/click/commit/4fd2fea0db423d242aedcae0a5f664efe0a93484">4fd2fea</a> separated those decisions.</p>
+          <p>The <a href="https://github.com/pallets/click/commit/80efdf6c10c51884416d11b3b575f61157af77fa">input change</a> converted <code>StopIteration</code> to <code>EOFError</code>. That let an exhausted prompt abort. It also broke ordinary file iteration, where <code>StopIteration</code> signals a clean finish. <a href="https://github.com/pallets/click/pull/2940">The upstream patch</a> moved the conversion into the prompt handlers.</p>
+        </details>
+        <h2>Replay the investigation</h2>
+        <p>We checked 12 revisions twice each in fresh Python processes, including both releases and the repair’s parent. The issues and repair were already public. This exercise tests a regression harness against known behaviour. It gives no estimate of model accuracy.</p>
+        <p>From the repository root, this command prints the brief offline. It runs no upstream code.</p>
+        <code>python -m harness_lab 15</code>
+        <details>
+          <summary>Run the historical probes</summary>
+          <p>Both options below execute historical Click code with your user permissions. Use a trusted source, Python 3.11 or later and Git 2.28 or later. With a full checkout of Click next to this repository, the replay can stay offline.</p>
+          <code>python -m harness_lab.click_case --repo ../click</code>
+          <p>Alternatively, fetch the required history from Pallets into temporary storage.</p>
+          <code>python -m harness_lab.click_case --fetch</code>
+          <p><a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/15-click/README.md">Probe sequence and controls ↗</a></p>
+        </details>
+        <p><a href="workbench.html#chapter-15">Use these checks in a test plan →</a></p>
+      </div>
+    </article>
+  </main>
+  <footer class="wrap">
+    <a href="index.html"><img src="mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+    <a href="https://github.com/pranman/Harness_v_Agents/blob/main/CONTRIBUTING.md">Contribute ↗</a>
+    <a href="#top">Top ↑</a>
+  </footer>
+</body>
+</html>

@@ -52,6 +52,10 @@ node tests/test_site_costs.cjs
 6. In the [workbench](../site/workbench.html), filter by topic. Choose a chapter and use its example to start a test plan. Try a one-off task and a high-impact decision. Download the plain text file and check the chosen test and advice. The browser creates this file locally. Reloading the page can discard the draft.
 7. Repeat against the local HTTP preview. Check the browser console, then reload with an empty cache. Every required asset should come from the preview itself.
 
+## Check the Click replay
+
+Open the [Click case](../site/case.html), select two revisions with the keyboard and compare the three probes. The release and repair panels open independently without JavaScript. The figures come from the [pinned history](../chapters/15-click/README.md). The browser does not fetch history or run Click. In the workbench, chapter 15 should populate the plan with the same three checks.
+
 ## Check the build experiment
 
 Open the [build logs](../site/builds.html). In the error list, the original line numbers should be 1, 4, 5, 6 and 8. The dependency trace should show 3, 4, 6 and 8. Compare those views with the offline command in the disclosure.

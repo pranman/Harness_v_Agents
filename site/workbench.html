@@ -21,6 +21,7 @@
       <nav id="navigation" aria-label="Main">
         <a href="index.html">Essay</a>
         <a href="builds.html">Experiments</a>
+        <a href="case.html">Click regression</a>
         <a href="research.html">Research</a>
         <a href="costs.html">Costs</a>
         <a href="workbench.html" aria-current="page">Workbench</a>
@@ -32,7 +33,7 @@
     <section id="challenges">
       <h1>Workbench</h1>
       <p class="intro">Each example pairs an engineering problem with a check that catches a plausible mistake. Run the command in the <a href="https://github.com/pranman/Harness_v_Agents">checkout</a> or use the example to draft a <a href="#plan">test plan</a>.</p>
-      <p class="tools">Python 3.11 or later · Chapter 02 also uses Git 2.28 or later · <a href="review.html">Review a payments diff here →</a></p>
+      <p class="tools">Python 3.11 or later · Chapter 02 and the optional Click replay also use Git 2.28 or later · <a href="review.html">Review a payments diff here →</a></p>
       <div class="topics" role="group" aria-label="Filter chapters by topic" hidden>
         <button type="button" aria-pressed="true">All</button>
         <button type="button" aria-pressed="false">Debugging</button>
@@ -207,6 +208,18 @@
             <p class="fresh"><b>Next ticket</b> Compare a one-off fix with a supervised trial. Specify what would make you stop the trial.</p>
             <div class="actions"><code>python -m harness_lab 14</code>
               <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/14-judgement/README.md">Open chapter 14 ↗</a>
+              <button type="button" hidden>Use in test plan ↓</button>
+            </div>
+          </div>
+        </details>
+        <details id="chapter-15" class="chapter" data-topic="Debugging">
+          <summary><span class="mono">15</span><strong>Click regression</strong><span>Can a rollback restore one command and break another?</span></summary>
+          <div class="brief">
+            <p><a href="case.html">Compare three real Click revisions →</a></p>
+            <p class="check"><b>Check</b> Compare stdout, stderr and exit status, then test an unanswered prompt and an explicitly typed boolean flag.</p>
+            <p class="fresh"><b>Next ticket</b> Pass an empty file and a file with no final newline. Distinguish an empty response from a prompt with no input.</p>
+            <div class="actions"><code>python -m harness_lab 15</code>
+              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/15-click/README.md">Open chapter 15 ↗</a>
               <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>

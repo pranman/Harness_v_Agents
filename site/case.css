@@ -1,0 +1,25 @@
+.dilemma code { white-space: nowrap; }
+.dilemma {
+  display: grid;
+  grid-template-columns: 41% 1fr;
+  gap: 8%;
+  margin-block: clamp(36px, 5vw, 64px);
+  border-block: 1px solid var(--line);
+  padding-block: clamp(32px, 4vw, 48px);
+}
+.dilemma h2 { font-size: clamp(30px, 3vw, 37px); margin-bottom: 18px; }
+.pins > p { margin-bottom: 24px; }
+.pins details { border-top: 1px solid var(--line); }
+.pins details:last-child { border-bottom: 1px solid var(--line); }
+.pins summary { padding-block: 16px; }
+.pins details[open] summary { color: var(--green); margin-bottom: 0; }
+.pins dl { margin: 0; font-size: 16px; }
+.pins dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; padding-block: 6px; }
+.pins dd { font: 600 16px/1.55 var(--mono); margin: 0; }
+.pins details p { margin-block: 18px 28px; font-family: var(--serif); }
+#click .copy > code { display: block; color: var(--green); padding-block: 18px; }
+#click .copy details { font: 400 17px/1.55 var(--sans); margin-block: 24px; padding-block: 18px; border-block: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .dilemma { display: block; }
+  .pins { margin-top: 34px; }
+}
