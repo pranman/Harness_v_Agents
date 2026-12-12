@@ -8,7 +8,9 @@
   <meta name="description" content="An interactive field guide to recurring engineering work. Review a fictional payment migration, catch an unsafe edit and decide when to automate.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="costs.css">
   <script src="guide.js" defer></script>
+  <script src="costs.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -18,6 +20,7 @@
       <nav aria-label="Guide">
         <a href="#walkthrough">Walkthrough</a>
         <a href="#approaches">Approaches</a>
+        <a href="#costs">Cost lab</a>
       </nav>
       <a class="repo" href="https://github.com/pranman/Harness_v_Agents">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
@@ -196,6 +199,81 @@ payments.charge(lookup(), <b>5</b>, <i>"GBP"</i>)</code></pre>
         </div>
       </dl>
       <p class="note">Give each approach the same fresh tickets and the same quality bar. A cheap edit that charges someone twice is still unsafe. <a href="https://github.com/pranman/Harness_v_Agents/blob/main/docs/PRD.md">Read the study rules ↗</a></p>
+    </section>
+    <section id="costs" aria-labelledby="cost-title" class="section">
+      <div class="wrap">
+        <p class="eyebrow"><span class="signal"></span> Cost lab <span class="slash">/</span> Illustrative forecast</p>
+        <h2 id="cost-title">When does reuse pay off?</h2>
+        <p class="intro">Try your own workload. These invented prices assume every approach finishes the same work safely. Count a late branch as one ticket, however many files it contains.</p>
+        <noscript>
+          <p>For example, a program costing £240 to build and £5 per ticket catches an agent charging £22 per ticket on ticket 15. At 24 tickets, the program costs £360 and the agent £528. With a single ticket you’d spend £245 on the program. Enable JavaScript to change the assumptions.</p>
+        </noscript>
+        <div id="forecast" hidden>
+          <div class="lab">
+            <form id="cost-controls">
+              <label for="subject">Adjust an approach</label>
+              <select id="subject">
+                <option value="A">A · General agent</option>
+                <option value="B">B · Specialised harness</option>
+                <option value="C" selected>C · Agent-written tool</option>
+                <option value="D">D · Conventional script</option>
+              </select>
+              <label for="volume">Total tickets <output for="volume" id="volume-value"></output></label>
+              <input id="volume" type="range" min="1" max="120" value="24">
+              <label for="review">Review per ticket <output for="review" id="review-value"></output></label>
+              <input id="review" type="range" min="0" max="60" value="3">
+              <label for="monthly">Tickets per month <output for="monthly" id="monthly-value"></output></label>
+              <input id="monthly" type="range" min="1" max="60" value="10">
+              <details id="prices">
+                <summary>Change costs and labour rate</summary>
+                <p>Prices in pounds for <strong id="editing"></strong>. The hourly rate applies to all four.</p>
+                <label>Build once <input type="number" id="setup" min="0" max="1000000" step=".01" required></label>
+                <label>Run per ticket <input type="number" id="execution" min="0" max="100000" step=".01" required></label>
+                <label>Repair per ticket <input type="number" id="repair" min="0" max="100000" step=".01" required></label>
+                <label>Upkeep per month <input type="number" id="maintenance" min="0" max="100000" step=".01" required></label>
+                <label>Labour per hour <input type="number" id="hourly" min="0" max="100000" step=".01" value="60" required></label>
+              </details>
+              <button type="button" id="reset-costs">Reset example ↺</button>
+            </form>
+            <div class="projection">
+              <div class="chart-head"><h3>Cumulative cost</h3><span class="mono">GBP</span></div>
+              <div id="plot" aria-hidden="true"></div>
+              <ul id="legend" aria-label="Total cost at the selected workload"></ul>
+              <p id="estimate" aria-live="polite"></p>
+            </div>
+          </div>
+          <div id="workings">
+            <details>
+              <summary>Compare break-even points</summary>
+              <p>The first ticket where the selected approach costs the same or less. A tie counts. Forecasts beyond the slider assume prices and review times stay fixed.</p>
+              <ul id="crossings"></ul>
+            </details>
+            <details>
+              <summary>See the assumptions and calculation</summary>
+              <p>Start with the build cost, including setup, failed attempts, selection and debugging. For each ticket, add the run cost, review minutes × hourly rate ÷ 60, average repairs and monthly upkeep ÷ tickets per month.</p>
+              <p>Include inference and computing in the run cost. Use actual labour and maintenance figures if you have them. Missing costs make the comparison uncertain.</p>
+              <div class="scroll" role="region" aria-label="Current assumptions" tabindex="0">
+                <table>
+                  <caption id="rates"></caption>
+                  <thead><tr><th>Approach</th><th>Build</th><th>Run</th><th>Review</th><th>Repair</th><th>Upkeep / mo</th><th>Per ticket</th></tr></thead>
+                  <tbody id="assumptions"></tbody>
+                </table>
+              </div>
+              <p>The calculator keeps fractions of a penny until display. Forecasts describe cost alone. Measure elapsed time and safe completion separately. <a href="https://github.com/pranman/Harness_v_Agents/blob/main/site/costs.js">Inspect the formulas and defaults ↗</a></p>
+            </details>
+            <details>
+              <summary>Read the chart as a table</summary>
+              <div class="scroll ledger" role="region" aria-label="Cumulative cost by ticket" tabindex="0">
+                <table>
+                  <caption>Projected totals in pounds. Ticket 0 shows the initial investment.</caption>
+                  <thead><tr><th>Ticket</th><th>A · Agent</th><th>B · Harness</th><th>C · Tool</th><th>D · Script</th></tr></thead>
+                  <tbody id="totals"></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
   <footer>

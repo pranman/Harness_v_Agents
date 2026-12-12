@@ -1,0 +1,95 @@
+#costs {
+  color: var(--paper);
+  background: #191c2b;
+  --line: #4e5162;
+  --blue: #adc0ff;
+  --muted: #c3c6d4;
+  color-scheme: dark;
+}
+#costs :focus-visible { outline-color: #adc0ff; }
+#costs .intro, #costs .slash, #costs .mono { color: var(--muted); }
+#costs summary { font-size: 17px; }
+#costs summary:hover { color: var(--blue); }
+.lab {
+  display: grid;
+  grid-template-columns: minmax(280px, 29%) 1fr;
+  gap: 7%;
+  padding-block: 42px;
+  border-top: 1px solid var(--line);
+}
+#cost-controls { min-width: 0; }
+#cost-controls label, .chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#cost-controls label { font-size: 16px; font-weight: 580; }
+#cost-controls output { font: 17px var(--mono); color: var(--blue); }
+#cost-controls select, #prices input {
+  font-size: 16px;
+  border: 1px solid #858797;
+  background: #25283a;
+  border-radius: 5px;
+  padding: .6rem;
+  min-height: 44px;
+}
+#cost-controls select { width: 100%; margin: 10px 0 24px; }
+#cost-controls input[type=range] {
+  margin: 6px 0 16px;
+  height: 30px;
+  width: 100%;
+  cursor: pointer;
+  accent-color: #99b2ff;
+}
+#prices { padding: 14px 0; border-top: 1px solid var(--line); }
+#prices summary { color: var(--blue); }
+#prices p { color: var(--muted); font-size: 15px; }
+#prices input { width: 118px; text-align: right; }
+#prices input:invalid { border-color: #ffad8a; outline: 2px solid #ffad8a; }
+#prices label { margin-bottom: 12px; }
+#reset-costs { color: inherit; border-color: #858797; margin-top: 8px; }
+#reset-costs:hover { background: #31364e; }
+.projection { min-width: 0; }
+.chart-head h3 { font-size: clamp(24px, 2vw, 32px); margin: 0; }
+#plot { margin: 16px 0 14px; }
+#plot svg { width: 100%; display: block; }
+#plot text { font: 12px var(--mono); fill: var(--muted); }
+.series-A { --stroke: #ff9d59; --pattern: solid; }
+.series-B { --stroke: #ffd891; --pattern: dotted; }
+.series-C { --stroke: #8daeff; --pattern: solid; }
+.series-D { --stroke: #70e4cb; --pattern: dashed; }
+#plot .series { fill: var(--stroke); stroke: var(--stroke); }
+#plot line.series-B { stroke-dasharray: 3 5; }
+#plot line.series-D { stroke-dasharray: 12 5; }
+#legend, #crossings { list-style: none; padding: 0; margin: 0; }
+#legend { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+#legend li { font-size: 15px; font-weight: 580; }
+#legend li::before { display: inline-block; content: ""; width: 19px; margin: 0 7px 4px 0; border-top: 3px var(--pattern) var(--stroke); }
+#legend strong { display: block; color: var(--stroke); font-size: clamp(17px,1.6vw,26px); font-weight: 620; letter-spacing: -.02em; overflow-wrap: anywhere; }
+#estimate { padding-top: 20px; margin: 20px 0 0; border-top: 1px solid var(--line); }
+#estimate strong { color: var(--blue); }
+#workings details { padding-block: 20px; border-top: 1px solid var(--line); }
+#workings details[open] { padding-bottom: 32px; }
+#workings p { max-width: 860px; color: var(--muted); }
+#crossings li { margin-top: 8px; }
+#crossings strong { display: inline-block; min-width: 90px; font: 600 15px var(--mono); color: var(--blue); }
+.scroll { overflow: auto; margin-block: 18px; }
+.ledger { max-height: 24rem; }
+table { border-collapse: collapse; font-size: 16px; width: 100%; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { font-size: 15px; padding: 8px 0 14px; text-align: left; white-space: normal; }
+th, td { padding: 10px 16px; text-align: right; border-bottom: 1px solid var(--line); }
+th:first-child { padding-left: 0; text-align: left; }
+th { font-weight: 620; }
+.ledger thead { position: sticky; top: 0; background: #191c2b; }
+@media (max-width: 1080px) {
+  .lab { gap: 5%; }
+  #legend { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 820px) {
+  .lab { display: block; padding-block: 28px; }
+  .projection { margin-top: 36px; }
+  #cost-controls input[type=range] { margin-block: 0 10px; }
+  #cost-controls select { margin-block: 8px 18px; }
+  #costs .intro { margin-bottom: 26px; }
+}
