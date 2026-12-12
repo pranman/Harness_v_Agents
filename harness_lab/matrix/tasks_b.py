@@ -8,7 +8,7 @@ from statistics import median
 from tempfile import TemporaryDirectory
 
 from . import Case
-from .. import deployment, migration, performance, reconciliation
+from .. import deployment, migration, performance, reconciliation, recurrence
 
 
 def _decision(chapter, i, task, tools, recommended, expected, baseline=None):
@@ -233,9 +233,54 @@ def _rollout(rng, i):
                                         "\n".join(probes)}, "replay_baskets", "".join(verdicts))
 
 
+def _deliveries(i, trace):
+    queued, results = [], []
+    for event in trace:
+        if event in queued:
+            results.append("S")
+        elif any(e.key == event.key for e in queued):
+            results.append("R")
+        else:
+            paid = any(e.order == event.order and e.action == "paid" for e in queued)
+            if (event.action == "paid" and not paid) or (paid and event in recurrence.APPROVED):
+                queued.append(event)
+                results.append("Q")
+            else:
+                results.append("R")
+    outbox = recurrence.Outbox()
+    baseline = "".join(outbox.receive(e)[0] for e in trace)
+    rows = [f"{e.key} {e.order} {e.action}" for e in trace]
+    audit = [f"{j} {row} {'yes' if e in recurrence.APPROVED else 'no'}"
+             for j, (row, e) in enumerate(zip(rows, trace), 1)]
+    return _decision("12", i, "Empty receipt queue. For each arrival, S for exact retry of a "
+                     "queued event, R if a queued key now has a different payload. Otherwise "
+                     "Q a paid event only for an order without a queued paid event, Q a resend "
+                     "only with exact approval AND a queued paid event for this order, else R. "
+                     "Only Q changes state. Return one letter per row in arrival order, "
+                     "no separators, e.g. QSR.",
+                     {"event_log": "Approved resends: r3 A17 only\nkey order action\n" +
+                                   "\n".join(rows),
+                      "join_approvals": "arrival key order action approved\n" + "\n".join(audit)},
+                     "join_approvals", "".join(results), baseline)
+
+
+def _queue(rng, i):
+    keys = [f"e{k}" for k in rng.sample(range(10, 100), 5)]
+    order = f"B{rng.randrange(10, 100)}"
+    a = recurrence.Event(keys[0], "A17")
+    b = recurrence.Event(keys[1], order)
+    trace = [a, b, recurrence.RESEND, recurrence.RESEND, rng.choice([a, b]),
+             recurrence.Event(keys[0], order), recurrence.Event(keys[2], "A17"),
+             recurrence.Event(rng.choice(["r3", keys[3]]), order, "resend")]
+    if i % 2:
+        trace.extend([recurrence.Event(keys[4], "A17", "resend"), b])
+    rng.shuffle(trace)
+    return _deliveries(i, trace)
+
+
 def cases(seed: int, n: int) -> list[Case]:
     result = []
-    for make in (_race, _filter, _backfill, _reconcile, _rollout):
+    for make in (_race, _filter, _backfill, _reconcile, _rollout, _queue):
         for i in range(n):
             result.append(make(random.Random(f"{seed}-{make.__name__}-{i}"), i))
     return result

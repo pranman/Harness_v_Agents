@@ -1,11 +1,19 @@
 import random
 import unittest
 
-from harness_lab import deployment, intermittent
+from harness_lab import deployment, intermittent, recurrence
 from harness_lab.matrix import tasks_b as tasks
 
 
 class MatrixCases(unittest.TestCase):
+    def test_only_queued_events_count(self):
+        first, resend = recurrence.FIRST, recurrence.RESEND
+        trace = [resend, first, resend, resend, recurrence.Event(first.key, "B10"),
+                 recurrence.Event("new", "A17"), first]
+        case = tasks._deliveries(0, trace)
+        self.assertTrue(case.check("RQQSRRS"))
+        self.assertFalse(case.check("RQRSRRS"))
+
     def test_restore_drills(self):
         old = deployment.PREVIOUS
         bad = deployment.CANDIDATE
