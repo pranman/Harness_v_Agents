@@ -1,0 +1,121 @@
+<!doctype html>
+<!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Would your tests notice a broken rule? · Harness v Agents</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="../navigation.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../index.html">Essay</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../research.html">Research</a>
+      <a href="../workbench.html">Try it</a>
+    </nav>
+    <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
+  </div>
+</header>
+<main class="wrap reader" id="main">
+<div class="reader-links"><a href="index.html">All chapters</a> <span>Chapter 05 · Mutation testing</span> <a href="replicate.html#get-the-examples">Get the code</a> <a href="../compare.html#luna-05">Compare this task</a></div>
+<article class="lesson">
+<h1>Would your tests notice a broken rule?</h1>
+
+<p>Delivery costs 399p unless the <strong>discounted</strong> basket reaches 5,000p.
+The existing suite runs both branches. Is that enough?</p>
+<p>Run from the project root with Python 3.11+. A <em>mutant</em> is a deliberately
+altered copy of the program. This <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/mutation.py">small experiment</a>
+uses two handwritten variants. It never rewrites your checkout.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.mutation
+</code></pre>
+<h2 id="find-a-case-that-tells-the-versions-apart">Find a case that tells the versions apart</h2>
+<p>The initial cases are 2,500p with no discount and 6,000p with a 100p
+discount. Both variants survive. That means the tests still pass when
+the rule is broken.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Basket</th>
+<th style="text-align: right;">Discount</th>
+<th style="text-align: right;">Expected postage</th>
+<th style="text-align: right;">Use <code>&gt;</code> instead of <code>&gt;=</code></th>
+<th style="text-align: right;">Ignore discount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2,500</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">399</td>
+<td style="text-align: right;">399</td>
+<td style="text-align: right;">399</td>
+</tr>
+<tr>
+<td style="text-align: right;">6,000</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">5,000</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><strong>399</strong></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">5,100</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">399</td>
+<td style="text-align: right;">399</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The third case isolates equality. The fourth crosses the threshold only
+after applying the discount. Together they catch both changes. Write the
+expected value from the ticket before running the reference. Otherwise
+a defect in the reference could become your test's expected behaviour.</p>
+<p><strong>Try it.</strong> Supply basket, discount and expected postage in pence.
+Predict which variant survives each extra case.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.mutation --case 5100 100 0
+python -m harness_lab.mutation --case 5100 101 399
+</code></pre>
+<p>The first lands exactly at 5,000p and detects the strict comparison.
+One penny more discount exposes the second defect instead.</p>
+<h2 id="use-the-technique-in-a-review">Use the technique in a review</h2>
+<p>Pick a consequential rule. Change one decision at a time in a disposable
+copy, rerun its tests, then restore the original. For each surviving
+change, find an input that should give a different observable result.
+Keep that example as a regression test. If the change cannot alter
+behaviour for a valid input, record why it is equivalent.</p>
+<p>Catching two seeded defects establishes coverage of those two mistakes.
+It tells you little about untested rules such as tax or invalid discounts.</p>
+<p><a href="https://github.com/pranman/Harness_v_Agents/blob/main/tests/test_mutation.py">Local checks</a> · <a href="index.html">Project guide</a></p>
+</article>
+<nav class="turn-page" aria-label="Chapter navigation">
+  <a rel="prev" href="04-queries.html">← Database queries</a>
+  <a rel="next" href="06-api.html">API compatibility →</a>
+</nav>
+</main>
+<footer class="wrap">
+  <a href="../index.html"><img src="../mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+  <a href="../confirmation.html">Experiments</a>
+  <a href="../case.html">Click</a>
+  <a href="../costs.html">Costs</a>
+  <a href="index.html">Chapters</a>
+  <a href="replicate.html">Replicate</a>
+  <a href="#top">Top ↑</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!doctype html>
+<!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When does choosing the evidence help? · Harness v Agents</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="../navigation.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../index.html">Essay</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../research.html">Research</a>
+      <a href="../workbench.html">Try it</a>
+    </nav>
+    <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
+  </div>
+</header>
+<main class="wrap reader" id="main">
+<div class="reader-links"><a href="index.html">All chapters</a> <a href="replicate.html">Replicate</a></div>
+<article class="lesson">
+<h1>When does choosing the evidence help?</h1>
+<details class="reader-toc"><summary>On this page</summary><ul><li><a href="#synthetic-cases-by-model">Synthetic cases by model</a></li><li><a href="#what-changed-between-the-two-approaches">What changed between the two approaches?</a></li><li><a href="#try-one-decision">Try one decision</a></li><li><a href="#what-counted-as-correct">What counted as correct?</a></li><li><a href="#how-to-read-a-paired-difference">How to read a paired difference</a></li><li><a href="#how-we-ran-it">How we ran it</a></li><li><a href="#what-the-prices-cover">What the prices cover</a></li><li><a href="#check-the-record-offline">Check the record offline</a></li><li><a href="#a-new-paid-experiment">A new paid experiment</a></li></ul></details>
+<p><a href="../compare.html">Compare tasks and models</a> · <a href="https://github.com/pranman/Harness_v_Agents/blob/main/results/matrix.json">Inspect the aggregate data</a></p>
+<p><strong>12 December 2026.</strong> On 24 reconciliation cases, the Luna agent
+identified every discrepancy on 23 cases. The harness did so on 22,
+using 24 calls to the agent's 47. The fixed reconciliation script got
+all 24 right with no model calls. If this is your recurring task, test
+the script against your own exports first.</p>
+<p>Across 12 synthetic tasks and three models, the agent scored higher
+in two comparisons, the harness in 11 and the two tied in 23. Both
+agent leads were one decision with Luna. On API compatibility, the
+other lead, it scored 13 to 12. On receipt handling, the Sol harness
+scored 23 to the agent's 20. Choosing evidence can change which cases
+fail even when totals match. On mutation testing both Sol approaches
+scored 23 but missed different cases.</p>
+<h2 id="synthetic-cases-by-model">Synthetic cases by model</h2>
+<p>Each row covers the same 288 cases, including 12 requiring review. Exact
+decisions include correct reviews. Automatic solutions exclude them.
+Prices include failures and refer to model requests only.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Approach</th>
+<th style="text-align: right;">Exact / 288</th>
+<th style="text-align: right;">Automatic</th>
+<th style="text-align: right;">Correct reviews</th>
+<th style="text-align: right;">Calls</th>
+<th style="text-align: right;">Estimated USD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Luna</td>
+<td>Agent</td>
+<td style="text-align: right;">245</td>
+<td style="text-align: right;">234</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">596</td>
+<td style="text-align: right;">Unknown</td>
+</tr>
+<tr>
+<td>Luna</td>
+<td>Harness</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">244</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">317</td>
+<td style="text-align: right;">0.0410135</td>
+</tr>
+<tr>
+<td>Terra</td>
+<td>Agent</td>
+<td style="text-align: right;">286</td>
+<td style="text-align: right;">274</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">612</td>
+<td style="text-align: right;">0.248919</td>
+</tr>
+<tr>
+<td>Terra</td>
+<td>Harness</td>
+<td style="text-align: right;">288</td>
+<td style="text-align: right;">276</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">332</td>
+<td style="text-align: right;">0.181638</td>
+</tr>
+<tr>
+<td>Sol</td>
+<td>Agent</td>
+<td style="text-align: right;">281</td>
+<td style="text-align: right;">269</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">594</td>
+<td style="text-align: right;">0.322202</td>
+</tr>
+<tr>
+<td>Sol</td>
+<td>Harness</td>
+<td style="text-align: right;">286</td>
+<td style="text-align: right;">274</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">306</td>
+<td style="text-align: right;">0.201442</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The two missing Terra agent answers both came from the collection
+pause.</strong> Its backfill and rollback assignments had started but never
+reached a decision. The same happened once on Luna rollback. A rejected
+Luna mutation request lacked usage, leaving USD 0.0551484 in measured
+synthetic agent charges plus one unknown.</p>
+<p>All six combinations answered both historical Click questions correctly.
+The harness had lower estimated model charges in all 35 fully priced
+synthetic comparisons and all three Click comparisons. On 846 of 864
+synthetic model and case pairs, the agent inspected the same view the
+harness supplied automatically.</p>
+<p>The agent made 812 exact decisions in 1,802 calls across those 864
+pairs. The harness made 830 in 955 calls. Adding Click takes the call
+counts to 1,814 and 961 respectively. Each model needed four agent calls
+and two harness calls across the two Click questions.</p>
+<p><strong>How much could failures matter?</strong> The agent gave no final answer ten
+times, the harness four. As a sensitivity check after the trial, even
+crediting all ten missing agent answers would bring its synthetic total
+to 822 against 830. That would erase the entire Terra gap. Individual
+tasks can be much more sensitive. On Luna API compatibility, five agent
+and four harness answers were missing. The one-case lead is fragile.</p>
+<h2 id="what-changed-between-the-two-approaches">What changed between the two approaches?</h2>
+<p>Think of an engineer investigating a failed build. They can read every
+error in the build or ask for the dependency chain ending at the failed
+job. Both tools are available to both approaches.</p>
+<ul>
+<li>The <strong>agent</strong> gets the task, the names of the evidence views and a
+  recommended first view. It can answer immediately or choose a view.</li>
+<li>The <strong>harness</strong> opens the recommended view automatically before the
+  first model call. The model can answer or ask for other evidence.</li>
+</ul>
+<p>For example, on the build task both approaches can ask for the full log.
+The harness starts with the publish dependencies. When the agent asks
+for that view first, the two models see the same question and evidence
+at the point of decision. The agent has already spent one call.</p>
+<p>This is a test of one design choice. The model makes bounded engineering
+decisions. It cannot run arbitrary code, change its tools or learn from
+earlier cases. These scores cannot tell you how often a coding agent
+would finish a complete migration or repair a production incident.</p>
+<h2 id="try-one-decision">Try one decision</h2>
+<p>Here is a separate practice example. Delivery should be free on a
+2,521-pence basket. A change introduced a lasting overcharge. The
+recommended view shows the totals at the exact threshold, in order.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Revision</th>
+<th style="text-align: right;">Total in pence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>r388</td>
+<td style="text-align: right;">Could not run</td>
+</tr>
+<tr>
+<td>r955</td>
+<td style="text-align: right;">2,521</td>
+</tr>
+<tr>
+<td>r867</td>
+<td style="text-align: right;">2,521</td>
+</tr>
+<tr>
+<td>r842</td>
+<td style="text-align: right;">3,054</td>
+</tr>
+<tr>
+<td>r931</td>
+<td style="text-align: right;">Could not run</td>
+</tr>
+<tr>
+<td>r266</td>
+<td style="text-align: right;">2,999</td>
+</tr>
+</tbody>
+</table></div>
+<p>Which two adjacent revisions pin down the change? The last good one
+was r867. The first bad one was r842. Its extra charge was 3,054 minus
+2,521, or <strong>533 pence</strong>. The answer is <code>r867 r842 533</code>. The two missing
+probes sit outside that pair. If r867 were missing instead, the first
+bad revision would be uncertain and the right response would be <code>REVIEW</code>.</p>
+<p>Regenerate the full practice example and check that answer offline.</p>
+<pre tabindex="0"><code class="language-sh">python -c &quot;from harness_lab.matrix.tasks_a import cases; c = next(x for x in cases(531, 6) if x.chapter == '02'); print(c.tools[c.recommended]); print(c.check('r867 r842 533'))&quot;
+</code></pre>
+<h2 id="what-counted-as-correct">What counted as correct?</h2>
+<p>Each of chapters 01–12 has 24 fresh, seeded cases. We ran the same cases
+with each model and approach. Checkers compare the full answer to the
+task contract, accepting alternatives where the task allows them. No
+model saw the checker, the fixed script's answer or grading feedback.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>What the checker requires</th>
+<th>Separate script</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 · Payments</td>
+<td>List every eligible source line in order with the correct decimal pounds, or refer the entire batch.</td>
+<td>Run the existing migration and inspect the resulting edits.</td>
+</tr>
+<tr>
+<td>02 · Regression</td>
+<td>Identify both sides of the transition and the overcharge in pence, or refer when probes cannot pin it down.</td>
+<td>Scan threshold probes for adjacent good and bad revisions.</td>
+</tr>
+<tr>
+<td>03 · Build logs</td>
+<td>Identify every root line and category on the exact attempts, or refer when a required attempt is missing.</td>
+<td>Apply the earlier build-log rules.</td>
+</tr>
+<tr>
+<td>04 · Queries</td>
+<td>Select all SQLite plans within the statement budget that preserve the ordered response, including duplicates and empty orders.</td>
+<td>Compare each measured read with the per-order query.</td>
+</tr>
+<tr>
+<td>05 · Mutation tests</td>
+<td>Choose a smallest suite that exposes all four faulty rules and give the right charges.</td>
+<td>Search suites in increasing order of size.</td>
+</tr>
+<tr>
+<td>06 · API compatibility</td>
+<td>Classify every incompatible caller and proposal by argument binding, exception or changed type or value.</td>
+<td>Replay the calls in Python.</td>
+</tr>
+<tr>
+<td>07 · Reservations</td>
+<td>Give the successful writers in order and final stock under each policy. SQLite replays both schedules.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>08 · Performance</td>
+<td>Preserve all lines and duplicates, then choose the lowest weighted median score. The times in this puzzle are synthetic.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>09 · Backfill</td>
+<td>Predict inserts and missing IDs after restart and a second retry. The actual SQLite worker supplies the reference.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>10 · Reconciliation</td>
+<td>Find every mismatch by ID, including duplicate and offsetting entries.</td>
+<td>Run the chapter's reconciliation function.</td>
+</tr>
+<tr>
+<td>11 · Rollback</td>
+<td>Apply the decision rule at three simulated sites using version, settings, health and basket totals.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>12 · Recurrence</td>
+<td>Decide whether to queue, skip or refer every arrival, accounting for prior events and approvals.</td>
+<td>Replay the event stream in the chapter's outbox.</td>
+</tr>
+<tr>
+<td>15 · Click</td>
+<td>For each of two known changes, identify the originating commit and merge using recorded probes from 13 snapshots.</td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two Click observations come from one history. They illustrate reading
+a commit graph and do not constitute independent discoveries or fresh
+unseen bugs. The experiments use previously captured observations, so
+checking these inputs does not execute historical code. Chapters 13 and
+14 address costs and judgement. Neither has a single answer to grade.</p>
+<p>An <strong>exact decision</strong> is an automatic solution or a correct request for
+human review. Four cases apiece in chapters 01, 02 and 03 require review.
+All other cases require an answer. An unnecessary referral, a guess on
+a gap, an incorrect answer and a missing answer all score zero. Every
+assignment stays in the denominator. A correct referral still costs
+human time. Look at automatic solutions separately when planning a queue.</p>
+<p>The scripts got 24 of 24 decisions right in seven of the eight tasks
+where we had one. The exception was build logs. The rules got 16 right,
+including all four necessary reviews, and referred eight solvable cases.</p>
+<p>The script column identifies an additional model-free comparison. Its
+answer was generated once per case and is repeated for convenience in
+each model row. These scripts use domain knowledge and some share code
+with the evidence tools. Development was AI-assisted. A high score is
+evidence for that narrow rule on these inputs. We did not measure the
+cost of building it.</p>
+<h2 id="how-to-read-a-paired-difference">How to read a paired difference</h2>
+<p>Compare the two approaches <strong>on the same cases and model</strong>. Count cases
+where only the harness was correct and subtract cases where only the
+agent was correct. Divide by the number of cases and multiply by 100 to
+get the harness advantage in percentage points. Negative values favour
+the agent. On 24 cases a single decision moves the difference by 4.17
+points. Tied totals can hide failures on different cases.</p>
+<p>The 95% interval takes the exact 2.5th and 97.5th percentiles of repeatedly
+drawing 24 pairs with replacement from that row. We enumerate the
+distribution exactly. When every pair agrees,
+the interval collapses to zero because resampling cannot invent a
+disagreement. The method cannot account for new task designs, a repeat
+call, a different service version or a different case mix. There is no
+interval for the two linked Click observations.</p>
+<p>We made 39 descriptive comparisons. No multiplicity adjustment or
+superiority claim was planned. The three model rows repeat the same
+cases. A summary across tasks describes this particular workload.</p>
+<h2 id="how-we-ran-it">How we ran it</h2>
+<p>We fixed the <a href="https://github.com/pranman/Harness_v_Agents/issues/66#issuecomment-7641552336">protocol</a>
+and <a href="https://github.com/pranman/Harness_v_Agents/issues/66#issuecomment-7641592724">sample hashes</a>
+before evaluation. Within each synthetic task, each of the six conditions
+appeared four times in each position. Each ordered pair of conditions
+also appeared four times in adjacent positions. The two Click cases used
+opposite orders. Ten cases could run concurrently, with the six conditions
+run serially within a case. The server could reuse cached inputs.</p>
+<p>All requests used OpenAI Responses, standard service, low reasoning
+effort, no stored conversation and no hosted tools. The same three-call
+limit, 1,024 output tokens per call including reasoning, and 45-second
+socket timeout applied to both approaches. The model can return a short
+answer or ask for one named view. Local code assembles the next prompt.
+An invalid inspection, missing response or exhausted limit ends the
+assignment without another attempt. A fixed fruit question tested each
+model before the trial.</p>
+<h3 id="why-collection-stopped">Why collection stopped</h3>
+<p>A Luna request returned HTTP 400. The original collector stopped new
+requests. The service had accepted 152 previous Luna requests and three
+more already in flight using the same settings. Error bodies were
+discarded, so the reason is unknown.</p>
+<p>We <a href="https://github.com/pranman/Harness_v_Agents/issues/66#issuecomment-7641663480">amended the stopping rule</a>
+before grading or inspecting any answers. The first 300 assignments
+stayed as recorded, including four without a final answer. Only the 1,440
+assignments with no request were eligible to continue. We kept the same
+cases, order within case, settings, limits and cumulative ledger. An
+isolated further rejection would end that assignment. Two rejections on
+one model without 20 intervening HTTP successes, or eight additional
+rejections overall, would halt new requests. We verified the two journals
+against the original assignment order and charged each attempt once.</p>
+<p>No further requests were rejected. Across 2,775 evaluation requests,
+nine replies were incomplete and one had no usable final text. These
+and the four assignments affected by the stop left 14 assignments
+without a decision. Active collection took 434.938 seconds across two
+periods, excluding the pause, setup and grading.</p>
+<h2 id="what-the-prices-cover">What the prices cover</h2>
+<p>Standard text prices on 12 December 2026, in USD per million tokens,
+come from <a href="https://developers.openai.com/api/docs/pricing">OpenAI pricing</a>.
+The model IDs were available to this account. No dated snapshots were
+listed for these IDs. Repeating a request can give a different answer.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model ID</th>
+<th style="text-align: right;">Ordinary input</th>
+<th style="text-align: right;">Cache read</th>
+<th style="text-align: right;">30-minute write</th>
+<th style="text-align: right;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gpt-6-luna</code></td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.125</td>
+<td style="text-align: right;">0.50</td>
+</tr>
+<tr>
+<td><code>gpt-6.1-terra</code></td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">1.25</td>
+<td style="text-align: right;">5.00</td>
+</tr>
+<tr>
+<td><code>gpt-6.2-sol</code></td>
+<td style="text-align: right;">2.00</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">2.50</td>
+<td style="text-align: right;">10.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>Subtract cache reads and writes from total input before charging ordinary
+input. Count each cache token at its own rate. Output already includes
+reasoning. Multiply tokens by the applicable rates, add the charges and
+divide by one million. The JSON uses integer nanodollars, one billion
+per USD. <code>cost_nanos</code> is null if a request lacks usage. <code>metered_nanos</code>
+includes the known subtotal only. Missing usage never becomes a free
+request. A price per automatic solution uses all the arm's charges
+divided by its automatic successes. With zero successes or any unmetered
+call, that price is unavailable.</p>
+<p>Before each request we reserved 1,050,000 input tokens at twice the
+cache-write rate plus 1,024 output tokens at 1.5 times the output rate,
+then added 10% to both. This covers long-context and regional premiums.
+We applied the same inflated rates to measured tokens at settlement and
+kept the whole reserve on unknown usage. A shared lock includes every
+outstanding request in the USD 75 limit.</p>
+<p>The 2,774 metered evaluation requests totalled USD 1.0575401 at standard
+rates. There were no cache reads or writes. The three practice calls
+added USD 0.0001612. That makes <strong>USD 1.0577013 in known estimates plus
+one unknown</strong>. The ledger retained USD 0.2895948 for the unmetered Luna
+request. The full conservative bound including practice and that reserve
+was <strong>USD 2.791446075</strong>.</p>
+<p>These estimates cover model requests. Actual billing, engineering,
+maintenance, computing and human review costs are unknown. Assignment
+timings include local waiting and overlap with other assignments. They
+cannot be added to reconstruct wall time or used to claim an end-to-end
+speed advantage.</p>
+<h2 id="check-the-record-offline">Check the record offline</h2>
+<p>Use Python 3.12.6 for the closest reproduction. From the repository root,
+run the following commands. They require no API key or network access.</p>
+<pre tabindex="0"><code class="language-sh">python -m unittest discover -s tests -p test_matrix_totals.py
+python -m harness_lab.matrix.trial check --seed 227642379478188
+python -m unittest discover -s tests -p &quot;test_matrix*.py&quot;
+</code></pre>
+<p>The first check independently reconstructs the paired intervals, costs,
+counts and aggregate checksum. The second regenerates the ordered
+workload. The last also exercises task checks, spending stops and the
+continuation rule. The sealed trial code is at commit
+<code>77321a1b08113b8f2f2444b8968d978467335ace</code>. The continuation is at
+<code>2500cb5974dd106c7a6d78f630c2359050145f20</code>. Compare these SHA-256 values
+with the regenerated record.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Digest</th>
+<th>Expected value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source under <code>harness_lab</code></td>
+<td><code>c553337da07e8007ca088c8767549d9e669052d46f541305869dc0a325bd4863</code></td>
+</tr>
+<tr>
+<td>Ordered sample</td>
+<td><code>1cc566fb9fc9d4ed60a8eff8354e92d2e5692d41c9ef92f48661faaeb531c713</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The aggregates allow arithmetic checks. Individual replies stay private,
+so readers cannot regrade each answer. The sample is retired.</p>
+<h2 id="a-new-paid-experiment">A new paid experiment</h2>
+<p><strong>Optional. These commands spend API credits.</strong> Start in a clean checkout.
+Check the current model prices and availability before using this runner.
+Install <code>python-dotenv</code> in your own Python environment. Verify the root
+<code>.env</code> is ignored and untracked, then put your own <code>OPENAI_API_KEY</code> there.
+Never put credentials in the prompts or in a command line. Choose your own
+limit, no more than USD 75, and use it for both paid commands. The example
+uses the original limit. A small cap may halt the run because pending
+requests also need their full reserves.</p>
+<pre tabindex="0"><code class="language-sh">python -m pip install python-dotenv
+git check-ignore -v -- .env
+git ls-files -- .env
+</code></pre>
+<p>The first Git command should show an ignore rule. The second should
+print nothing. When both checks pass, configure the key in <code>.env</code> and
+run the practice check and preparation.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.matrix.practice --allow-paid --budget-usd 75
+python -m harness_lab.matrix.trial prepare
+</code></pre>
+<p>Record the new seed and hashes before evaluation. Preparation is offline.
+The next live command charges the same ledger. The summary runs offline.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.matrix.trial live --allow-paid --budget-usd 75
+python -m harness_lab.matrix.summary
+</code></pre>
+<p>Results and journals stay under the ignored <code>.study-local/matrix</code> directory.
+The continuation utility is specific to the original stopped journal.
+The new experiment will generate new synthetic cases. It will retain
+the same two historical observations.</p>
+</article>
+<p class="reader-links"><a href="../compare.html">Compare the results</a><a href="../workbench.html">Try an exercise</a></p>
+</main>
+<footer class="wrap">
+  <a href="../index.html"><img src="../mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+  <a href="../confirmation.html">Experiments</a>
+  <a href="../case.html">Click</a>
+  <a href="../costs.html">Costs</a>
+  <a href="index.html">Chapters</a>
+  <a href="replicate.html">Replicate</a>
+  <a href="#top">Top ↑</a>
+</footer>
+</body>
+</html>

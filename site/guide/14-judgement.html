@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Should you build a harness for this? · Harness v Agents</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="../navigation.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../index.html">Essay</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../research.html">Research</a>
+      <a href="../workbench.html">Try it</a>
+    </nav>
+    <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
+  </div>
+</header>
+<main class="wrap reader" id="main">
+<div class="reader-links"><a href="index.html">All chapters</a> <span>Chapter 14 · Human judgement</span> <a href="replicate.html#get-the-examples">Get the code</a> <a href="../workbench.html#plan">Draft a test plan</a></div>
+<article class="lesson">
+<h1>Should you build a harness for this?</h1>
+
+<p>A checkout regression keeps returning. The team can reproduce it on a
+disposable copy, and a known basket has an exact expected price. The cause
+varies between tickets. Would you pay for an agent on every investigation?</p>
+<p>Run the exercise offline from the repository root with Python 3.11 or newer.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.judgement
+python -m harness_lab.judgement --rule exact
+python -m harness_lab.judgement --impact irreversible
+</code></pre>
+<p>The first case supports a small trial. If the solution always follows
+an exact rule, try a simple script first. If the task changes to actually
+moving money, a person should review the action before it happens.
+Frequency alone cannot make a risky decision safe.</p>
+<h2 id="bring-a-ticket-of-your-own">Bring a ticket of your own</h2>
+<p>Write down one unit of work, a plausible error and who would notice it.
+Run the first command below. A new task starts with unknown answers.
+The second command supplies evidence about a particular version of it.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.judgement --task &quot;Check settlement exports&quot;
+python -m harness_lab.judgement --task &quot;Check settlement exports&quot; --recurrence recurring --impact reversible --check independent --rule exact
+</code></pre>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Evidence to look for</th>
+<th>If it is missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Will it recur?</td>
+<td>Dates of independently arriving tickets</td>
+<td>Keep a checklist and record the next arrival</td>
+</tr>
+<tr>
+<td>Can mistakes be undone?</td>
+<td>A tested restore on a disposable copy</td>
+<td>Keep a human decision before any consequential action</td>
+</tr>
+<tr>
+<td>Can someone else grade it?</td>
+<td>A known good result and a believable failure a separate check catches</td>
+<td>Resolve disagreements before automating</td>
+</tr>
+<tr>
+<td>Is the solution already a rule?</td>
+<td>An explicit mapping with named exceptions</td>
+<td>Compare a guided agent and a script on held-out work</td>
+</tr>
+</tbody>
+</table></div>
+<p>For example, reporting duplicate settlement IDs in a copy can be a simple
+rule. Deciding whether two identical rows represent a duplicate payment
+or a legitimate split may require another source of evidence. Refunding
+the customer changes the consequences again. Split the task so the
+report can help a person without silently making that decision.</p>
+<h2 id="try-a-counterexample">Try a counterexample</h2>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.judgement --recurrence once
+python -m harness_lab.judgement --recurrence rare
+python -m harness_lab.judgement --check ambiguous --rule exact
+</code></pre>
+<p>A one-off can justify a useful acceptance test. A rare ticket might
+justify a checklist until you measure the cost of upkeep. A precise
+rule still needs an independent way to tell when it went wrong.
+The <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/judgement.py">decision logic</a> shows the first
+reason to stop. Reassess the remaining questions when that reason changes.</p>
+<p>If a trial looks worthwhile, reserve a fresh service before changing the
+tool. Declare unacceptable outcomes, count every attempt and compare
+quality before <a href="13-economics.html">cost</a>. A trial is permission
+to learn on copies. Production changes need their own review.</p>
+<p><a href="index.html">Return to the project</a></p>
+</article>
+<nav class="turn-page" aria-label="Chapter navigation">
+  <a rel="prev" href="13-economics.html">← Economics</a>
+  <a rel="next" href="15-click.html">Click release history →</a>
+</nav>
+</main>
+<footer class="wrap">
+  <a href="../index.html"><img src="../mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+  <a href="../confirmation.html">Experiments</a>
+  <a href="../case.html">Click</a>
+  <a href="../costs.html">Costs</a>
+  <a href="index.html">Chapters</a>
+  <a href="replicate.html">Replicate</a>
+  <a href="#top">Top ↑</a>
+</footer>
+</body>
+</html>

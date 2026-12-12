@@ -1,0 +1,106 @@
+<!doctype html>
+<!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which error should you investigate first? · Harness v Agents</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="../navigation.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../index.html">Essay</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../research.html">Research</a>
+      <a href="../workbench.html">Try it</a>
+    </nav>
+    <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
+  </div>
+</header>
+<main class="wrap reader" id="main">
+<div class="reader-links"><a href="index.html">All chapters</a> <span>Chapter 03 · Build logs</span> <a href="replicate.html#get-the-examples">Get the code</a> <a href="../compare.html#luna-03">Compare this task</a></div>
+<article class="lesson">
+<h1>Which error should you investigate first?</h1>
+
+<p>The publish job lost its archive. A mirror timed out, a screenshot failed,
+and several jobs logged errors. You have one person available. Where do
+you send them?</p>
+<p>Run from the project root with Python 3.11+. The input is a fictional log
+embedded in <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/build_logs.py">the script</a>. No build runs.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.build_logs
+python -m harness_lab.build_logs --truncated
+</code></pre>
+<h2 id="read-the-evidence-backwards">Read the evidence backwards</h2>
+<p>Each line gives a job, its terminal status, its prerequisites and a message.
+A dash means the job has no prerequisites. Later events for the same job
+replace earlier attempts in this one build.</p>
+<ol>
+<li><strong>Start with publish.</strong> Its archive comes from package. Cache recovered
+   on retry, so the first error is a poor lead.</li>
+<li><strong>Follow package.</strong> It needs assets and schema. Assets succeeded.
+   The missing client is a consequence of schema generation failing.</li>
+<li><strong>Open line 3.</strong> Schema reports <code>duplicate field order_id</code>. Investigate
+   that field before rerunning the dependent jobs. Preview failed as
+   well, but publish never requested a screenshot.</li>
+</ol>
+<p>The first run reports <code>publish -&gt; package -&gt; schema</code>. This is an upstream
+failure to investigate. You still need to locate the duplicate declaration
+and verify the repair. The log alone cannot identify who introduced it.</p>
+<p><strong>Try it.</strong> The second command removes the schema event. Package still
+says the client is missing. Can you infer the duplicate field? The script
+reports <code>UNKNOWN</code>. Ask for the missing job output before prescribing a fix.
+Then change <code>assets OK</code> to <code>assets ERROR</code> in your own copy. Both upstream
+paths should appear.</p>
+<h2 id="adapt-it-to-your-own-build">Adapt it to your own build</h2>
+<p>Collect a sanitised example with a known diagnosis. Keep the build ID,
+attempt, dependency edges and original line numbers. Work from the exact
+attempt each consumer used. Here the latest event is authoritative because
+all retries finish before dependent jobs run. If your logs interleave
+builds, partition them first.</p>
+<p>Test recovered retries, independent blockers, missing lines and cycles.
+A parser that preserves evidence and flags gaps can do the repetitive
+triage. A person still decides whether a failure actually caused the
+observed symptom.</p>
+<h2 id="what-if-the-retry-came-too-late">What if the retry came too late?</h2>
+<p>Run a second, offline exercise from the repository root.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.triage
+</code></pre>
+<p>Line 7 looks reassuring. Schema passed on its second attempt. Check
+which attempt package actually read on line 6. The new log records that
+edge explicitly. Compare the errors in build 42 with the records you get
+by tracing the publish job's inputs. Which rows can you drop without
+losing evidence? Remove line 4 and explain why a confident answer about
+the missing archive would be a mistake.</p>
+<p>The <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/triage/exercise.py">exercise</a> grades the line and
+cause together. The <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/triage/views.py">local rules</a> can
+ask for review if a diagnostic uses unfamiliar language. Try replacing
+the duplicate-field message with a phrase from your own vocabulary.</p>
+<p><a href="build-logs.html">Read the 48-build study</a> to see which failures
+the same model could diagnose with each view and where fixed rules did
+better.</p>
+<p><a href="https://github.com/pranman/Harness_v_Agents/blob/main/tests/test_build_logs.py">Local checks</a> · <a href="index.html">Project guide</a></p>
+</article>
+<nav class="turn-page" aria-label="Chapter navigation">
+  <a rel="prev" href="02-regression.html">← Git history</a>
+  <a rel="next" href="04-queries.html">Database queries →</a>
+</nav>
+</main>
+<footer class="wrap">
+  <a href="../index.html"><img src="../mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+  <a href="../confirmation.html">Experiments</a>
+  <a href="../case.html">Click</a>
+  <a href="../costs.html">Costs</a>
+  <a href="index.html">Chapters</a>
+  <a href="replicate.html">Replicate</a>
+  <a href="#top">Top ↑</a>
+</footer>
+</body>
+</html>

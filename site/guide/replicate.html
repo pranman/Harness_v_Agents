@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Try it on your own machine · Harness v Agents</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="../navigation.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../index.html">Essay</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../research.html">Research</a>
+      <a href="../workbench.html">Try it</a>
+    </nav>
+    <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
+  </div>
+</header>
+<main class="wrap reader" id="main">
+<div class="reader-links"><a href="index.html">All chapters</a></div>
+<article class="lesson">
+<h1>Try it on your own machine</h1>
+<details class="reader-toc"><summary>On this page</summary><ul><li><a href="#get-the-examples">Get the examples</a></li><li><a href="#which-error-would-you-fix">Which error would you fix?</a></li><li><a href="#check-the-three-model-comparison">Check the three-model comparison</a></li><li><a href="#try-the-earlier-experiments">Try the earlier experiments</a></li><li><a href="#run-your-own-comparison">Run your own comparison</a></li></ul></details>
+<p>I’d start with a build that’s failed. There are seven lines in the log. How difficult can it be to work out what went wrong?</p>
+<h2 id="get-the-examples">Get the examples</h2>
+<p>On the <a href="https://github.com/pranman/Harness_v_Agents">GitHub project</a>, choose <strong>Code → Download ZIP</strong> and unzip the download. Open a terminal in the folder containing <code>harness_lab</code>, <code>results</code> and <code>tests</code>.</p>
+<p>If you use Git, you can get to the same point in two commands.</p>
+<pre tabindex="0"><code class="language-sh">git clone https://github.com/pranman/Harness_v_Agents.git
+cd Harness_v_Agents
+</code></pre>
+<p>Use Python 3.11 or later. I used 3.12.6 for the three-model comparison. If your computer uses <code>python3</code> or <code>py -3</code>, substitute that for <code>python</code>. Once you have the code, all the checks on this page run offline with the standard library. You won’t need an API key.</p>
+<h2 id="which-error-would-you-fix">Which error would you fix?</h2>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab 03
+</code></pre>
+<p>The first error is a timeout. The last one says the archive is missing. Try following the dependencies from the last line back up the log.</p>
+<details>
+<summary>What I’d look at</summary>
+<p>The cache recovered on the second attempt. To publish the archive we need the package, and to create the package we need the schema. On line 3 the schema check complains about a duplicate <code>order_id</code>. Fix that first.</p>
+<p>In the <a href="03-build-logs.html">full exercise</a> you can take that line out and see whether you still have enough evidence to answer.</p>
+</details>
+<p>The same idea works for the <a href="index.html">other chapters</a>. Try <code>python -m harness_lab</code> to list them. The Git history exercise also uses Git 2.28 or later. The <a href="15-click.html#run-the-investigation">Click chapter</a> explains how to opt in to running code from a real project’s history.</p>
+<h2 id="check-the-three-model-comparison">Check the three-model comparison</h2>
+<p>You can recreate the cases I gave to the agent and the harness. The seed below gives you the same 24 examples for each of 12 programming tasks, plus two observations from Click’s release history.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.matrix.trial check --seed 227642379478188
+python -m unittest discover -s tests -p test_matrix_totals.py
+</code></pre>
+<p>Look for <code>"cases": 290</code>. Compare the two SHA-256 values with <a href="methods.html#check-the-record-offline">the ones I recorded</a>. The first identifies the code. The second identifies the cases and the order in which the model and harness combinations were tried.</p>
+<p>The tests recalculate the counts, paired intervals and estimated model charges from the published totals. You should see <code>OK</code>. Now <a href="../compare.html">pick a task and compare the results</a>. The <a href="methods.html">study method</a> explains exactly what counted as a correct answer on each task.</p>
+<details>
+<summary>What happened when a request failed?</summary>
+<p>A rejected request stopped my first run. I kept all 300 assignments that had started, including the four without an answer, then continued with the 1,440 that hadn’t started. You can <a href="methods.html#why-collection-stopped">read what changed</a> and test the continuation rule offline.</p>
+<pre tabindex="0"><code class="language-sh">python -m unittest discover -s tests -p &quot;test_matrix*.py&quot;
+</code></pre>
+</details>
+<h2 id="try-the-earlier-experiments">Try the earlier experiments</h2>
+<p><strong>Build logs.</strong> Look at the evidence each approach saw in the two practice examples. Then check the figures for the <a href="build-logs.html">first 48 builds</a> and <a href="build-confirmation.html">the next 60</a>.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.triage
+python -m harness_lab.confirmation
+python -m unittest discover -s tests -p test_triage_totals.py
+python -m unittest discover -s tests -p test_confirmation_totals.py
+</code></pre>
+<p><strong>Payments.</strong> Try <a href="../review.html">reviewing a change yourself</a>. The first command below regrades all 72 assignments in the scripted rehearsal, including the one that charged a customer twice. The second checks the totals from the separate live pilot.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.study verify results/chapter-01.json
+python -m unittest discover -s tests -p test_study_live_totals.py
+</code></pre>
+<details id="r8">
+<summary>Which results can I check for myself?</summary>
+<p>For the payments study I wanted anyone to be able to rerun the checks on every saved patch. That was requirement R8. The <a href="study.html#find-the-double-charge">scripted rehearsal</a> includes the patches, so you can do exactly that. For the live experiments I’ve published totals and kept individual model replies private. You can check the arithmetic and run a new experiment with your own inputs.</p>
+</details>
+<h2 id="run-your-own-comparison">Run your own comparison</h2>
+<p>I’d pick something you do often enough to be fed up with it. Write down how you’d check the answer, then put one example aside to try once you’ve finished. You can <a href="build.html">build a small tool</a> from scratch or <a href="../workbench.html#plan">write a test plan</a> for your own task.</p>
+<p>If you want to send new requests to the models, the <a href="methods.html#a-new-paid-experiment">three-model experiment</a> and the <a href="study.html#plan-a-separate-live-pilot">payments pilot</a> each have their own setup instructions. <strong>Both use paid API calls.</strong> Choose a spending limit before starting either one.</p>
+</article>
+<p class="reader-links"><a href="../compare.html">Compare the results</a><a href="../workbench.html">Try an exercise</a></p>
+</main>
+<footer class="wrap">
+  <a href="../index.html"><img src="../mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+  <a href="../confirmation.html">Experiments</a>
+  <a href="../case.html">Click</a>
+  <a href="../costs.html">Costs</a>
+  <a href="index.html">Chapters</a>
+  <a href="replicate.html">Replicate</a>
+  <a href="#top">Top ↑</a>
+</footer>
+</body>
+</html>

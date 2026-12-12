@@ -1,0 +1,138 @@
+<!doctype html>
+<!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When does the tool pay for itself? · Harness v Agents</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="../navigation.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../index.html">Essay</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../research.html">Research</a>
+      <a href="../workbench.html">Try it</a>
+    </nav>
+    <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
+  </div>
+</header>
+<main class="wrap reader" id="main">
+<div class="reader-links"><a href="index.html">All chapters</a> <span>Chapter 13 · Economics</span> <a href="replicate.html#get-the-examples">Get the code</a> <a href="../costs.html">Vary the costs</a></div>
+<article class="lesson">
+<h1>When does the tool pay for itself?</h1>
+
+<p>A new branch brings back the old payments API. You expect 24 more branches
+at ten per month. A colleague offers to build a reusable migration program
+for £240. Would you fund it?</p>
+<p><strong>Predict the first ticket where the program catches up.</strong> Run this
+offline from the repository root with Python 3.11 or newer.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.economics
+</code></pre>
+<p>This is an <strong>illustrative projection</strong>. A and C are the general approach
+and frozen program from <a href="01-payments.html">chapter 01</a>. The
+<a href="study.html">scripted rehearsal</a> produced no qualifying winner.
+Here we ask what would happen if both options completed all assigned
+tickets safely. No payment or inference occurs.</p>
+<h2 id="work-through-one-ticket">Work through one ticket</h2>
+<p>At £60 an hour, a minute of review costs £1. Spread the monthly upkeep
+across the expected number of independent arrivals.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Assumed cost</th>
+<th>A · General</th>
+<th>C · Frozen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial work</td>
+<td>£0</td>
+<td>£240</td>
+</tr>
+<tr>
+<td>Execution per ticket</td>
+<td>£4</td>
+<td>£0.20</td>
+</tr>
+<tr>
+<td>Review per ticket</td>
+<td>16 minutes</td>
+<td>3 minutes</td>
+</tr>
+<tr>
+<td>Expected repair per ticket</td>
+<td>£2</td>
+<td>£0.80</td>
+</tr>
+<tr>
+<td>Monthly maintenance</td>
+<td>£0</td>
+<td>£10</td>
+</tr>
+<tr>
+<td>Running cost per ticket</td>
+<td>£22</td>
+<td>£5</td>
+</tr>
+</tbody>
+</table></div>
+<p>C saves £17 per ticket once built. Fourteen tickets save only £238 of
+its £240 setup cost. At <strong>ticket 15</strong>, C costs £315 including setup and
+A costs £330. At 24, the totals are £360 and £528. This projection
+counts every assigned ticket, including work that fails.</p>
+<h2 id="try-to-overturn-that-answer">Try to overturn that answer</h2>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.economics --tickets 14
+python -m harness_lab.economics --monthly 1
+python -m harness_lab.economics --review 30
+python -m harness_lab.economics --against D --tickets 81
+</code></pre>
+<p>At one arrival a month, maintenance costs £10 per ticket. C now costs
+£576 over 24 arrivals. At 30 minutes of review it costs more than A on
+every new ticket. Against the conventional script D, C starts cheaper
+but costs £1 more per ticket. They tie at 80 and D pulls ahead at 81.
+A first crossover alone can hide what happens later.</p>
+<h2 id="put-quality-first">Put quality first</h2>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.economics --unsafe 1
+python -m harness_lab.economics --automatic 0
+python -m harness_lab.economics --automatic 20 --baseline-automatic 20
+</code></pre>
+<p>One unsafe charge blocks a cost recommendation. The example requires at
+least 80% automatic coverage, no unsafe edits and matching completion
+counts on the same workload. Other tickets can need review or fail.
+Here the alternative is assumed safe. With no successes, cost per
+automatic completion is undefined. With 20 successes C costs £18 per
+completion, because the other four attempts still cost money.</p>
+<p>For your own case, use <code>--help</code> to change setup, execution, repair,
+monthly maintenance, review minutes and hourly rate. Count failed builds,
+selection and debugging in setup. Include later tool building when it
+occurs. A real decision needs recorded costs, paired grades, uncertainty
+and a check that the expected work really will recur. A thousand files
+in one service still make one ticket.</p>
+<p><a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/economics.py">Read the calculator</a> · <a href="index.html">Return to the project</a></p>
+</article>
+<nav class="turn-page" aria-label="Chapter navigation">
+  <a rel="prev" href="12-recurrence.html">← Recurring defects</a>
+  <a rel="next" href="14-judgement.html">Human judgement →</a>
+</nav>
+</main>
+<footer class="wrap">
+  <a href="../index.html"><img src="../mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+  <a href="../confirmation.html">Experiments</a>
+  <a href="../case.html">Click</a>
+  <a href="../costs.html">Costs</a>
+  <a href="index.html">Chapters</a>
+  <a href="replicate.html">Replicate</a>
+  <a href="#top">Top ↑</a>
+</footer>
+</body>
+</html>

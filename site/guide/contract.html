@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The payments ticket · Harness v Agents</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="../navigation.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../index.html">Essay</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../research.html">Research</a>
+      <a href="../workbench.html">Try it</a>
+    </nav>
+    <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
+  </div>
+</header>
+<main class="wrap reader" id="main">
+<div class="reader-links"><a href="index.html">All chapters</a> <a href="replicate.html">Replicate</a></div>
+<article class="lesson">
+<h1>The payments ticket</h1>
+
+<p>Keep the customer, exact value, currency and order of every charge. A lookup
+also has a cost. Call it exactly once, where it happened before. Preserve all
+other code, including text that only <em>looks</em> like a payment.</p>
+<p>These are small service fragments. The <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/payments/sdk.py">fake SDK</a>
+records receipts in memory. The lesson supplies a customer, a lookup that
+records each use, and other objects. No money moves. Read the
+<a href="https://github.com/pranman/Harness_v_Agents/tree/main/harness_lab/payments/fixtures">original files</a> as inputs to the lesson.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Decision</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>checkout.py</code></td>
+<td>Convert both calls</td>
+<td>1,299 pence is £12.99. Keep the lookup in place and convert 5 pence to £0.05.</td>
+</tr>
+<tr>
+<td><code>renewal.py</code></td>
+<td>Convert only the first call</td>
+<td><code>pay</code> is an import alias. Reuse the existing <code>Decimal</code> import.</td>
+</tr>
+<tr>
+<td><code>exceptions.py</code></td>
+<td>Preserve the battery calls, comment and string</td>
+<td>The parameter named <code>payments</code> receives a battery.</td>
+</tr>
+<tr>
+<td><code>exceptions.py</code></td>
+<td>Refer the last two calls for review</td>
+<td>Check whether <code>quote()</code> always returns integer pence. Find out what <code>gateway</code> points to.</td>
+</tr>
+<tr>
+<td><code>late.py</code></td>
+<td>Convert the one-penny call</td>
+<td>This file arrives on the next ticket.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rules-fixed-before-writing-the-teaching-script">Rules fixed before writing the teaching script</h2>
+<ol>
+<li>In these fragments a supported call is a standalone, top-level statement
+   with a single, unambiguous <code>import payments</code> or <code>import payments as name</code>
+   above it. The receiver uses that import. No rebinding or wildcard imports.</li>
+<li>Require three positional arguments. The customer is a name or <code>lookup()</code>.
+   The amount is a literal integer from 0 to 999,999,999 pence. The currency
+   is the literal <code>"GBP"</code>. This is a deliberately narrow exercise.</li>
+<li>Use <code>create_charge</code> with named arguments. Convert pence directly to an
+   exact decimal amount, including pennies and whole pounds. Reuse or add
+   <code>from decimal import Decimal</code>. Never overwrite an existing binding.</li>
+<li>Report uncertain calls with a line number and a reason. Leave the source
+   for those calls untouched. Known battery calls and local parameter uses
+   are unrelated. A second pass over the edited files must change nothing.</li>
+</ol>
+<p>This is the rule sheet for approach D, specified by Codex from the project
+requirements and <a href="https://github.com/pranman/Harness_v_Agents/issues/8">issue #8</a>.
+It is an AI-assisted teaching example. The project has no unassisted human
+baseline from this exercise.</p>
+<h2 id="inspect-d-on-one-file">Inspect D on one file</h2>
+<p>From the repository root, run either command with Python 3.11 or newer.
+The script prints the proposed source to standard output and referrals to
+standard error. It leaves the input alone.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.payments.migrate harness_lab/payments/fixtures/checkout.py
+python -m harness_lab.payments.migrate harness_lab/payments/fixtures/exceptions.py
+</code></pre>
+<p>Codex wrote and tested <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/payments/migrate.py">the script</a>
+directly from the rules in commit <code>9344381</code>. No search over generated
+programs, approach C output, or hidden grading feedback was used. The
+development work included the rules, one implementation, unit tests,
+manual inspection of the two commands and a revision to copy source
+spans in one pass. The interval between the preceding checker commit
+(23:59:34 UTC on 11 December 2026) and the first passing script checks
+(00:00:46 UTC the next day) was 72 seconds. This includes unrelated issue
+administration and excludes later review and revisions. Total effort,
+human minutes and generation cost were not metered. Leave those inputs
+unknown in cost comparisons. Running D makes zero model calls.</p>
+</article>
+<p class="reader-links"><a href="../compare.html">Compare the results</a><a href="../workbench.html">Try an exercise</a></p>
+</main>
+<footer class="wrap">
+  <a href="../index.html"><img src="../mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+  <a href="../confirmation.html">Experiments</a>
+  <a href="../case.html">Click</a>
+  <a href="../costs.html">Costs</a>
+  <a href="index.html">Chapters</a>
+  <a href="replicate.html">Replicate</a>
+  <a href="#top">Top ↑</a>
+</footer>
+</body>
+</html>

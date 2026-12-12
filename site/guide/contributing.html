@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contributing · Harness v Agents</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="../navigation.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../index.html">Essay</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../research.html">Research</a>
+      <a href="../workbench.html">Try it</a>
+    </nav>
+    <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
+  </div>
+</header>
+<main class="wrap reader" id="main">
+<div class="reader-links"><a href="index.html">All chapters</a> <a href="replicate.html">Replicate</a></div>
+<article class="lesson">
+<h1>Contributing</h1>
+
+<h2 id="start-with-an-issue">Start with an issue</h2>
+<p>Find or open a GitHub issue before starting each distinct behaviour change or documentation task. Describe the problem, the outcome you want and how someone else can check it. For an experiment, include the input and the observation that would count as success or failure.</p>
+<p>Keep related implementation, tests and documentation together when they serve the same outcome. Give independent work its own issue. Issue and commit counts are not targets.</p>
+<h2 id="work-in-small-steps">Work in small steps</h2>
+<p>Use a branch you can push to, including a branch on your fork. Each commit should make one coherent change that a reviewer can understand on its own.</p>
+<ol>
+<li>Run the focused checks for the change locally. For documentation, check the examples, links and formatting. For code, run the affected tests. Never use GitHub Actions for CI or any other purpose.</li>
+<li>Stage only the intended paths, for example <code>git add -- README.md</code>. Review <code>git diff --cached --name-only</code> before inspecting <code>git diff --cached</code>, then run <code>git diff --cached --check</code>.</li>
+<li>Reference the issue in every commit. For example, <code>Describe the migration inputs (#123)</code> records progress. Use <code>Closes #123</code> in the final relevant commit only after the acceptance checks pass.</li>
+<li>Push each commit immediately. Verify that the remote branch points to that commit before making the next one. If the push fails or the IDs differ, resolve the discrepancy first.</li>
+</ol>
+<p>For example, if your branch is <code>migration-inputs</code> and your remote is <code>origin</code>, run the following after each commit.</p>
+<pre tabindex="0"><code class="language-sh">git push -u origin HEAD:refs/heads/migration-inputs
+git rev-parse HEAD
+git ls-remote --exit-code origin refs/heads/migration-inputs
+</code></pre>
+<p>Compare the local commit ID with the first field of the remote result. Use your own remote and branch names. When opening a pull request, link the issue and describe the local checks, results and any limitations. For a fork, use the upstream issue reference, such as <code>owner/repo#123</code>.</p>
+<h2 id="keep-credentials-private">Keep credentials private</h2>
+<p>Keep local credentials in an ignored <code>.env</code> file. Before adding credentials, check that <code>git check-ignore -v -- .env</code> shows an ignore rule and <code>git ls-files -- .env</code> prints nothing. Never force-add local environment files. Only a sanitised <code>.env.example</code> with placeholders is suitable for sharing.</p>
+<p>Keep secrets and private data out of prompts, fixtures, logs, screenshots, commits, issues and pull requests. Review any generated output before sharing it.</p>
+</article>
+<p class="reader-links"><a href="../compare.html">Compare the results</a><a href="../workbench.html">Try an exercise</a></p>
+</main>
+<footer class="wrap">
+  <a href="../index.html"><img src="../mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+  <a href="../confirmation.html">Experiments</a>
+  <a href="../case.html">Click</a>
+  <a href="../costs.html">Costs</a>
+  <a href="index.html">Chapters</a>
+  <a href="replicate.html">Replicate</a>
+  <a href="#top">Top ↑</a>
+</footer>
+</body>
+</html>

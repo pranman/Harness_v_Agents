@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prevent the repeat and keep the exception · Harness v Agents</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="../navigation.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../index.html">Essay</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../research.html">Research</a>
+      <a href="../workbench.html">Try it</a>
+    </nav>
+    <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
+  </div>
+</header>
+<main class="wrap reader" id="main">
+<div class="reader-links"><a href="index.html">All chapters</a> <span>Chapter 12 · Recurring defects</span> <a href="replicate.html#get-the-examples">Get the code</a> <a href="../compare.html#luna-12">Compare this task</a></div>
+<article class="lesson">
+<h1>Prevent the repeat and keep the exception</h1>
+
+<p>A worker queues a receipt, then receives the same order event again.
+A customer later asks for another copy. Should both requests be blocked?</p>
+<p>Predict which events below belong in the outbox. Run the simulation
+offline with Python 3.11 or newer from the repository root. It uses
+fictional records and sends no email.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Delivery</th>
+<th>Order</th>
+<th>Request</th>
+<th>Expected decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>e1</td>
+<td>A17</td>
+<td>Payment confirmed</td>
+<td>Queue the original</td>
+</tr>
+<tr>
+<td>e1</td>
+<td>A17</td>
+<td>Exact retry</td>
+<td>Skip</td>
+</tr>
+<tr>
+<td>e2</td>
+<td>B28</td>
+<td>New payment</td>
+<td>Queue a fresh receipt</td>
+</tr>
+<tr>
+<td>r3</td>
+<td>A17</td>
+<td>Separately approved resend</td>
+<td>Queue the requested copy</td>
+</tr>
+</tbody>
+</table></div>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.recurrence
+</code></pre>
+<p>The naive handler queues four receipts. A rule allowing only one receipt
+per order queues two and blocks a legitimate resend. The
+<a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/recurrence.py">revised handler</a> queues exactly
+<code>['e1', 'e2', 'r3']</code>. It remembers the event ID <strong>and</strong> the request,
+checks for a previous original, and looks for a matching resend approval
+in a separate fixture.</p>
+<h2 id="challenge-the-fix">Challenge the fix</h2>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.recurrence --exceptions
+</code></pre>
+<p>Three more events require review. One reuses <code>e1</code> for another order,
+one requests an unapproved resend, and one reports a second payment
+event for A17 with a new ID. The outbox must remain unchanged.
+Try adding <code>RESEND</code> a second time to <code>TRACE</code>. An approved request can
+itself be retried. How many copies should appear?</p>
+<p>The example covers one sequential process. Its memory disappears on
+restart. A real queue needs durable event identity and an atomic way to
+record a request alongside its pending delivery. Provider retries and
+actual delivery need separate tests. An outbox entry alone proves only
+that a request was queued.</p>
+<p><a href="https://github.com/pranman/Harness_v_Agents/blob/main/tests/test_recurrence.py">Inspect the counterexamples</a> · <a href="index.html">Return to the project</a></p>
+</article>
+<nav class="turn-page" aria-label="Chapter navigation">
+  <a rel="prev" href="11-deployment.html">← Release rollback</a>
+  <a rel="next" href="13-economics.html">Economics →</a>
+</nav>
+</main>
+<footer class="wrap">
+  <a href="../index.html"><img src="../mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+  <a href="../confirmation.html">Experiments</a>
+  <a href="../case.html">Click</a>
+  <a href="../costs.html">Costs</a>
+  <a href="index.html">Chapters</a>
+  <a href="replicate.html">Replicate</a>
+  <a href="#top">Top ↑</a>
+</footer>
+</body>
+</html>

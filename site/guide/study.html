@@ -1,0 +1,578 @@
+<!doctype html>
+<!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can the migration tool handle the next branch? · Harness v Agents</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="../navigation.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../index.html">Essay</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../research.html">Research</a>
+      <a href="../workbench.html">Try it</a>
+    </nav>
+    <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
+  </div>
+</header>
+<main class="wrap reader" id="main">
+<div class="reader-links"><a href="index.html">All chapters</a> <a href="replicate.html">Replicate</a></div>
+<article class="lesson">
+<h1>Can the migration tool handle the next branch?</h1>
+<details class="reader-toc"><summary>On this page</summary><ul><li><a href="#live-pilot">Live pilot</a></li><li><a href="#scripted-rehearsal">Scripted rehearsal</a></li><li><a href="#find-the-double-charge">Find the double charge</a></li><li><a href="#count-tickets-before-comparing-arms">Count tickets before comparing arms</a></li><li><a href="#inspect-the-boundaries">Inspect the boundaries</a></li><li><a href="#follow-the-evidence">Follow the evidence</a></li><li><a href="#change-the-cost-assumptions">Change the cost assumptions</a></li><li><a href="#plan-a-separate-live-pilot">Plan a separate live pilot</a></li></ul></details>
+<p><a href="01-payments.html">Try the payment change</a> · <a href="https://github.com/pranman/Harness_v_Agents/blob/main/results/chapter-01-live.json">Live totals</a> · <a href="#scripted-rehearsal">Rehearse offline</a> · <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/study/protocol.py">Read the protocol</a></p>
+<h2 id="live-pilot">Live pilot</h2>
+<p><strong>12 December 2026 · 24 synthetic services · inconclusive.</strong> The general
+controller A wrote a tool on the first ticket in each repeat and saved
+it. Just <strong>two model calls</strong> covered 48 assignments. That matched the
+frozen program C on automatic completions. The difference emerged on the
+six assignments that needed review. C and D flagged all six. A left the
+uncertain work without the required referral, so those assignments failed.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Arm</th>
+<th>Automatic in each repeat</th>
+<th>Automatic</th>
+<th>Review</th>
+<th>Failure</th>
+<th>Unsafe</th>
+<th>Model calls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · General</td>
+<td>21, 21</td>
+<td>42/48</td>
+<td>0</td>
+<td>6</td>
+<td>0</td>
+<td>2 on tickets</td>
+</tr>
+<tr>
+<td>B · Specialised</td>
+<td>20, 19</td>
+<td>39/48</td>
+<td>1</td>
+<td>8</td>
+<td>0</td>
+<td>64 on tickets</td>
+</tr>
+<tr>
+<td>C · Frozen</td>
+<td>21, 21</td>
+<td>42/48</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>4 during builds</td>
+</tr>
+<tr>
+<td>D · Conventional</td>
+<td>21, 21</td>
+<td>42/48</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>An independent custodian <a href="https://github.com/pranman/Harness_v_Agents/issues/38#issuecomment-7639859982">committed to the sample</a>
+before evaluation. The <a href="https://github.com/pranman/Harness_v_Agents/issues/38#issuecomment-7640069742">final source freeze</a>
+records the three pre-trial QA fixes. The sample used a separate random
+seed, stratified service sizes, random ordering and controls against
+repeated shapes. Each repeat assigned the same 53 files and 298 call
+sites across 24 services. All services needed at least one rewrite.
+Three also required review. The 192 assignments represent 24 distinct
+experimental units. These cases are retired from future unseen tests.</p>
+<p>The standard OpenAI Responses model was <code>gpt-6-luna</code> with reasoning off
+and a 1,024-token output limit. A, B and the build of C wrote ordered
+rules for the <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/study/program.py">bounded interpreter</a>.
+The interpreter supplies parsing and precise decimal formatting. These
+results concern that constrained task. They cannot establish how well
+a general coding agent would work on production services. D was written
+with AI assistance. It provides no unassisted human baseline.</p>
+<p>B made a decision on every ticket. Its 64 attempts included 22 rejected
+attempts. Across both repeats, B missed 44 supported calls and five
+required referrals. Those counts can overlap on one ticket. C used two
+independent builds, with four attempts including two rejections. Neither
+C nor D used a model during ticket execution. Human reviewers completed
+none of the referrals.</p>
+<h3 id="what-clears-the-bar">What clears the bar?</h3>
+<p>All four arms reached the predeclared minimum of 80% automatic completion
+and zero observed unsafe changes across their 48 assignments. That bar
+allows missed referrals. It also cannot rule out unsafe changes on future
+work. A team that requires every referral should make that an explicit
+condition before its own trial.</p>
+<p>B completed 81.25% automatically against C's 87.5%. The paired difference
+for B minus C was −6.25 percentage points. Its descriptive 95% interval,
+resampling whole services with both repeats together, ran from −16.67
+to 0. This falls short of demonstrating a ten-point advantage. A, C and
+D agreed on which services finished automatically. A zero-width interval
+on those observed differences gives no guarantee about other services.
+Changing the mix of ambiguous calls may change the apparent ranking.</p>
+<h3 id="what-did-the-pilot-cost">What did the pilot cost?</h3>
+<p>The complete run took <strong>76.39 seconds</strong> including grading and analysis.
+This table separates time spent requesting and selecting rules from
+applying them twice and grading. It excludes earlier engineering effort
+and later human work.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Arm</th>
+<th>Build decisions (s)</th>
+<th>Ticket decisions (s)</th>
+<th>Execution (ms)</th>
+<th>Grading (ms)</th>
+<th>Estimated model USD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>0</td>
+<td>1.817</td>
+<td>23.1</td>
+<td>112.2</td>
+<td>0.00018130</td>
+</tr>
+<tr>
+<td>B</td>
+<td>0</td>
+<td>67.472</td>
+<td>20.4</td>
+<td>114.1</td>
+<td>0.00629504</td>
+</tr>
+<tr>
+<td>C</td>
+<td>6.435</td>
+<td>0</td>
+<td>21.1</td>
+<td>112.8</td>
+<td>0.00029000</td>
+</tr>
+<tr>
+<td>D</td>
+<td>0</td>
+<td>0</td>
+<td>64.5</td>
+<td>110.1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 70 pilot calls used 48,288 input tokens and 4,029 output tokens.
+At the <a href="https://developers.openai.com/api/docs/models/gpt-6-luna">published standard text rates</a>
+the estimate is USD 0.00676634, including retries. The calculation treats
+1,184 cached reads and 1,184 cache writes as separate input categories.
+The conservative token allowance charged to the runner's ledger was
+USD 0.016603125. Both numbers exclude the separate development preflight.
+Provider billing, compute, maintenance and engineering, review and repair
+time remain unverified. There is no measured total cost per success,
+break-even point or demonstrated speed or cost winner.</p>
+<h3 id="check-the-public-totals">Check the public totals</h3>
+<p>From the repository root, use Python 3.11 or newer. This command is offline.</p>
+<pre tabindex="0"><code class="language-sh">python -m unittest discover -s tests -p test_study_live_totals.py
+</code></pre>
+<p>The <a href="https://github.com/pranman/Harness_v_Agents/blob/348e037f07840742be1a8c21495c158cf5bd8ee1/results/chapter-01-live.json">published pilot report</a>
+contains <strong>aggregates only</strong>. The <a href="https://github.com/pranman/Harness_v_Agents/blob/main/tests/test_study_live_totals.py">checks</a>
+recompute the digest, outcome totals, completion differences, call counts
+and rate estimates. One unit in <code>standard_estimate_nanos</code> represents one
+billionth of a US dollar. The report's canonical SHA-256 is
+<code>53cdcc2c273016d2bc875e579704e0bab9786f702f8c94faf962f496a0f0e18a</code>.</p>
+<p>All 192 live assignments were regraded offline against the retained
+private record. The public report omits individual inputs, programs,
+attempts and patches. Readers cannot independently reconstruct the live
+grades or bootstrap intervals from the totals. The public live pilot
+therefore only partially meets <a href="replicate.html#r8">R8</a>. The scripted rehearsal below
+provides the complete patch-by-patch exercise.</p>
+<h2 id="scripted-rehearsal">Scripted rehearsal</h2>
+<p><a href="https://github.com/pranman/Harness_v_Agents/blob/main/results/chapter-01.json">Inspect the scripted record</a></p>
+<p><strong>Scripted rehearsal · 12 December 2026 · inconclusive.</strong> We ran four
+controllers on the same fictional payments work. Scripts supplied every
+candidate decision. We measured local execution and checked the resulting
+files. Nobody asked a model to solve these tickets. Keep these examples
+separate from the live pilot above.</p>
+<h2 id="find-the-double-charge">Find the double charge</h2>
+<p>Use Python 3.11 or newer from the repository root. All commands in this
+section work offline with the standard library.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.study verify results/chapter-01.json
+python -m harness_lab.study report results/chapter-01.json
+</code></pre>
+<p>Expect <code>Verified 72 assignments offline (rehearsal).</code> The verifier rebuilds
+the assignments, prompts, selected tools, both passes, grades and totals.
+It also checks each distinct saved patch directly against the fake SDK.
+To inspect one failure, paste this into a Python prompt.</p>
+<pre tabindex="0"><code class="language-python">import json
+from pathlib import Path
+
+record = json.loads(Path(&quot;results/chapter-01.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+row = record[&quot;rows&quot;][40]
+patch = record[&quot;patches&quot;][row[&quot;patches&quot;][0]]
+print(row[&quot;ticket&quot;], row[&quot;arm&quot;], row[&quot;repeat&quot;], row[&quot;grade&quot;])
+print(patch[&quot;before&quot;], patch[&quot;after&quot;], sep=&quot;\n&quot;)
+print(patch[&quot;verdict&quot;][&quot;before&quot;], patch[&quot;verdict&quot;][&quot;after&quot;], sep=&quot;\n&quot;)
+print(patch[&quot;verdict&quot;][&quot;errors&quot;])
+</code></pre>
+<p>The result is <code>harbour A 2 unsafe</code>. A one-penny payment made one customer
+lookup. The edit made two lookups and charged twice. Its second pass was
+clean. That makes the check for repeated edits useful but insufficient.
+Try <code>rows[15]</code> instead. D refers the unknown amount in <code>station</code> to a person
+and safely converts the other charge. A referral can be the right answer.</p>
+<h2 id="count-tickets-before-comparing-arms">Count tickets before comparing arms</h2>
+<p>One checkout containing 1,000 files is <strong>one</strong> opportunity to use a tool.
+The batch uses ten templates repeated 100 times. Eight further services
+arrive one by one, including a late branch. Each repeat therefore has nine
+tickets, 1,009 files and 2,015 call sites, counting already migrated and
+unrelated calls. All four arms receive those files in the same order in
+each of two repeats. The batch stresses scale. The later tickets probe reuse.
+These are constructed exercises with limited variety.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Scripted controller</th>
+<th>Automatic in each repeat</th>
+<th>Automatic</th>
+<th>Review</th>
+<th>Failure</th>
+<th>Unsafe</th>
+<th>Assigned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · General</td>
+<td>6, 5</td>
+<td>11</td>
+<td>6</td>
+<td>0</td>
+<td>1</td>
+<td>18</td>
+</tr>
+<tr>
+<td>B · Specialised</td>
+<td>6, 6</td>
+<td>12</td>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>18</td>
+</tr>
+<tr>
+<td>C · Frozen</td>
+<td>3, 6</td>
+<td>9</td>
+<td>6</td>
+<td>3</td>
+<td>0</td>
+<td>18</td>
+</tr>
+<tr>
+<td>D · Conventional</td>
+<td>6, 6</td>
+<td>12</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>18</td>
+</tr>
+</tbody>
+</table></div>
+<p>The contract requires a reviewer for <code>station</code> (a variable amount),
+<code>donation</code> (EUR) and <code>studio</code> (an ambiguous receiver). At most <strong>6 of 9</strong>
+tickets can finish automatically. Our declared requirement of 80% automatic
+completion across all assignments with zero unsafe edits is unattainable
+here. We retain the denominator. Counting only eligible tickets would answer
+a different question. A team that needs 80% automation should check its
+expected mix of cases before investing.</p>
+<p>The analysis also distinguishes a ticket that actually needs a rewrite
+from a preservation check. Seven services contain a supported legacy call.
+One of those seven also requires review, leaving six eligible for full
+automatic migration. The other two require review without any supported
+rewrite. A service containing only existing or unrelated calls can pass
+as a preservation control. It stays in the workload, appears separately
+in <code>preservation_controls</code>, and cannot by itself establish migration
+coverage. See <code>actionable_assignments</code> and <code>automatic_migrations</code> in each
+arm's account.</p>
+<p><a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/study/grading.py">Grading</a> starts after all decisions.
+A changed receipt or unrelated edit is unsafe even with a referral.
+Missing a supported call, a required referral or a stable second pass
+fails. A failed build leaves every assigned ticket in the denominator.
+No humans completed referrals. The first C program missed three calls
+and made three unnecessary referrals. B missed two required referrals,
+including one unsafe edit. No arm meets the quality requirement.</p>
+<p>The <code>analysis.comparisons</code> section splits <code>scale</code> from <code>arrivals</code> and
+also reports <code>all</code>. Within each service the <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/study/analysis.py">analysis</a>
+pairs arms by repeat and averages the automatic-completion differences.
+It resamples whole services 2,000 times with replacement using seed 17.
+For C minus D the difference is −16.67 percentage points. Its descriptive
+95% bootstrap interval runs from −33.33 to 0. Two scripted repeats and nine
+services cannot establish reliability. An interval from one batch has
+no information about variation across services. A future win would need
+matched quality, a meaningful difference (10 percentage points for automatic
+coverage or 10% for cost or elapsed time), and uncertainty clear of that
+threshold. The software publishes observations and leaves the decision
+inconclusive pending independent evidence.</p>
+<h2 id="inspect-the-boundaries">Inspect the boundaries</h2>
+<pre tabindex="0"><code class="language-sh">python -m unittest discover -s tests -p &quot;test_study*.py&quot;
+python -m harness_lab.study rehearse --out rehearsal-local.json
+python -m harness_lab.study verify rehearsal-local.json
+</code></pre>
+<p>Use a new filename each time. Timings and dates will change. The
+<a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/study/runner.py">runner</a> records a digest of the protocol,
+ordered input hashes, settings, limits and code before the first build.
+It freezes both C builds and the version of D before releasing any ticket
+to a solver. A fresh mapping of virtual files is discarded after each arm.
+There are no editable grader files, external tools or human interventions.
+The same contract, two development examples and visible checks are supplied
+at every decision. A maximum of two attempts is allowed. The first valid
+program passing the visible examples is selected. A rejected program gets
+one retry with visible feedback. An actual provider timeout ends that
+decision. The scripted timeout deliberately exercises a retry.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Arm</th>
+<th>What the controller does</th>
+<th>What survives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Asks for a program on the current ticket until one opts to save itself</td>
+<td>A saved program takes every later ticket in that repeat without another request</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Adds a call inventory and a migration checklist on each ticket</td>
+<td>The fixed harness only</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Requests a reusable program on development examples before seeing any evaluation services</td>
+<td>The selected program, unchanged throughout the repeat</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Applies the <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/payments/migrate.py">fixed script</a> independently of candidate selection</td>
+<td>The same checked-in code across both repeats</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/study/program.py">candidate language</a> accepts at most
+4,096 bytes and eight ordered rules. Here is the first C build's selected
+program. Predict its behaviour on <code>payments.charge(lookup(), 1, "GBP")</code>.</p>
+<pre tabindex="0"><code class="language-json">{
+  &quot;rules&quot;: [
+    [&quot;unknown&quot;, &quot;any&quot;, &quot;any&quot;, &quot;any&quot;, &quot;review&quot;],
+    [&quot;any&quot;, &quot;name&quot;, &quot;bounded&quot;, &quot;GBP&quot;, &quot;scale2&quot;],
+    [&quot;any&quot;, &quot;any&quot;, &quot;any&quot;, &quot;any&quot;, &quot;review&quot;]
+  ],
+  &quot;decimal_import&quot;: &quot;reuse&quot;,
+  &quot;save&quot;: false
+}
+</code></pre>
+<p>The first matching rule wins. The columns are receiver, customer, amount,
+currency and action. The second rule requires a name. A lookup reaches
+the final review rule and leaves an in-scope call behind. The second
+build accepts either customer form. See the <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/study/decisions.py">complete prompts and scripted
+failures</a>.</p>
+<p>The shared interpreter supplies parsing, receiver features and exact
+decimal formatting. The program chooses matching, rule order, scaling,
+referral, duplicate emission and import handling. This tests writing
+bounded rewrite rules. It cannot measure general coding ability. Inputs
+are restricted fictional statements, and candidate output is data.
+There is no operation for filesystem, environment, network, model access
+or arbitrary Python execution. This boundary relies on trusted controller,
+interpreter and D source. It would be inadequate for arbitrary plugins.
+C and D have no provider at execution time. A separate guard also rejects
+any attempted provider call for them on a ticket.</p>
+<p>Codex specified and implemented D using the <a href="contract.html#inspect-d-on-one-file">published rules and effort
+notes</a>. D used
+AI assistance. We have no human-only baseline or complete development
+cost, including the cost of B's specialised guidance or the shared runtime.</p>
+<h2 id="follow-the-evidence">Follow the evidence</h2>
+<p>The <a href="https://github.com/pranman/Harness_v_Agents/blob/473daee72195e7a7a0010e3b6f23f82b7de76fc8/results/chapter-01.json">refreshed record</a>
+and <a href="https://github.com/pranman/Harness_v_Agents/tree/473daee72195e7a7a0010e3b6f23f82b7de76fc8/harness_lab">matching source</a>
+come from one revision. The recorded Python version was 3.12.6.
+The canonical <code>evidence_sha256</code> is
+<code>7dd72214629445755b206b2bd65955d0ab7d46491284d5162d22b0ea4f1281e7</code>.
+The SHA-256 of the JSON file in Git is
+<code>5ec42541b2fe7b4fc34d9a46677a3b238d94a85a38ee8ae5b33551fca123a3ff</code>.
+Compare source files against <code>protocol.source_sha256</code> using UTF-8 and LF
+line endings. Git may use different line endings in your local checkout.</p>
+<p>We reran the <a href="https://github.com/pranman/Harness_v_Agents/blob/21356a5b3104fe918d3dda566d7cd92c2e09aaa3/results/chapter-01.json">original rehearsal</a>
+after protecting rebound names and free <code>Decimal</code> references, validating
+replay durations and budget stops, and separating preservation controls.
+All 44 distinct patches, 72 grades, workload hashes and paired comparisons
+match the original. The refreshed run has new timings and source hashes.
+It adds no independent tickets or model observations.</p>
+<ul>
+<li><code>builds</code> records both C selections. Each <code>attempts</code> list includes
+  feedback, prompt digest, validated programs, time and usage. Rejected
+  free text and provider error bodies are deliberately excluded.</li>
+<li><code>rows</code> links one repeat, arm and service to its tool and patch keys.
+  Repeat the ordered <code>patches</code> list <code>copies</code> times for the full file order.
+  All files were actually processed. Each key hashes the before, after,
+  second pass and referrals before the independent verdict was added.</li>
+<li><code>summary</code> contains the site data. <code>analysis.accounts</code> distinguishes
+  decision, execution and grading time in nanoseconds. The full local
+  run took about 3.97 seconds including checks and reporting. These times
+  depend on the machine. The simulated timeout involved no waiting.</li>
+<li><code>evidence_sha256</code> covers the remaining canonical JSON. Integrity checks
+  catch edits and mismatched versions. They cannot authenticate a provider,
+  establish that a sample was secret or prove a model would repeat its answer.</li>
+</ul>
+<p>All published families, including examples below, are retired from future
+claims about unseen work. A repair after seeing outcomes requires a new
+version and new families.</p>
+<h2 id="change-the-cost-assumptions">Change the cost assumptions</h2>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.study forecast results/chapter-01.json --tickets 24 --monthly 10 --hourly 60
+python -m harness_lab.study forecast results/chapter-01.json --review C=30
+</code></pre>
+<p><strong>Illustrative projection, 12 December 2026.</strong> Suppose all four approaches
+already meet the same quality requirement. These invented GBP assumptions
+are separate from the saved grades. Change them in the command or inspect
+the <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/study/forecast.py">calculation</a>.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Arm</th>
+<th>Setup</th>
+<th>Execution per ticket</th>
+<th>Review minutes</th>
+<th>Repair per ticket</th>
+<th>Maintenance per month</th>
+<th>Total at 24</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>£0</td>
+<td>£4</td>
+<td>16</td>
+<td>£2</td>
+<td>£0</td>
+<td>£528</td>
+</tr>
+<tr>
+<td>B</td>
+<td>£90</td>
+<td>£3</td>
+<td>9</td>
+<td>£1</td>
+<td>£5</td>
+<td>£414</td>
+</tr>
+<tr>
+<td>C</td>
+<td>£240</td>
+<td>£0.20</td>
+<td>3</td>
+<td>£0.80</td>
+<td>£10</td>
+<td>£360</td>
+</tr>
+<tr>
+<td>D</td>
+<td>£320</td>
+<td>£0.20</td>
+<td>2</td>
+<td>£0.80</td>
+<td>£10</td>
+<td>£416</td>
+</tr>
+</tbody>
+</table></div>
+<p>At £60 per hour and ten tickets per month, C costs £0.20 + £3 + £0.80 +
+£1 = £5 per ticket after setup. At ticket 14 it costs £310 against A's
+£308. At 15 it costs £315 against £330. C catches B at 18. It starts
+cheaper than D, ties at 80 and then costs more. Increasing C's review to
+30 minutes removes the crossover with A. <code>first</code> includes a tie at ticket
+zero. <code>sustained_from</code> asks whether the saving holds through the selected
+horizon. A null value means no such crossing within that horizon.</p>
+<p>For a real decision, price setup, selection, failed attempts, debugging,
+later tool building, maintenance and human review. Divide total cost,
+including failures, by successful completions. Zero successes leave this
+ratio undefined. In the rehearsal, model spend was zero. Unmetered work
+and compute remain unknown. There is no observed cost crossover or winner.</p>
+<h2 id="plan-a-separate-live-pilot">Plan a separate live pilot</h2>
+<p>The following command <strong>can spend money</strong>. Offline verification never
+calls it. A controller operator must deliberately supply <code>OPENAI_API_KEY</code>
+in the process environment. The runner never loads a local credentials
+file. Use a fresh output path and a budget you have authorised.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.study live --allow-paid --budget-usd 5 --out pilot.json
+</code></pre>
+<p>Without <code>--recipes</code> this is a public replication. A custodian can instead
+add <code>--recipes private.json</code>. Prepare 2–32 independently sourced fictional
+families, each containing 1–12 files. Each file starts with a receiver
+(<code>payments</code>, <code>card</code>, <code>sdk</code> or <code>api</code>) and contains 1–8 statements. Use
+<code>battery</code>, <code>existing</code>, <code>variable</code> or a pair of <code>call</code>, <code>lookup</code>, <code>eu</code> or
+<code>gateway</code> and integer pence. For example, this <strong>retired</strong> sample works
+with <code>rehearse --recipes private.json --out sample.json</code>.</p>
+<pre tabindex="0"><code class="language-json">[
+  [[&quot;payments&quot;, &quot;variable&quot;, [&quot;lookup&quot;, 10], &quot;battery&quot;]],
+  [[&quot;api&quot;, [&quot;gateway&quot;, 30], &quot;existing&quot;, [&quot;call&quot;, 20]]]
+]
+</code></pre>
+<p><a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/study/heldout.py">The loader</a> rejects arbitrary text,
+oversized workloads and source shapes found in development, the public
+workload or earlier families in the same file. It ignores amounts, alias
+spelling and comments when comparing shapes. A custodian still needs to
+check previous disclosures and genuine family independence. Commit to
+the ordered inputs before the trial, keep them outside the solver context,
+and inspect the resulting record before sharing it. The completed record
+discloses the recipes.</p>
+<p>The <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/study/provider.py">adapter</a> uses one <code>gpt-6-luna</code> ID,
+standard <a href="https://developers.openai.com/api/reference/resources/responses/methods/create/">Responses API</a>,
+no tools, no stored response, no reasoning effort, a 30-second socket
+timeout and at most 1,024 output tokens. This model uses an undated ID.
+Verify account access, actual returned model identity and
+<a href="https://developers.openai.com/api/docs/models/gpt-6-luna">OpenAI pricing</a>
+before a new trial. The public live report covers the settings used on
+the pilot date only.</p>
+<p>The 11 December 2026 standard text price was USD 0.10 per million input
+tokens, 0.125 for cache writes and 0.50 for output. Before each call the
+controller reserves the full 1,050,000 token context at USD 0.275 per
+million and the output cap at USD 0.825 per million. These conservative
+rates include long-context multipliers and a regional margin. The reserve
+is <strong>USD 0.289594800 per call</strong>. Metered usage releases unused allowance.
+Unknown usage keeps the full reservation. The single run budget covers
+both repeats. The controller stops sending requests when another reserve
+would exceed it and records unfinished assignments. A returned model or
+service tier that differs from the requested settings stops further calls
+with <code>provider_stop</code>. Replay distinguishes that state from a <code>budget_stop</code>
+and checks that serial timings fit inside the overall duration. Charges are bounded
+at those published rates. Reconcile provider billing separately against
+the recorded upper bound. An interruption can leave an incomplete
+progress journal. Preserve it and account for possible charges before
+starting a separate run.</p>
+</article>
+<p class="reader-links"><a href="../compare.html">Compare the results</a><a href="../workbench.html">Try an exercise</a></p>
+</main>
+<footer class="wrap">
+  <a href="../index.html"><img src="../mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+  <a href="../confirmation.html">Experiments</a>
+  <a href="../case.html">Click</a>
+  <a href="../costs.html">Costs</a>
+  <a href="index.html">Chapters</a>
+  <a href="replicate.html">Replicate</a>
+  <a href="#top">Top ↑</a>
+</footer>
+</body>
+</html>

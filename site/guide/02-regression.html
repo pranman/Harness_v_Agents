@@ -1,0 +1,129 @@
+<!doctype html>
+<!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which change broke free delivery? · Harness v Agents</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="../navigation.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../index.html">Essay</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../research.html">Research</a>
+      <a href="../workbench.html">Try it</a>
+    </nav>
+    <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
+  </div>
+</header>
+<main class="wrap reader" id="main">
+<div class="reader-links"><a href="index.html">All chapters</a> <span>Chapter 02 · Git history</span> <a href="replicate.html#get-the-examples">Get the code</a> <a href="../compare.html#luna-02">Compare this task</a></div>
+<article class="lesson">
+<h1>Which change broke free delivery?</h1>
+
+<p>A £50 basket used to qualify for free delivery. Now checkout adds £3.99.
+Seven revisions have landed. The latest one changed confirmation copy.
+What evidence would you want before reverting it?</p>
+<p>Run these commands at the project root with Python 3.11+ and Git 2.28+
+on your path. They use a fictional history with no remote. Each run
+constructs and removes a temporary repository. Your working tree and
+Git settings stay untouched.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.regression
+python -m harness_lab.regression --gap
+</code></pre>
+<h2 id="turn-a-complaint-into-a-test">Turn a complaint into a test</h2>
+<p>Use exactly 5,000 pence. A larger basket would pass both versions of
+the rule. The <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/regression/probe.py">probe</a> stays
+outside the changing history so Git runs the same test at each step.
+First check the endpoints. Revision 1 charges 5,000p. Revision 7 charges
+5,399p. Now <code>git bisect run</code> can narrow that interval.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Probe exit</th>
+<th>Evidence</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Total equals 5,000p</td>
+<td>Mark good</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Checkout ran and charged a different total</td>
+<td>Mark bad</td>
+</tr>
+<tr>
+<td>125</td>
+<td>A known dependency is missing</td>
+<td>Skip this revision</td>
+</tr>
+<tr>
+<td>128</td>
+<td>The probe itself failed unexpectedly</td>
+<td>Abort and fix the test</td>
+</tr>
+</tbody>
+</table></div>
+<p>The tempting shortcut “any error means bad” would blame revision 4
+for a missing module. Checkout never ran there. A later good result
+at revision 5 clears the earlier gap. The first run identifies <strong>v6</strong>
+and tests its parent again. Inspect the one-character change.</p>
+<pre tabindex="0"><code class="language-diff">-    if basket &gt;= 5000:
++    if basket &gt; 5000:
+</code></pre>
+<h2 id="what-does-the-skipped-revision-change">What does the skipped revision change?</h2>
+<p>In the second run the missing dependency moves to v5. The last known
+good revision is v4. The first confirmed failure is v6. Either v5 or v6
+could have introduced the defect. The demo reports both. Recover the
+dependency or construct a faithful substitute before narrowing it further.</p>
+<p><strong>Try it.</strong> Predict the result at 4,999p, 5,000p and 5,001p for each
+comparison. Only the middle input distinguishes the two. The repair is
+to include equality and keep all three cases as a regression test.</p>
+<h2 id="use-the-idea-on-your-own-history">Use the idea on your own history</h2>
+<p>Choose a known good revision and a reliably failing one. Put a small
+deterministic probe outside a disposable checkout, test its exit codes
+on both endpoints and then run the search there.</p>
+<pre tabindex="0"><code class="language-sh">git bisect start BAD_REVISION GOOD_REVISION
+git bisect run python ../probe.py
+git bisect log
+git bisect reset
+</code></pre>
+<p>Replace the placeholders with your own revisions. Use only code you
+trust in an isolated checkout. This search assumes a transition from
+good to bad across the range. If the symptom is intermittent or was
+fixed and reintroduced, narrow the interval and reproduce it first.</p>
+<p>The reusable part is the test, especially its distinction between a
+failed assertion and a missing prerequisite. Retain the log and a
+before-and-after reproduction when proposing a fix.</p>
+<p><a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/regression/__main__.py">History generator</a> ·
+<a href="https://github.com/pranman/Harness_v_Agents/blob/main/tests/test_regression.py">Local checks</a> · <a href="index.html">Project guide</a></p>
+</article>
+<nav class="turn-page" aria-label="Chapter navigation">
+  <a rel="prev" href="01-payments.html">← Payments migration</a>
+  <a rel="next" href="03-build-logs.html">Build logs →</a>
+</nav>
+</main>
+<footer class="wrap">
+  <a href="../index.html"><img src="../mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+  <a href="../confirmation.html">Experiments</a>
+  <a href="../case.html">Click</a>
+  <a href="../costs.html">Costs</a>
+  <a href="index.html">Chapters</a>
+  <a href="replicate.html">Replicate</a>
+  <a href="#top">Top ↑</a>
+</footer>
+</body>
+</html>

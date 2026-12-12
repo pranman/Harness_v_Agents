@@ -1,0 +1,291 @@
+<!doctype html>
+<!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Both records arrived. Why did the command fail? · Harness v Agents</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="../navigation.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../index.html">Essay</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../research.html">Research</a>
+      <a href="../workbench.html">Try it</a>
+    </nav>
+    <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
+  </div>
+</header>
+<main class="wrap reader" id="main">
+<div class="reader-links"><a href="index.html">All chapters</a> <span>Chapter 15 · Click release history</span> <a href="replicate.html#get-the-examples">Get the code</a> <a href="../compare.html#luna-15">Compare this task</a></div>
+<article class="lesson">
+<h1>Both records arrived. Why did the command fail?</h1>
+
+<p>A command reads a file from standard input and prints one line for each
+record. In a test, the two lines come back exactly as expected.</p>
+<pre tabindex="0"><code class="language-text">red
+blue
+</code></pre>
+<p>A downstream job still sees a failure. This happened in the test runner
+shipped with Click 8.2.1. A colleague suggests rolling back to 8.2.0.
+Another remembers why the team upgraded. Their <code>--trace</code> flag only
+started working after the upgrade. Can both reports be right?</p>
+<h2 id="set-the-conditions-for-a-repair">Set the conditions for a repair</h2>
+<p>The <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/_click_probe.py">probe</a> passes <code>-</code> to a
+<code>click.File("r")</code> argument and sends <code>red\nblue\n</code> through Click’s
+<code>CliRunner</code>. Before looking at the history, consider three expectations.</p>
+<ul>
+<li>A file may end after its final line, even without a trailing newline.
+  The reader should finish normally. An empty file is valid too.</li>
+<li>A prompt asking for a batch name offers <code>daily</code> as a default. Pressing
+  Return accepts it. If the input runs out before the answer, the
+  command should abort. The same rule applies when the answer is hidden.</li>
+<li>Check standard output, standard error and exit status separately.
+  Success requires all three to agree.</li>
+</ul>
+<p>The second command has a single flag, <code>--trace</code>, declared with
+<code>is_flag=True</code>, <code>type=click.BOOL</code> and <code>default=False</code>. Running without
+the flag should print <code>False</code>. Passing it should print <code>True</code>. Either way
+the command should exit successfully.</p>
+<h2 id="run-the-investigation">Run the investigation</h2>
+<p>The first command prints the brief offline with Python 3.11 or newer.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab 15
+</code></pre>
+<p>The equivalent command is <code>python -m harness_lab.click_case</code>. Both
+entry points accept the same options.</p>
+<p>The following alternatives <strong>execute historical Click code</strong>. Use Git
+2.28 or newer and a source you trust. No package installation, model
+account or upstream test suite is required. A fresh Python process with
+site packages disabled keeps local imports out of the probe. The process still runs
+with your user permissions.</p>
+<p>For an offline replay with an existing full Click clone, pass its root
+or a bare repository containing the releases and repair.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.click_case --repo ../click
+</code></pre>
+<p>To download from the public Pallets repository into temporary storage
+for this run, opt in explicitly.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.click_case --fetch
+</code></pre>
+<p>The <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/_click_history.py">history reader</a> works in a
+temporary bare repository. It reads Git objects directly, leaving the
+source checkout, index, local edits and hooks alone. It copies only
+regular Python files from <code>src/click</code>, capped at 40 files and 2 MB per
+snapshot. Each probe gets five seconds. Each shallow fetch gets a minute.
+Missing history, a timeout, inconsistent runs or an unexpected response
+stop the search as inconclusive.</p>
+<h2 id="what-changed-between-releases">What changed between releases?</h2>
+<p>In the <a href="https://github.com/pallets/click/issues/2939">upstream report</a>,
+the command fails after consuming its input. On Python 3.12.6 and Git
+2.46.2 for Windows, the independent probe returned these values.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Revision</th>
+<th>Standard output</th>
+<th>Standard error</th>
+<th style="text-align: right;">Exit</th>
+<th>Prompt with no answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/pallets/click/commit/219206a18666624072fdbb803901e5eb7ce575a1">8.2.0</a></td>
+<td><code>red\nblue\n</code></td>
+<td>Empty</td>
+<td style="text-align: right;">0</td>
+<td>Accepted <code>daily</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/pallets/click/commit/fd183b2ced1cb5857784fe7fb22f4982f671f098">8.2.1</a></td>
+<td><code>red\nblue\n</code></td>
+<td><code>\nAborted!\n</code></td>
+<td style="text-align: right;">1</td>
+<td>Aborted</td>
+</tr>
+<tr>
+<td><a href="https://github.com/pallets/click/commit/36deba8a95a2585de1a2aa4475b7f054f52830ac">Parent of repair</a></td>
+<td><code>red\nblue\n</code></td>
+<td><code>\nAborted!\n</code></td>
+<td style="text-align: right;">1</td>
+<td>Aborted</td>
+</tr>
+<tr>
+<td><a href="https://github.com/pallets/click/commit/2a0e3ba907927ade6951d5732b775f11b54cb766">Repair</a></td>
+<td><code>red\nblue\n</code></td>
+<td>Empty</td>
+<td style="text-align: right;">0</td>
+<td>Aborted</td>
+</tr>
+</tbody>
+</table></div>
+<p>The file columns describe one invocation. The prompt is a separate
+command. An explicit blank line selected <code>daily</code> at all four revisions.
+Supplying <code>weekly</code> selected <code>weekly</code>. Ordinary and hidden prompts agreed.</p>
+<h3 id="two-searches-in-a-history-of-35-commits">Two searches in a history of 35 commits</h3>
+<p>The range <code>219206a..fd183b2</code> contains 35 commits, including side branches
+and merges. After checking the two releases, the <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/click_case.py">runner</a>
+uses <code>git rev-list --bisect</code> to choose a revision from the remaining
+history. One search looks for the first failure on the two-record file.
+The second looks for the first <strong>success</strong> on the typed flag. The
+other inputs serve as independent checks on the explanation.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Probe</th>
+<th>File search</th>
+<th style="text-align: right;">Exit</th>
+<th>Flag search</th>
+<th>With <code>--trace</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>937c68d</code></td>
+<td style="text-align: right;">0</td>
+<td><code>937c68d</code></td>
+<td>False</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>884af5c</code></td>
+<td style="text-align: right;">0</td>
+<td><code>884af5c</code></td>
+<td>True</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><code>f3a4363</code></td>
+<td style="text-align: right;">0</td>
+<td><code>9ce34f2</code></td>
+<td>False</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><code>80efdf6</code></td>
+<td style="text-align: right;">1</td>
+<td><code>011b9f9</code></td>
+<td>False</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>cfa6f4a</code></td>
+<td style="text-align: right;">0</td>
+<td><code>4fd2fea</code></td>
+<td>True</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="https://github.com/pallets/click/commit/80efdf6c10c51884416d11b3b575f61157af77fa">first failure</a>
+occurred on a branch. Its <a href="https://github.com/pallets/click/commit/cfa6f4ad3e0078db43f866246b483544afa33ed3">parent</a>
+passed. The <a href="https://github.com/pallets/click/commit/262bdf02288daf9a37b9e815b44acafd62b5c6fe">merge into Click</a>
+has a different commit ID and the same <code>src/click</code> tree. The runner
+checks that relationship after searching.</p>
+<p>The searches diverged at the second probe. At <code>884af5c</code>, the flag
+already worked but file iteration still succeeded. The flag search
+went back to earlier commits. The file search went forward.
+Each took five decisions, excluding endpoints and verification. The
+two shared decisions left eight distinct intermediate revisions.
+With both releases, the upstream repair and its parent, the probe ran
+against <strong>12 commits</strong>, each in two fresh Python processes. Bisection
+assumes one transition per behaviour in the interval. It cannot rule
+out a temporary change on a skipped revision.</p>
+<h3 id="two-meanings-of-an-empty-stream">Two meanings of an empty stream</h3>
+<p>The earlier change fixed a real problem. A prompt with no input could
+keep asking for an answer. Click’s test runner started turning the
+iterator’s <code>StopIteration</code> into <code>EOFError</code>. That told prompts to abort.
+It also meant a normal loop over a file could never finish cleanly.
+One test in the merge even discarded the last two output lines,
+including the abort message.</p>
+<p><a href="https://github.com/pallets/click/pull/2940">The upstream repair</a> moved
+the conversion into the two prompt handlers. File iteration once again
+ended normally. Rolling back restores the file behaviour too, but the
+old prompt silently treats exhaustion as consent to the default.</p>
+<h3 id="the-cost-of-rolling-back">The cost of rolling back</h3>
+<p>In <a href="https://github.com/pallets/click/issues/2897">Click #2897</a> the
+program exited successfully with the wrong flag value. Click was
+choosing the value of a flag inside the code that infers its type.
+Specifying the type skipped both steps. The <a href="https://github.com/pallets/click/commit/4fd2fea0db423d242aedcae0a5f664efe0a93484">repair on the branch</a>
+separated the two decisions. Its <a href="https://github.com/pallets/click/commit/9ce34f20d2370f2e298268227edf0ffce6b9725f">parent</a>
+still ignored the flag. The <a href="https://github.com/pallets/click/commit/884af5c20fdc95c9c7352df35c37273391464fb9">merge</a>
+contains the same Click source as the branch repair.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Revision</th>
+<th>No flag, tracing off by default</th>
+<th><code>--trace</code>, typed</th>
+<th><code>--trace</code>, inferred type</th>
+<th><code>--trace</code>, typed and on by default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8.2.0</td>
+<td>False</td>
+<td><strong>False</strong></td>
+<td>True</td>
+<td>True</td>
+</tr>
+<tr>
+<td>8.2.1</td>
+<td>False</td>
+<td>True</td>
+<td>True</td>
+<td>False</td>
+</tr>
+<tr>
+<td>Parent of input repair</td>
+<td>False</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Input repair</td>
+<td>False</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+</tr>
+</tbody>
+</table></div>
+<p>The final column tracks a separate change. When tracing was on by
+default, passing the typed flag turned it off in 8.2.1. By the time of
+the input repair, passing it left tracing on. That behaviour was already
+present in the repair’s parent. It plays no part in locating the fix for
+the default-off case.</p>
+<p>Checking only the printed records would have cleared both releases.
+Checking only the file exit status would have favoured rollback.
+At the later repair, the command reads the entire file, an unanswered
+prompt aborts and the explicit flag can turn tracing on.</p>
+<p>This is a replay of public history with independently written probes.
+The issue and repair were known when the experiment was designed.
+The probes cover these specific commands under <code>CliRunner</code>. They give
+no estimate of model accuracy, engineering time saved or total cost.</p>
+</article>
+<nav class="turn-page" aria-label="Chapter navigation">
+  <a rel="prev" href="14-judgement.html">← Human judgement</a>
+  <a rel="next" href="build.html">Build your own tool →</a>
+</nav>
+</main>
+<footer class="wrap">
+  <a href="../index.html"><img src="../mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+  <a href="../confirmation.html">Experiments</a>
+  <a href="../case.html">Click</a>
+  <a href="../costs.html">Costs</a>
+  <a href="index.html">Chapters</a>
+  <a href="replicate.html">Replicate</a>
+  <a href="#top">Top ↑</a>
+</footer>
+</body>
+</html>

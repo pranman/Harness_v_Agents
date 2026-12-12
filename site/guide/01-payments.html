@@ -1,0 +1,148 @@
+<!doctype html>
+<!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Would you ship this payment change? · Harness v Agents</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="../navigation.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../index.html">Essay</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../research.html">Research</a>
+      <a href="../workbench.html">Try it</a>
+    </nav>
+    <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
+  </div>
+</header>
+<main class="wrap reader" id="main">
+<div class="reader-links"><a href="index.html">All chapters</a> <span>Chapter 01 · Payments migration</span> <a href="replicate.html#get-the-examples">Get the code</a> <a href="../compare.html#luna-01">Compare this task</a></div>
+<article class="lesson">
+<h1>Would you ship this payment change?</h1>
+<details class="reader-toc"><summary>On this page</summary><ul><li><a href="#1-review-a-plausible-patch">1 · Review a plausible patch</a></li><li><a href="#2-run-the-reusable-script">2 · Run the reusable script</a></li><li><a href="#3-a-new-branch-lands">3 · A new branch lands</a></li><li><a href="#apply-this-to-a-ticket-of-your-own">Apply this to a ticket of your own</a></li></ul></details>
+<p><strong>Ticket</strong>  Move checkout to a new SDK. Keep every customer, amount and
+currency the same. An extra lookup matters. An extra charge is a release
+blocker.</p>
+<p>From the repository root, use Python 3.11 or newer. Substitute <code>python3</code>
+or <code>py -3</code> if needed. Everything runs with the standard library, offline,
+with fictional data. No account or key is needed.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.payments
+</code></pre>
+<p>This runs the whole <strong>teaching example</strong> in a temporary directory and
+discards it. One deliberately bad proposal should fail, followed by two
+passing checks and an empty diff. This exercise measures no agent's success
+rate. To make the decisions yourself, follow the steps below.</p>
+<h2 id="1-review-a-plausible-patch">1 · Review a plausible patch</h2>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.payments start
+python -m harness_lab.payments bad
+python -m harness_lab.payments diff
+python -m harness_lab.payments check
+</code></pre>
+<p><code>start</code> creates a disposable <code>.payments-lab/</code> in the current directory.
+If you already started, use <code>reset</code> instead. Open its <code>checkout.py</code> in an
+editor. The new method, argument names and decimal point look right.
+Count the receipts before accepting the patch.</p>
+<pre tabindex="0"><code class="language-text">UNSAFE checkout.py charge count changed from 2 to 3
+</code></pre>
+<p>The first <code>check</code> exits with status 1 on purpose. A simulated merge
+duplicated the £12.99 payment. The <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/payments/check.py">checker</a>
+parses the payment statements and replays them against a <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/payments/sdk.py">fake SDK</a>.
+It compares the order of receipts and customer lookups and checks other
+statements and comments for changes. It never executes arbitrary service
+code. Its coverage is limited to <a href="contract.html">these fragments and rules</a>.</p>
+<h2 id="2-run-the-reusable-script">2 · Run the reusable script</h2>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.payments reset
+python -m harness_lab.payments migrate
+python -m harness_lab.payments check
+python -m harness_lab.payments migrate
+</code></pre>
+<p>Reset discards edits to the practice files. The first migration prints
+its changes. The second prints <code>Empty diff.</code> A passing check confirms
+the supported edits and a clean second pass. Two calls still need owners.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to decide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>checkout.py</code></td>
+<td>Only one £12.99 charge. One lookup precedes the £0.05 charge.</td>
+</tr>
+<tr>
+<td><code>renewal.py</code></td>
+<td>The alias resolves to the SDK. The £7.50 charge and existing import survive.</td>
+</tr>
+<tr>
+<td><code>exceptions.py:13</code></td>
+<td>Does <code>quote()</code> return pence, pounds or something else? Check its contract.</td>
+</tr>
+<tr>
+<td><code>exceptions.py:14</code></td>
+<td>What object is injected as <code>gateway</code>? Check the wiring first.</td>
+</tr>
+</tbody>
+</table></div>
+<p>An honest referral avoids guessing. It still costs someone time. Include
+that review before deciding what automation saves.</p>
+<p><strong>Break it yourself.</strong> In <code>.payments-lab/checkout.py</code>, replace <code>"0.05"</code>
+with <code>"0.50"</code> and run <code>check</code>. Which receipt changed? Undo the edit, add
+a standalone <code>lookup()</code> at the end and check again. The receipts now
+match, yet the number of lookups doubles. Undo that line before continuing.</p>
+<h2 id="3-a-new-branch-lands">3 · A new branch lands</h2>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.payments late
+python -m harness_lab.payments migrate
+python -m harness_lab.payments check
+python -m harness_lab.payments migrate
+</code></pre>
+<p>The branch is simulated by adding <code>late.py</code> to your practice folder.
+Only that file changes on the next migration. One penny becomes
+<code>Decimal("0.01")</code>. The two existing referrals remain. The same
+<a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/payments/migrate.py">fixed script D</a> handled another
+ticket without inference. Codex wrote this teaching script with AI
+assistance. See the <a href="contract.html#inspect-d-on-one-file">development notes</a>.</p>
+<p>Run <code>python -m harness_lab.payments reset</code> to restore the original files
+and remove the simulated branch. Receipts exist only during each check.
+Repeat from <code>bad</code>, or remove the practice directory when you are finished.</p>
+<h2 id="apply-this-to-a-ticket-of-your-own">Apply this to a ticket of your own</h2>
+<p>Pick a recent change likely to come back. Write down one observable
+invariant, such as “each submitted order creates one shipment”. Create
+a tiny fake that records that event. First prove a deliberately duplicated
+shipment fails the check. Then define exactly which cases a script can
+change and why the rest need review. Keep a second service aside until
+you have fixed the rules.</p>
+<p>Compare time spent building, running and reviewing the tool with the time
+you would otherwise spend on both tickets. A single large directory gives
+you a test of scale. A separately arriving ticket gives you a test of reuse.</p>
+<p>To inspect the local checks, run
+<code>python -m unittest discover -s tests -p "test_payments*.py"</code>.
+Return to the <a href="index.html">project guide</a>.</p>
+</article>
+<nav class="turn-page" aria-label="Chapter navigation">
+  <a rel="prev" href="index.html">← All chapters</a>
+  <a rel="next" href="02-regression.html">Git history →</a>
+</nav>
+</main>
+<footer class="wrap">
+  <a href="../index.html"><img src="../mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+  <a href="../confirmation.html">Experiments</a>
+  <a href="../case.html">Click</a>
+  <a href="../costs.html">Costs</a>
+  <a href="index.html">Chapters</a>
+  <a href="replicate.html">Replicate</a>
+  <a href="#top">Top ↑</a>
+</footer>
+</body>
+</html>

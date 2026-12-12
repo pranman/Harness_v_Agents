@@ -1,0 +1,231 @@
+"""Build the checked-in reader pages from an explicit list of public sources.
+
+Maintainers only: install Markdown==3.8, run python tools/render_guide.py,
+then verify with python tools/render_guide.py --check. Readers and the
+offline exercises do not use this build tool.
+"""
+
+import argparse
+from html import escape
+from pathlib import Path
+import re
+from urllib.parse import urlsplit
+
+
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT = ROOT / "site/guide"
+REPO = "https://github.com/pranman/Harness_v_Agents"
+
+LESSONS = {
+    "01-payments": "Payments migration",
+    "02-regression": "Git history",
+    "03-build-logs": "Build logs",
+    "04-queries": "Database queries",
+    "05-mutation": "Mutation testing",
+    "06-api": "API compatibility",
+    "07-intermittent": "Intermittent bugs",
+    "08-performance": "Performance",
+    "09-migration": "Restartable migrations",
+    "10-reconciliation": "Reconciliation",
+    "11-deployment": "Release rollback",
+    "12-recurrence": "Recurring defects",
+    "13-economics": "Economics",
+    "14-judgement": "Human judgement",
+    "15-click": "Click release history",
+}
+SOURCES = {
+    **{slug: f"chapters/{slug}/README.md" for slug in LESSONS},
+    "contract": "chapters/01-payments/contract.md",
+    "build": "docs/BUILD_YOUR_OWN.md",
+    "replicate": "tools/guide/replicate.md",
+    "methods": "docs/MATRIX.md",
+    "study": "docs/STUDY.md",
+    "build-logs": "docs/BUILD_LOGS.md",
+    "build-confirmation": "docs/BUILD_CONFIRMATION.md",
+    "research": "docs/RESEARCH.md",
+    "contributing": "CONTRIBUTING.md",
+}
+ROUTES = {path: f"{slug}.html" for slug, path in SOURCES.items()}
+ROUTES.update({"README.md": "index.html", "docs/PRD.md": "replicate.html#r8"})
+
+HEADER = f"""<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../index.html">Essay</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../research.html">Research</a>
+      <a href="../workbench.html">Try it</a>
+    </nav>
+    <a class="star" href="{REPO}"><span aria-hidden="true">☆</span> Star this repo</a>
+  </div>
+</header>"""
+
+FOOTER = """<footer class="wrap">
+  <a href="../index.html"><img src="../mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+  <a href="../confirmation.html">Experiments</a>
+  <a href="../case.html">Click</a>
+  <a href="../costs.html">Costs</a>
+  <a href="index.html">Chapters</a>
+  <a href="replicate.html">Replicate</a>
+  <a href="#top">Top ↑</a>
+</footer>"""
+
+
+def page(title, body):
+    return f"""<!doctype html>
+<!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{escape(title)} · Harness v Agents</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="../navigation.js" defer></script>
+</head>
+<body id="top">
+{HEADER}
+<main class="wrap reader" id="main">
+{body}
+</main>
+{FOOTER}
+</body>
+</html>
+"""
+
+
+def destination(source, link):
+    url = urlsplit(link)
+    if url.scheme == "https" or link.startswith("#"):
+        return link
+    path = (source.parent / url.path).resolve().relative_to(ROOT).as_posix()
+    if path in ROUTES:
+        target = ROUTES[path]
+    elif path.startswith("site/"):
+        target = "../" + path.removeprefix("site/")
+    elif path.split("/")[0] in {"harness_lab", "tests", "tools", "results"}:
+        location = ROOT / path
+        if not location.is_dir() and location.suffix not in {".py", ".json"}:
+            raise ValueError(f"Unsupported public target in {source}: {link}")
+        kind = "tree" if location.is_dir() else "blob"
+        target = f"{REPO}/{kind}/main/{path}"
+    else:
+        raise ValueError(f"Unmapped link in {source}: {link}")
+    return target + (f"#{url.fragment}" if url.fragment else "")
+
+
+def render(source, text):
+    import markdown
+
+    # Markdown inside the worked solution should render, even with scripts off.
+    text = re.sub(r"^<details\b", '<details markdown="1"', text, flags=re.M)
+    md = markdown.Markdown(extensions=["extra", "toc"])
+    html = md.convert(text)
+    html = re.sub(r'<a href="([^"]+)"',
+                  lambda m: f'<a href="{destination(source, m[1])}"', html)
+    html = html.replace("<pre>", '<pre tabindex="0">')
+    html = html.replace("<table>", '<div class="reader-table" tabindex="0"><table>')
+    html = html.replace("</table>", "</table></div>")
+    return html, md.toc_tokens
+
+
+def index(titles):
+    items = "".join(
+        f'<li><a href="{slug}.html"><span>{slug[:2]}</span>'
+        f'<strong>{escape(titles[slug])}</strong><small>{label}</small></a></li>\n'
+        for slug, label in LESSONS.items()
+    )
+    return page("All 15 chapters", f"""<h1>What are you working on?</h1>
+<p class="reader-lead">Pick a problem you recognise. Each chapter gives you a small example to run
+and a way to catch a plausible wrong answer. You can start anywhere.</p>
+<p class="reader-links"><a href="replicate.html">Get the code</a>
+<a href="build.html">Build your own tool</a>
+<a href="../workbench.html#plan">Plan a test</a></p>
+<ol class="chapter-list" role="list">
+{items}</ol>
+<h2>How I ran the experiments</h2>
+<p class="reader-lead">You can <a href="replicate.html">repeat the checks offline</a> or read about
+the <a href="methods.html">three-model comparison</a>, the <a href="build-logs.html">first build-log trial</a>,
+the <a href="build-confirmation.html">follow-up</a> and the <a href="study.html">payments pilot</a>.</p>
+<p class="reader-links"><a href="research.html">The research behind the examples</a>
+<a href="contributing.html">Contribute a change</a></p>""")
+
+
+def chapter_nav(slug):
+    sequence = ["index", *LESSONS, "build"]
+    labels = {"index": "All chapters", **LESSONS, "build": "Build your own tool"}
+    i = sequence.index(slug)
+    previous, following = sequence[i - 1], sequence[i + 1]
+    return f"""<nav class="turn-page" aria-label="Chapter navigation">
+  <a rel="prev" href="{previous}.html">← {labels[previous]}</a>
+  <a rel="next" href="{following}.html">{labels[following]} →</a>
+</nav>"""
+
+
+def article(slug, title, text):
+    html, sections = render(ROOT / SOURCES[slug], text)
+    trail = '<a href="index.html">All chapters</a>'
+    if slug in LESSONS:
+        trail += f' <span>Chapter {slug[:2]} · {LESSONS[slug]}</span>'
+        trail += ' <a href="replicate.html#get-the-examples">Get the code</a>'
+        if slug == "13-economics":
+            trail += ' <a href="../costs.html">Vary the costs</a>'
+        elif slug == "14-judgement":
+            trail += ' <a href="../workbench.html#plan">Draft a test plan</a>'
+        else:
+            trail += f' <a href="../compare.html#luna-{slug[:2]}">Compare this task</a>'
+        after = chapter_nav(slug)
+    else:
+        if slug != "replicate":
+            trail += ' <a href="replicate.html">Replicate</a>'
+        after = ('<p class="reader-links"><a href="../compare.html">Compare the results</a>'
+                 '<a href="../workbench.html">Try an exercise</a></p>')
+    contents = ""
+    if len(sections) >= 4:
+        links = "".join(f'<li><a href="#{s["id"]}">{s["name"]}</a></li>' for s in sections)
+        contents = (f'<details class="reader-toc"><summary>On this page</summary>'
+                    f'<ul>{links}</ul></details>')
+    return page(title, f"""<div class="reader-links">{trail}</div>
+<article class="lesson">
+<h1>{escape(title)}</h1>
+{contents}
+{html}
+</article>
+{after}""")
+
+
+def pages():
+    titles = {}
+    for slug, path in SOURCES.items():
+        text = (ROOT / path).read_text(encoding="utf-8")
+        heading, body = text.split("\n", 1)
+        title = heading.removeprefix("# ").removeprefix(f"{slug[:2]} · ")
+        titles[slug] = title
+        yield slug, article(slug, title, body)
+    yield "index", index(titles)
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--check", action="store_true", help="report stale pages without writing")
+    args = cli.parse_args()
+    if not args.check:
+        OUTPUT.mkdir(exist_ok=True)
+    stale = []
+    for slug, html in pages():
+        path = OUTPUT / f"{slug}.html"
+        if args.check:
+            if not path.exists() or html != path.read_text(encoding="utf-8"):
+                stale.append(path.name)
+        else:
+            path.write_text(html, encoding="utf-8", newline="\n")
+    if stale:
+        cli.error("Regenerate " + ", ".join(stale))
+
+
+if __name__ == "__main__":
+    main()

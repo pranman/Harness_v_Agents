@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can you stop halfway and safely resume? · Harness v Agents</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="../navigation.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../index.html">Essay</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../research.html">Research</a>
+      <a href="../workbench.html">Try it</a>
+    </nav>
+    <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
+  </div>
+</header>
+<main class="wrap reader" id="main">
+<div class="reader-links"><a href="index.html">All chapters</a> <span>Chapter 09 · Restartable migrations</span> <a href="replicate.html#get-the-examples">Get the code</a> <a href="../compare.html#luna-09">Compare this task</a></div>
+<article class="lesson">
+<h1>Can you stop halfway and safely resume?</h1>
+
+<p>Move six orders from integer pence to receipts in exact pounds. Order IDs
+have gaps and two orders have the same amount. A progress row stores the
+last processed ID. If a job reports “0 new inserts” on retry, is it done?</p>
+<p>Run the following at the project root with Python 3.11+ and its standard
+<code>sqlite3</code> module. Everything lives in temporary local databases.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.migration
+</code></pre>
+<h2 id="move-the-checkpoint-then-interrupt">Move the checkpoint, then interrupt</h2>
+<p>The <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/migration.py">worker</a> takes orders in ID order,
+two at a time. Batch one contains IDs 2 and 4. Batch two contains 8 and 11.
+A deliberate exception stops the worker after updating the checkpoint
+to 11 but before inserting the second pair of receipts. The connection
+closes. The next worker can see only committed changes.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>What survives?</th>
+<th>Two separate commits</th>
+<th>One transaction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Last ID on reopening</td>
+<td>11</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Receipts already durable</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>IDs inserted on resume</td>
+<td>20, 21</td>
+<td>8, 11, 20, 21</td>
+</tr>
+<tr>
+<td>New rows on another retry</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Final result</td>
+<td>Missing 8 and 11</td>
+<td>Six matching receipts</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both runs end at ID 21. The broken version can run forever without
+repairing the gap. In the safe version the exception rolls back the
+checkpoint along with the unfinished batch. A unique order ID prevents
+duplicates, and a conflict aborts the whole transaction.</p>
+<h2 id="prove-it-independently">Prove it independently</h2>
+<p>Compare every ordered pair of ID and amount to an uninterrupted run
+<strong>and</strong> a tiny hand-checked list. The first comparison tests recovery.
+The second catches a conversion error shared by both paths. Counts
+alone could miss a receipt attached to the wrong order.</p>
+<p><strong>Try it.</strong> Predict which IDs disappear if the last batch has only
+two rows. Then interrupt at the very first row.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.migration --size 4 --interrupt 2
+python -m harness_lab.migration --size 1 --interrupt 1
+</code></pre>
+<p>The split commits lose 20 and 21 in the first experiment, then 2 in the
+second. The transactional runs should match all six rows both times.</p>
+<h2 id="adapt-the-test-before-adapting-the-worker">Adapt the test before adapting the worker</h2>
+<p>Write down your source key, the target uniqueness rule, and what a
+checkpoint promises. Force a failure before and after each durable
+write. Reopen the store and reconcile by key, including transformed
+values and unexpected extra rows. Keep those checks as a release gate.</p>
+<p>This lesson assumes a single writer and frozen input. It simulates an
+exception, without testing power failure. A live source needs an
+explicit strategy for edits behind the cursor. A remote side effect
+such as sending an email needs its own replay protection because this
+database transaction cannot roll it back.</p>
+<p><a href="https://github.com/pranman/Harness_v_Agents/blob/main/tests/test_migration.py">Boundary tests</a> · <a href="index.html">Project guide</a></p>
+</article>
+<nav class="turn-page" aria-label="Chapter navigation">
+  <a rel="prev" href="08-performance.html">← Performance</a>
+  <a rel="next" href="10-reconciliation.html">Reconciliation →</a>
+</nav>
+</main>
+<footer class="wrap">
+  <a href="../index.html"><img src="../mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+  <a href="../confirmation.html">Experiments</a>
+  <a href="../case.html">Click</a>
+  <a href="../costs.html">Costs</a>
+  <a href="index.html">Chapters</a>
+  <a href="replicate.html">Replicate</a>
+  <a href="#top">Top ↑</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build a tool you can hand to a teammate · Harness v Agents</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="../navigation.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../index.html">Essay</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../research.html">Research</a>
+      <a href="../workbench.html">Try it</a>
+    </nav>
+    <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
+  </div>
+</header>
+<main class="wrap reader" id="main">
+<div class="reader-links"><a href="index.html">All chapters</a> <a href="replicate.html">Replicate</a></div>
+<article class="lesson">
+<h1>Build a tool you can hand to a teammate</h1>
+<details class="reader-toc"><summary>On this page</summary><ul><li><a href="#1-write-down-the-decision">1. Write down the decision</a></li><li><a href="#2-save-the-reusable-part">2. Save the reusable part</a></li><li><a href="#3-give-the-tool-a-test-it-can-fail">3. Give the tool a test it can fail</a></li><li><a href="#4-try-the-next-supplier">4. Try the next supplier</a></li><li><a href="#5-take-the-idea-to-work">5. Take the idea to work</a></li></ul></details>
+<p>A supplier sends a price list with a <code>qty</code> column. Your importer expects <code>quantity</code>. You fix Monday’s file by hand. On Tuesday another supplier sends <code>sku,qty,qty_note</code>. A global replacement would silently rename the notes column too.</p>
+<p><strong>Your job is to propose a new header and decide when to stop.</strong> Work in a new scratch folder with Python 3.11 or newer. The examples use tuples, which keep column names in order and preserve duplicates. No files are imported into a shop.</p>
+<h2 id="1-write-down-the-decision">1. Write down the decision</h2>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Header</th>
+<th>Decision</th>
+<th>Proposed header</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sku,qty,qty_note</code></td>
+<td>Change the exact match</td>
+<td><code>sku,quantity,qty_note</code></td>
+</tr>
+<tr>
+<td><code>sku,quantity</code></td>
+<td>Keep it</td>
+<td><code>sku,quantity</code></td>
+</tr>
+<tr>
+<td><code>sku,qty,quantity</code></td>
+<td>Ask which column is authoritative</td>
+<td>Original header</td>
+</tr>
+<tr>
+<td><code>sku,qty,qty</code></td>
+<td>Ask why the column appears twice</td>
+<td>Original header</td>
+</tr>
+<tr>
+<td><code>sku,qty_note</code></td>
+<td>Ask where the required quantity is</td>
+<td>Original header</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rule covers <strong>one</strong> quantity column. Preserve every other name and position. Spelling and case matter. This check says nothing about values in the rows.</p>
+<p>If you use an agent, give it this table and ask for a function named <code>propose</code>. Require it to return a decision (<code>change</code>, <code>keep</code> or <code>review</code>) and a tuple of headers. Keep file access and imports out of the function. Review any generated code before running it. You can do the whole exercise offline with the version below.</p>
+<h2 id="2-save-the-reusable-part">2. Save the reusable part</h2>
+<p>Create <code>rename_column.py</code> in your scratch folder.</p>
+<pre tabindex="0"><code class="language-python">def propose(header):
+    if header.count(&quot;qty&quot;) + header.count(&quot;quantity&quot;) != 1:
+        return &quot;review&quot;, header
+    if &quot;quantity&quot; in header:
+        return &quot;keep&quot;, header
+    updated = tuple(&quot;quantity&quot; if name == &quot;qty&quot; else name for name in header)
+    return &quot;change&quot;, updated
+</code></pre>
+<p>Only the header goes in. The function can propose a change without writing to anyone’s file. A colleague can call it tomorrow without starting an agent.</p>
+<h2 id="3-give-the-tool-a-test-it-can-fail">3. Give the tool a test it can fail</h2>
+<p>Create <code>check.py</code> beside it. The expected answers come from the table. Calculating them with <code>propose</code> itself would let the same mistake appear on both sides of the comparison.</p>
+<pre tabindex="0"><code class="language-python">from rename_column import propose
+
+cases = [
+    ((&quot;sku&quot;, &quot;qty&quot;, &quot;qty_note&quot;), &quot;change&quot;, (&quot;sku&quot;, &quot;quantity&quot;, &quot;qty_note&quot;)),
+    ((&quot;sku&quot;, &quot;quantity&quot;), &quot;keep&quot;, (&quot;sku&quot;, &quot;quantity&quot;)),
+    ((&quot;sku&quot;, &quot;qty&quot;, &quot;quantity&quot;), &quot;review&quot;, (&quot;sku&quot;, &quot;qty&quot;, &quot;quantity&quot;)),
+    ((&quot;sku&quot;, &quot;qty&quot;, &quot;qty&quot;), &quot;review&quot;, (&quot;sku&quot;, &quot;qty&quot;, &quot;qty&quot;)),
+    ((&quot;sku&quot;, &quot;qty_note&quot;), &quot;review&quot;, (&quot;sku&quot;, &quot;qty_note&quot;)),
+]
+
+for before, decision, expected in cases:
+    actual = propose(before)
+    if actual != (decision, expected):
+        raise SystemExit(f&quot;FAIL {before} gave {actual}, expected {(decision, expected)}&quot;)
+    second = &quot;review&quot; if decision == &quot;review&quot; else &quot;keep&quot;
+    if propose(expected) != (second, expected):
+        raise SystemExit(f&quot;FAIL second pass on {expected}&quot;)
+    print(decision, &quot;,&quot;.join(expected))
+</code></pre>
+<p>Run <code>python check.py</code> from that folder. Compare all five lines with this output.</p>
+<pre tabindex="0"><code class="language-text">change sku,quantity,qty_note
+keep sku,quantity
+review sku,qty,quantity
+review sku,qty,qty
+review sku,qty_note
+</code></pre>
+<p>Three referrals passed their tests. They still need a person. Counting five automatic imports would be wrong.</p>
+<p><strong>Prove the check works.</strong> In <code>rename_column.py</code> replace the <code>updated =</code> line with <code>updated = tuple(name.replace("qty", "quantity") for name in header)</code>. Run the check again. It should stop on the first case with <code>quantity_note</code> in the actual answer. Undo that one edit and run the check again. A clean second pass alone would have missed this bug.</p>
+<h2 id="4-try-the-next-supplier">4. Try the next supplier</h2>
+<p>Keep the tool unchanged. Predict what it will do with a column in a different position. Try this command in the scratch folder.</p>
+<pre tabindex="0"><code class="language-sh">python -c &quot;from rename_column import propose; print(propose(('qty', 'sku', 'price')))&quot;
+</code></pre>
+<p>Expect <code>('change', ('quantity', 'sku', 'price'))</code>. This is a practice case. You can already see the answer.</p>
+<p><strong>Your turn.</strong> A supplier confirms that <code>units</code> also means quantity. Add these entries inside the <code>cases</code> list, then run <code>python check.py</code> before changing the tool.</p>
+<pre tabindex="0"><code class="language-python">    ((&quot;sku&quot;, &quot;units&quot;), &quot;change&quot;, (&quot;sku&quot;, &quot;quantity&quot;)),
+    ((&quot;qty&quot;, &quot;units&quot;), &quot;review&quot;, (&quot;qty&quot;, &quot;units&quot;)),
+    ((&quot;units_note&quot;, &quot;units&quot;), &quot;change&quot;, (&quot;units_note&quot;, &quot;quantity&quot;)),
+</code></pre>
+<p>The first new case fails because the old rule sends <code>units</code> for review. Make the smallest change that passes all eight cases. Which rule prevents two columns from being renamed to the same thing?</p>
+<details>
+<summary>Check one solution</summary>
+<p>Replace the function in <code>rename_column.py</code> with this version.</p>
+<pre tabindex="0"><code class="language-python">def propose(header):
+    aliases = {&quot;qty&quot;, &quot;units&quot;}
+    matches = sum(name in aliases or name == &quot;quantity&quot; for name in header)
+    if matches != 1:
+        return &quot;review&quot;, header
+    if &quot;quantity&quot; in header:
+        return &quot;keep&quot;, header
+    return &quot;change&quot;, tuple(&quot;quantity&quot; if name in aliases else name for name in header)
+</code></pre>
+<p>Counting matching positions catches repeated names as well as mixed aliases. Run <code>python check.py</code> again and check the final three lines.</p>
+<pre tabindex="0"><code class="language-text">change sku,quantity
+review qty,units
+change units_note,quantity
+</code></pre>
+</details>
+<h2 id="5-take-the-idea-to-work">5. Take the idea to work</h2>
+<p>The tool proposes. The test harness supplies examples, checks the answers and runs the tool again. An agent harness can also supply context and tools to a model while it works. For this exact rule a script and tests are enough.</p>
+<p>For an honest trial, ask a teammate to reserve a different supplier’s fictional format and write the expected decision first. Keep it outside the development examples and the agent’s workspace. Freeze the tool and the checks, then compare the old process and the tool on separate copies. Have your teammate grade both. A fix after seeing the result creates a new version that needs another fresh case.</p>
+<p>Copy these prompts or fill in the <a href="../workbench.html#plan">test plan in the local field guide</a>.</p>
+<pre tabindex="0"><code class="language-text">One ticket arrives when ...
+Today a person or agent has to ...
+Given ... the tool may propose ...
+It must preserve ... and ask for review when ...
+A plausible wrong answer is ... My independent check catches it by ...
+The person who can approve an actual change is ...
+Before seeing ... I will freeze ...
+I will stop the trial if ...
+I expect ... tickets per month. Setup takes ... minutes.
+Per ticket I will record the decision, errors, review time and repairs.
+</code></pre>
+<p>Count each independently arriving job once. Record the time spent on failures and referrals too. Stop on an unsafe edit and find out why it slipped through. If quality matches, vary the costs in <a href="13-economics.html">chapter 13</a>. If nobody can agree on the expected answer, start with <a href="14-judgement.html">chapter 14</a>.</p>
+<p><a href="index.html">Back to the lesson index</a></p>
+</article>
+<p class="reader-links"><a href="../compare.html">Compare the results</a><a href="../workbench.html">Try an exercise</a></p>
+</main>
+<footer class="wrap">
+  <a href="../index.html"><img src="../mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+  <a href="../confirmation.html">Experiments</a>
+  <a href="../case.html">Click</a>
+  <a href="../costs.html">Costs</a>
+  <a href="index.html">Chapters</a>
+  <a href="replicate.html">Replicate</a>
+  <a href="#top">Top ↑</a>
+</footer>
+</body>
+</html>

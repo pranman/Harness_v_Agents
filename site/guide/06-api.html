@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which existing caller breaks? · Harness v Agents</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="../navigation.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../index.html">Essay</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../research.html">Research</a>
+      <a href="../workbench.html">Try it</a>
+    </nav>
+    <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
+  </div>
+</header>
+<main class="wrap reader" id="main">
+<div class="reader-links"><a href="index.html">All chapters</a> <span>Chapter 06 · API compatibility</span> <a href="replicate.html#get-the-examples">Get the code</a> <a href="../compare.html#luna-06">Compare this task</a></div>
+<article class="lesson">
+<h1>Which existing caller breaks?</h1>
+
+<p>Your delivery API returns integer pence. A 2 kg parcel travelling to
+zone 3 costs <code>40 × 2 + 75 × 3 = 305</code> pence. Add an optional tracking
+service without changing the existing quote.</p>
+<p>Run both commands from the project root with Python 3.11+. All callers
+and implementations are <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/api.py">local functions</a>.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.api --keywords-only
+python -m harness_lab.api
+</code></pre>
+<h2 id="choose-between-three-proposals">Choose between three proposals</h2>
+<p>First, pretend the website is your only integration test. It calls
+<code>quote(weight=2, zone=3)</code>. Reordering those two parameters still returns
+305. Now include the parcel counter and mobile app.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Existing call</th>
+<th>Optional tracking</th>
+<th>Swap parameters</th>
+<th>Require tracking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Counter · <code>quote(2, 3)</code></td>
+<td>305</td>
+<td><strong>270</strong></td>
+<td>Rejected</td>
+</tr>
+<tr>
+<td>Website · <code>quote(weight=2, zone=3)</code></td>
+<td>305</td>
+<td>305</td>
+<td>Rejected</td>
+</tr>
+<tr>
+<td>Mobile · <code>quote(2, zone=3)</code></td>
+<td>305</td>
+<td>Rejected</td>
+<td>Rejected</td>
+</tr>
+</tbody>
+</table></div>
+<p>The counter still passes two integers. The new function interprets them
+as zone 2 and weight 3, silently undercharging by 35p. Mobile binds
+<code>zone</code> twice. These failures need different checks.</p>
+<ol>
+<li><strong>Bind the arguments.</strong> Python's <code>inspect.signature(...).bind(...)</code>
+   catches missing, repeated and unsupported arguments.</li>
+<li><strong>Replay each accepted call.</strong> Compare the result and its type with
+   the reference. Distinguish a runtime exception from a rejected call.</li>
+</ol>
+<p>The additive version keeps the original order and uses a keyword-only
+<code>tracked=False</code>. A caller that explicitly enables it pays 405p. Keep
+that new behaviour in its own test.</p>
+<p><strong>Try it.</strong> Would <code>quote(2, 2)</code> expose the swap? Both interpretations
+return 230p. Choose asymmetric values whenever position matters.</p>
+<h2 id="apply-the-check-before-releasing-an-api">Apply the check before releasing an API</h2>
+<p>Collect sanitised examples of how real clients supply arguments. Keep
+positional, named and mixed calls, default omissions and expected errors.
+Replay them against the old and proposed versions using fake external
+services. For writes, compare recorded effects too. For HTTP, include
+status, response fields, types and error formats. Passing these samples
+supports compatibility for the callers you actually covered.</p>
+<p><a href="https://github.com/pranman/Harness_v_Agents/blob/main/tests/test_api.py">Local checks</a> · <a href="index.html">Project guide</a></p>
+</article>
+<nav class="turn-page" aria-label="Chapter navigation">
+  <a rel="prev" href="05-mutation.html">← Mutation testing</a>
+  <a rel="next" href="07-intermittent.html">Intermittent bugs →</a>
+</nav>
+</main>
+<footer class="wrap">
+  <a href="../index.html"><img src="../mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+  <a href="../confirmation.html">Experiments</a>
+  <a href="../case.html">Click</a>
+  <a href="../costs.html">Costs</a>
+  <a href="index.html">Chapters</a>
+  <a href="replicate.html">Replicate</a>
+  <a href="#top">Top ↑</a>
+</footer>
+</body>
+</html>

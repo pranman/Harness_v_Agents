@@ -1,0 +1,131 @@
+<!doctype html>
+<!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The function Google kept · Harness v Agents</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="../navigation.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../index.html">Essay</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../research.html">Research</a>
+      <a href="../workbench.html">Try it</a>
+    </nav>
+    <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
+  </div>
+</header>
+<main class="wrap reader" id="main">
+<div class="reader-links"><a href="index.html">All chapters</a> <a href="replicate.html">Replicate</a></div>
+<article class="lesson">
+<h1>The function Google kept</h1>
+
+<p>Two machines can run the same job. Put it on one and it uses up the
+last of the memory, leaving processors idle. Put it on the other and
+there’s room for another job. A scheduler makes that choice again and again.</p>
+<p>Google DeepMind <a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/">reports that a change to Google’s scheduler</a>
+recovered an average of <strong>0.7% of Google’s worldwide computing capacity</strong>
+that would otherwise have gone unused. By the time the team wrote about
+it in May 2025, the change had been running in production for over a year.</p>
+<p>The code fits in a few lines. <a href="https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/AlphaEvolve.pdf#page=14">Figure 6 of the AlphaEvolve paper</a>
+shows a function that compares a job’s CPU and memory demands with what
+a machine has left. Borg, Google’s scheduler, already knew which machines
+could run the job. The new function helped rank those machines.</p>
+<p>Much of the work happened before Borg used that function for the first time.
+As <a href="https://arxiv.org/abs/2506.13131">Alexander Novikov and colleagues describe</a>,
+Gemini models proposed code changes. AlphaEvolve ran candidates, kept
+scores and fed promising programs back into the search. For Borg, the
+team simulated historical workloads, tested the winning rule on fresh
+data and checked the effect after rollout. Each new job gets the benefit
+of the search for the price of evaluating a short formula.</p>
+<p>That last distinction matters to anyone budgeting for a tool. The 0.7%
+measures recovered capacity. It tells us little about how much the team
+spent finding the rule, or how many times a smaller team would need to
+use a program to justify building it.</p>
+<h2 id="what-makes-a-rule-worth-keeping">What makes a rule worth keeping?</h2>
+<p>Suppose a driver always visits the nearest remaining stop. That’s a
+cheap decision, but it might leave a long trip home. In <a href="https://ai4co.github.io/reevo/">ReEvo</a>,
+Haoran Ye and colleagues had a model compare pairs of scored rules and
+suggest changes for the next generation. One rule weighs distances to
+the stops still to come when choosing the next one. On 21 travelling
+salesman examples, its tours averaged 14.6% above the optimal length.
+The nearest-neighbour baseline averaged 25.4% above it.
+<a href="https://arxiv.org/pdf/2402.01145">Table 2 and Heuristic 12, NeurIPS 2024</a>
+give the comparisons and the rule itself.</p>
+<p>A longer route can still be a valid tour. A faster payments migration
+that charges one customer twice has failed. In our <a href="study.html#find-the-double-charge">scripted rehearsal</a>,
+a patch did exactly that and then passed the check for an empty second
+edit. Running the program twice answered a useful question. Counting
+the charges answered a more important one.</p>
+<h2 id="does-the-next-job-still-need-a-model">Does the next job still need a model?</h2>
+<p>In <a href="https://arxiv.org/abs/2209.07753">Code as Policies</a>, Jacky Liang and
+colleagues had a language model write robot controllers. A program could
+read an object’s current position and call an existing movement routine.
+The robot already had ways to see and move. Likewise, our <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/study/program.py">payments interpreter</a>
+can already parse a call and format a decimal amount. The model writes
+rules for when to use those operations. Give it a different set of
+operations and the difficulty of the assignment changes.</p>
+<p>Even a reusable function may need someone to call it. In <a href="https://arxiv.org/abs/2305.17126">Large Language Models as Tool Makers</a>,
+Tianle Cai and colleagues used GPT-4 to write tools for reasoning tasks
+and GPT-3.5 to apply them to new problems. They report comparable
+performance at lower inference cost than using GPT-4 for both jobs.
+Every new request still had a model in the loop.</p>
+<p><a href="https://arxiv.org/pdf/2605.05485">ReaComp</a> went a step further.
+Atharva Naik and colleagues gave coding agents worked examples of
+reasoning and asked them to build search programs. On PBEBench-Hard,
+the programs had to infer a sequence of string replacements from
+examples. Taken together, seven solvers found a correct answer on
+84.7% of tasks without any model calls at test time (Table 2).
+That result depends on a restricted language of possible answers.
+Building the solvers and running their searches still cost something.</p>
+<p>In our <a href="study.html#live-pilot">live payments pilot</a>, even the general agent
+saved a tool on its first ticket in each run. It matched the program built
+in advance on automatic completions. On six assignments it also left
+ambiguous work untouched without telling anyone. The useful distinction
+between those two programs was what happened when they <strong>couldn’t</strong> finish.</p>
+<h2 id="how-much-difference-did-the-harness-make">How much difference did the harness make?</h2>
+<p>Anthropic’s <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>
+draws a useful line between workflows whose steps the developer specifies
+and agents that choose their own next step. It’s engineering guidance.
+To measure the effect of a particular choice, such as which build logs to
+show the model, we need a comparison on the same jobs.</p>
+<p>In <a href="https://arxiv.org/pdf/2610.32131">Pairing Matters</a>, Lu Zhao,
+Christopher M. Poskitt and David Lo ran three coding models with six
+harnesses on 100 SWE-bench Verified tasks. Qwen3-Coder-Next resolved
+63 tasks with OpenHands and 19 with AutoCodeRover (Table III). That
+44-point spread was the largest they observed. With another model,
+the order changed.</p>
+<p>Yangze Liu and Zhongyi Han added a telling control in <a href="https://arxiv.org/abs/2610.04433">What Does a Harness Buy? Tokens, Mostly</a>
+(version 2, Figure 2). In a different study of seven models and three
+harnesses, they also reran unchanged configurations. On 45 hard tasks,
+swapping harnesses flipped a median 13% of pass/fail outcomes. Simply
+running again flipped the same proportion. A flip can go either way.
+Some model and harness pairings still showed substantial differences.</p>
+<p>That’s why the <a href="study.html#what-clears-the-bar">payment results</a> count
+24 distinct services even though we have 192 grades. Four approaches
+and two runs let us compare answers to the same ticket. Only a new
+service can tell us how the rule fares on the next one.</p>
+</article>
+<p class="reader-links"><a href="../compare.html">Compare the results</a><a href="../workbench.html">Try an exercise</a></p>
+</main>
+<footer class="wrap">
+  <a href="../index.html"><img src="../mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+  <a href="../confirmation.html">Experiments</a>
+  <a href="../case.html">Click</a>
+  <a href="../costs.html">Costs</a>
+  <a href="index.html">Chapters</a>
+  <a href="replicate.html">Replicate</a>
+  <a href="#top">Top ↑</a>
+</footer>
+</body>
+</html>

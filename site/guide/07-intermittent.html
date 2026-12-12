@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two buyers, one item, two confirmations · Harness v Agents</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="../navigation.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../index.html">Essay</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../research.html">Research</a>
+      <a href="../workbench.html">Try it</a>
+    </nav>
+    <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
+  </div>
+</header>
+<main class="wrap reader" id="main">
+<div class="reader-links"><a href="index.html">All chapters</a> <span>Chapter 07 · Intermittent bugs</span> <a href="replicate.html#get-the-examples">Get the code</a> <a href="../compare.html#luna-07">Compare this task</a></div>
+<article class="lesson">
+<h1>Two buyers, one item, two confirmations</h1>
+
+<p>The last unit sold twice. The stock counter still says zero. You rerun
+checkout and everything passes. How can you reproduce the bug without
+depending on the machine's timing?</p>
+<p>From the project root run this <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/intermittent.py">offline replay</a>
+with Python 3.11+ and its standard SQLite module.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.intermittent --schedule AABB
+python -m harness_lab.intermittent --schedule ABBA
+python -m harness_lab.intermittent
+</code></pre>
+<h2 id="capture-the-order-of-events">Capture the order of events</h2>
+<p>Each letter advances a shopper by one step. Their first turn reads
+availability. Their second tries to reserve one unit. Each SQL statement
+commits independently in an in-memory database.</p>
+<p>With <code>AABB</code>, A finishes before B reads. Both implementations work.
+With <code>ABBA</code>, both shoppers see one unit before either has reserved it.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Turn</th>
+<th>Using the earlier read</th>
+<th>Conditional update</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A reads</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>B reads</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>B writes</td>
+<td>Sets stock to 0, succeeds</td>
+<td>Decrements stock, succeeds</td>
+</tr>
+<tr>
+<td>A writes</td>
+<td>Sets stock to 0 again, succeeds</td>
+<td>Changes no rows, declines</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check <strong>both</strong> remaining stock and the number of successful reservations.
+The fixed update tests availability and decrements it together.</p>
+<pre tabindex="0"><code class="language-sql">UPDATE stock SET remaining = remaining - 1 WHERE remaining &gt; 0
+</code></pre>
+<p>Only a caller that changed one row gets a confirmation.</p>
+<h2 id="turn-the-failure-into-a-regression-test">Turn the failure into a regression test</h2>
+<p><strong>Try it.</strong> Predict who wins with <code>ABAB</code>. A writes first. The conditional
+update must decline B. Without a schedule argument the command tries all
+six valid orders. Four expose the stale read. Those four cases say nothing
+about their frequency on a real server. Repeated random runs can favour
+serial schedules and never exercise the overlap.</p>
+<p>For your own incident, capture request IDs, the sequence of reads and
+writes and a sanitised starting state. Make the test pause each actor
+at the relevant boundary and release them in the recorded order. Check
+the external promises as well as the stored state.</p>
+<p>This model controls statement order on one connection. Real deployments
+also need separate tests for concurrent connections, transaction isolation
+and retries. Keep the smallest reproducible schedule as a fast local check.</p>
+<p><a href="https://github.com/pranman/Harness_v_Agents/blob/main/tests/test_intermittent.py">Local checks</a> · <a href="index.html">Project guide</a></p>
+</article>
+<nav class="turn-page" aria-label="Chapter navigation">
+  <a rel="prev" href="06-api.html">← API compatibility</a>
+  <a rel="next" href="08-performance.html">Performance →</a>
+</nav>
+</main>
+<footer class="wrap">
+  <a href="../index.html"><img src="../mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+  <a href="../confirmation.html">Experiments</a>
+  <a href="../case.html">Click</a>
+  <a href="../costs.html">Costs</a>
+  <a href="index.html">Chapters</a>
+  <a href="replicate.html">Replicate</a>
+  <a href="#top">Top ↑</a>
+</footer>
+</body>
+</html>

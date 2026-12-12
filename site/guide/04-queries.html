@@ -1,0 +1,111 @@
+<!doctype html>
+<!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can the order list stay complete in two queries? · Harness v Agents</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="../navigation.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="../index.html">Essay</a>
+      <a href="../compare.html">Compare</a>
+      <a href="../research.html">Research</a>
+      <a href="../workbench.html">Try it</a>
+    </nav>
+    <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
+  </div>
+</header>
+<main class="wrap reader" id="main">
+<div class="reader-links"><a href="index.html">All chapters</a> <span>Chapter 04 · Database queries</span> <a href="replicate.html#get-the-examples">Get the code</a> <a href="../compare.html#luna-04">Compare this task</a></div>
+<article class="lesson">
+<h1>Can the order list stay complete in two queries?</h1>
+
+<p>A list endpoint fetches orders and then queries each order for its lines.
+That pattern is called <strong>N+1</strong>. Fetching 100 orders costs 101 statements.
+Each individual query can be quick while the whole page gets slower.</p>
+<p>Run from the project root with Python 3.11+ and its standard SQLite module.
+The <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/queries.py">demo</a> traces real statements against
+an in-memory database. Fixture setup finishes before counting starts.</p>
+<pre tabindex="0"><code class="language-sh">python -m harness_lab.queries
+python -m harness_lab.queries --orders 2
+</code></pre>
+<h2 id="decide-which-change-to-ship">Decide which change to ship</h2>
+<p>Every third order has no lines yet. The caller expects an empty list for
+it, with orders sorted by ID and lines sorted by position. Predict which
+implementation loses order 3.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Implementation</th>
+<th style="text-align: right;">3 orders</th>
+<th style="text-align: right;">100 orders</th>
+<th>Complete response?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fetch lines per order</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">101</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Inner join</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>Loses 1 and 33 orders respectively</td>
+</tr>
+<tr>
+<td>Fetch orders, then all lines</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The inner join can only emit matching pairs. A parent with no lines
+has no match. The two-query version starts every order with an empty
+list and appends the lines during a second pass. The check compares the
+entire ordered response before accepting the statement count.</p>
+<p><strong>Try it.</strong> The two-order run has no empty orders, so all three methods
+agree. Add a third. One new input changes the decision. Then try building
+a single-query version with a left join. When the line is absent, retain
+the order with an empty list instead of appending a null item.</p>
+<h2 id="apply-the-check-to-a-real-endpoint">Apply the check to a real endpoint</h2>
+<p>Capture SQL around one request. Keep authentication and setup outside
+the count if you are testing only the list function. Run it for an empty
+page, a small page and a full page. Include repeated products, missing
+children and a tie in the normal sort key. Compare actual ordered values
+and enforce a query budget that stays fixed as the page grows.</p>
+<p>This example reads the whole table. For a paginated service, restrict the
+second read to the requested parent IDs and preserve the same permissions
+and snapshot. A query budget measures round trips. Check transferred rows,
+memory and elapsed time separately before claiming a speedup.</p>
+<p><a href="https://github.com/pranman/Harness_v_Agents/blob/main/tests/test_queries.py">Local checks</a> · <a href="index.html">Project guide</a></p>
+</article>
+<nav class="turn-page" aria-label="Chapter navigation">
+  <a rel="prev" href="03-build-logs.html">← Build logs</a>
+  <a rel="next" href="05-mutation.html">Mutation testing →</a>
+</nav>
+</main>
+<footer class="wrap">
+  <a href="../index.html"><img src="../mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+  <a href="../confirmation.html">Experiments</a>
+  <a href="../case.html">Click</a>
+  <a href="../costs.html">Costs</a>
+  <a href="index.html">Chapters</a>
+  <a href="replicate.html">Replicate</a>
+  <a href="#top">Top ↑</a>
+</footer>
+</body>
+</html>
