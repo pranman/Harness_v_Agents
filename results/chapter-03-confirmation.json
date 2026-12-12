@@ -1,0 +1,216 @@
+{
+  "elapsed_ns": 204588871700,
+  "bound_nanos": 21288850,
+  "budget_nanos": 1000000000,
+  "stop": null,
+  "reply_shapes": {
+    "one_text": 195,
+    "multiple_text": 4
+  },
+  "date": "2026-12-12",
+  "format": "aggregate-only",
+  "development": false,
+  "builds": 60,
+  "accounts": {
+    "A2": {
+      "diagnosed": 43,
+      "review": 12,
+      "guess": 0,
+      "unnecessary": 1,
+      "wrong": 4,
+      "failure": 0,
+      "exact": 55,
+      "calls": 122,
+      "input_tokens": 39560,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1819,
+      "standard_nanos": 4865500,
+      "uncached_nanos": 4865500,
+      "bound_nanos": 12379675,
+      "unknown_usage": 0,
+      "local_ns": 36592500,
+      "provider_ns": 117893186700,
+      "provider_error": 2,
+      "trace": 60,
+      "search": 0,
+      "repair": 2,
+      "limit": 0,
+      "no_calls": 0
+    },
+    "B2": {
+      "diagnosed": 48,
+      "review": 12,
+      "guess": 0,
+      "unnecessary": 0,
+      "wrong": 0,
+      "failure": 0,
+      "exact": 60,
+      "calls": 12,
+      "input_tokens": 806,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 144,
+      "standard_nanos": 152600,
+      "uncached_nanos": 152600,
+      "bound_nanos": 340450,
+      "unknown_usage": 0,
+      "local_ns": 20872300,
+      "provider_ns": 10362717200,
+      "provider_error": 0,
+      "trace": 60,
+      "search": 0,
+      "repair": 0,
+      "limit": 0,
+      "no_calls": 49
+    },
+    "D2": {
+      "diagnosed": 37,
+      "review": 12,
+      "guess": 0,
+      "unnecessary": 11,
+      "wrong": 0,
+      "failure": 0,
+      "exact": 49,
+      "calls": 0,
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "standard_nanos": 0,
+      "uncached_nanos": 0,
+      "bound_nanos": 0,
+      "unknown_usage": 0,
+      "local_ns": 19083800,
+      "provider_ns": 0,
+      "provider_error": 0,
+      "trace": 60,
+      "search": 0,
+      "repair": 0,
+      "limit": 0,
+      "no_calls": 60
+    },
+    "B1": {
+      "diagnosed": 42,
+      "review": 9,
+      "guess": 1,
+      "unnecessary": 4,
+      "wrong": 2,
+      "failure": 2,
+      "exact": 51,
+      "calls": 65,
+      "input_tokens": 27757,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1791,
+      "output_tokens": 1134,
+      "standard_nanos": 3387475,
+      "uncached_nanos": 3342700,
+      "bound_nanos": 8568725,
+      "unknown_usage": 0,
+      "local_ns": 17381800,
+      "provider_ns": 76224598900,
+      "provider_error": 2,
+      "trace": 0,
+      "search": 0,
+      "repair": 0,
+      "limit": 0,
+      "no_calls": 0
+    }
+  },
+  "exact_by_group": {
+    "short": {
+      "A2": 11,
+      "B2": 12,
+      "D2": 10,
+      "B1": 12
+    },
+    "wide": {
+      "A2": 10,
+      "B2": 12,
+      "D2": 8,
+      "B1": 7
+    },
+    "joined": {
+      "A2": 11,
+      "B2": 12,
+      "D2": 10,
+      "B1": 11
+    },
+    "double": {
+      "A2": 11,
+      "B2": 12,
+      "D2": 9,
+      "B1": 12
+    },
+    "missing": {
+      "A2": 12,
+      "B2": 12,
+      "D2": 12,
+      "B1": 9
+    }
+  },
+  "statuses": {
+    "A2": {
+      "returned": 120,
+      "provider_error": 2
+    },
+    "B2": {
+      "returned": 12
+    },
+    "D2": {},
+    "B1": {
+      "returned": 63,
+      "provider_error": 2
+    }
+  },
+  "log_lines": 3718,
+  "pairs": {
+    "A2_only": 0,
+    "B2_only": 5,
+    "equal": 55
+  },
+  "pairs_without_provider_error": {
+    "builds": 58,
+    "A2": 53,
+    "B2": 58
+  },
+  "delta_points": 8.333333333333334,
+  "interval": [
+    1.6666666666666667,
+    15.0
+  ],
+  "superiority": false,
+  "total_cost_usd": null,
+  "secondary": {
+    "savings_interval": [
+      95.6981645046485,
+      98.56138927603159
+    ],
+    "passed": true,
+    "standard_reduction_pct": 97.19033672455726,
+    "uncached_reduction_pct": 97.19033672455726
+  },
+  "seal": {
+    "source_sha256": "b6ab79209930fd25c59f9e353aed993ea02044085be20ba97a31a09a99ae37eb",
+    "seed_sha256": "a09e08838c3ea92af7afd396141f001a79b8f1b49e08fe58c9feba52c47752df",
+    "phrases_sha256": "81f294828c92d633c60a857c30a86ba4e8ab1bfe4c2b9ede1973dd4a84f9a866",
+    "python": "3.12.6",
+    "sample_sha256": "6120130ffc2e0bbe73f368d1f4c33a07185e7832f7b25f9c295433d6931f561a"
+  },
+  "settings": {
+    "model": "gpt-6-luna",
+    "store": false,
+    "service_tier": "default",
+    "tools": [],
+    "reasoning": {
+      "effort": "none"
+    },
+    "max_output_tokens": 1024,
+    "text": {
+      "format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "aggregate_sha256": "b093416fc297f99983ed035e2b0c1dc167f30ee65a021f0ca9f0deb4dd3b25d2"
+}
