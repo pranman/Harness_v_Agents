@@ -114,10 +114,13 @@
         </details>
         <details>
           <summary>Verify the arithmetic offline</summary>
-          <p>From the repository root, run the following with Python 3.11 or later. The check verifies the published totals and decision rule. Individual logs and model responses are private, so readers can’t independently regrade the assignments or recompute the paired interval.</p>
+          <p>This command checks the totals and decision rule. Run it from the repository root with Python 3.11 or later.</p>
           <code>python -m unittest discover -s tests -p test_triage_totals.py</code>
+          <p>Both approaches got the same five builds right. There are only <a href="https://github.com/pranman/Harness_v_Agents/blob/63de42a5671a2ebe9ac1e98f1aed7b15fc527bca/docs/BUILD_LOGS.md#can-we-check-the-accuracy-interval-without-the-logs">four ways to distribute those five</a> across the groups that fit the public counts. Counting every possible resample gives the same endpoints for all four, +33.3 and +66.7 percentage points.</p>
+          <code>python tools/check_build_interval.py</code>
+          <p>This independently checks the accuracy interval for these 48 builds. The public totals don’t reveal the original 10,000 draws, individual grades or per-build costs.</p>
         </details>
-        <p class="sources"><a href="https://github.com/pranman/Harness_v_Agents/blob/88f7d760ca8ef70b9d5d7d85c039e8bae75c32ff/results/chapter-03-live.json">Published totals ↗</a> · <a href="https://github.com/pranman/Harness_v_Agents/blob/b22430c048c2609935df60f61997662df9d189a9/docs/BUILD_LOGS.md">Method and limits ↗</a></p>
+        <p class="sources"><a href="https://github.com/pranman/Harness_v_Agents/blob/88f7d760ca8ef70b9d5d7d85c039e8bae75c32ff/results/chapter-03-live.json">Published totals ↗</a> · <a href="https://github.com/pranman/Harness_v_Agents/blob/63de42a5671a2ebe9ac1e98f1aed7b15fc527bca/docs/BUILD_LOGS.md">Method and limits ↗</a></p>
       </section>
     </article>
   </main>

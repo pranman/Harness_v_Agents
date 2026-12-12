@@ -60,7 +60,7 @@ Open the [Click case](../site/case.html), select two revisions with the keyboard
 
 Open the [build logs](../site/builds.html). In the error list, the original line numbers should be 1, 4, 5, 6 and 8. The dependency trace should show 3, 4, 6 and 8. Compare those views with the offline command in the disclosure.
 
-The homepage figure counts correct decisions, including accurate referrals. Each inked stroke stands for one such decision. Compare its labels and the tables against the [public aggregate](../results/chapter-03-live.json). Run `python -m unittest discover -s tests -p test_triage_totals.py` from the repository root. The totals cannot reproduce the paired interval or individual decisions. Keep the practice log separate from the study data.
+The homepage figure counts correct decisions, including accurate referrals. Each inked stroke stands for one such decision. Compare its labels and the tables against the [public aggregate](../results/chapter-03-live.json). Run `python -m unittest discover -s tests -p test_triage_totals.py` from the repository root. For these 48 builds, run `python tools/check_build_interval.py` to verify both endpoints by [exact enumeration](BUILD_LOGS.md#can-we-check-the-accuracy-interval-without-the-logs). The original random draws and individual decisions remain private. Keep the practice log separate from the study data.
 
 ## Check the measured pilot
 

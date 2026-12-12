@@ -55,5 +55,7 @@ class BuildSiteTests(unittest.TestCase):
         self.assertIn(" to ".join(f"+{x:.1f}" for x in pair["exact_interval"]), self.study)
         self.assertRegex(self.study, r"/blob/[a-f0-9]{40}/results/chapter-03-live\.json")
         self.assertIn("test_triage_totals.py", self.study)
+        self.assertIn("python tools/check_build_interval.py", self.study)
+        self.assertRegex(self.study, r"/blob/[a-f0-9]{40}/docs/BUILD_LOGS\.md#can-we-check-")
         practice = re.findall(r'<li value="\d+"><code>(.*?)</code></li>', self.study)
         self.assertEqual(practice, list(LOG))
