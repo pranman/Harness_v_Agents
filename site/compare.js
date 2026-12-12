@@ -48,8 +48,11 @@ if (typeof module !== "undefined") module.exports = {difference, dollars, gapLab
 
 if (typeof document !== "undefined") {
   const el = id => document.getElementById(id);
-  const keys = Object.keys(measurements).sort();
-  const models = Object.keys(measurements[keys[0]].scores);
+  // The opening link also names the default comparison in the plain HTML.
+  const [slug, firstTask] = el("example").hash.slice(1).split("-");
+  const keys = [firstTask, ...Object.keys(measurements).filter(k => k !== firstTask).sort()];
+  const models = Object.keys(measurements[firstTask].scores);
+  const firstModel = models.find(m => m.toLowerCase() === slug);
   const hash = (task, model) => model.toLowerCase() + "-" + task;
   // Keep the same visual scale across filters so the marks do not shift.
   const scales = {};
@@ -69,8 +72,8 @@ if (typeof document !== "undefined") {
     inspector.setAttribute("aria-label", "Selected comparison");
     let mode = "accuracy";
     let selected = null;
-    let chapter = "06";
-    let name = "Luna";
+    let chapter = firstTask;
+    let name = firstModel;
     el("numbers").open = location.hash === "#numbers";
     // Deep links point to the same numbers in the plain tables without JS.
     document.querySelectorAll("#numbers tbody").forEach(body => body.removeAttribute("id"));
@@ -109,7 +112,7 @@ if (typeof document !== "undefined") {
         row("Correct", a.exact + " / " + n, h.exact + " / " + n) + review +
         row("Model calls", a.calls, h.calls) + row("Scaled cost", s.relative.agent, s.relative.harness) +
         '</tbody></table>' +
-        (issue ? '' : '<p class="scale-note">If the agent cost $10, what would the same work cost with the harness?</p>') +
+        (issue ? '' : '<p class="scale-note">Same workload, with the agent’s model cost set to $10.</p>') +
         '<p class="result" role="status">' + verdict(s) + '</p>' + pause + issue + fixed +
         '<details><summary>Scores and original costs</summary>' +
         '<p>Estimated model cost for these ' + n + ' cases. Agent ' + dollars(a.cost_nanos) +
@@ -216,10 +219,6 @@ if (typeof document !== "undefined") {
         rows.append(line);
       }
       choose(chapter, name, false);
-      if (narrow.matches && (!location.hash || location.hash === "#numbers")) {
-        inspector.hidden = true;
-        selected.setAttribute("aria-expanded", "false");
-      }
     }
 
     function restore() {
@@ -229,17 +228,17 @@ if (typeof document !== "undefined") {
       }
       const match = location.hash.slice(1).split("-");
       const target = models.find(m => m.toLowerCase() === match[0]);
-      if (target && keys.includes(match[1])) {
+      if (target && match.length === 2 && keys.includes(match[1])) {
         chapter = match[1];
         name = target;
         if (!visible().includes(chapter)) topic.value = "";
         if (model.value) model.value = name;
         render();
         selected.scrollIntoView({block: narrow.matches ? "start" : "center"});
-      } else if (!location.hash) {
+      } else {
         topic.value = model.value = "";
-        chapter = "06";
-        name = "Luna";
+        chapter = firstTask;
+        name = firstModel;
         render();
       }
     }

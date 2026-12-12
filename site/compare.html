@@ -31,8 +31,8 @@
   <main class="wrap" id="main">
     <article id="comparison-study">
       <h1>When does a harness help?</h1>
-      <p class="intro">I gave each model three turns. The <b class="agent">agent</b> could spend a turn choosing which evidence to see. The <b class="harness">harness</b> put the recommended evidence in front of the model straight away.</p>
-      <p class="signal">Of the 36 comparisons on synthetic tasks, 23 were ties. The harness led in 11. The agent led twice, both times by one with Luna, on <a href="#luna-06">API compatibility</a> and <a href="#luna-10">reconciliation</a>.</p>
+      <p class="intro">Take <a id="example" href="#sol-12">duplicate receipts</a>. Did the system retry the same request, or did a customer ask for another copy? On all 24 tests, the <b class="agent">agent</b> running Sol asked to see the resend approvals. My <b class="harness">harness</b> included them in the first prompt.</p>
+      <p class="signal">Sol got 23 out of 24 right instead of 20, with 24 model calls instead of 48. If I spent $10 on the agent’s model calls, the same work with the harness would cost $5.71.</p>
       <section id="explorer" hidden aria-label="Interactive comparison">
         <div class="controls">
           <div class="lenses" role="group" aria-label="Measure">
@@ -62,6 +62,7 @@
           <div id="margin"></div>
         </div>
       </section>
+      <p class="balance">I ran 36 comparisons on synthetic tasks. The harness led in 11 and tied in 23. With Luna, the agent led by one case on <a href="#luna-06">API compatibility</a> and <a href="#luna-10">reconciliation</a>. All three models answered both Click questions correctly either way.</p>
       <p class="source"><a href="guide/replicate.html">Repeat the experiment →</a> <a href="#numbers">All the figures ↓</a></p>
       <details class="explain">
         <summary>What I measured</summary>
