@@ -58,4 +58,4 @@ also need separate tests for concurrent connections, transaction isolation
 and retries. I’d keep the shortest sequence that reproduces the
 problem as a quick local check.
 
-[Local checks](../../tests/test_intermittent.py) · [Project guide](../../README.md)
+[Local checks](../../tests/test_intermittent.py) · [Guide](../../README.md)

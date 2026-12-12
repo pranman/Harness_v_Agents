@@ -55,4 +55,4 @@ case I’d record why.
 These two tests cover the mistakes I put in the postage calculation.
 They don’t tell me how it handles tax or invalid discounts.
 
-[Local checks](../../tests/test_mutation.py) · [Project guide](../../README.md)
+[Local checks](../../tests/test_mutation.py) · [Guide](../../README.md)

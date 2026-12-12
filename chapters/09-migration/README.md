@@ -68,4 +68,4 @@ orders the job has already passed. If the job also sent an email, I’d
 need a separate way to prevent a second send on retry. Rolling back the
 database can’t recall the first one.
 
-[Boundary tests](../../tests/test_migration.py) · [Project guide](../../README.md)
+[Boundary tests](../../tests/test_migration.py) · [Guide](../../README.md)

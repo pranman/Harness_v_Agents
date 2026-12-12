@@ -79,4 +79,4 @@ results and costs on the same tickets, see how much they varied and
 find out how often the work really came in. A service with a thousand
 files would still give me just one ticket.
 
-[Read the calculator](../../harness_lab/economics.py) · [Return to the project](../../README.md)
+[Read the calculator](../../harness_lab/economics.py) · [Guide](../../README.md)

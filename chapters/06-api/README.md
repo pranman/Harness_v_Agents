@@ -52,4 +52,4 @@ services and compare any writes they recorded too. For HTTP I’d also
 check the status, response fields, types and error formats. That would
 still leave open what happened to callers I hadn’t included.
 
-[Local checks](../../tests/test_api.py) · [Project guide](../../README.md)
+[Local checks](../../tests/test_api.py) · [Guide](../../README.md)

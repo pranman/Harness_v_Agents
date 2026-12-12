@@ -56,4 +56,4 @@ of updating it when the catalogue changed.
 I’d keep the check on the ordered results separate from the timings
 so that it gave the same answer on a busy machine.
 
-[Local checks](../../tests/test_performance.py) · [Project guide](../../README.md)
+[Local checks](../../tests/test_performance.py) · [Guide](../../README.md)

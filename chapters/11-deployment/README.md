@@ -42,4 +42,4 @@ times brings that to 2,000 pence. In a real service I’d also need to
 check what happened to stored data, queued work and requests already
 sent to other services.
 
-[Return to the project](../../README.md)
+[Guide](../../README.md)

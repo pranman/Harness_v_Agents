@@ -42,4 +42,4 @@ Adding `("D40", 0)` to the corrected export leaves the total unchanged.
 The checker still reports an unexpected settlement. The command to run
 the other checks is `python -m unittest discover -s tests -p "test_reconciliation.py"`.
 
-[Return to the project](../../README.md)
+[Guide](../../README.md)

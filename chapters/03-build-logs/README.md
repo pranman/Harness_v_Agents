@@ -75,4 +75,4 @@ rephrase the duplicate-field message in a copy of the log.
 In the [48-build study](../../docs/BUILD_LOGS.md) I compared the same
 model with each view of the log and tried the fixed rules on their own.
 
-[Local checks](../../tests/test_build_logs.py) · [Project guide](../../README.md)
+[Local checks](../../tests/test_build_logs.py) · [Guide](../../README.md)

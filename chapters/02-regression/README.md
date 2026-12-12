@@ -74,4 +74,4 @@ and after a fix. I can reuse the test next time, including the check
 for a missing dependency.
 
 [History generator](../../harness_lab/regression/__main__.py) ·
-[Local checks](../../tests/test_regression.py) · [Project guide](../../README.md)
+[Local checks](../../tests/test_regression.py) · [Guide](../../README.md)

@@ -43,4 +43,4 @@ record a request alongside its pending delivery. Provider retries and
 actual delivery need separate tests. An outbox entry alone proves only
 that a request was queued.
 
-[Inspect the counterexamples](../../tests/test_recurrence.py) · [Return to the project](../../README.md)
+[Inspect the counterexamples](../../tests/test_recurrence.py) · [Guide](../../README.md)

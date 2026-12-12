@@ -107,4 +107,4 @@ the time the two tickets would otherwise have taken.
 
 To inspect the local checks, run
 `python -m unittest discover -s tests -p "test_payments*.py"`.
-Return to the [project guide](../../README.md).
+Return to the [Guide](../../README.md).

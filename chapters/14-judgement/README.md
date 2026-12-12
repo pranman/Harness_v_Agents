@@ -65,4 +65,4 @@ would rule the tool out and count every attempt. I’d compare the
 results before looking at [cost](../13-economics/README.md). I’d
 still review a change to the live service separately.
 
-[Return to the project](../../README.md)
+[Guide](../../README.md)

@@ -49,4 +49,4 @@ the second query to the order IDs on the page, with the same permissions
 and snapshot. I haven’t measured the rows transferred, memory use or
 elapsed time here. Those could change even with fewer round trips.
 
-[Local checks](../../tests/test_queries.py) · [Project guide](../../README.md)
+[Local checks](../../tests/test_queries.py) · [Guide](../../README.md)

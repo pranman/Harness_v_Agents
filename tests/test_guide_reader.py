@@ -75,6 +75,15 @@ class GuideReaderTests(unittest.TestCase):
         intro = (SITE / "workbench.html").read_text(encoding="utf-8").split('id="chapters"')[0]
         self.assertIn('href="guide/build.html"', intro)
 
+    def test_chapter_links_back_to_the_guide_use_its_name(self):
+        for slug in render_guide.LESSONS:
+            with self.subTest(chapter=slug):
+                html = self.pages[GUIDE / f"{slug}.html"].html
+                labels = re.findall(r'<a [^>]*href="index\.html"[^>]*>(.*?)</a>', html)
+                self.assertIn("Guide", labels)
+                for label in labels:
+                    self.assertIn(label, ("Guide", "← Guide"))
+
     def test_published_supplier_example_and_extension(self):
         html = self.pages[GUIDE / "build.html"].html
 
