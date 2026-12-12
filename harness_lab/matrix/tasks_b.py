@@ -8,7 +8,7 @@ from statistics import median
 from tempfile import TemporaryDirectory
 
 from . import Case
-from .. import migration, performance
+from .. import migration, performance, reconciliation
 
 
 def _decision(chapter, i, task, tools, recommended, expected, baseline=None):
@@ -147,9 +147,49 @@ def _backfill(rng, i):
                      "index_scan", answer)
 
 
+def _settlements(i, orders, export):
+    keys = sorted({k for k, _ in orders + export})
+    pairs = {k: ([v for key, v in orders if key == k], [v for key, v in export if key == k])
+             for k in keys}
+    expected = ",".join(k for k, (a, b) in pairs.items() if len(a) != 1 or a != b) or "OK"
+    script = ",".join(row[0] for row in reconciliation.reconcile(orders, export)) or "OK"
+    return _decision("10", i, "One order and one settlement in GBP pence per ID, equal amounts. "
+                     "Report EVERY ID violating this, even identical repeats on both sides, "
+                     "unexpected zero amounts without an order, or errors that cancel in totals. "
+                     "Reply sorted comma-separated IDs without spaces or OK if clean.",
+                     {"raw_exports": f"orders {orders}\nsettlements {export}",
+                      "group_by_id": "ID orders settlements\n" + "\n".join(
+                          f"{k} {a} {b}" for k, (a, b) in pairs.items())},
+                     "group_by_id", expected, script)
+
+
+def _reconcile(rng, i):
+    ids = [f"R{j}" for j in rng.sample(range(10, 100), rng.randint(8, 14))]
+    orders = [(key, rng.randrange(100, 1500)) for key in ids[1:]]
+    export = orders.copy()
+    faults = rng.sample(range(5), i % 6)
+    if 0 in faults:
+        orders[0] = export[0] = (orders[0][0], orders[1][1])
+        export[0] = orders[1]
+    if 1 in faults:
+        shift = rng.randrange(1, 100)
+        for j, delta in ((2, shift), (3, -shift)):
+            export[j] = (orders[j][0], orders[j][1] + delta)
+    if 2 in faults:
+        export.append((ids[0], 0))
+    if 3 in faults:
+        orders.append(orders[4])
+        export.append(orders[4])
+    if 4 in faults:
+        orders.append((orders[5][0], rng.randrange(200)))
+    rng.shuffle(orders)
+    rng.shuffle(export)
+    return _settlements(i, orders, export)
+
+
 def cases(seed: int, n: int) -> list[Case]:
     result = []
-    for make in (_race, _filter, _backfill):
+    for make in (_race, _filter, _backfill, _reconcile):
         for i in range(n):
             result.append(make(random.Random(f"{seed}-{make.__name__}-{i}"), i))
     return result

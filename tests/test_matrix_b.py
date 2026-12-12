@@ -6,6 +6,14 @@ from harness_lab.matrix import tasks_b as tasks
 
 
 class MatrixCases(unittest.TestCase):
+    def test_all_discrepancies(self):
+        orders = [("A", 1), ("A", 1), ("B", 2), ("C", 3), ("D", 5)]
+        export = [("A", 1), ("B", 3), ("A", 1), ("C", 2), ("E", 0)]
+        case = tasks._settlements(0, orders, export)
+        self.assertTrue(case.check("A,B,C,D,E"))
+        self.assertFalse(case.check("B,C,D,E"))
+        self.assertTrue(tasks._settlements(1, orders[2:], orders[:1:-1]).check("OK"))
+
     def test_checkpoint_durability(self):
         source = [(2, 0), (5, 7), (14, 7), (17, 901), (32, 2)]
         self.assertEqual(tasks._restart(source, 2, 3, True)[2], "0/32")
