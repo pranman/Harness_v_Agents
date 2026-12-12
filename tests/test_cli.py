@@ -25,7 +25,7 @@ class LessonCliTest(unittest.TestCase):
         self.assertIn("python -m harness_lab 01", index)
         self.assertIn("Git 2.28+", index)
         numbers = [line.split()[0] for line in index.splitlines() if line[:3].strip().isdigit()]
-        self.assertEqual(numbers, [f"{i:02}" for i in range(1, 15)])
+        self.assertEqual(numbers, [f"{i:02}" for i in range(1, 16)])
 
     def test_every_lesson_runs_and_has_its_own_help(self):
         for number, evidence, option in [
@@ -43,6 +43,7 @@ class LessonCliTest(unittest.TestCase):
             ("12", "Fictional outbox", "--exceptions"),
             ("13", "Projection only", "--monthly"),
             ("14", "Run a controlled trial", "--task"),
+            ("15", "No upstream code has run.", "--repo"),
         ]:
             with self.subTest(chapter=number):
                 self.assertIn(evidence, self.launch(number))
@@ -54,9 +55,11 @@ class LessonCliTest(unittest.TestCase):
         self.assertIn("Review an invoice", output)
         self.assertIn("Solve this ticket", output)
         self.assertIn("choose 3 to 31", self.launch("08", "--samples", "2", expected=2))
+        self.assertIn("--fetch", self.launch("15", "--help"))
+        self.assertIn("not allowed with argument", self.launch("15", "--repo", ".", "--fetch", expected=2))
 
     def test_only_numbered_lessons_are_available(self):
-        for selection in ("00", "15", "study", "study live"):
+        for selection in ("00", "16", "study", "study live"):
             with self.subTest(selection=selection):
                 error = self.launch(selection, expected=2)
                 self.assertIn("choose a chapter", error)
