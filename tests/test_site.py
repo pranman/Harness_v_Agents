@@ -66,12 +66,15 @@ class SiteTests(unittest.TestCase):
 
     def test_all_challenges_have_distinct_deep_links_and_commands(self):
         html = (SITE / "index.html").read_text(encoding="utf-8")
-        for n in range(1, 15):
-            num = f"{n:02d}"
-            self.assertIn("chapter-" + num, self.page.ids)
-            self.assertEqual(html.count(f"<code>python -m harness_lab {num}</code>"), 1)
-            links = re.findall(rf"/blob/main/chapters/{num}-[\w-]+/README\.md", html)
-            self.assertEqual(len(links), 1)
+        chapters = re.findall(r'<details id="chapter-(\d+)".*?>(.*?)</details>', html, re.S)
+        self.assertEqual([num for num, _ in chapters], [f"{n:02d}" for n in range(1, 15)])
+        for num, brief in chapters:
+            with self.subTest(chapter=num):
+                self.assertEqual(re.findall(r"<code>python -m harness_lab (\d+)</code>", brief), [num])
+                self.assertEqual(re.findall(r"/blob/main/chapters/(\d+)-[\w-]+/README\.md", brief), [num])
+                self.assertIn('class="check"', brief)
+                self.assertIn('class="fresh"', brief)
+        self.assertIn("/blob/main/docs/BUILD_YOUR_OWN.md", html)
 
 
 def check_release_links():
