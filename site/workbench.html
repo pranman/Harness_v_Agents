@@ -20,13 +20,11 @@
       <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
       <nav id="navigation" aria-label="Main">
         <a href="index.html">Essay</a>
-        <a href="confirmation.html">Experiments</a>
-        <a href="case.html">Click regression</a>
+        <a href="compare.html">Compare</a>
         <a href="research.html">Research</a>
-        <a href="costs.html">Costs</a>
-        <a href="workbench.html" aria-current="page">Workbench</a>
-        <a href="https://github.com/pranman/Harness_v_Agents">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="workbench.html" aria-current="page">Try it</a>
       </nav>
+      <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
     </div>
   </header>
   <main class="wrap" id="main">
@@ -51,7 +49,7 @@
             <p class="check"><b>Check</b> Compare receipts and lookup counts. Run the tool twice and require an empty second diff.</p>
             <p class="fresh"><b>Next ticket</b> Try an imported alias in a new service. Send uncertain amounts for review.</p>
             <div class="actions"><code>python -m harness_lab 01</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/01-payments/README.md">Open chapter 01 ↗</a>
+              <a href="guide/01-payments.html">Open chapter 01 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
@@ -63,7 +61,7 @@
             <p class="check"><b>Check</b> Use <code>git bisect</code> with the £50 boundary. Exit 125 to skip an untestable commit. Report a range if the evidence leaves two candidates.</p>
             <p class="fresh"><b>Next ticket</b> Repeat the search with one dependency unavailable. Can you still name a single culprit?</p>
             <div class="actions"><code>python -m harness_lab 02</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/02-regression/README.md">Open chapter 02 ↗</a>
+              <a href="guide/02-regression.html">Open chapter 02 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
@@ -75,7 +73,7 @@
             <p class="check"><b>Check</b> Trace publish → package → schema. The missing client follows a duplicate field in the schema.</p>
             <p class="fresh"><b>Next ticket</b> Remove the upstream log line. Report missing evidence instead of inferring a cause.</p>
             <div class="actions"><code>python -m harness_lab 03</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/03-build-logs/README.md">Open chapter 03 ↗</a>
+              <a href="guide/03-build-logs.html">Open chapter 03 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
@@ -87,7 +85,7 @@
             <p class="check"><b>Check</b> Fetch orders and lines separately. Compare the full ordered response, including empty lists, at three and 100 orders.</p>
             <p class="fresh"><b>Next ticket</b> Add an order with no lines to another endpoint. Enforce the same query budget at both sizes.</p>
             <div class="actions"><code>python -m harness_lab 04</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/04-queries/README.md">Open chapter 04 ↗</a>
+              <a href="guide/04-queries.html">Open chapter 04 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
@@ -99,7 +97,7 @@
             <p class="check"><b>Check</b> Test exactly 5,000 pence and a discount that drops the basket below it. Check that each deliberate bug fails a test.</p>
             <p class="fresh"><b>Next ticket</b> Pick another business rule and change its boundary. Confirm the unchanged implementation still passes.</p>
             <div class="actions"><code>python -m harness_lab 05</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/05-mutation/README.md">Open chapter 05 ↗</a>
+              <a href="guide/05-mutation.html">Open chapter 05 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
@@ -111,7 +109,7 @@
             <p class="check"><b>Check</b> Replay positional and keyword calls. Compare returned values as well as accepted arguments.</p>
             <p class="fresh"><b>Next ticket</b> Add a new optional argument. Check that existing callers see the same default behaviour.</p>
             <div class="actions"><code>python -m harness_lab 06</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/06-api/README.md">Open chapter 06 ↗</a>
+              <a href="guide/06-api.html">Open chapter 06 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
@@ -123,7 +121,7 @@
             <p class="check"><b>Check</b> Record which shopper reads and reserves stock at each step. Replay the overlap and require exactly one successful reservation.</p>
             <p class="fresh"><b>Next ticket</b> Try both sequential orders as controls. Keep the failing sequence as a regression test.</p>
             <div class="actions"><code>python -m harness_lab 07</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/07-intermittent/README.md">Open chapter 07 ↗</a>
+              <a href="guide/07-intermittent.html">Open chapter 07 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
@@ -135,7 +133,7 @@
             <p class="check"><b>Check</b> Build the set for lookup only. Compare ordered answers first, then time both versions repeatedly on the same inputs.</p>
             <p class="fresh"><b>Next ticket</b> Try small inputs and a different match rate. Include the cost of constructing the set.</p>
             <div class="actions"><code>python -m harness_lab 08</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/08-performance/README.md">Open chapter 08 ↗</a>
+              <a href="guide/08-performance.html">Open chapter 08 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
@@ -147,7 +145,7 @@
             <p class="check"><b>Check</b> Commit rows and progress together. Interrupt the job, reopen the database and compare every ID and value with a clean run.</p>
             <p class="fresh"><b>Next ticket</b> Move the failure to a different batch. Retry twice and check for missing or duplicate rows.</p>
             <div class="actions"><code>python -m harness_lab 09</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/09-migration/README.md">Open chapter 09 ↗</a>
+              <a href="guide/09-migration.html">Open chapter 09 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
@@ -159,7 +157,7 @@
             <p class="check"><b>Check</b> Compare frequencies by order ID, then verify amounts. Preserve duplicates so an investigator can see both records.</p>
             <p class="fresh"><b>Next ticket</b> Create two orders with equal amounts. Duplicate one and omit the other. The totals should agree while the check still fails.</p>
             <div class="actions"><code>python -m harness_lab 10</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/10-reconciliation/README.md">Open chapter 10 ↗</a>
+              <a href="guide/10-reconciliation.html">Open chapter 10 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
@@ -171,7 +169,7 @@
             <p class="check"><b>Check</b> Probe a known basket in the simulation. Restore the previous version and verify the original total again.</p>
             <p class="fresh"><b>Next ticket</b> Choose an observable action from another service. Test whether rollback restores the answer as well as the version.</p>
             <div class="actions"><code>python -m harness_lab 11</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/11-deployment/README.md">Open chapter 11 ↗</a>
+              <a href="guide/11-deployment.html">Open chapter 11 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
@@ -183,7 +181,7 @@
             <p class="check"><b>Check</b> Replay the same event ID twice, then try an explicit resend and a fresh order. Count deliveries for each case.</p>
             <p class="fresh"><b>Next ticket</b> Apply the same rule to a different notification. Decide what makes two events the same before suppressing either.</p>
             <div class="actions"><code>python -m harness_lab 12</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/12-recurrence/README.md">Open chapter 12 ↗</a>
+              <a href="guide/12-recurrence.html">Open chapter 12 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
@@ -195,7 +193,7 @@
             <p class="check"><b>Check</b> In the example, slow arrivals to one a month. The tool now costs £576 against £528 for the agent at ticket 24.</p>
             <p class="fresh"><b>Next ticket</b> Use your own review minutes and workload. Check that both approaches meet the same quality bar before comparing costs.</p>
             <div class="actions"><code>python -m harness_lab 13</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/13-economics/README.md">Open chapter 13 ↗</a>
+              <a href="guide/13-economics.html">Open chapter 13 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
@@ -207,7 +205,7 @@
             <p class="check"><b>Check</b> Separate gathering evidence from making an irreversible decision. Keep a person responsible for approving the action.</p>
             <p class="fresh"><b>Next ticket</b> Compare a one-off fix with a supervised trial. Specify what would make you stop the trial.</p>
             <div class="actions"><code>python -m harness_lab 14</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/14-judgement/README.md">Open chapter 14 ↗</a>
+              <a href="guide/14-judgement.html">Open chapter 14 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
@@ -219,7 +217,7 @@
             <p class="check"><b>Check</b> Compare stdout, stderr and exit status, then test an unanswered prompt and an explicitly typed boolean flag.</p>
             <p class="fresh"><b>Next ticket</b> Pass an empty file and a file with no final newline. Distinguish an empty response from a prompt with no input.</p>
             <div class="actions"><code>python -m harness_lab 15</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/15-click/README.md">Open chapter 15 ↗</a>
+              <a href="guide/15-click.html">Open chapter 15 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
@@ -231,7 +229,7 @@
         <h2>A test plan for your ticket</h2>
         <p>Start with an example above or edit this one. Reserve a case until the rules are fixed. If you’re testing an agent against a script, give both the same inputs and compare the work left for a person.</p>
         <p>Nothing leaves this browser. Keep sensitive details out of the draft. Download a copy before leaving the page.</p>
-        <p><a href="costs.html">Estimate review costs</a> · <a href="https://github.com/pranman/Harness_v_Agents/blob/main/docs/BUILD_YOUR_OWN.md">Build a supplier data check ↗</a></p>
+        <p><a href="costs.html">Estimate review costs</a> · <a href="guide/build.html">Build a supplier data check →</a></p>
       </div>
       <div class="worksheet">
         <label for="work">Task</label>
@@ -257,7 +255,11 @@
   </main>
   <footer class="wrap">
     <a href="index.html"><img src="mark.svg" alt="" width="30" height="26">Harness v Agents</a>
-    <a href="https://github.com/pranman/Harness_v_Agents/blob/main/CONTRIBUTING.md">Contribute ↗</a>
+    <a href="confirmation.html">Experiments</a>
+    <a href="case.html">Click</a>
+    <a href="costs.html">Costs</a>
+    <a href="guide/index.html">Chapters</a>
+    <a href="guide/replicate.html">Replicate</a>
     <a href="#top">Top ↑</a>
   </footer>
 </body>

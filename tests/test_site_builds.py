@@ -57,7 +57,7 @@ class BuildSiteTests(unittest.TestCase):
                 str(result["exact_by_group"][key][arm]) for key in names
             )])
         self.assertRegex(self.follow, r"/blob/[a-f0-9]{40}/results/chapter-03-confirmation\.json")
-        self.assertRegex(self.follow, r"/blob/[a-f0-9]{40}/docs/BUILD_CONFIRMATION\.md")
+        self.assertRegex(self.follow, r"guide/build-confirmation\.html")
         self.assertIn("test_confirmation_totals.py", self.follow)
 
     def test_homepage_marks_count_decisions_and_labels_count_calls(self):
@@ -99,6 +99,6 @@ class BuildSiteTests(unittest.TestCase):
         self.assertRegex(self.study, r"/blob/[a-f0-9]{40}/results/chapter-03-live\.json")
         self.assertIn("test_triage_totals.py", self.study)
         self.assertIn("python tools/check_build_interval.py", self.study)
-        self.assertRegex(self.study, r"/blob/[a-f0-9]{40}/docs/BUILD_LOGS\.md#can-we-check-")
+        self.assertRegex(self.study, r"guide/build-logs\.html#can-we-check-")
         practice = re.findall(r'<li value="\d+"><code>(.*?)</code></li>', self.study)
         self.assertEqual(practice, list(LOG))

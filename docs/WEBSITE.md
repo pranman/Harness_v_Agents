@@ -12,7 +12,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory site
 
 Open [the local preview](http://127.0.0.1:8000/) and stop it with Ctrl+C. The same relative links work at a path prefix such as `/guide/` when the server returns `index.html` for the directory.
 
-For a release, use **only the contents of `site/`** in the static host’s document root or a dedicated directory. Keep the `fonts/` subdirectory and both licence files. Select `index.html` as the directory index. Serve HTML, CSS and JavaScript as UTF-8, SVG as `image/svg+xml` and WOFF2 as `font/woff2`. Keep filenames unchanged and revalidate on updates, since assets use stable names. Test the public path with its trailing slash. The site requires no build, service worker, backend, CDN, telemetry, account, model connection or deployment workflow.
+For a release, use **only the contents of `site/`** in the static host’s document root or a dedicated directory. Keep the `guide/` and `fonts/` subdirectories and both licence files. Select `index.html` as the directory index. Serve HTML, CSS and JavaScript as UTF-8, SVG as `image/svg+xml` and WOFF2 as `font/woff2`. Keep filenames unchanged and revalidate on updates, since assets use stable names. Test the public path with its trailing slash. The site requires no build, service worker, backend, CDN, telemetry, account, model connection or deployment workflow.
 
 The proposed host is `harnesses.pranman.com`. Publishing and DNS setup are separate decisions. Never publish the repository root, a practice directory, private runs or credentials.
 
@@ -53,6 +53,18 @@ node tests/test_site_compare.cjs
 6. In the [workbench](../site/workbench.html), filter by topic. Choose a chapter and use its example to start a test plan. Try a one-off task and a high-impact decision. Download the plain text file and check the chosen test and advice. The browser creates this file locally. Reloading the page can discard the draft.
 7. Repeat against the local HTTP preview. Check the browser console, then reload with an empty cache. Every required asset should come from the preview itself.
 
+## Maintain the on-site chapters
+
+The checked-in pages under [site/guide/](../site/guide/) come from the chapters, public study reports and [replication notes](../tools/guide/replicate.md). Only contributors regenerating these pages need `Markdown==3.8`. Run the following commands after changing a source.
+
+```sh
+python tools/render_guide.py
+python tools/render_guide.py --check
+python -m unittest discover -s tests -p "test_guide*.py"
+```
+
+Try a chapter through the workbench, follow its links back to the experiments and try a recipe in [Replicate](../site/guide/replicate.html). These pages work inside the extracted site. The star link opens GitHub where the reader decides whether to star the project.
+
 ## Check the programming comparisons
 
 Open [Compare](../site/compare.html) with the network off. Filter by task type and by model, then switch between accuracy and cost. A mark on the left favours the agent for that measure. A mark on the right favours the harness. Confirm the direction and dollar totals against the [aggregate](../results/matrix.json). A missing meter record for Luna on mutation testing means the cost is unknown. The two related Click questions have their own label. Select a comparison, open its disagreement counts and check Back. With scripts disabled, all 39 pairs should remain in the reference tables.
@@ -74,7 +86,7 @@ Open the [Click case](../site/case.html), select two revisions with the keyboard
 
 ## Check the 60-build follow-up
 
-Open the [follow-up](../site/confirmation.html) via Experiments. Cross-check the homepage chart and the four table rows against the [published aggregate](../results/chapter-03-confirmation.json). On the 60 fresh logs the two main workflows got 55 and 60 decisions right, including 12 required referrals each. They made 122 and 12 model calls respectively. The primary reliability threshold and the secondary cost threshold have different outcomes.
+Open the [follow-up](../site/confirmation.html) via Experiments in the footer. Cross-check the homepage chart and the four table rows against the [published aggregate](../results/chapter-03-confirmation.json). On the 60 fresh logs the two main workflows got 55 and 60 decisions right, including 12 required referrals each. They made 122 and 12 model calls respectively. The primary reliability threshold and the secondary cost threshold have different outcomes.
 
 Run `python -m unittest discover -s tests -p test_confirmation_totals.py` from the checkout. Verify that both the [first trial](../site/builds.html) and the [payments pilot](../site/results.html) remain accessible through the experiment links, including with scripts disabled.
 
@@ -92,7 +104,7 @@ The [public pilot report](../results/chapter-01-live.json) contains aggregates o
 
 The HTML contains the reviewed aggregate tables. [pilot.js](../site/pilot.js) switches the view and draws bars from the displayed counts. Model charge bounds and estimates are in USD. The actual invoice, engineering, human review, compute and maintenance costs remain unknown. The [calculator](../site/costs.html) uses a separate hypothetical GBP scenario.
 
-Keep the versioned links to the aggregate report and method aligned with these tables. Individual service data, attempts and private run files must stay out of the static bundle.
+Keep the versioned aggregate link and the on-site method aligned with these tables. Individual service data, attempts and private run files must stay out of the static bundle.
 
 ## Maintain the scripted rehearsal
 

@@ -30,7 +30,7 @@ class PilotSiteTests(unittest.TestCase):
         self.assertEqual(self.pilot["summary"]["kind"], "live")
         self.assertEqual(self.pilot["summary"]["decision"], "inconclusive")
         self.assertRegex(self.page, r"/blob/[a-f0-9]{40}/results/chapter-01-live\.json")
-        self.assertRegex(self.page, r"/blob/[a-f0-9]{40}/docs/STUDY\.md#live-pilot")
+        self.assertRegex(self.page, r"guide/study\.html#live-pilot")
         self.assertIn("test_study_live_totals.py", self.page)
         self.assertNotIn("verify results/chapter-01-live.json", self.page)
 

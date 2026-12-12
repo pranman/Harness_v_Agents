@@ -77,6 +77,17 @@ class SiteTests(unittest.TestCase):
             with self.subTest(broken=broken), self.assertRaises(ValueError):
                 check_references(Page(broken))
 
+    def test_reading_path_stays_in_the_guide(self):
+        for path in SITE.rglob("*.html"):
+            with self.subTest(page=path.name):
+                page = read_page(path)
+                self.assertNotRegex(page, r'href="[^"]*\.md(?:#|")')
+                header = page.split("<header>")[1].split("</header>")[0]
+                self.assertIn('class="star" href="https://github.com/pranman/Harness_v_Agents"', header)
+                self.assertIn("Star this repo", header)
+                routes = re.findall(r'<a href="(?:\.\./)?([a-z]+\.html)"', header)
+                self.assertEqual(routes, ["index.html", "compare.html", "research.html", "workbench.html"])
+
     def test_old_bookmarks_have_navigable_fallbacks(self):
         for slug, fragments in {
             "review": ["walkthrough"],
@@ -138,10 +149,10 @@ class SiteTests(unittest.TestCase):
         for num, brief in chapters:
             with self.subTest(chapter=num):
                 self.assertEqual(re.findall(r"<code>python -m harness_lab (\d+)</code>", brief), [num])
-                self.assertEqual(re.findall(r"/blob/main/chapters/(\d+)-[\w-]+/README\.md", brief), [num])
+                self.assertEqual(re.findall(r"guide/(\d+)-[\w-]+\.html", brief), [num])
                 self.assertIn('class="check"', brief)
                 self.assertIn('class="fresh"', brief)
-        self.assertIn("/blob/main/docs/BUILD_YOUR_OWN.md", html)
+        self.assertIn("guide/build.html", html)
 
 
 def check_release_links():
