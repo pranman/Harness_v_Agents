@@ -69,4 +69,8 @@ cause together. The [local rules](../../harness_lab/triage/views.py) can
 ask for review if a diagnostic uses unfamiliar language. Try replacing
 the duplicate-field message with a phrase from your own vocabulary.
 
+[Read the 48-build study](../../docs/BUILD_LOGS.md) to see which failures
+the same model could diagnose with each view and where fixed rules did
+better.
+
 [Local checks](../../tests/test_build_logs.py) · [Project guide](../../README.md)
