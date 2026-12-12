@@ -13,6 +13,7 @@ SITE = Path(__file__).resolve().parents[1] / "site"
 
 EXTERNAL_SOURCES = {
     "github.com", "deepmind.google", "storage.googleapis.com", "arxiv.org", "www.anthropic.com",
+    "www.linkedin.com",
 }
 
 
@@ -113,6 +114,14 @@ class SiteTests(unittest.TestCase):
                 heading = re.search(r"<h1>(.*?)</h1>", html)[1]
                 title = " · ".join([*names, heading, "Harness v Agents"])
                 self.assertIn(f"<title>{title}</title>", html)
+
+    def test_every_footer_credits_the_author_and_links_to_his_profiles(self):
+        for path in SITE.rglob("*.html"):
+            with self.subTest(page=path.relative_to(SITE)):
+                footer = read_page(path).split('<footer class="wrap">')[1].split("</footer>")[0]
+                self.assertEqual(footer.count("By Pranay Manocha"), 1)
+                self.assertIn('href="https://www.linkedin.com/in/pranay/">LinkedIn</a>', footer)
+                self.assertIn('href="https://github.com/pranman">GitHub</a>', footer)
 
     def test_old_bookmarks_have_navigable_fallbacks(self):
         for slug, fragments in {

@@ -71,6 +71,11 @@ FOOTER = """<footer class="wrap">
   <a href="../research.html">Research</a>
   <a href="replicate.html"{current}>Replicate</a>
   <a href="#top">Top ↑</a>
+  <p class="credit">
+    <span>By Pranay Manocha</span>
+    <a href="https://www.linkedin.com/in/pranay/">LinkedIn</a>
+    <a href="https://github.com/pranman">GitHub</a>
+  </p>
 </footer>"""
 
 
