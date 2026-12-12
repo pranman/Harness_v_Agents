@@ -129,10 +129,17 @@ class SiteTests(unittest.TestCase):
             "results": ["results", "approaches"],
             "evidence": ["evidence"],
             "costs": ["costs"],
-            "workbench": ["challenges", "plan"] + [f"chapter-{n:02d}" for n in range(1, 15)],
+            "workbench": ["challenges"] + [f"chapter-{n:02d}" for n in range(1, 16)],
         }.items():
             for key in fragments:
                 self.assertIn(f'id="{key}" href="{slug}.html#{key}"', read_page("index.html"))
+        self.assertIn('id="plan" href="workbench.html"', read_page("index.html"))
+
+    def test_workbench_has_no_planner_or_download(self):
+        self.assertNotIn("plan", self.pages["workbench.html"].ids)
+        for file in ("workbench.html", "challenges.js", "challenges.css"):
+            with self.subTest(file=file):
+                self.assertNotRegex(read_page(file), r"(?i)test plan|save-plan|worksheet|ticket-test-plan")
 
     def test_payment_lines_each_represent_six_assignments(self):
         figure = ElementTree.parse(SITE / "paths.svg")

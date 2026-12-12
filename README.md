@@ -56,7 +56,7 @@ In the [payments pilot](docs/STUDY.md#live-pilot), three approaches finished 42 
 
 ## Start offline
 
-**In a browser**, open [the guide](site/index.html) from your local copy. [Review a payment change](site/review.html), [vary the costs](site/costs.html) or [download a test plan](site/workbench.html#plan). No server or account is needed.
+**In a browser**, open [the guide](site/index.html) from your local copy. [Review a payment change](site/review.html), [vary the costs](site/costs.html) or [find an example in the Workbench](site/workbench.html). No server or account is needed.
 
 **In a terminal**, use Python 3.11 or newer from the folder containing this README. The examples use the standard library. Chapter 02 and the optional Click replay need Git 2.28 or newer. If needed, substitute `python3` or `py -3` for `python`.
 

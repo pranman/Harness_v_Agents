@@ -154,6 +154,6 @@ For the earlier live experiments on build logs, payments and the 290 cases, I pu
 
 ## A new comparison {#run-your-own-comparison}
 
-For a job like checking a supplier’s price list, I’d put one file aside and write down what I expected to change. Once I’d [built the tool](../../docs/BUILD_YOUR_OWN.md) using other files, I’d have a fresh example to try it on. I’ve included [a test plan](../../site/workbench.html#plan) for a longer comparison.
+For a job like checking a supplier’s price list, I’d put one file aside and write down what I expected to change. Once I’d [built the tool](../../docs/BUILD_YOUR_OWN.md) using other files, I’d have a fresh example to try it on.
 
 The [three-model experiment](../../docs/MATRIX.md#a-new-paid-experiment) and the [payments pilot](../../docs/STUDY.md#plan-a-separate-live-pilot) have separate instructions for sending new requests. **Both use paid API calls.** Set a spending limit before starting either one.

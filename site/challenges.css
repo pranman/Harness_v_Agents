@@ -25,29 +25,10 @@
 .brief .actions { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; font-size: 16px; margin-top: 22px; }
 .brief code { background: var(--soft); padding: 3px; }
 .brief .actions code { padding: 11px 14px; font-size: 15px; }
-#plan { display: grid; align-items: start; grid-template-columns: 40% 1fr; gap: 10%; padding-top: clamp(60px, 8vw, 120px); }
-#plan h2 { margin-bottom: 22px; }
-.worksheet label { display: block; margin-bottom: 8px; font-weight: 630; }
-.worksheet :is(input, textarea, select) {
-  display: block;
-  width: 100%;
-  min-height: 46px;
-  margin-bottom: 20px;
-  padding: 10px;
-  border: 1px solid #73736c;
-  border-radius: 2px;
-  background: white;
-  font: 16px/1.5 var(--sans);
-}
-.worksheet textarea { resize: vertical; }
-#suggestion { border-left: 3px solid var(--green); padding-left: 16px; margin-block: 24px; }
-#plan-status:not(:empty) { margin-top: 12px; color: var(--muted); font-size: 15px; }
 @media (max-width: 960px) {
   #match-count { margin: 0 10px; }
   .topics { gap: 0 6px; }
   .topics button { padding-inline: 10px; font-size: 15px; }
-  #plan { display: block; }
-  .worksheet { margin-top: 28px; }
 }
 @media (max-width: 790px) {
   .chapter summary { grid-template-columns: 24px 1fr 18px; gap: 6px 12px; padding-block: 18px; }
@@ -55,5 +36,4 @@
   .chapter summary::after { grid-column: 3; grid-row: 1; }
   .brief { padding-left: 36px; }
   .brief .actions code { font-size: 13px; padding: 10px; }
-  .worksheet textarea { min-height: 128px; }
 }

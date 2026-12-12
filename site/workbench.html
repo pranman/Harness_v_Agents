@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ed">
   <title>Workbench · Harness v Agents</title>
-  <meta name="description" content="I’ve put together 15 examples to run offline and a test plan you can adapt to a recurring job.">
+  <meta name="description" content="Find an example by topic. Each of the 15 chapters has a command to run offline, a check and a second case to try.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="guide.css">
   <link rel="stylesheet" href="challenges.css">
@@ -31,7 +31,7 @@
     <section id="challenges">
       <h1>Workbench</h1>
       <p class="intro">Say a customer spends £50 and the checkout adds £3.99 for delivery. It was free last week. I’d like to find the change that added the charge and keep a test I can run next time.</p>
-      <p>That’s one of 15 examples you can run from the <a href="https://github.com/pranman/Harness_v_Agents">repo</a>. Each comes with a check and a second case you can use in a <a href="#plan">test plan</a>. There’s also <a href="guide/build.html">a prompt for Codex or Claude Code</a> with an example that runs offline.</p>
+      <p>That’s one of 15 examples you can run from the <a href="https://github.com/pranman/Harness_v_Agents">repo</a>. I’ve included the check I’d use and a second ticket to try it on. For a job in your own repo, I’ve written <a href="guide/build.html">a prompt for Codex or Claude Code</a> and worked through a supplier’s price list.</p>
       <p class="tools">Python 3.11 or later · Chapter 02 and the optional Click replay also use Git 2.28 or later · <a href="review.html">Review a payments diff here →</a></p>
       <div class="topics" role="group" aria-label="Filter chapters by topic" hidden>
         <button type="button" aria-pressed="true">All</button>
@@ -51,7 +51,6 @@
             <p class="fresh"><b>Next ticket</b> Another service imports the library under an alias. The tool converts known amounts and flags uncertain ones for review.</p>
             <div class="actions"><code>python -m harness_lab 01</code>
               <a href="guide/01-payments.html">Open chapter 01 →</a>
-              <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
         </details>
@@ -63,7 +62,6 @@
             <p class="fresh"><b>Next ticket</b> The revision immediately before the price change won’t build. The search should report the two possible commits.</p>
             <div class="actions"><code>python -m harness_lab 02</code>
               <a href="guide/02-regression.html">Open chapter 02 →</a>
-              <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
         </details>
@@ -75,7 +73,6 @@
             <p class="fresh"><b>Next ticket</b> The schema error is missing from the log. The report should flag the gap and leave the cause open.</p>
             <div class="actions"><code>python -m harness_lab 03</code>
               <a href="guide/03-build-logs.html">Open chapter 03 →</a>
-              <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
         </details>
@@ -87,7 +84,6 @@
             <p class="fresh"><b>Next ticket</b> Another endpoint includes an order with no lines. It should still return that order within the two-query limit at both sizes.</p>
             <div class="actions"><code>python -m harness_lab 04</code>
               <a href="guide/04-queries.html">Open chapter 04 →</a>
-              <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
         </details>
@@ -99,7 +95,6 @@
             <p class="fresh"><b>Next ticket</b> A discount applies to orders of £100 or more. A test at exactly £100 should catch a change from <code>&gt;=</code> to <code>&gt;</code>.</p>
             <div class="actions"><code>python -m harness_lab 05</code>
               <a href="guide/05-mutation.html">Open chapter 05 →</a>
-              <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
         </details>
@@ -111,7 +106,6 @@
             <p class="fresh"><b>Next ticket</b> Tracking becomes optional. Existing callers get the original price unless they ask for tracking.</p>
             <div class="actions"><code>python -m harness_lab 06</code>
               <a href="guide/06-api.html">Open chapter 06 →</a>
-              <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
         </details>
@@ -123,7 +117,6 @@
             <p class="fresh"><b>Next ticket</b> One shopper finishes before the other starts. Both possible orders and the original overlap should each give one successful reservation.</p>
             <div class="actions"><code>python -m harness_lab 07</code>
               <a href="guide/07-intermittent.html">Open chapter 07 →</a>
-              <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
         </details>
@@ -135,7 +128,6 @@
             <p class="fresh"><b>Next ticket</b> The next list is shorter and more IDs match. I’d include the time it takes to build the set in the new comparison.</p>
             <div class="actions"><code>python -m harness_lab 08</code>
               <a href="guide/08-performance.html">Open chapter 08 →</a>
-              <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
         </details>
@@ -147,7 +139,6 @@
             <p class="fresh"><b>Next ticket</b> The job stops in a different batch. Two retries should leave every row present once.</p>
             <div class="actions"><code>python -m harness_lab 09</code>
               <a href="guide/09-migration.html">Open chapter 09 →</a>
-              <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
         </details>
@@ -159,7 +150,6 @@
             <p class="fresh"><b>Next ticket</b> Each order appears once, but A17 is £1 short and B28 is £1 over. Both should show up in the report.</p>
             <div class="actions"><code>python -m harness_lab 10</code>
               <a href="guide/10-reconciliation.html">Open chapter 10 →</a>
-              <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
         </details>
@@ -171,7 +161,6 @@
             <p class="fresh"><b>Next ticket</b> A partial rollback restores the version label but leaves the shipping setting in place. The price check should still fail.</p>
             <div class="actions"><code>python -m harness_lab 11</code>
               <a href="guide/11-deployment.html">Open chapter 11 →</a>
-              <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
         </details>
@@ -183,7 +172,6 @@
             <p class="fresh"><b>Next ticket</b> The approved resend itself gets retried. The queue should still contain a single copy for that request.</p>
             <div class="actions"><code>python -m harness_lab 12</code>
               <a href="guide/12-recurrence.html">Open chapter 12 →</a>
-              <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
         </details>
@@ -195,7 +183,6 @@
             <p class="fresh"><b>Next ticket</b> If each change takes 30 minutes to review, the program costs more per ticket even when both approaches get the same results.</p>
             <div class="actions"><code>python -m harness_lab 13</code>
               <a href="guide/13-economics.html">Open chapter 13 →</a>
-              <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
         </details>
@@ -207,7 +194,6 @@
             <p class="fresh"><b>Next ticket</b> A second row has the same order ID. I’d need the settlement references to tell a duplicate from a split payment.</p>
             <div class="actions"><code>python -m harness_lab 14</code>
               <a href="guide/14-judgement.html">Open chapter 14 →</a>
-              <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
         </details>
@@ -219,38 +205,9 @@
             <p class="fresh"><b>Next ticket</b> The input file is empty or ends without a newline. An empty line at a prompt should accept the default, while running out of input should abort.</p>
             <div class="actions"><code>python -m harness_lab 15</code>
               <a href="guide/15-click.html">Open chapter 15 →</a>
-              <button type="button" hidden>Use in test plan ↓</button>
             </div>
           </div>
         </details>
-      </div>
-    </section>
-    <section id="plan">
-      <div>
-        <h2>A test plan for your ticket</h2>
-        <p>When I compare an agent with a script, I keep one case aside until I’ve finished writing the rules. Then I give both the same case and see what’s left for me to do.</p>
-        <p>You can edit this draft or start from an example above. It stays in this browser and may disappear when you leave the page. The download saves a plain text copy. Leave out sensitive details.</p>
-        <p><a href="costs.html">Estimate review costs</a> · <a href="guide/build.html">Build a supplier data check →</a></p>
-      </div>
-      <div class="worksheet">
-        <label for="work">Task</label>
-        <input id="work" type="text" maxlength="180" value="Migrate charges to a new payments API">
-        <label for="guard">Condition for success</label>
-        <textarea id="guard" rows="3" maxlength="1000">Each order creates one receipt for the same amount. A duplicate charge must fail the check.</textarea>
-        <label for="holdout">A case the tool hasn’t seen</label>
-        <textarea id="holdout" rows="3" maxlength="1000">A service imports the library under an alias. The tool flags amounts calculated at runtime for review.</textarea>
-        <div id="decision" hidden>
-          <label for="recurs">Frequency and risk</label>
-          <select id="recurs">
-            <option value="stable">Repeated, with clear rules</option>
-            <option value="once">One-off or unlikely to recur</option>
-            <option value="variable">Repeated, but the rules vary</option>
-            <option value="sensitive">High impact or hard to undo</option>
-          </select>
-          <p id="suggestion" aria-live="polite"></p>
-          <button class="button" type="button" id="save-plan">Download test plan ↓</button>
-          <p id="plan-status" role="status"></p>
-        </div>
       </div>
     </section>
   </main>

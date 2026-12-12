@@ -145,7 +145,7 @@ For a failed build, I’d give the agent a short, anonymised log and the line I 
 
 I’d leave enough time to run the command myself on a copy of the example I kept back. Did the output match the answer I wrote down? Did the tool flag the cases I wanted to review? If it missed one, I’d add that example to the regular checks and keep a different one aside for the next attempt.
 
-For a longer trial, use the [test plan](../site/workbench.html#plan) to compare the old and new approaches on the same jobs. Include time spent on setup, reviews and repairs in the [cost comparison](../chapters/13-economics/README.md). If the expected answer is hard to agree on, [chapter 14](../chapters/14-judgement/README.md) looks at decisions that need human judgement.
+For a longer trial, I’d compare the old and new approaches on the same jobs. Include time spent on setup, reviews and repairs in the [cost comparison](../chapters/13-economics/README.md). If the expected answer is hard to agree on, [chapter 14](../chapters/14-judgement/README.md) looks at decisions that need human judgement.
 
 <details>
 <summary>A worksheet for a longer trial</summary>

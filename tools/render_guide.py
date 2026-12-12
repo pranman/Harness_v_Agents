@@ -154,7 +154,7 @@ from a settlement even though the number of rows and the total both agree.</p>
 <p class="reader-lead">I’ve also written <a href="build.html">a prompt for Codex or Claude Code</a>
 for a job you’d like to try in your own repo. The example I’ve used is a supplier’s price list.</p>
 <p class="reader-links"><a href="replicate.html">Get the code</a>
-<a href="../workbench.html#plan">A test plan for a recurring job</a></p>
+<a href="../workbench.html">Find an example by topic</a></p>
 <ol class="chapter-list" role="list">
 {items}</ol>
 <h2>How I ran the experiments</h2>
@@ -187,7 +187,7 @@ def article(slug, title, text):
         if slug == "13-economics":
             trail += ' <a href="../costs.html">Vary the costs</a>'
         elif slug == "14-judgement":
-            trail += ' <a href="../workbench.html#plan">Draft a test plan</a>'
+            trail += ' <a href="../workbench.html#chapter-14">Try the duplicate payment example</a>'
         else:
             trail += f' <a href="../compare.html#luna-{slug[:2]}">Compare this task</a>'
         after = chapter_nav(slug)

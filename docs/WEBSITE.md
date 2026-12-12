@@ -50,7 +50,7 @@ node tests/test_site_compare.cjs
 3. In the [payments code review](../site/review.html), review the duplicate charge, inspect the grader, find both uncertain calls, then check the one-penny late branch. Disable JavaScript and check that all five steps remain readable.
 4. Inspect Harbour in the [rehearsal](../site/evidence.html). A is unsafe on repeat two, C fails on repeat one. Try Donation and Station. The four rows should each account for 18 assignments. Verify the evidence link points to the exact record used.
 5. At 24 tickets the **illustrative** costs should be £528, £414, £360 and £416 for A through D. Select C and reduce the workload to one ticket. Then move review time to 60 minutes. Check the difference between a later crossover and never catching up. Reset the example and compare with `python -m harness_lab.study forecast results/chapter-01.json`.
-6. In the [workbench](../site/workbench.html), filter by topic. Choose a chapter and use its example to start a test plan. Try a one-off task and a high-impact decision. Download the plain text file and check the chosen test and advice. The browser creates this file locally. Reloading the page can discard the draft.
+6. In the [Workbench](../site/workbench.html), filter by topic. Choose Performance and check that Database queries and Performance both appear. Open the [Git history example](../site/workbench.html#chapter-02) and check its command, next ticket and chapter link.
 7. Repeat against the local HTTP preview. Check the browser console, then reload with an empty cache. Every required asset should come from the preview itself.
 
 ## Maintain the on-site chapters
@@ -88,7 +88,7 @@ Review the generated diff, the model and task descriptions and the pinned report
 
 ## Check the Click replay
 
-Open the [Click case](../site/case.html), select two revisions with the keyboard and compare the three probes. The release and repair panels open independently without JavaScript. The figures come from the [pinned history](../chapters/15-click/README.md). The browser does not fetch history or run Click. In the workbench, chapter 15 should populate the plan with the same three checks.
+Open the [Click case](../site/case.html), select two revisions with the keyboard and compare the three probes. The release and repair panels open independently without JavaScript. The figures come from the [pinned history](../chapters/15-click/README.md). The browser does not fetch history or run Click. Follow the link to [chapter 15 in the Workbench](../site/workbench.html#chapter-15) and check that it describes the same three probes.
 
 ## Check the 60-build follow-up
 

@@ -120,7 +120,7 @@ All of these [chapters](../README.md#choose-a-problem-like-yours) have a local e
 
 **Ready for static hosting under R9.** Open [the field guide](../site/index.html) offline or follow the [preview and release checks](WEBSITE.md). Only the contents of `site/` belong on the host. Publishing to the proposed domain `harnesses.pranman.com` and configuring DNS are separate decisions.
 
-Readers can [review a payment edit](../site/review.html), inspect the [original results](../site/results.html) and [explore the research](../site/research.html). The [cost calculator](../site/costs.html) shows what happens when review costs or ticket frequency change. The [test planner](../site/workbench.html#plan) turns an example into a local download. Keep measured runs, scripted examples and projections separate, including failures and cases where the costs never cross.
+Readers can [review a payment edit](../site/review.html), inspect the [original results](../site/results.html) and [explore the research](../site/research.html). The [cost calculator](../site/costs.html) shows what happens when review costs or ticket frequency change. The [Workbench](../site/workbench.html) pairs each example with a check and a second case to try. Keep measured runs, scripted examples and projections separate, including failures and cases where the costs never cross.
 
 **Exit check for R9** — With networking disabled, the page can replay a bundled, sanitised record and reproduce the published totals. No key, live inference or upload is needed. Each figure links back to its source and assumptions.
 
