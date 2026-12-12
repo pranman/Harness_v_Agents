@@ -49,4 +49,24 @@ A parser that preserves evidence and flags gaps can do the repetitive
 triage. A person still decides whether a failure actually caused the
 observed symptom.
 
+## What if the retry came too late?
+
+Run a second, offline exercise from the repository root.
+
+~~~sh
+python -m harness_lab.triage
+~~~
+
+Line 7 looks reassuring. Schema passed on its second attempt. Check
+which attempt package actually read on line 6. The new log records that
+edge explicitly. Compare the errors in build 42 with the records you get
+by tracing the publish job's inputs. Which rows can you drop without
+losing evidence? Remove line 4 and explain why a confident answer about
+the missing archive would be a mistake.
+
+The [exercise](../../harness_lab/triage/exercise.py) grades the line and
+cause together. The [local rules](../../harness_lab/triage/views.py) can
+ask for review if a diagnostic uses unfamiliar language. Try replacing
+the duplicate-field message with a phrase from your own vocabulary.
+
 [Local checks](../../tests/test_build_logs.py) · [Project guide](../../README.md)
