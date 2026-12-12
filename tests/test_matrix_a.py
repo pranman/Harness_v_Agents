@@ -63,3 +63,20 @@ class DecisionTests(unittest.TestCase):
                     self.assertFalse(case.check(f"{case.baseline} {plan}={count}"))
                 if name == "batch":
                     self.assertEqual(f"{plan}=2" in case.baseline, i % 2 == 0)
+
+    def test_minimum_suite_with_ties_and_correct_expectations(self):
+        sizes = set()
+        for i in range(24):
+            case = tasks._mutations(random.Random(i), i)
+            tests = case.baseline.split()
+            sizes.add(len(tests))
+            self.assertTrue(case.check(" ".join(reversed(tests))))
+            self.assertFalse(case.check(" ".join(tests[1:])))
+            self.assertFalse(case.check(case.baseline + " " + tests[0]))
+            self.assertFalse(case.check(case.baseline.replace("=0", "=1")))
+            if i == 0:
+                # Both just-above-threshold baskets catch double deduction here.
+                ids = [s.split()[0] for s in case.tools["offered_baskets"].splitlines()[1:]]
+                self.assertTrue(any(case.check(case.baseline.replace(test, f"{key}=0"))
+                                    for test in tests for key in ids if not test.startswith(key)))
+        self.assertEqual(sizes, {2, 3, 4})

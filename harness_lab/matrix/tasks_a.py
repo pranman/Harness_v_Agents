@@ -10,8 +10,9 @@ import re
 import sqlite3
 from contextlib import closing
 from decimal import Decimal
+from itertools import combinations
 
-from .. import queries
+from .. import mutation, queries
 from ..payments.migrate import migrate
 from ..triage.views import Ticket, local_rules, lookup, starting_view
 from . import Case
@@ -20,7 +21,7 @@ from . import Case
 def cases(seed: int, n: int) -> list[Case]:
     return [
         make(random.Random(f"{seed}:{make.__name__}:{index}"), index)
-        for make in (_payments, _regression, _logs, _queries)
+        for make in (_payments, _regression, _logs, _queries, _mutations)
         for index in range(n)
     ]
 
@@ -236,4 +237,61 @@ def _queries(rng, index):
          "statement_counts_and_rows": "Plan SELECTs response\n" + "\n".join(observations)},
         "statement_counts_and_rows", lambda answer: sorted(_fields(answer)) == expected,
         baseline=" ".join(baseline),
+    )
+
+
+def _mutations(rng, index):
+    threshold = rng.randrange(2500, 9500)
+    fee = rng.randrange(180, 700)
+    d = rng.randrange(15, 320)
+    t = threshold
+    menu = [(t, 0), (t - 1, 0), (t + d, 2 * d), (t + d + 1, d),
+            (t - d, 0), (t + 3 * d, d), (t + d, d) if index % 2 else (t + d + 2, d),
+            (t + d - 1, d) if index % 3 else (t + d, d + 2)]
+    rng.shuffle(menu)
+    inputs = dict(zip("abcdefgh", menu))
+    mutants = (
+        lambda b, d: 0 if b - d > t else fee,
+        lambda b, d: 0 if b >= t else fee,
+        lambda b, d: 0 if b - 2 * d >= t else fee,
+        lambda b, d: 0 if b - d >= t - 1 else fee,
+    )
+    rows, runs, cases_by_answer = [], [], {}
+    for key, (b, discount) in inputs.items():
+        rows.append(f"{key} {b} {discount}")
+        runs.append(rows[-1] + " " + " ".join(str(rule(b, discount)) for rule in mutants))
+        postage = 0 if b - discount >= threshold else fee
+        cases_by_answer[f"{key}={postage}"] = mutation.Case(b, discount, postage)
+
+    # Strict requires equality and ignoring discounts requires a crossing.
+    # Without discounted equality, double deduction needs another free case.
+    # Without a crossing to t-1, the early boundary needs another paid case.
+    minimum = 2 + (index % 2 == 0) + (index % 3 == 0)
+
+    def check(answer):
+        parts = _fields(answer)
+        if len(parts) != minimum or not all(p in cases_by_answer for p in parts):
+            return False
+        chosen = [cases_by_answer[p] for p in parts]
+        return all(mutation.failures(rule, chosen) for rule in mutants)
+
+    # Independently enumerate suites by size, comparing actual mutant outputs
+    # to the ticket's rule. Multiple equally small solutions are acceptable.
+    def covers(ids):
+        return all(any(rule(b, d) != (fee if b < t + d else 0)
+                       for b, d in map(inputs.get, ids)) for rule in mutants)
+
+    best = next(ids for size in range(1, len(menu) + 1)
+                for ids in combinations(inputs, size) if covers(ids))
+    baseline = " ".join(f"{k}={fee if inputs[k][0] < t + inputs[k][1] else 0}" for k in best)
+    return Case(
+        "05", index,
+        f"Postage is 0 when basket B minus discount D is >= {t}, else {fee} (integer pence). "
+        f"Four mutants give free delivery when M1: B-D>{t}, M2: B>={t}, M3: B-2*D>={t}, "
+        f"M4: B-D>={t-1}. Pick a SMALLEST set of offered inputs such that each mutant "
+        "disagrees with the correct rule on at least one selected input. Return each chosen "
+        "ID and its CORRECT postage like x=0 y=399.",
+        {"offered_baskets": "ID B D\n" + "\n".join(rows),
+         "mutant_outputs": "ID B D M1 M2 M3 M4 (postage in pence)\n" + "\n".join(runs)},
+        "mutant_outputs", check, baseline=baseline,
     )
