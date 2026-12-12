@@ -12,7 +12,7 @@ This project explores that question through engineering tasks you can try yourse
 
 > **Can you build me something that means I never have to ask you to do this again?**
 
-**Where things stand** — You can work through the ticket below on paper today. The runnable exercises, comparisons and website are planned. We have no benchmark results yet.
+**Try it offline** with Python 3.11 or newer. Run `python -m harness_lab.payments` from this directory or follow the [Chapter 01 walkthrough](chapters/01-payments/README.md) to inspect and edit each patch. This is a teaching example. The live comparison is still open.
 
 ## Try the first ticket
 
