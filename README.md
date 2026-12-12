@@ -12,6 +12,8 @@ You’ve just migrated 1,000 Python files to a new payments library. The tests p
 
 A patch fixes today’s checkout. A reusable program can inspect tomorrow’s branch, change the calls it understands and flag the rest. An **agent harness** gives a model context, tools and checks while it works. Sometimes the most useful thing the agent leaves behind is a program that runs on its own.
 
+At Google, the program was a short function that ranked machines for the next job. Google DeepMind reports that deploying it recovered an average of **0.7% of Google’s worldwide computing capacity**. [How AlphaEvolve found the rule, and what happens when you change the harness](docs/RESEARCH.md) follows the evidence from production scheduling to controlled coding trials.
+
 ## What happened on the next ticket?
 
 **Three approaches finished 42 of 48 assignments automatically. Only two flagged all six exceptions.** In our [live payments pilot](docs/STUDY.md#live-pilot), the program an agent wrote in advance and the conventional script both asked for review when needed. The agent that saved a tool on its first ticket missed six required referrals. The grader found no unsafe edits in this pilot.
