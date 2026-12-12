@@ -1,8 +1,9 @@
 # 11 · Did rollback restore the service?
 
-The new checkout responds to its health check and a single £8 item still
-costs £11 delivered. The shop charges £3 shipping per order. What would
-you check before accepting the release?
+The shop charges £3 for delivery per order. After a release, the
+checkout still passed its health check and quoted £11 for an £8 item.
+It was only when I put a second one in the basket that the price was
+wrong. I used the same basket to check the rollback.
 
 Run the simulation from the repository root with Python 3.11 or newer.
 Everything lives in memory. It cannot contact a service or deploy anything.
@@ -30,15 +31,15 @@ python -m harness_lab.deployment --case partial
 python -m harness_lab.deployment --case good
 ```
 
-The partial rollback restores the old version label but leaves the
-new shipping setting in place. Look for `HALT | rollback incomplete`.
-Reporting success on the version label alone would leave customers
-paying too much. The good candidate passes both probes and stays active.
+The partial rollback restores the old version label and leaves the
+new shipping setting in place. The script reports `HALT | rollback incomplete`.
+Customers would still pay too much. The good candidate passes both
+checks and stays active.
 
-Add a basket of three items at £8, £2 and £1 to `PROBES`. Write the
-expected amount independently before running it. The intended total is
-1,400 pence. Which release charges 2,000 pence instead? A successful
-probe covers only that example. Persistent data, queued work and external
-side effects would need separate recovery checks in a real system.
+Another basket to add to `PROBES` is three items at £8, £2 and £1.
+I’d expect 1,400 pence including delivery. Charging for delivery three
+times brings that to 2,000 pence. In a real service I’d also need to
+check what happened to stored data, queued work and requests already
+sent to other services.
 
-[Guide](../../README.md)
+[Return to the project](../../README.md)

@@ -1,8 +1,9 @@
-# 14 · Should you build a harness for this?
+# 14 · Which decisions would I leave to a person?
 
-A checkout regression keeps returning. The team can reproduce it on a
-disposable copy, and a known basket has an exact expected price. The cause
-varies between tickets. Would you pay for an agent on every investigation?
+When the checkout gets a price wrong, I can put the same basket through
+a copy of the service and compare the result with the price I expected.
+I can reuse that check even if a different change caused the problem
+this time. I’m less sure how much of the investigation I can reuse.
 
 Run the exercise offline from the repository root with Python 3.11 or newer.
 
@@ -12,16 +13,17 @@ python -m harness_lab.judgement --rule exact
 python -m harness_lab.judgement --impact irreversible
 ```
 
-The first case supports a small trial. If the solution always follows
-an exact rule, try a simple script first. If the task changes to actually
-moving money, a person should review the action before it happens.
-Frequency alone cannot make a risky decision safe.
+In the first example I can check the answer, the work recurs and I can
+undo any changes to the copy. I’d try comparing an agent with a script.
+With `--rule exact` I’ve said the steps are always the same, so I’d
+try the script on its own first. With `--impact irreversible` the
+decision might involve moving money. I’d want someone to approve it
+before it happened.
 
-## Bring a ticket of your own
+## Checking a settlement export <a id="bring-a-ticket-of-your-own"></a>
 
-Write down one unit of work, a plausible error and who would notice it.
-Run the first command below. A new task starts with unknown answers.
-The second command supplies evidence about a particular version of it.
+`--task` starts a new example with all four answers unknown. In the
+second command I’ve filled them in for one part of the job.
 
 ```sh
 python -m harness_lab.judgement --task "Check settlement exports"
@@ -35,13 +37,12 @@ python -m harness_lab.judgement --task "Check settlement exports" --recurrence r
 | Can someone else grade it? | A known good result and a believable failure a separate check catches | Resolve disagreements before automating |
 | Is the solution already a rule? | An explicit mapping with named exceptions | Compare a guided agent and a script on held-out work |
 
-For example, reporting duplicate settlement IDs in a copy can be a simple
-rule. Deciding whether two identical rows represent a duplicate payment
-or a legitimate split may require another source of evidence. Refunding
-the customer changes the consequences again. Split the task so the
-report can help a person without silently making that decision.
+I can write a rule to find duplicate settlement IDs in a copy of the
+export. I’d need more information to say whether two identical rows
+represented a duplicate payment or a legitimate split. I could use
+the report to investigate either case without authorising a refund.
 
-## Try a counterexample
+## How often the job comes up <a id="try-a-counterexample"></a>
 
 ```sh
 python -m harness_lab.judgement --recurrence once
@@ -49,15 +50,19 @@ python -m harness_lab.judgement --recurrence rare
 python -m harness_lab.judgement --check ambiguous --rule exact
 ```
 
-A one-off can justify a useful acceptance test. A rare ticket might
-justify a checklist until you measure the cost of upkeep. A precise
-rule still needs an independent way to tell when it went wrong.
-The [decision logic](../../harness_lab/judgement.py) shows the first
-reason to stop. Reassess the remaining questions when that reason changes.
+For a one-off job I’d keep the acceptance test. For an occasional
+ticket I might stick with a checklist until I knew how much upkeep
+the tool would need. In the third example I’ve got an exact rule,
+but there’s still disagreement about how to check its answers. I’d
+want to settle that before relying on it.
 
-If a trial looks worthwhile, reserve a fresh service before changing the
-tool. Declare unacceptable outcomes, count every attempt and compare
-quality before [cost](../13-economics/README.md). A trial is permission
-to learn on copies. Production changes need their own review.
+The [decision logic](../../harness_lab/judgement.py) reports the first
+reason to stop. Once that changes, rerunning the command checks the
+remaining conditions.
 
-[Guide](../../README.md)
+For a trial I’d keep a fresh service aside, agree in advance what
+would rule the tool out and count every attempt. I’d compare the
+results before looking at [cost](../13-economics/README.md). I’d
+still review a change to the live service separately.
+
+[Return to the project](../../README.md)

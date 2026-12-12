@@ -8,24 +8,24 @@ red
 blue
 ```
 
-A downstream job still sees a failure. This happened in the test runner
-shipped with Click 8.2.1. A colleague suggests rolling back to 8.2.0.
-Another remembers why the team upgraded. Their `--trace` flag only
-started working after the upgrade. Can both reports be right?
+With Click 8.2.1 the command still exited with an error. I wanted to
+see what would happen if I went back to 8.2.0. The file test passed
+there, but that version could ignore a `--trace` flag. I followed
+both changes through the same stretch of Click’s history.
 
-## Set the conditions for a repair
+## Reading a file and answering a prompt <a id="set-the-conditions-for-a-repair"></a>
 
 The [probe](../../harness_lab/_click_probe.py) passes `-` to a
 `click.File("r")` argument and sends `red\nblue\n` through Click’s
-`CliRunner`. Before looking at the history, consider three expectations.
+`CliRunner`. I checked three things.
 
 - A file may end after its final line, even without a trailing newline.
   The reader should finish normally. An empty file is valid too.
 - A prompt asking for a batch name offers `daily` as a default. Pressing
   Return accepts it. If the input runs out before the answer, the
   command should abort. The same rule applies when the answer is hidden.
-- Check standard output, standard error and exit status separately.
-  Success requires all three to agree.
+- I compared standard output, standard error and exit status separately.
+  A command could print both records and still fail.
 
 The second command has a single flag, `--trace`, declared with
 `is_flag=True`, `type=click.BOOL` and `default=False`. Running without

@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Should you build a harness for this? · Harness v Agents</title>
+  <title>Which decisions would I leave to a person? · Harness v Agents</title>
   <link rel="icon" href="../mark.svg">
   <link rel="stylesheet" href="../guide.css">
   <link rel="stylesheet" href="reader.css">
@@ -28,24 +28,26 @@
 <main class="wrap reader" id="main">
 <div class="reader-links"><a href="index.html">Guide</a> <span>Chapter 14 · Human judgement</span> <a href="replicate.html#get-the-examples">Get the code</a> <a href="../workbench.html#plan">Draft a test plan</a></div>
 <article class="lesson">
-<h1>Should you build a harness for this?</h1>
+<h1>Which decisions would I leave to a person?</h1>
 
-<p>A checkout regression keeps returning. The team can reproduce it on a
-disposable copy, and a known basket has an exact expected price. The cause
-varies between tickets. Would you pay for an agent on every investigation?</p>
+<p>When the checkout gets a price wrong, I can put the same basket through
+a copy of the service and compare the result with the price I expected.
+I can reuse that check even if a different change caused the problem
+this time. I’m less sure how much of the investigation I can reuse.</p>
 <p>Run the exercise offline from the repository root with Python 3.11 or newer.</p>
 <pre tabindex="0"><code class="language-sh">python -m harness_lab.judgement
 python -m harness_lab.judgement --rule exact
 python -m harness_lab.judgement --impact irreversible
 </code></pre>
-<p>The first case supports a small trial. If the solution always follows
-an exact rule, try a simple script first. If the task changes to actually
-moving money, a person should review the action before it happens.
-Frequency alone cannot make a risky decision safe.</p>
-<h2 id="bring-a-ticket-of-your-own">Bring a ticket of your own</h2>
-<p>Write down one unit of work, a plausible error and who would notice it.
-Run the first command below. A new task starts with unknown answers.
-The second command supplies evidence about a particular version of it.</p>
+<p>In the first example I can check the answer, the work recurs and I can
+undo any changes to the copy. I’d try comparing an agent with a script.
+With <code>--rule exact</code> I’ve said the steps are always the same, so I’d
+try the script on its own first. With <code>--impact irreversible</code> the
+decision might involve moving money. I’d want someone to approve it
+before it happened.</p>
+<h2 id="checking-a-settlement-export">Checking a settlement export <a id="bring-a-ticket-of-your-own"></a></h2>
+<p><code>--task</code> starts a new example with all four answers unknown. In the
+second command I’ve filled them in for one part of the job.</p>
 <pre tabindex="0"><code class="language-sh">python -m harness_lab.judgement --task &quot;Check settlement exports&quot;
 python -m harness_lab.judgement --task &quot;Check settlement exports&quot; --recurrence recurring --impact reversible --check independent --rule exact
 </code></pre>
@@ -80,26 +82,28 @@ python -m harness_lab.judgement --task &quot;Check settlement exports&quot; --re
 </tr>
 </tbody>
 </table></div>
-<p>For example, reporting duplicate settlement IDs in a copy can be a simple
-rule. Deciding whether two identical rows represent a duplicate payment
-or a legitimate split may require another source of evidence. Refunding
-the customer changes the consequences again. Split the task so the
-report can help a person without silently making that decision.</p>
-<h2 id="try-a-counterexample">Try a counterexample</h2>
+<p>I can write a rule to find duplicate settlement IDs in a copy of the
+export. I’d need more information to say whether two identical rows
+represented a duplicate payment or a legitimate split. I could use
+the report to investigate either case without authorising a refund.</p>
+<h2 id="how-often-the-job-comes-up">How often the job comes up <a id="try-a-counterexample"></a></h2>
 <pre tabindex="0"><code class="language-sh">python -m harness_lab.judgement --recurrence once
 python -m harness_lab.judgement --recurrence rare
 python -m harness_lab.judgement --check ambiguous --rule exact
 </code></pre>
-<p>A one-off can justify a useful acceptance test. A rare ticket might
-justify a checklist until you measure the cost of upkeep. A precise
-rule still needs an independent way to tell when it went wrong.
-The <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/judgement.py">decision logic</a> shows the first
-reason to stop. Reassess the remaining questions when that reason changes.</p>
-<p>If a trial looks worthwhile, reserve a fresh service before changing the
-tool. Declare unacceptable outcomes, count every attempt and compare
-quality before <a href="13-economics.html">cost</a>. A trial is permission
-to learn on copies. Production changes need their own review.</p>
-<p><a href="index.html">Guide</a></p>
+<p>For a one-off job I’d keep the acceptance test. For an occasional
+ticket I might stick with a checklist until I knew how much upkeep
+the tool would need. In the third example I’ve got an exact rule,
+but there’s still disagreement about how to check its answers. I’d
+want to settle that before relying on it.</p>
+<p>The <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/judgement.py">decision logic</a> reports the first
+reason to stop. Once that changes, rerunning the command checks the
+remaining conditions.</p>
+<p>For a trial I’d keep a fresh service aside, agree in advance what
+would rule the tool out and count every attempt. I’d compare the
+results before looking at <a href="13-economics.html">cost</a>. I’d
+still review a change to the live service separately.</p>
+<p><a href="index.html">Return to the project</a></p>
 </article>
 <nav class="turn-page" aria-label="Chapter navigation">
   <a rel="prev" href="13-economics.html">← Economics</a>

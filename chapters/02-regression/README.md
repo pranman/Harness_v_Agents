@@ -1,8 +1,9 @@
 # 02 · Which change broke free delivery?
 
 A £50 basket used to qualify for free delivery. Now checkout adds £3.99.
-Seven revisions have landed. The latest one changed confirmation copy.
-What evidence would you want before reverting it?
+I’ve put seven revisions in this example. The most recent change was to
+the wording of the order confirmation. I used `git bisect` to find the
+one that changed the price.
 
 Run these commands at the project root with Python 3.11+ and Git 2.28+
 on your path. They use a fictional history with no remote. Each run
@@ -14,13 +15,13 @@ python -m harness_lab.regression
 python -m harness_lab.regression --gap
 ```
 
-## Turn a complaint into a test
+## A basket worth exactly £50 <a id="turn-a-complaint-into-a-test"></a>
 
-Use exactly 5,000 pence. A larger basket would pass both versions of
-the rule. The [probe](../../harness_lab/regression/probe.py) stays
-outside the changing history so Git runs the same test at each step.
-First check the endpoints. Revision 1 charges 5,000p. Revision 7 charges
-5,399p. Now `git bisect run` can narrow that interval.
+I used a basket worth exactly 5,000 pence. A larger basket would qualify
+for free delivery under either rule. The [probe](../../harness_lab/regression/probe.py)
+sits outside the checkout so Git runs the same test at each step.
+Revision 1 charges 5,000p and revision 7 charges 5,399p. The exit codes
+tell `git bisect run` what to do with the revisions in between.
 
 | Probe exit | Evidence | Decision |
 | --- | --- | --- |
@@ -29,10 +30,10 @@ First check the endpoints. Revision 1 charges 5,000p. Revision 7 charges
 | 125 | A known dependency is missing | Skip this revision |
 | 128 | The probe itself failed unexpectedly | Abort and fix the test |
 
-The tempting shortcut “any error means bad” would blame revision 4
-for a missing module. Checkout never ran there. A later good result
-at revision 5 clears the earlier gap. The first run identifies **v6**
-and tests its parent again. Inspect the one-character change.
+Revision 4 is missing a module. If I’d treated every error as a failed
+test, I’d have blamed that revision even though checkout never ran.
+Revision 5 still gives free delivery. The first run identifies **v6**,
+tests its parent again and shows the one-character change.
 
 ```diff
 -    if basket >= 5000:
@@ -43,14 +44,14 @@ and tests its parent again. Inspect the one-character change.
 
 In the second run the missing dependency moves to v5. The last known
 good revision is v4. The first confirmed failure is v6. Either v5 or v6
-could have introduced the defect. The demo reports both. Recover the
-dependency or construct a faithful substitute before narrowing it further.
+could have introduced the defect. I’d need the dependency or a faithful
+substitute to narrow it down any further.
 
-**Try it.** Predict the result at 4,999p, 5,000p and 5,001p for each
-comparison. Only the middle input distinguishes the two. The repair is
-to include equality and keep all three cases as a regression test.
+At 4,999p and 5,001p both revisions of the rule agree. At 5,000p the
+original gives free delivery and the new one adds £3.99. I’d keep all
+three cases as regression tests when restoring the equality check.
 
-## Use the idea on your own history
+## Running git bisect in a separate checkout <a id="use-the-idea-on-your-own-history"></a>
 
 Choose a known good revision and a reliably failing one. Put a small
 deterministic probe outside a disposable checkout, test its exit codes
@@ -68,9 +69,9 @@ trust in an isolated checkout. This search assumes a transition from
 good to bad across the range. If the symptom is intermittent or was
 fixed and reintroduced, narrow the interval and reproduce it first.
 
-The reusable part is the test, especially its distinction between a
-failed assertion and a missing prerequisite. Retain the log and a
-before-and-after reproduction when proposing a fix.
+I’d keep the log and the cases that reproduce the problem before
+and after a fix. I can reuse the test next time, including the check
+for a missing dependency.
 
 [History generator](../../harness_lab/regression/__main__.py) ·
-[Local checks](../../tests/test_regression.py) · [Guide](../../README.md)
+[Local checks](../../tests/test_regression.py) · [Project guide](../../README.md)

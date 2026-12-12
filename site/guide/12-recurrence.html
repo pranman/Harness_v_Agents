@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prevent the repeat and keep the exception · Harness v Agents</title>
+  <title>A receipt retry and a request for another copy · Harness v Agents</title>
   <link rel="icon" href="../mark.svg">
   <link rel="stylesheet" href="../guide.css">
   <link rel="stylesheet" href="reader.css">
@@ -28,13 +28,14 @@
 <main class="wrap reader" id="main">
 <div class="reader-links"><a href="index.html">Guide</a> <span>Chapter 12 · Recurring defects</span> <a href="replicate.html#get-the-examples">Get the code</a> <a href="../compare.html#luna-12">Compare this task</a></div>
 <article class="lesson">
-<h1>Prevent the repeat and keep the exception</h1>
+<h1>A receipt retry and a request for another copy</h1>
 
-<p>A worker queues a receipt, then receives the same order event again.
-A customer later asks for another copy. Should both requests be blocked?</p>
-<p>Predict which events below belong in the outbox. Run the simulation
-offline with Python 3.11 or newer from the repository root. It uses
-fictional records and sends no email.</p>
+<p>If a worker gets the same payment notification twice, I’d want it to
+queue one receipt. If the customer then asks for another copy, I’d
+want to be able to send it. A rule allowing one receipt per order
+would block that second request.</p>
+<p>The simulation runs offline with Python 3.11 or newer from the
+repository root. It uses fictional records and sends no email.</p>
 <div class="reader-table" tabindex="0"><table>
 <thead>
 <tr>
@@ -73,26 +74,25 @@ fictional records and sends no email.</p>
 </table></div>
 <pre tabindex="0"><code class="language-sh">python -m harness_lab.recurrence
 </code></pre>
-<p>The naive handler queues four receipts. A rule allowing only one receipt
-per order queues two and blocks a legitimate resend. The
-<a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/recurrence.py">revised handler</a> queues exactly
+<p>Queuing a receipt for every event gives me four. Limiting each order to
+one receipt gives me two. The <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/recurrence.py">revised handler</a> queues exactly
 <code>['e1', 'e2', 'r3']</code>. It remembers the event ID <strong>and</strong> the request,
 checks for a previous original, and looks for a matching resend approval
 in a separate fixture.</p>
-<h2 id="challenge-the-fix">Challenge the fix</h2>
+<h2 id="retries-and-conflicting-requests">Retries and conflicting requests <a id="challenge-the-fix"></a></h2>
 <pre tabindex="0"><code class="language-sh">python -m harness_lab.recurrence --exceptions
 </code></pre>
 <p>Three more events require review. One reuses <code>e1</code> for another order,
 one requests an unapproved resend, and one reports a second payment
 event for A17 with a new ID. The outbox must remain unchanged.
-Try adding <code>RESEND</code> a second time to <code>TRACE</code>. An approved request can
-itself be retried. How many copies should appear?</p>
+Adding <code>RESEND</code> a second time to <code>TRACE</code> repeats the approved request.
+I’d still expect just the original and one extra copy for A17.</p>
 <p>The example covers one sequential process. Its memory disappears on
 restart. A real queue needs durable event identity and an atomic way to
 record a request alongside its pending delivery. Provider retries and
 actual delivery need separate tests. An outbox entry alone proves only
 that a request was queued.</p>
-<p><a href="https://github.com/pranman/Harness_v_Agents/blob/main/tests/test_recurrence.py">Inspect the counterexamples</a> · <a href="index.html">Guide</a></p>
+<p><a href="https://github.com/pranman/Harness_v_Agents/blob/main/tests/test_recurrence.py">Inspect the counterexamples</a> · <a href="index.html">Return to the project</a></p>
 </article>
 <nav class="turn-page" aria-label="Chapter navigation">
   <a rel="prev" href="11-deployment.html">← Release rollback</a>

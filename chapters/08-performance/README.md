@@ -1,8 +1,9 @@
-# 08 · Is a faster filter worth keeping?
+# 08 · When is it worth building a set?
 
-A shipment request lists product IDs. Keep every eligible line in its
-original position relative to the others. Two lines with the same ID
-must both survive. Is it worth building a set for every request?
+Each time a shipment request comes in, I need to check its product
+IDs against a list of eligible ones. If most of the matches are near
+the top of the list, scanning it might be quicker than building a set
+for every request.
 
 Run from the project root with Python 3.11+. The [local experiment](../../harness_lab/performance.py)
 uses the standard library. It measures your machine each time.
@@ -12,15 +13,15 @@ python -m harness_lab.performance
 python -m harness_lab.performance --samples 15
 ```
 
-## Reject a tempting shortcut
+## Keeping the shipment lines in order <a id="reject-a-tempting-shortcut"></a>
 
-For request `[3, 1, 3, 9]` and eligible IDs `[1, 2, 3]`, the answer is
-`[3, 1, 3]`. A sorted intersection produces `[1, 3]`. It both reorders
-and loses a line. There is no reason to time that proposal.
+For the request `[3, 1, 3, 9]` and eligible IDs `[1, 2, 3]`, I need
+`[3, 1, 3]`. Taking the sorted intersection gives me `[1, 3]`.
+I’ve lost one of the lines for product 3 and moved the other one.
 
-The second proposal builds a set **only for membership tests** and
-continues to iterate over the original lines. The demo compares each
-ordered response with the simple list scan before collecting timings.
+I used the set just to look up eligible IDs, keeping the original
+list of shipment lines in order. The script checks the result against
+a list scan before timing either version.
 
 | Input | What the comparison exposes |
 | --- | --- |
@@ -38,19 +39,21 @@ per call. The order of methods alternates. Both receive prepared inputs.
 Building the set happens inside each timed call. The range describes
 these samples and provides no guarantee for future traffic.
 
-**Try it.** Compare first and last hits. The request sizes are identical.
-Does the same method win both? Increase the sample count and check how
-stable that answer is. Close unrelated heavy applications if the ranges
-vary widely.
+The two runs I’m interested in are `first hit` and `last hit`.
+Both have 200 shipment lines and 1,000 eligible IDs. In one, the
+list scan checks a single ID each time. In the other it checks all
+1,000. The second command takes 15 samples of each. Other work on
+the machine can affect the spread of the timings.
 
-## Apply the comparison to your own code
+## The cost of a whole request <a id="apply-the-comparison-to-your-own-code"></a>
 
-Choose representative sizes and match rates from your workload. Check
-exact results first. Include any setup that happens on each request.
-If an index can be reused, time that as a separate design and account
-for memory and invalidation. Weight the results by actual request mix,
-then measure the complete endpoint before committing to a change.
-Keep correctness tests deterministic. A busy laptop should never
-fail them for running slowly.
+To decide which version to put in a service, I’d need to know how big
+the requests were and how often the IDs matched. I’d use that mix of
+requests to time the whole endpoint. If I could reuse the set between calls, I’d
+time that separately and allow for the memory it took and the work
+of updating it when the catalogue changed.
 
-[Local checks](../../tests/test_performance.py) · [Guide](../../README.md)
+I’d keep the check on the ordered results separate from the timings
+so that it gave the same answer on a busy machine.
+
+[Local checks](../../tests/test_performance.py) · [Project guide](../../README.md)

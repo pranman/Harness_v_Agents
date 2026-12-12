@@ -1,11 +1,12 @@
-# 12 · Prevent the repeat and keep the exception
+# 12 · A receipt retry and a request for another copy
 
-A worker queues a receipt, then receives the same order event again.
-A customer later asks for another copy. Should both requests be blocked?
+If a worker gets the same payment notification twice, I’d want it to
+queue one receipt. If the customer then asks for another copy, I’d
+want to be able to send it. A rule allowing one receipt per order
+would block that second request.
 
-Predict which events below belong in the outbox. Run the simulation
-offline with Python 3.11 or newer from the repository root. It uses
-fictional records and sends no email.
+The simulation runs offline with Python 3.11 or newer from the
+repository root. It uses fictional records and sends no email.
 
 | Delivery | Order | Request | Expected decision |
 | --- | --- | --- | --- |
@@ -18,14 +19,13 @@ fictional records and sends no email.
 python -m harness_lab.recurrence
 ```
 
-The naive handler queues four receipts. A rule allowing only one receipt
-per order queues two and blocks a legitimate resend. The
-[revised handler](../../harness_lab/recurrence.py) queues exactly
+Queuing a receipt for every event gives me four. Limiting each order to
+one receipt gives me two. The [revised handler](../../harness_lab/recurrence.py) queues exactly
 `['e1', 'e2', 'r3']`. It remembers the event ID **and** the request,
 checks for a previous original, and looks for a matching resend approval
 in a separate fixture.
 
-## Challenge the fix
+## Retries and conflicting requests <a id="challenge-the-fix"></a>
 
 ```sh
 python -m harness_lab.recurrence --exceptions
@@ -34,8 +34,8 @@ python -m harness_lab.recurrence --exceptions
 Three more events require review. One reuses `e1` for another order,
 one requests an unapproved resend, and one reports a second payment
 event for A17 with a new ID. The outbox must remain unchanged.
-Try adding `RESEND` a second time to `TRACE`. An approved request can
-itself be retried. How many copies should appear?
+Adding `RESEND` a second time to `TRACE` repeats the approved request.
+I’d still expect just the original and one extra copy for A17.
 
 The example covers one sequential process. Its memory disappears on
 restart. A real queue needs durable event identity and an atomic way to
@@ -43,4 +43,4 @@ record a request alongside its pending delivery. Provider retries and
 actual delivery need separate tests. An outbox entry alone proves only
 that a request was queued.
 
-[Inspect the counterexamples](../../tests/test_recurrence.py) · [Guide](../../README.md)
+[Inspect the counterexamples](../../tests/test_recurrence.py) · [Return to the project](../../README.md)

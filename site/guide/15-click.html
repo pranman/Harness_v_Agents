@@ -35,22 +35,22 @@ record. In a test, the two lines come back exactly as expected.</p>
 <pre tabindex="0"><code class="language-text">red
 blue
 </code></pre>
-<p>A downstream job still sees a failure. This happened in the test runner
-shipped with Click 8.2.1. A colleague suggests rolling back to 8.2.0.
-Another remembers why the team upgraded. Their <code>--trace</code> flag only
-started working after the upgrade. Can both reports be right?</p>
-<h2 id="set-the-conditions-for-a-repair">Set the conditions for a repair</h2>
+<p>With Click 8.2.1 the command still exited with an error. I wanted to
+see what would happen if I went back to 8.2.0. The file test passed
+there, but that version could ignore a <code>--trace</code> flag. I followed
+both changes through the same stretch of Click’s history.</p>
+<h2 id="reading-a-file-and-answering-a-prompt">Reading a file and answering a prompt <a id="set-the-conditions-for-a-repair"></a></h2>
 <p>The <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/_click_probe.py">probe</a> passes <code>-</code> to a
 <code>click.File("r")</code> argument and sends <code>red\nblue\n</code> through Click’s
-<code>CliRunner</code>. Before looking at the history, consider three expectations.</p>
+<code>CliRunner</code>. I checked three things.</p>
 <ul>
 <li>A file may end after its final line, even without a trailing newline.
   The reader should finish normally. An empty file is valid too.</li>
 <li>A prompt asking for a batch name offers <code>daily</code> as a default. Pressing
   Return accepts it. If the input runs out before the answer, the
   command should abort. The same rule applies when the answer is hidden.</li>
-<li>Check standard output, standard error and exit status separately.
-  Success requires all three to agree.</li>
+<li>I compared standard output, standard error and exit status separately.
+  A command could print both records and still fail.</li>
 </ul>
 <p>The second command has a single flag, <code>--trace</code>, declared with
 <code>is_flag=True</code>, <code>type=click.BOOL</code> and <code>default=False</code>. Running without

@@ -1,56 +1,56 @@
 # Replicate
 
-I’d start with a build that’s failed. There are seven lines in the log. How difficult can it be to work out what went wrong?
+I’ve included the code to recreate the 290 cases I used for the three-model comparison and to check the figures I published. The commands on this page run offline once you’ve downloaded the code. They use the Python standard library and don’t need an API key.
 
 ## Get the examples
 
-On the [GitHub project](https://github.com/pranman/Harness_v_Agents), choose **Code → Download ZIP** and unzip the download. Open a terminal in the folder containing `harness_lab`, `results` and `tests`.
+On the [GitHub project](https://github.com/pranman/Harness_v_Agents), **Code → Download ZIP** gives you a copy of the repo. Unzip it and open a terminal in the folder containing `harness_lab`, `results` and `tests`.
 
-If you use Git, you can get to the same point in two commands.
+To get the code with Git, run these two commands.
 
 ```sh
 git clone https://github.com/pranman/Harness_v_Agents.git
 cd Harness_v_Agents
 ```
 
-Use Python 3.11 or later. I used 3.12.6 for the three-model comparison. If your computer uses `python3` or `py -3`, substitute that for `python`. Once you have the code, all the checks on this page run offline with the standard library. You won’t need an API key.
+The examples need Python 3.11 or later. I used 3.12.6 for the comparison. On some systems the command is `python3` or `py -3` in place of `python`.
 
-## Which error would you fix?
+## A seven-line build log {#which-error-would-you-fix}
 
 ```sh
 python -m harness_lab 03
 ```
 
-The first error is a timeout. The last one says the archive is missing. Try following the dependencies from the last line back up the log.
+This prints the log and traces the jobs that the failed publish step depended on. The first error is a timeout. The last says the archive is missing.
 
 <details>
-<summary>What I’d look at</summary>
+<summary>Why the trace ends on line 3</summary>
 
-The cache recovered on the second attempt. To publish the archive we need the package, and to create the package we need the schema. On line 3 the schema check complains about a duplicate `order_id`. Fix that first.
+The cache timed out on line 1 and recovered on line 4. The publish job also needed a package. That job failed because the schema check on line 3 found a duplicate `order_id`.
 
-In the [full exercise](../../chapters/03-build-logs/README.md) you can take that line out and see whether you still have enough evidence to answer.
+In the [build logs chapter](../../chapters/03-build-logs/README.md) I’ve included a second run with line 3 missing. There’s still a record of the package failing, but I can no longer tell what happened in the schema job.
 
 </details>
 
-The same idea works for the [other chapters](../../README.md). Try `python -m harness_lab` to list them. The Git history exercise also uses Git 2.28 or later. The [Click chapter](../../chapters/15-click/README.md#run-the-investigation) explains how to opt in to running code from a real project’s history.
+`python -m harness_lab` lists [all 15 chapters](../../README.md). The Git history example needs Git 2.28 or later. The [Click chapter](../../chapters/15-click/README.md#run-the-investigation) has a separate option to run code from Click’s release history.
 
 ## Check the three-model comparison
 
-You can recreate the cases I gave to the agent and the harness. The seed below gives you the same 24 examples for each of 12 programming tasks, plus two observations from Click’s release history.
+I used this seed to generate 24 cases for each of 12 programming tasks. There were also two questions about Click’s release history.
 
 ```sh
 python -m harness_lab.matrix.trial check --seed 227642379478188
 python -m unittest discover -s tests -p test_matrix_totals.py
 ```
 
-Look for `"cases": 290`. Compare the two SHA-256 values with [the ones I recorded](../../docs/MATRIX.md#check-the-record-offline). The first identifies the code. The second identifies the cases and the order in which the model and harness combinations were tried.
+The first command prints `"cases": 290` and two SHA-256 values. I’ve [recorded both values](../../docs/MATRIX.md#check-the-record-offline) so you can compare them. One identifies the source code. The other identifies the cases and the order in which I tried the different combinations of model and harness.
 
-The tests recalculate the counts, paired intervals and estimated model charges from the published totals. You should see `OK`. Now [pick a task and compare the results](../../site/compare.html). The [study method](../../docs/MATRIX.md) explains exactly what counted as a correct answer on each task.
+The second command recalculates the counts, paired intervals and estimated model charges from the published totals. A successful run ends with `OK`. I’ve published the [results for each task](../../site/compare.html) and described [how I scored the answers](../../docs/MATRIX.md).
 
 <details>
-<summary>What happened when a request failed?</summary>
+<summary>Where the first run stopped</summary>
 
-A rejected request stopped my first run. I kept all 300 assignments that had started, including the four without an answer, then continued with the 1,440 that hadn’t started. You can [read what changed](../../docs/MATRIX.md#why-collection-stopped) and test the continuation rule offline.
+A rejected request stopped my first run. I kept all 300 assignments that had started, including the four without an answer, then continued with the 1,440 that hadn’t started. I’ve written up [what changed](../../docs/MATRIX.md#why-collection-stopped). The tests below check that the second run could only start the outstanding assignments.
 
 ```sh
 python -m unittest discover -s tests -p "test_matrix*.py"
@@ -58,9 +58,9 @@ python -m unittest discover -s tests -p "test_matrix*.py"
 
 </details>
 
-## Try the earlier experiments
+## Earlier experiments {#try-the-earlier-experiments}
 
-**Build logs.** Look at the evidence each approach saw in the two practice examples. Then check the figures for the [first 48 builds](../../docs/BUILD_LOGS.md) and [the next 60](../../docs/BUILD_CONFIRMATION.md).
+**Build logs.** The first two commands show what each approach could see in the practice examples. The tests check the figures for [the first 48 builds](../../docs/BUILD_LOGS.md) and [the next 60](../../docs/BUILD_CONFIRMATION.md).
 
 ```sh
 python -m harness_lab.triage
@@ -69,7 +69,7 @@ python -m unittest discover -s tests -p test_triage_totals.py
 python -m unittest discover -s tests -p test_confirmation_totals.py
 ```
 
-**Payments.** Try [reviewing a change yourself](../../site/review.html). The first command below regrades all 72 assignments in the scripted rehearsal, including the one that charged a customer twice. The second checks the totals from the separate live pilot.
+**Payments.** I’ve included [a patch that charges a customer twice](../../site/review.html). The first command regrades all 72 assignments in the scripted rehearsal. The second checks the totals from the separate live pilot.
 
 ```sh
 python -m harness_lab.study verify results/chapter-01.json
@@ -77,14 +77,16 @@ python -m unittest discover -s tests -p test_study_live_totals.py
 ```
 
 <details id="r8">
-<summary>Which results can I check for myself?</summary>
+<summary>Which answers can I check again?</summary>
 
-For the payments study I wanted anyone to be able to rerun the checks on every saved patch. That was requirement R8. The [scripted rehearsal](../../docs/STUDY.md#find-the-double-charge) includes the patches, so you can do exactly that. For the live experiments I’ve published totals and kept individual model replies private. You can check the arithmetic and run a new experiment with your own inputs.
+For the [scripted rehearsal](../../docs/STUDY.md#find-the-double-charge), I saved the patches so that anyone could rerun the checks on each one. That was requirement R8.
+
+For the live experiments I’ve published the totals and kept the individual model replies private. You can check the arithmetic, but you’d need the replies to regrade each answer.
 
 </details>
 
-## Run your own comparison
+## A new comparison {#run-your-own-comparison}
 
-I’d pick something you do often enough to be fed up with it. Write down how you’d check the answer, then put one example aside to try once you’ve finished. You can [build a small tool](../../docs/BUILD_YOUR_OWN.md) from scratch or [write a test plan](../../site/workbench.html#plan) for your own task.
+For a job like checking a supplier’s price list, I’d put one file aside and write down what I expected to change. Once I’d [built the tool](../../docs/BUILD_YOUR_OWN.md) using other files, I’d have a fresh example to try it on. I’ve included [a test plan](../../site/workbench.html#plan) for a longer comparison.
 
-If you want to send new requests to the models, the [three-model experiment](../../docs/MATRIX.md#a-new-paid-experiment) and the [payments pilot](../../docs/STUDY.md#plan-a-separate-live-pilot) each have their own setup instructions. **Both use paid API calls.** Choose a spending limit before starting either one.
+The [three-model experiment](../../docs/MATRIX.md#a-new-paid-experiment) and the [payments pilot](../../docs/STUDY.md#plan-a-separate-live-pilot) have separate instructions for sending new requests. **Both use paid API calls.** Set a spending limit before starting either one.

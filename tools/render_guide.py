@@ -148,17 +148,21 @@ def index(titles):
         for slug, label in LESSONS.items()
     )
     return page("index", "Guide", f"""<h1>Guide</h1>
-<p class="reader-lead">Pick a problem you recognise. Each chapter gives you a small example to run
-and a way to catch a plausible wrong answer. You can start anywhere.</p>
+<p class="reader-lead">I’ve put together 15 examples you can run locally.
+In one, the checkout charges a customer £12.99 twice. In another, an order goes missing
+from a settlement even though the number of rows and the total both agree.</p>
+<p class="reader-lead">I’ve also written <a href="build.html">a prompt for Codex or Claude Code</a>
+for a job you’d like to try in your own repo. The example I’ve used is a supplier’s price list.</p>
 <p class="reader-links"><a href="replicate.html">Get the code</a>
-<a href="build.html">A prompt for Codex or Claude Code</a>
-<a href="../workbench.html#plan">Plan a test</a></p>
+<a href="../workbench.html#plan">A test plan for a recurring job</a></p>
 <ol class="chapter-list" role="list">
 {items}</ol>
 <h2>How I ran the experiments</h2>
-<p class="reader-lead">You can <a href="replicate.html">repeat the checks offline</a> or read about
-the <a href="methods.html">three-model comparison</a>, the <a href="build-logs.html">first build-log trial</a>,
-the <a href="build-confirmation.html">follow-up</a> and the <a href="study.html">payments pilot</a>.</p>
+<p class="reader-lead">I’ve described what I gave the agent and how I checked its answers
+in the <a href="methods.html">three-model comparison</a>. I’ve included the earlier
+<a href="build-logs.html">trial with 48 build logs</a>, the <a href="build-confirmation.html">follow-up
+with another 60</a> and the <a href="study.html">payments pilot</a>.
+The <a href="replicate.html">offline checks</a> use the figures I’ve published.</p>
 <p class="reader-links"><a href="research.html">The research behind the examples</a>
 <a href="contributing.html">Contribute a change</a></p>""")
 

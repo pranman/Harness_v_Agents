@@ -30,9 +30,10 @@
 <article class="lesson">
 <h1>Two buyers, one item, two confirmations</h1>
 
-<p>The last unit sold twice. The stock counter still says zero. You rerun
-checkout and everything passes. How can you reproduce the bug without
-depending on the machine's timing?</p>
+<p>Two shoppers got a confirmation for the last item. The stock counter
+said zero, exactly what I’d have expected after a single sale. To
+reproduce the problem I needed to control when each shopper read the
+stock and when they tried to reserve it.</p>
 <p>From the project root run this <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/intermittent.py">offline replay</a>
 with Python 3.11+ and its standard SQLite module.</p>
 <pre tabindex="0"><code class="language-sh">python -m harness_lab.intermittent --schedule AABB
@@ -76,25 +77,27 @@ With <code>ABBA</code>, both shoppers see one unit before either has reserved it
 </tr>
 </tbody>
 </table></div>
-<p>Check <strong>both</strong> remaining stock and the number of successful reservations.
-The fixed update tests availability and decrements it together.</p>
+<p>The remaining stock is zero either way. It’s the number of successful
+reservations that differs. The revised update checks availability and
+decrements the count in one statement.</p>
 <pre tabindex="0"><code class="language-sql">UPDATE stock SET remaining = remaining - 1 WHERE remaining &gt; 0
 </code></pre>
 <p>Only a caller that changed one row gets a confirmation.</p>
 <h2 id="turn-the-failure-into-a-regression-test">Turn the failure into a regression test</h2>
-<p><strong>Try it.</strong> Predict who wins with <code>ABAB</code>. A writes first. The conditional
-update must decline B. Without a schedule argument the command tries all
-six valid orders. Four expose the stale read. Those four cases say nothing
-about their frequency on a real server. Repeated random runs can favour
-serial schedules and never exercise the overlap.</p>
-<p>For your own incident, capture request IDs, the sequence of reads and
-writes and a sanitised starting state. Make the test pause each actor
-at the relevant boundary and release them in the recorded order. Check
-the external promises as well as the stored state.</p>
+<p>With <code>--schedule ABAB</code>, A writes first and the conditional update
+declines B. Without a schedule the command tries all six possible
+orders. Four expose the stale read. I don’t know how often any of
+those four would occur on a real server. Repeated runs could easily
+finish one checkout before the other started.</p>
+<p>For an incident like this I’d keep the request IDs, the order of reads
+and writes and a sanitised copy of the starting state. A test could
+then pause each shopper and let them continue in the recorded order.
+I’d count the confirmations as well as checking the stock.</p>
 <p>This model controls statement order on one connection. Real deployments
 also need separate tests for concurrent connections, transaction isolation
-and retries. Keep the smallest reproducible schedule as a fast local check.</p>
-<p><a href="https://github.com/pranman/Harness_v_Agents/blob/main/tests/test_intermittent.py">Local checks</a> · <a href="index.html">Guide</a></p>
+and retries. I’d keep the shortest sequence that reproduces the
+problem as a quick local check.</p>
+<p><a href="https://github.com/pranman/Harness_v_Agents/blob/main/tests/test_intermittent.py">Local checks</a> · <a href="index.html">Project guide</a></p>
 </article>
 <nav class="turn-page" aria-label="Chapter navigation">
   <a rel="prev" href="06-api.html">← API compatibility</a>

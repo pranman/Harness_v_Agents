@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ed">
   <title>Workbench · Harness v Agents</title>
-  <meta name="description" content="Pick a recurring engineering task, run an offline example and write a test plan.">
+  <meta name="description" content="I’ve put together 15 examples to run offline and a test plan you can adapt to a recurring job.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="guide.css">
   <link rel="stylesheet" href="challenges.css">
@@ -30,8 +30,8 @@
   <main class="wrap" id="main">
     <section id="challenges">
       <h1>Workbench</h1>
-      <p class="intro">For a job you do regularly, try <a href="guide/build.html">this prompt for Codex or Claude Code</a>. It includes a worked example you can run offline.</p>
-      <p>For the 15 examples below, run the commands in the <a href="https://github.com/pranman/Harness_v_Agents">checkout</a> or use an example to draft a <a href="#plan">test plan</a>.</p>
+      <p class="intro">Say a customer spends £50 and the checkout adds £3.99 for delivery. It was free last week. I’d like to find the change that added the charge and keep a test I can run next time.</p>
+      <p>That’s one of 15 examples you can run from the <a href="https://github.com/pranman/Harness_v_Agents">repo</a>. Each comes with a check and a second case you can use in a <a href="#plan">test plan</a>. There’s also <a href="guide/build.html">a prompt for Codex or Claude Code</a> with an example that runs offline.</p>
       <p class="tools">Python 3.11 or later · Chapter 02 and the optional Click replay also use Git 2.28 or later · <a href="review.html">Review a payments diff here →</a></p>
       <div class="topics" role="group" aria-label="Filter chapters by topic" hidden>
         <button type="button" aria-pressed="true">All</button>
@@ -44,11 +44,11 @@
       </div>
       <div id="chapters">
         <details id="chapter-01" class="chapter" data-topic="Data">
-          <summary><span class="mono">01</span><strong>Payments migration</strong><span>Would you ship this payment change?</span></summary>
+          <summary><span class="mono">01</span><strong>Payments migration</strong><span>A second charge for £12.99</span></summary>
           <div class="brief">
-            <p>An SDK changes from pence to pounds. Replacing every <code>charge</code> can even change an unrelated battery.</p>
-            <p class="check"><b>Check</b> Compare receipts and lookup counts. Run the tool twice and require an empty second diff.</p>
-            <p class="fresh"><b>Next ticket</b> Try an imported alias in a new service. Send uncertain amounts for review.</p>
+            <p>The new payments library takes pounds. The old one took pence. There’s also a <code>charge</code> method for a battery in the same file.</p>
+            <p class="check"><b>Check</b> The receipts and number of customer lookups match the original. Running the tool again makes no further edits.</p>
+            <p class="fresh"><b>Next ticket</b> Another service imports the library under an alias. The tool converts known amounts and flags uncertain ones for review.</p>
             <div class="actions"><code>python -m harness_lab 01</code>
               <a href="guide/01-payments.html">Open chapter 01 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
@@ -59,8 +59,8 @@
           <summary><span class="mono">02</span><strong>Git history</strong><span>Which change broke free delivery?</span></summary>
           <div class="brief">
             <p>A £50 basket now costs £53.99. Treating an unbuildable revision as broken can implicate the wrong change.</p>
-            <p class="check"><b>Check</b> Use <code>git bisect</code> with the £50 boundary. Exit 125 to skip an untestable commit. Report a range if the evidence leaves two candidates.</p>
-            <p class="fresh"><b>Next ticket</b> Repeat the search with one dependency unavailable. Can you still name a single culprit?</p>
+            <p class="check"><b>Check</b> The test I run with <code>git bisect</code> uses a basket worth exactly £50. Exit code 125 skips a revision that won’t build. If two commits could be responsible, the result includes both.</p>
+            <p class="fresh"><b>Next ticket</b> The revision immediately before the price change won’t build. The search should report the two possible commits.</p>
             <div class="actions"><code>python -m harness_lab 02</code>
               <a href="guide/02-regression.html">Open chapter 02 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
@@ -68,11 +68,11 @@
           </div>
         </details>
         <details id="chapter-03" class="chapter" data-topic="Debugging">
-          <summary><span class="mono">03</span><strong>Build logs</strong><span>Which error should you investigate first?</span></summary>
+          <summary><span class="mono">03</span><strong>Build logs</strong><span>Why the build couldn’t publish the archive</span></summary>
           <div class="brief">
-            <p><a href="builds.html">Open the build log experiment →</a></p><p>A build retries a cache request successfully. Starting with the first red line would send someone to investigate a recovered job.</p>
-            <p class="check"><b>Check</b> Trace publish → package → schema. The missing client follows a duplicate field in the schema.</p>
-            <p class="fresh"><b>Next ticket</b> Remove the upstream log line. Report missing evidence instead of inferring a cause.</p>
+            <p><a href="builds.html">Open the build log experiment →</a></p><p>The first error is a timeout. The cache recovers on the next attempt, but there’s still no archive to publish.</p>
+            <p class="check"><b>Check</b> The log links publish to package and package to schema. A duplicate field explains why the client was never generated.</p>
+            <p class="fresh"><b>Next ticket</b> The schema error is missing from the log. The report should flag the gap and leave the cause open.</p>
             <div class="actions"><code>python -m harness_lab 03</code>
               <a href="guide/03-build-logs.html">Open chapter 03 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
@@ -80,11 +80,11 @@
           </div>
         </details>
         <details id="chapter-04" class="chapter" data-topic="Performance">
-          <summary><span class="mono">04</span><strong>Database queries</strong><span>Can the order list stay complete in two queries?</span></summary>
+          <summary><span class="mono">04</span><strong>Database queries</strong><span>Fetching 100 orders in two queries</span></summary>
           <div class="brief">
             <p>Fetching lines for each order takes 101 queries for 100 orders. An inner join cuts the query count but drops orders without lines.</p>
-            <p class="check"><b>Check</b> Fetch orders and lines separately. Compare the full ordered response, including empty lists, at three and 100 orders.</p>
-            <p class="fresh"><b>Next ticket</b> Add an order with no lines to another endpoint. Enforce the same query budget at both sizes.</p>
+            <p class="check"><b>Check</b> Two queries fetch the orders and their lines. At both three and 100 orders the full response matches the original, including the order of the results and any empty lists.</p>
+            <p class="fresh"><b>Next ticket</b> Another endpoint includes an order with no lines. It should still return that order within the two-query limit at both sizes.</p>
             <div class="actions"><code>python -m harness_lab 04</code>
               <a href="guide/04-queries.html">Open chapter 04 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
@@ -92,11 +92,11 @@
           </div>
         </details>
         <details id="chapter-05" class="chapter" data-topic="Quality">
-          <summary><span class="mono">05</span><strong>Mutation testing</strong><span>Would your tests notice a broken rule?</span></summary>
+          <summary><span class="mono">05</span><strong>Mutation testing</strong><span>Two bugs the postage tests missed</span></summary>
           <div class="brief">
             <p>Changing <code>&gt;=</code> to <code>&gt;</code> can survive a suite that only checks baskets well above or below the free-postage threshold.</p>
-            <p class="check"><b>Check</b> Test exactly 5,000 pence and a discount that drops the basket below it. Check that each deliberate bug fails a test.</p>
-            <p class="fresh"><b>Next ticket</b> Pick another business rule and change its boundary. Confirm the unchanged implementation still passes.</p>
+            <p class="check"><b>Check</b> One test covers exactly 5,000 pence and another covers a discount that takes the basket below it. Each deliberate change to the code should fail a test.</p>
+            <p class="fresh"><b>Next ticket</b> A discount applies to orders of £100 or more. A test at exactly £100 should catch a change from <code>&gt;=</code> to <code>&gt;</code>.</p>
             <div class="actions"><code>python -m harness_lab 05</code>
               <a href="guide/05-mutation.html">Open chapter 05 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
@@ -104,11 +104,11 @@
           </div>
         </details>
         <details id="chapter-06" class="chapter" data-topic="Quality">
-          <summary><span class="mono">06</span><strong>API compatibility</strong><span>Which existing caller breaks?</span></summary>
+          <summary><span class="mono">06</span><strong>API compatibility</strong><span>The 35p difference between two delivery quotes</span></summary>
           <div class="brief">
-            <p>A function still accepts two numbers after a change, but swapping their meanings can silently change a quote.</p>
-            <p class="check"><b>Check</b> Replay positional and keyword calls. Compare returned values as well as accepted arguments.</p>
-            <p class="fresh"><b>Next ticket</b> Add a new optional argument. Check that existing callers see the same default behaviour.</p>
+            <p>The counter quotes £2.70 and the website quotes £3.05 for the same parcel. The counter supplies the arguments in order and the website names them.</p>
+            <p class="check"><b>Check</b> Positional, named and mixed calls still work and return the same quotes as before.</p>
+            <p class="fresh"><b>Next ticket</b> Tracking becomes optional. Existing callers get the original price unless they ask for tracking.</p>
             <div class="actions"><code>python -m harness_lab 06</code>
               <a href="guide/06-api.html">Open chapter 06 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
@@ -119,8 +119,8 @@
           <summary><span class="mono">07</span><strong>Intermittent bugs</strong><span>Two buyers, one item, two confirmations</span></summary>
           <div class="brief">
             <p>A retry passes because the shoppers run in a different order. The original failure remains possible.</p>
-            <p class="check"><b>Check</b> Record which shopper reads and reserves stock at each step. Replay the overlap and require exactly one successful reservation.</p>
-            <p class="fresh"><b>Next ticket</b> Try both sequential orders as controls. Keep the failing sequence as a regression test.</p>
+            <p class="check"><b>Check</b> Replaying the same sequence of stock checks and reservations should leave exactly one shopper with the item.</p>
+            <p class="fresh"><b>Next ticket</b> One shopper finishes before the other starts. Both possible orders and the original overlap should each give one successful reservation.</p>
             <div class="actions"><code>python -m harness_lab 07</code>
               <a href="guide/07-intermittent.html">Open chapter 07 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
@@ -128,11 +128,11 @@
           </div>
         </details>
         <details id="chapter-08" class="chapter" data-topic="Performance">
-          <summary><span class="mono">08</span><strong>Performance</strong><span>Is a faster filter worth keeping?</span></summary>
+          <summary><span class="mono">08</span><strong>Performance</strong><span>When is it worth building a set?</span></summary>
           <div class="brief">
             <p>A set makes membership checks cheap, but using it for the output can lose duplicates or reorder results.</p>
-            <p class="check"><b>Check</b> Build the set for lookup only. Compare ordered answers first, then time both versions repeatedly on the same inputs.</p>
-            <p class="fresh"><b>Next ticket</b> Try small inputs and a different match rate. Include the cost of constructing the set.</p>
+            <p class="check"><b>Check</b> A set handles the lookups. The results must match in order and number before I compare repeated timings on the same inputs.</p>
+            <p class="fresh"><b>Next ticket</b> The next list is shorter and more IDs match. I’d include the time it takes to build the set in the new comparison.</p>
             <div class="actions"><code>python -m harness_lab 08</code>
               <a href="guide/08-performance.html">Open chapter 08 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
@@ -140,11 +140,11 @@
           </div>
         </details>
         <details id="chapter-09" class="chapter" data-topic="Data">
-          <summary><span class="mono">09</span><strong>Restartable migrations</strong><span>Can you stop halfway and safely resume?</span></summary>
+          <summary><span class="mono">09</span><strong>Restartable migrations</strong><span>Restarting a migration after an interruption</span></summary>
           <div class="brief">
             <p>A checkpoint commits before its batch. The worker resumes at the next ID and silently loses orders 8 and 11.</p>
-            <p class="check"><b>Check</b> Commit rows and progress together. Interrupt the job, reopen the database and compare every ID and value with a clean run.</p>
-            <p class="fresh"><b>Next ticket</b> Move the failure to a different batch. Retry twice and check for missing or duplicate rows.</p>
+            <p class="check"><b>Check</b> Each batch and its checkpoint commit together. After a restart every order ID and value matches an uninterrupted run.</p>
+            <p class="fresh"><b>Next ticket</b> The job stops in a different batch. Two retries should leave every row present once.</p>
             <div class="actions"><code>python -m harness_lab 09</code>
               <a href="guide/09-migration.html">Open chapter 09 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
@@ -152,11 +152,11 @@
           </div>
         </details>
         <details id="chapter-10" class="chapter" data-topic="Data">
-          <summary><span class="mono">10</span><strong>Reconciliation</strong><span>Which order went missing?</span></summary>
+          <summary><span class="mono">10</span><strong>Reconciliation</strong><span>A missing order in a £22 settlement</span></summary>
           <div class="brief">
             <p>A settlement export contains a repeated order ID and omits a different one. The number of rows still looks right.</p>
-            <p class="check"><b>Check</b> Compare frequencies by order ID, then verify amounts. Preserve duplicates so an investigator can see both records.</p>
-            <p class="fresh"><b>Next ticket</b> Create two orders with equal amounts. Duplicate one and omit the other. The totals should agree while the check still fails.</p>
+            <p class="check"><b>Check</b> Each ID occurs the expected number of times with the right amounts. The report keeps both copies of a repeated order.</p>
+            <p class="fresh"><b>Next ticket</b> Each order appears once, but A17 is £1 short and B28 is £1 over. Both should show up in the report.</p>
             <div class="actions"><code>python -m harness_lab 10</code>
               <a href="guide/10-reconciliation.html">Open chapter 10 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
@@ -166,9 +166,9 @@
         <details id="chapter-11" class="chapter" data-topic="Quality">
           <summary><span class="mono">11</span><strong>Release rollback</strong><span>Did rollback restore the service?</span></summary>
           <div class="brief">
-            <p>A candidate version starts and passes a health check but returns a wrong basket total.</p>
-            <p class="check"><b>Check</b> Probe a known basket in the simulation. Restore the previous version and verify the original total again.</p>
-            <p class="fresh"><b>Next ticket</b> Choose an observable action from another service. Test whether rollback restores the answer as well as the version.</p>
+            <p>In this simulation the new checkout passes its health check, then charges postage twice on a two-item basket.</p>
+            <p class="check"><b>Check</b> After rollback the same two items should cost £19 delivered again, down from £22.</p>
+            <p class="fresh"><b>Next ticket</b> A partial rollback restores the version label but leaves the shipping setting in place. The price check should still fail.</p>
             <div class="actions"><code>python -m harness_lab 11</code>
               <a href="guide/11-deployment.html">Open chapter 11 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
@@ -176,11 +176,11 @@
           </div>
         </details>
         <details id="chapter-12" class="chapter" data-topic="Quality">
-          <summary><span class="mono">12</span><strong>Recurring defects</strong><span>Prevent the repeat and keep the exception</span></summary>
+          <summary><span class="mono">12</span><strong>Recurring defects</strong><span>A receipt retry and a request for another copy</span></summary>
           <div class="brief">
-            <p>A retry sends two receipts. Blocking every second receipt for an order would also block an authorised resend.</p>
-            <p class="check"><b>Check</b> Replay the same event ID twice, then try an explicit resend and a fresh order. Count deliveries for each case.</p>
-            <p class="fresh"><b>Next ticket</b> Apply the same rule to a different notification. Decide what makes two events the same before suppressing either.</p>
+            <p>A retry queues a second receipt. Blocking every second receipt for an order would also block a copy the customer asked for.</p>
+            <p class="check"><b>Check</b> The same event arriving twice queues one receipt. An approved resend and a new order each add one more.</p>
+            <p class="fresh"><b>Next ticket</b> The approved resend itself gets retried. The queue should still contain a single copy for that request.</p>
             <div class="actions"><code>python -m harness_lab 12</code>
               <a href="guide/12-recurrence.html">Open chapter 12 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
@@ -190,9 +190,9 @@
         <details id="chapter-13" class="chapter" data-topic="Decisions">
           <summary><span class="mono">13</span><strong>Economics</strong><span>When does the tool pay for itself?</span></summary>
           <div class="brief">
-            <p>Twenty-four tickets at ten a month look different from the same work spread over two years. Maintenance keeps accumulating.</p>
-            <p class="check"><b>Check</b> In the example, slow arrivals to one a month. The tool now costs £576 against £528 for the agent at ticket 24.</p>
-            <p class="fresh"><b>Next ticket</b> Use your own review minutes and workload. Check that both approaches meet the same quality bar before comparing costs.</p>
+            <p>In this example I’ve allowed £240 to build the program and £10 a month to maintain it. The same 24 tickets can take a few months or two years to arrive.</p>
+            <p class="check"><b>Check</b> At ten tickets a month, 24 tickets cost £360 with the program. At one a month they cost £576. The agent costs £528 either way.</p>
+            <p class="fresh"><b>Next ticket</b> If each change takes 30 minutes to review, the program costs more per ticket even when both approaches get the same results.</p>
             <div class="actions"><code>python -m harness_lab 13</code>
               <a href="guide/13-economics.html">Open chapter 13 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
@@ -200,11 +200,11 @@
           </div>
         </details>
         <details id="chapter-14" class="chapter" data-topic="Decisions">
-          <summary><span class="mono">14</span><strong>Human judgement</strong><span>Should you build a harness for this?</span></summary>
+          <summary><span class="mono">14</span><strong>Human judgement</strong><span>Which decisions would I leave to a person?</span></summary>
           <div class="brief">
-            <p>A recurring ticket can still require a person’s judgement. A cheap automatic decision can be expensive to undo.</p>
-            <p class="check"><b>Check</b> Separate gathering evidence from making an irreversible decision. Keep a person responsible for approving the action.</p>
-            <p class="fresh"><b>Next ticket</b> Compare a one-off fix with a supervised trial. Specify what would make you stop the trial.</p>
+            <p>I might use a script to find duplicate entries in a settlement file. I’d want a person to check what happened before issuing a refund.</p>
+            <p class="check"><b>Check</b> The trial runs on a copy. It can report a possible duplicate but only a person can authorise a refund.</p>
+            <p class="fresh"><b>Next ticket</b> A second row has the same order ID. I’d need the settlement references to tell a duplicate from a split payment.</p>
             <div class="actions"><code>python -m harness_lab 14</code>
               <a href="guide/14-judgement.html">Open chapter 14 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
@@ -215,8 +215,8 @@
           <summary><span class="mono">15</span><strong>Click release history</strong><span>Both records arrived. Why did the command fail?</span></summary>
           <div class="brief">
             <p><a href="case.html">Compare three real Click revisions →</a></p>
-            <p class="check"><b>Check</b> Compare stdout, stderr and exit status, then test an unanswered prompt and an explicitly typed boolean flag.</p>
-            <p class="fresh"><b>Next ticket</b> Pass an empty file and a file with no final newline. Distinguish an empty response from a prompt with no input.</p>
+            <p class="check"><b>Check</b> The file reader prints both lines, leaves standard error empty and exits with status 0. An unanswered prompt aborts, and the explicitly typed flag turns tracing on.</p>
+            <p class="fresh"><b>Next ticket</b> The input file is empty or ends without a newline. An empty line at a prompt should accept the default, while running out of input should abort.</p>
             <div class="actions"><code>python -m harness_lab 15</code>
               <a href="guide/15-click.html">Open chapter 15 →</a>
               <button type="button" hidden>Use in test plan ↓</button>
@@ -228,8 +228,8 @@
     <section id="plan">
       <div>
         <h2>A test plan for your ticket</h2>
-        <p>Start with an example above or edit this one. Reserve a case until the rules are fixed. If you’re testing an agent against a script, give both the same inputs and compare the work left for a person.</p>
-        <p>Nothing leaves this browser. Keep sensitive details out of the draft. Download a copy before leaving the page.</p>
+        <p>When I compare an agent with a script, I keep one case aside until I’ve finished writing the rules. Then I give both the same case and see what’s left for me to do.</p>
+        <p>You can edit this draft or start from an example above. It stays in this browser and may disappear when you leave the page. The download saves a plain text copy. Leave out sensitive details.</p>
         <p><a href="costs.html">Estimate review costs</a> · <a href="guide/build.html">Build a supplier data check →</a></p>
       </div>
       <div class="worksheet">
@@ -238,7 +238,7 @@
         <label for="guard">Condition for success</label>
         <textarea id="guard" rows="3" maxlength="1000">Each order creates one receipt for the same amount. A duplicate charge must fail the check.</textarea>
         <label for="holdout">A case the tool hasn’t seen</label>
-        <textarea id="holdout" rows="3" maxlength="1000">Reserve a service with an import alias. Ask for review if the amount is calculated at runtime.</textarea>
+        <textarea id="holdout" rows="3" maxlength="1000">A service imports the library under an alias. The tool flags amounts calculated at runtime for review.</textarea>
         <div id="decision" hidden>
           <label for="recurs">Frequency and risk</label>
           <select id="recurs">

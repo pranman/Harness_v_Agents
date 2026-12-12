@@ -1,8 +1,12 @@
-# 09 · Can you stop halfway and safely resume?
+# 09 · Restarting a migration after an interruption
 
-Move six orders from integer pence to receipts in exact pounds. Order IDs
-have gaps and two orders have the same amount. A progress row stores the
-last processed ID. If a job reports “0 new inserts” on retry, is it done?
+Two versions of a migration both report zero new inserts on the last
+retry. One is still missing two receipts. I wanted to see what would
+happen if the job stopped just after it recorded its progress.
+
+The example converts six orders from integer pence to receipts in
+exact pounds. There are gaps in the order IDs and two orders have
+the same value.
 
 Run the following at the project root with Python 3.11+ and its standard
 `sqlite3` module. Everything lives in temporary local databases.
@@ -32,15 +36,15 @@ repairing the gap. In the safe version the exception rolls back the
 checkpoint along with the unfinished batch. A unique order ID prevents
 duplicates, and a conflict aborts the whole transaction.
 
-## Prove it independently
+## Checking the receipts <a id="prove-it-independently"></a>
 
-Compare every ordered pair of ID and amount to an uninterrupted run
-**and** a tiny hand-checked list. The first comparison tests recovery.
-The second catches a conversion error shared by both paths. Counts
-alone could miss a receipt attached to the wrong order.
+I compared every order ID and amount with an uninterrupted run and
+with a list I’d checked independently. The second comparison matters
+if the same conversion error affects both runs. Even the right number
+of receipts could include an amount against the wrong order.
 
-**Try it.** Predict which IDs disappear if the last batch has only
-two rows. Then interrupt at the very first row.
+These commands interrupt the job with two rows left in the last
+batch, then at the first row of a new run.
 
 ```sh
 python -m harness_lab.migration --size 4 --interrupt 2
@@ -50,17 +54,18 @@ python -m harness_lab.migration --size 1 --interrupt 1
 The split commits lose 20 and 21 in the first experiment, then 2 in the
 second. The transactional runs should match all six rows both times.
 
-## Adapt the test before adapting the worker
+## Other ways the job can stop <a id="adapt-the-test-before-adapting-the-worker"></a>
 
-Write down your source key, the target uniqueness rule, and what a
-checkpoint promises. Force a failure before and after each durable
-write. Reopen the store and reconcile by key, including transformed
-values and unexpected extra rows. Keep those checks as a release gate.
+On another migration I’d start with the source key, the rule for what
+makes a target row unique and what a saved checkpoint means. I’d stop
+the job before and after each write that could survive a restart, reopen
+the database and compare the values for each key, including any extra
+rows. I’d keep those checks for subsequent releases.
 
-This lesson assumes a single writer and frozen input. It simulates an
-exception, without testing power failure. A live source needs an
-explicit strategy for edits behind the cursor. A remote side effect
-such as sending an email needs its own replay protection because this
-database transaction cannot roll it back.
+This example assumes a single writer and a fixed set of orders. It
+simulates an exception. I haven’t tested a power failure or changes to
+orders the job has already passed. If the job also sent an email, I’d
+need a separate way to prevent a second send on retry. Rolling back the
+database can’t recall the first one.
 
-[Boundary tests](../../tests/test_migration.py) · [Guide](../../README.md)
+[Boundary tests](../../tests/test_migration.py) · [Project guide](../../README.md)

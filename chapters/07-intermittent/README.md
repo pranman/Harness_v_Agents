@@ -1,8 +1,9 @@
 # 07 · Two buyers, one item, two confirmations
 
-The last unit sold twice. The stock counter still says zero. You rerun
-checkout and everything passes. How can you reproduce the bug without
-depending on the machine's timing?
+Two shoppers got a confirmation for the last item. The stock counter
+said zero, exactly what I’d have expected after a single sale. To
+reproduce the problem I needed to control when each shopper read the
+stock and when they tried to reserve it.
 
 From the project root run this [offline replay](../../harness_lab/intermittent.py)
 with Python 3.11+ and its standard SQLite module.
@@ -29,8 +30,9 @@ With `ABBA`, both shoppers see one unit before either has reserved it.
 | B writes | Sets stock to 0, succeeds | Decrements stock, succeeds |
 | A writes | Sets stock to 0 again, succeeds | Changes no rows, declines |
 
-Check **both** remaining stock and the number of successful reservations.
-The fixed update tests availability and decrements it together.
+The remaining stock is zero either way. It’s the number of successful
+reservations that differs. The revised update checks availability and
+decrements the count in one statement.
 
 ```sql
 UPDATE stock SET remaining = remaining - 1 WHERE remaining > 0
@@ -40,19 +42,20 @@ Only a caller that changed one row gets a confirmation.
 
 ## Turn the failure into a regression test
 
-**Try it.** Predict who wins with `ABAB`. A writes first. The conditional
-update must decline B. Without a schedule argument the command tries all
-six valid orders. Four expose the stale read. Those four cases say nothing
-about their frequency on a real server. Repeated random runs can favour
-serial schedules and never exercise the overlap.
+With `--schedule ABAB`, A writes first and the conditional update
+declines B. Without a schedule the command tries all six possible
+orders. Four expose the stale read. I don’t know how often any of
+those four would occur on a real server. Repeated runs could easily
+finish one checkout before the other started.
 
-For your own incident, capture request IDs, the sequence of reads and
-writes and a sanitised starting state. Make the test pause each actor
-at the relevant boundary and release them in the recorded order. Check
-the external promises as well as the stored state.
+For an incident like this I’d keep the request IDs, the order of reads
+and writes and a sanitised copy of the starting state. A test could
+then pause each shopper and let them continue in the recorded order.
+I’d count the confirmations as well as checking the stock.
 
 This model controls statement order on one connection. Real deployments
 also need separate tests for concurrent connections, transaction isolation
-and retries. Keep the smallest reproducible schedule as a fast local check.
+and retries. I’d keep the shortest sequence that reproduces the
+problem as a quick local check.
 
-[Local checks](../../tests/test_intermittent.py) · [Guide](../../README.md)
+[Local checks](../../tests/test_intermittent.py) · [Project guide](../../README.md)

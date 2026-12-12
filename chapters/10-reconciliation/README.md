@@ -1,7 +1,8 @@
-# 10 · Which order went missing?
+# 10 · A missing order in a £22 settlement
 
-The checkout recorded three orders worth £22. The settlement export has
-three rows worth £22. Would you mark all three orders as settled?
+The checkout recorded three orders worth £22. The settlement export
+also has three rows worth £22. When I matched up the order IDs
+I found two entries for B28 and none for C39.
 
 | Checkout | Expected | Export | Settled |
 | --- | --- | --- | --- |
@@ -16,18 +17,17 @@ or newer. Amounts are integer pence throughout.
 python -m harness_lab.reconciliation
 ```
 
-B28 appears twice. C39 is absent. A dictionary that keeps only the last
-value for each ID loses evidence of the repeated £5. The
-[checker](../../harness_lab/reconciliation.py) keeps every amount for
-each ID on both sides and compares the groups. It flags duplicates even
-when the same duplicate appears in both exports.
+Keeping just the last amount for each ID in a dictionary would have
+hidden the duplicate. The [checker](../../harness_lab/reconciliation.py)
+keeps every amount for each ID on both sides and compares the groups.
+It flags repeated IDs even when both files contain the same duplicate.
 
-**Decide what to do next.** The exercise assumes a single GBP settlement
-per order, with no fees, split payments or refunds. A repeated row alone
-cannot establish whether money moved twice. Hold the export and request
-the original settlement references before proposing a correction.
+I’ve assumed one GBP settlement per order, with no fees, split payments
+or refunds. The repeated row tells me to hold the export for review.
+I’d need the original settlement references to find out whether money
+had moved twice.
 
-## Break the weaker checks
+## When the IDs agree <a id="break-the-weaker-checks"></a>
 
 ```sh
 python -m harness_lab.reconciliation --case shifted
@@ -38,9 +38,8 @@ In `shifted`, every ID appears exactly once. A17 is £1 short and B28 is
 £1 over. Totals and ID counts agree, yet both amounts need review.
 The corrected export reverses the order of rows and passes.
 
-Try adding `("D40", 0)` to the corrected export. Predict the difference
-between checking money alone and checking every ID. Run
-`python -m unittest discover -s tests -p "test_reconciliation.py"`
-to inspect the other counterexamples.
+Adding `("D40", 0)` to the corrected export leaves the total unchanged.
+The checker still reports an unexpected settlement. The command to run
+the other checks is `python -m unittest discover -s tests -p "test_reconciliation.py"`.
 
-[Guide](../../README.md)
+[Return to the project](../../README.md)

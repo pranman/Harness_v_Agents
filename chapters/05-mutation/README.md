@@ -1,7 +1,9 @@
-# 05 · Would your tests notice a broken rule?
+# 05 · Two bugs the postage tests missed
 
-Delivery costs 399p unless the **discounted** basket reaches 5,000p.
-The existing suite runs both branches. Is that enough?
+Delivery costs £3.99 unless the basket comes to at least £50 after
+discounts. I tried changing `>=` to `>`. The tests still passed, even
+though a customer spending exactly £50 would now pay for delivery.
+They also passed when I left the discount out of the calculation.
 
 Run from the project root with Python 3.11+. A *mutant* is a deliberately
 altered copy of the program. This [small experiment](../../harness_lab/mutation.py)
@@ -11,11 +13,13 @@ uses two handwritten variants. It never rewrites your checkout.
 python -m harness_lab.mutation
 ```
 
-## Find a case that tells the versions apart
+## A basket on the boundary <a id="find-a-case-that-tells-the-versions-apart"></a>
 
-The initial cases are 2,500p with no discount and 6,000p with a 100p
-discount. Both variants survive. That means the tests still pass when
-the rule is broken.
+The first two baskets cover both branches of the rule. One qualifies
+for free delivery and the other doesn’t. Both changes to the rule
+survive those tests. I added a basket worth exactly £50 and another
+that fell below £50 once I applied the discount.
+The amounts are in pence.
 
 | Basket | Discount | Expected postage | Use `>` instead of `>=` | Ignore discount |
 | ---: | ---: | ---: | ---: | ---: |
@@ -24,31 +28,31 @@ the rule is broken.
 | 5,000 | 0 | 0 | **399** | 0 |
 | 5,100 | 200 | 399 | 399 | **0** |
 
-The third case isolates equality. The fourth crosses the threshold only
-after applying the discount. Together they catch both changes. Write the
-expected value from the ticket before running the reference. Otherwise
-a defect in the reference could become your test's expected behaviour.
+I took the expected postage from the ticket. If I’d used the result
+from the original function, any mistake in it would have found its
+way into the tests as well.
 
-**Try it.** Supply basket, discount and expected postage in pence.
-Predict which variant survives each extra case.
+I can also use the same £51 basket for both tests. The arguments to
+`--case` are the basket value, discount and expected postage in pence.
 
 ```sh
 python -m harness_lab.mutation --case 5100 100 0
 python -m harness_lab.mutation --case 5100 101 399
 ```
 
-The first lands exactly at 5,000p and detects the strict comparison.
-One penny more discount exposes the second defect instead.
+With £1 off, the basket comes to exactly £50. That catches the
+strict comparison. With £1.01 off, it comes to £49.99. That catches
+the version that ignores the discount.
 
-## Use the technique in a review
+## When a change passes every test <a id="use-the-technique-in-a-review"></a>
 
-Pick a consequential rule. Change one decision at a time in a disposable
-copy, rerun its tests, then restore the original. For each surviving
-change, find an input that should give a different observable result.
-Keep that example as a regression test. If the change cannot alter
-behaviour for a valid input, record why it is equivalent.
+I’d change one decision at a time in a disposable copy, run the tests
+and restore the original. If the tests still passed, I’d look for a
+valid input that gave different results and keep it as a regression
+test. Sometimes the two versions agree on every valid input. In that
+case I’d record why.
 
-Catching two seeded defects establishes coverage of those two mistakes.
-It tells you little about untested rules such as tax or invalid discounts.
+These two tests cover the mistakes I put in the postage calculation.
+They don’t tell me how it handles tax or invalid discounts.
 
-[Local checks](../../tests/test_mutation.py) · [Guide](../../README.md)
+[Local checks](../../tests/test_mutation.py) · [Project guide](../../README.md)

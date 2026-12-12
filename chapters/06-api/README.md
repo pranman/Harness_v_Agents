@@ -1,8 +1,8 @@
-# 06 · Which existing caller breaks?
+# 06 · The 35p difference between two delivery quotes
 
-Your delivery API returns integer pence. A 2 kg parcel travelling to
-zone 3 costs `40 × 2 + 75 × 3 = 305` pence. Add an optional tracking
-service without changing the existing quote.
+I wanted to add optional tracking to a delivery quote without changing
+what existing customers paid. The quote is in pence. A 2 kg parcel
+going to zone 3 costs `40 × 2 + 75 × 3 = 305` pence.
 
 Run both commands from the project root with Python 3.11+. All callers
 and implementations are [local functions](../../harness_lab/api.py).
@@ -12,11 +12,12 @@ python -m harness_lab.api --keywords-only
 python -m harness_lab.api
 ```
 
-## Choose between three proposals
+## How the three callers pass their arguments <a id="choose-between-three-proposals"></a>
 
-First, pretend the website is your only integration test. It calls
-`quote(weight=2, zone=3)`. Reordering those two parameters still returns
-305. Now include the parcel counter and mobile app.
+The first command checks the website’s call, `quote(weight=2, zone=3)`.
+I could swap the two parameters in the function definition and still
+get 305. The second command includes calls from the parcel counter and
+the mobile app.
 
 | Existing call | Optional tracking | Swap parameters | Require tracking |
 | --- | --- | --- | --- |
@@ -25,28 +26,30 @@ First, pretend the website is your only integration test. It calls
 | Mobile · `quote(2, zone=3)` | 305 | Rejected | Rejected |
 
 The counter still passes two integers. The new function interprets them
-as zone 2 and weight 3, silently undercharging by 35p. Mobile binds
-`zone` twice. These failures need different checks.
+as zone 2 and weight 3, undercharging by 35p. The mobile app supplies
+`zone` twice.
 
-1. **Bind the arguments.** Python's `inspect.signature(...).bind(...)`
-   catches missing, repeated and unsupported arguments.
-2. **Replay each accepted call.** Compare the result and its type with
-   the reference. Distinguish a runtime exception from a rejected call.
+Python’s `inspect.signature(...).bind(...)` catches missing, repeated
+and unsupported arguments. The counter’s call still binds, so I also
+need to replay each accepted call and compare its result and type
+with the original. A function that raises an exception after accepting
+the arguments is a separate failure.
 
-The additive version keeps the original order and uses a keyword-only
-`tracked=False`. A caller that explicitly enables it pays 405p. Keep
-that new behaviour in its own test.
+The version with optional tracking keeps the original order and adds
+a keyword-only `tracked=False`. Turning it on changes the quote to
+405p, which I’d check separately.
 
-**Try it.** Would `quote(2, 2)` expose the swap? Both interpretations
-return 230p. Choose asymmetric values whenever position matters.
+For another example, `quote(2, 2)` returns 230p whichever way round
+the parameters go. It took a different weight and zone to show up
+the problem at the counter.
 
-## Apply the check before releasing an API
+## Replaying calls from other clients <a id="apply-the-check-before-releasing-an-api"></a>
 
-Collect sanitised examples of how real clients supply arguments. Keep
-positional, named and mixed calls, default omissions and expected errors.
-Replay them against the old and proposed versions using fake external
-services. For writes, compare recorded effects too. For HTTP, include
-status, response fields, types and error formats. Passing these samples
-supports compatibility for the callers you actually covered.
+I’d take sanitised examples of calls from real clients, including
+positional, named and mixed arguments, omitted defaults and expected
+errors. I’d replay the calls against both versions using fake external
+services and compare any writes they recorded too. For HTTP I’d also
+check the status, response fields, types and error formats. That would
+still leave open what happened to callers I hadn’t included.
 
-[Local checks](../../tests/test_api.py) · [Guide](../../README.md)
+[Local checks](../../tests/test_api.py) · [Project guide](../../README.md)

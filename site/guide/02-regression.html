@@ -31,8 +31,9 @@
 <h1>Which change broke free delivery?</h1>
 
 <p>A £50 basket used to qualify for free delivery. Now checkout adds £3.99.
-Seven revisions have landed. The latest one changed confirmation copy.
-What evidence would you want before reverting it?</p>
+I’ve put seven revisions in this example. The most recent change was to
+the wording of the order confirmation. I used <code>git bisect</code> to find the
+one that changed the price.</p>
 <p>Run these commands at the project root with Python 3.11+ and Git 2.28+
 on your path. They use a fictional history with no remote. Each run
 constructs and removes a temporary repository. Your working tree and
@@ -40,12 +41,12 @@ Git settings stay untouched.</p>
 <pre tabindex="0"><code class="language-sh">python -m harness_lab.regression
 python -m harness_lab.regression --gap
 </code></pre>
-<h2 id="turn-a-complaint-into-a-test">Turn a complaint into a test</h2>
-<p>Use exactly 5,000 pence. A larger basket would pass both versions of
-the rule. The <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/regression/probe.py">probe</a> stays
-outside the changing history so Git runs the same test at each step.
-First check the endpoints. Revision 1 charges 5,000p. Revision 7 charges
-5,399p. Now <code>git bisect run</code> can narrow that interval.</p>
+<h2 id="a-basket-worth-exactly-50">A basket worth exactly £50 <a id="turn-a-complaint-into-a-test"></a></h2>
+<p>I used a basket worth exactly 5,000 pence. A larger basket would qualify
+for free delivery under either rule. The <a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/regression/probe.py">probe</a>
+sits outside the checkout so Git runs the same test at each step.
+Revision 1 charges 5,000p and revision 7 charges 5,399p. The exit codes
+tell <code>git bisect run</code> what to do with the revisions in between.</p>
 <div class="reader-table" tabindex="0"><table>
 <thead>
 <tr>
@@ -77,22 +78,22 @@ First check the endpoints. Revision 1 charges 5,000p. Revision 7 charges
 </tr>
 </tbody>
 </table></div>
-<p>The tempting shortcut “any error means bad” would blame revision 4
-for a missing module. Checkout never ran there. A later good result
-at revision 5 clears the earlier gap. The first run identifies <strong>v6</strong>
-and tests its parent again. Inspect the one-character change.</p>
+<p>Revision 4 is missing a module. If I’d treated every error as a failed
+test, I’d have blamed that revision even though checkout never ran.
+Revision 5 still gives free delivery. The first run identifies <strong>v6</strong>,
+tests its parent again and shows the one-character change.</p>
 <pre tabindex="0"><code class="language-diff">-    if basket &gt;= 5000:
 +    if basket &gt; 5000:
 </code></pre>
 <h2 id="what-does-the-skipped-revision-change">What does the skipped revision change?</h2>
 <p>In the second run the missing dependency moves to v5. The last known
 good revision is v4. The first confirmed failure is v6. Either v5 or v6
-could have introduced the defect. The demo reports both. Recover the
-dependency or construct a faithful substitute before narrowing it further.</p>
-<p><strong>Try it.</strong> Predict the result at 4,999p, 5,000p and 5,001p for each
-comparison. Only the middle input distinguishes the two. The repair is
-to include equality and keep all three cases as a regression test.</p>
-<h2 id="use-the-idea-on-your-own-history">Use the idea on your own history</h2>
+could have introduced the defect. I’d need the dependency or a faithful
+substitute to narrow it down any further.</p>
+<p>At 4,999p and 5,001p both revisions of the rule agree. At 5,000p the
+original gives free delivery and the new one adds £3.99. I’d keep all
+three cases as regression tests when restoring the equality check.</p>
+<h2 id="running-git-bisect-in-a-separate-checkout">Running git bisect in a separate checkout <a id="use-the-idea-on-your-own-history"></a></h2>
 <p>Choose a known good revision and a reliably failing one. Put a small
 deterministic probe outside a disposable checkout, test its exit codes
 on both endpoints and then run the search there.</p>
@@ -105,11 +106,11 @@ git bisect reset
 trust in an isolated checkout. This search assumes a transition from
 good to bad across the range. If the symptom is intermittent or was
 fixed and reintroduced, narrow the interval and reproduce it first.</p>
-<p>The reusable part is the test, especially its distinction between a
-failed assertion and a missing prerequisite. Retain the log and a
-before-and-after reproduction when proposing a fix.</p>
+<p>I’d keep the log and the cases that reproduce the problem before
+and after a fix. I can reuse the test next time, including the check
+for a missing dependency.</p>
 <p><a href="https://github.com/pranman/Harness_v_Agents/blob/main/harness_lab/regression/__main__.py">History generator</a> ·
-<a href="https://github.com/pranman/Harness_v_Agents/blob/main/tests/test_regression.py">Local checks</a> · <a href="index.html">Guide</a></p>
+<a href="https://github.com/pranman/Harness_v_Agents/blob/main/tests/test_regression.py">Local checks</a> · <a href="index.html">Project guide</a></p>
 </article>
 <nav class="turn-page" aria-label="Chapter navigation">
   <a rel="prev" href="01-payments.html">← Payments migration</a>
