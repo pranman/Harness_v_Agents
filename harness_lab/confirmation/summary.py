@@ -3,7 +3,7 @@
 from collections import Counter
 import random
 
-from harness_lab.triage.analysis import score
+from harness_lab.triage.analysis import reduction, score
 from .cases import GROUPS
 
 
@@ -16,12 +16,29 @@ KEYS = ("diagnosed", "review", "guess", "unnecessary", "wrong", "failure", "exac
 
 def paired(groups):
     rng = random.Random(604)
-    draws = []
+    draws, savings = [], []
     for _ in range(10_000):
-        delta = sum(rng.choice(group) for group in groups for _ in group)
+        pairs = [rng.choice(group) for group in groups for _ in group]
+        delta, a, b, na, nb = map(sum, zip(*pairs))
         draws.append(100 * delta / 60)
+        savings.append(reduction(a, b, na, nb))
     draws.sort()
-    return [draws[250], draws[-251]]
+    costs = None
+    if None not in savings:
+        savings.sort()
+        costs = [savings[250], savings[-251]]
+    return [draws[250], draws[-251]], costs
+
+
+def efficiency(a, b, interval, complete):
+    """Secondary endpoint added after practice and before confirmation."""
+    passed = (complete and interval is not None and interval[0] > 20
+              and b["exact"] >= a["exact"] >= 54 and not b["guess"])
+    values = dict(savings_interval=interval if complete else None, passed=passed)
+    for price in ("standard", "uncached"):
+        ratio = reduction(a[price + "_nanos"], b[price + "_nanos"], a["diagnosed"], b["diagnosed"])
+        values[price + "_reduction_pct"] = ratio if complete else None
+    return values
 
 
 def summarize(cases, journal, meta, *, development):
@@ -46,7 +63,8 @@ def summarize(cases, journal, meta, *, development):
         a, b = scores["A2"], scores["B2"]
         delta = b["exact"] - a["exact"]
         pairs["B2_only" if delta > 0 else "A2_only" if delta < 0 else "equal"] += 1
-        deltas[case.group].append(delta)
+        deltas[case.group].append((delta, a["standard_nanos"], b["standard_nanos"],
+                                   a["diagnosed"], b["diagnosed"]))
         if not a["provider_error"] and not b["provider_error"]:
             clean.update(dict(builds=1, A2=a["exact"], B2=b["exact"]))
     n = len(cases)
@@ -54,7 +72,7 @@ def summarize(cases, journal, meta, *, development):
         raise ValueError("Incomplete comparison")
     if sum(row["bound_nanos"] for row in accounts.values()) != meta["bound_nanos"]:
         raise ValueError("Ledger mismatch")
-    interval = None if development else paired(list(deltas.values()))
+    interval, costs = (None, None) if development else paired(list(deltas.values()))
     b = accounts["B2"]
     complete = meta["stop"] is None and not any(row["unknown_usage"] for row in accounts.values())
     win = (complete and not development and b["exact"] >= .9 * n and not b["guess"] and interval[0] > 10)
@@ -63,4 +81,5 @@ def summarize(cases, journal, meta, *, development):
                 exact_by_group=by_group, statuses=statuses, log_lines=sum(len(c.ticket.log) for _, c in cases),
                 pairs={name: pairs[name] for name in ("A2_only", "B2_only", "equal")},
                 pairs_without_provider_error=clean, delta_points=100 * (b["exact"] - accounts["A2"]["exact"]) / n,
-                interval=interval, superiority=win if not development else None, total_cost_usd=None)
+                interval=interval, superiority=win if not development else None, total_cost_usd=None,
+                secondary=None if development else efficiency(accounts["A2"], b, costs, complete))

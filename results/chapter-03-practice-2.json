@@ -1,0 +1,199 @@
+{
+  "elapsed_ns": 43477852000,
+  "bound_nanos": 4005925,
+  "budget_nanos": 350000000,
+  "stop": null,
+  "reply_shapes": {
+    "one_text": 32
+  },
+  "date": "2026-12-12",
+  "format": "aggregate-only",
+  "development": true,
+  "builds": 10,
+  "accounts": {
+    "A2": {
+      "diagnosed": 7,
+      "review": 2,
+      "guess": 0,
+      "unnecessary": 1,
+      "wrong": 0,
+      "failure": 0,
+      "exact": 9,
+      "calls": 20,
+      "input_tokens": 6407,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 285,
+      "standard_nanos": 783200,
+      "uncached_nanos": 783200,
+      "bound_nanos": 1997050,
+      "unknown_usage": 0,
+      "local_ns": 4008400,
+      "provider_ns": 15461085600,
+      "provider_error": 0,
+      "trace": 10,
+      "search": 0,
+      "repair": 0,
+      "limit": 0,
+      "no_calls": 0
+    },
+    "B2": {
+      "diagnosed": 8,
+      "review": 2,
+      "guess": 0,
+      "unnecessary": 0,
+      "wrong": 0,
+      "failure": 0,
+      "exact": 10,
+      "calls": 0,
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "standard_nanos": 0,
+      "uncached_nanos": 0,
+      "bound_nanos": 0,
+      "unknown_usage": 0,
+      "local_ns": 2401500,
+      "provider_ns": 0,
+      "provider_error": 0,
+      "trace": 10,
+      "search": 0,
+      "repair": 0,
+      "limit": 0,
+      "no_calls": 10
+    },
+    "D2": {
+      "diagnosed": 8,
+      "review": 2,
+      "guess": 0,
+      "unnecessary": 0,
+      "wrong": 0,
+      "failure": 0,
+      "exact": 10,
+      "calls": 0,
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "standard_nanos": 0,
+      "uncached_nanos": 0,
+      "bound_nanos": 0,
+      "unknown_usage": 0,
+      "local_ns": 1433400,
+      "provider_ns": 0,
+      "provider_error": 0,
+      "trace": 10,
+      "search": 0,
+      "repair": 0,
+      "limit": 0,
+      "no_calls": 10
+    },
+    "B1": {
+      "diagnosed": 7,
+      "review": 2,
+      "guess": 0,
+      "unnecessary": 1,
+      "wrong": 0,
+      "failure": 0,
+      "exact": 9,
+      "calls": 12,
+      "input_tokens": 6738,
+      "cached_tokens": 0,
+      "cache_write_tokens": 2703,
+      "output_tokens": 189,
+      "standard_nanos": 835875,
+      "uncached_nanos": 768300,
+      "bound_nanos": 2008875,
+      "unknown_usage": 0,
+      "local_ns": 1491200,
+      "provider_ns": 28005596600,
+      "provider_error": 0,
+      "trace": 0,
+      "search": 0,
+      "repair": 0,
+      "limit": 0,
+      "no_calls": 0
+    }
+  },
+  "exact_by_group": {
+    "short": {
+      "A2": 1,
+      "B2": 2,
+      "D2": 2,
+      "B1": 1
+    },
+    "wide": {
+      "A2": 2,
+      "B2": 2,
+      "D2": 2,
+      "B1": 2
+    },
+    "joined": {
+      "A2": 2,
+      "B2": 2,
+      "D2": 2,
+      "B1": 2
+    },
+    "double": {
+      "A2": 2,
+      "B2": 2,
+      "D2": 2,
+      "B1": 2
+    },
+    "missing": {
+      "A2": 2,
+      "B2": 2,
+      "D2": 2,
+      "B1": 2
+    }
+  },
+  "statuses": {
+    "A2": {
+      "returned": 20
+    },
+    "B2": {},
+    "D2": {},
+    "B1": {
+      "returned": 12
+    }
+  },
+  "log_lines": 615,
+  "pairs": {
+    "A2_only": 0,
+    "B2_only": 1,
+    "equal": 9
+  },
+  "pairs_without_provider_error": {
+    "builds": 10,
+    "A2": 9,
+    "B2": 10
+  },
+  "delta_points": 10.0,
+  "interval": null,
+  "superiority": null,
+  "total_cost_usd": null,
+  "seal": {
+    "source_sha256": "4e83b3d1f3cc03bf34c4f67f0eb439a4387069a7ede4b6da0c24d89bd3219174",
+    "seed_sha256": "a73b320dc0d3a57c03f897eb28ca91e623c5ee635db59476ba3178c90b94019f",
+    "phrases_sha256": "24d0ea3a14dedb11452555fed6a5fdd102763540325975b4d87528d1a4f6a4e1",
+    "python": "3.12.6",
+    "sample_sha256": "ad813ec9217db7d170c4de42225641b97cd29cbc6bd06d7cae715468d94f7f3a"
+  },
+  "settings": {
+    "model": "gpt-6-luna",
+    "store": false,
+    "service_tier": "default",
+    "tools": [],
+    "reasoning": {
+      "effort": "none"
+    },
+    "max_output_tokens": 1024,
+    "text": {
+      "format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "aggregate_sha256": "d2943bd5d26126d9d0542a37b50f5365e85247007ea7070ee624cd2bf57dd246"
+}

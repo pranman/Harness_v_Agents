@@ -8,6 +8,7 @@ import unittest
 from harness_lab.confirmation.__main__ import TICKET
 from harness_lab.confirmation.cases import sample, vocabulary
 from harness_lab.confirmation.controllers import solve, tool, trace
+from harness_lab.confirmation.summary import efficiency, paired
 from harness_lab.confirmation.trial import Meter, prepare, replay, run, workload
 from harness_lab.study.provider import MODEL, RESERVE
 from harness_lab.triage.exercise import GAP, grade
@@ -27,6 +28,18 @@ def fake(answers):
 
 
 class ConfirmationTests(unittest.TestCase):
+    def test_paired_gates_and_missing_denominators(self):
+        self.assertEqual(paired([[(1, 2000, 1000, 1, 1)] * 12] * 5), ([100, 100], [50, 50]))
+        self.assertEqual(paired([[(0, 2000, 0, 0, 0)] * 12] * 5), ([0, 0], None))
+        a = dict(standard_nanos=2000, uncached_nanos=2000, diagnosed=42, exact=54, guess=0)
+        b = dict(a, standard_nanos=1000)
+        self.assertTrue(efficiency(a, b, [30, 60], True)["passed"])
+        self.assertFalse(efficiency(a, b, [20, 60], True)["passed"])
+        self.assertFalse(efficiency(a, b, None, True)["passed"])
+        self.assertFalse(efficiency(a, b, [30, 60], False)["passed"])
+        self.assertFalse(efficiency(a, dict(b, guess=1), [30, 60], True)["passed"])
+        self.assertFalse(efficiency(a, dict(b, exact=53), [30, 60], True)["passed"])
+
     def test_trace_tool_and_search(self):
         self.assertEqual(tool(TICKET, {"trace": True}), trace(TICKET).evidence)
         self.assertEqual([e.number for e in trace(TICKET).leaves], [2, 4])
