@@ -114,7 +114,10 @@ class _Replay:
 
     def __init__(self, record):
         self.budget = record["protocol"]["budget_nanos"]
+        if type(self.budget) is not int or not RESERVE <= self.budget < 10**15:
+            raise ValueError("Invalid recorded allowance")
         self.remaining = self.budget
+        self.provider_stopped = False
         self.entries = iter(a for row in record["builds"] + record["rows"] for a in row["attempts"])
 
     def ask(self, arm, phase, prompt):
@@ -122,21 +125,53 @@ class _Replay:
         if entry is None or entry["prompt_sha256"] != fingerprint(prompt):
             raise ValueError("Missing attempt or unexpected prompt")
         usage = entry["usage"]
-        if usage["status"] == "budget_stop":
-            if usage != dict(status="budget_stop", calls=0, bound_nanos=0):
-                raise ValueError("Incorrect budget stop")
+        if type(usage["calls"]) is not int or type(usage["bound_nanos"]) is not int:
+            raise ValueError("Invalid ledger quantities")
+        if self.provider_stopped or self.remaining < RESERVE:
+            reason = "provider_stop" if self.provider_stopped else "budget_stop"
+            if usage != dict(status=reason, calls=0, bound_nanos=0):
+                raise ValueError("Missing or incorrect stop reason")
             return None, usage
-        if self.remaining < RESERVE or usage["calls"] != 1:
-            raise ValueError("Request not covered by budget")
-        bound = RESERVE
-        if "input_tokens" in usage:
+        status = usage["status"]
+        if usage["calls"] != 1 or status not in (
+                "returned", "incomplete", "provider_error", "timeout", "settings_mismatch"):
+            raise ValueError("Unexpected stop or request status with available funds")
+        fields = set(usage) - {"status", "calls", "bound_nanos"}
+        if fields == {"input_tokens", "output_tokens"} and status in (
+                "returned", "incomplete", "provider_error"):
             bound = usage_bound(usage["input_tokens"], usage["output_tokens"])
+        elif not fields and status in ("timeout", "provider_error", "settings_mismatch"):
+            bound = RESERVE
+        else:
+            raise ValueError("Usage fields incompatible with provider outcome")
+        self.provider_stopped = status == "settings_mismatch"
         if usage["bound_nanos"] != bound:
             raise ValueError("Incorrect metering")
         self.remaining -= bound
         if usage["status"] != "returned":
             return None, usage
         return json.dumps(entry.get("program", {})), usage
+
+
+def _check_durations(record):
+    def duration(item, name):
+        value = item.get(name)
+        if type(value) is not int or not 0 <= value < 2**63:
+            raise ValueError(f"Invalid duration {name}")
+        return value
+
+    # Calls, execution and grading are serial, so the overall timer must cover
+    # all individual intervals, including ignored or failed attempts.
+    elapsed = duration(record, "elapsed_ns")
+    accounted = sum(duration(a, "elapsed_ns") for row in record["builds"] + record["rows"]
+                    for a in row["attempts"])
+    accounted += sum(duration(row, "execution_ns") + duration(row, "grading_ns")
+                     for row in record["rows"])
+    if not elapsed or accounted > elapsed:
+        raise ValueError("Durations exceed overall elapsed time")
+    for account in record["analysis"]["accounts"].values():
+        for field in ("build_ns", "ticket_decision_ns", "execution_ns", "grading_ns"):
+            duration(account, field)
 
 
 def _stable(data):
@@ -156,6 +191,7 @@ def verify(record):
         raise ValueError("Evidence digest differs")
     if saved["protocol"]["source_sha256"] != versions():
         raise ValueError("Code differs from the recorded version. Use the original checkout.")
+    _check_durations(saved)
     # Recreate clean assignments, decision boundaries, selected tools, both passes
     # and independently graded effects. A model is never consulted during replay.
     client = _Replay(saved) if saved["kind"] == "live" else None

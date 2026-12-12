@@ -66,22 +66,22 @@ class OpenAI:
             raise ValueError("Set OPENAI_API_KEY in the controller environment")
         self.transport = transport or _request
         self.spent_bound = 0
-        self.stopped = False
+        self.stop_reason = None
 
     def ask(self, arm, phase, prompt):
         if not ((arm in ("A", "B") and phase == "ticket")
                 or (arm == "C" and phase == "build")):
             raise PermissionError("No inference capability for this operation")
-        if self.stopped or self.spent_bound + RESERVE > self.budget:
-            self.stopped = True
-            return None, dict(status="budget_stop", calls=0, bound_nanos=0)
+        if self.stop_reason is not None or self.spent_bound + RESERVE > self.budget:
+            self.stop_reason = self.stop_reason or "budget_stop"
+            return None, dict(status=self.stop_reason, calls=0, bound_nanos=0)
         self.spent_bound += RESERVE
         entry = dict(status="provider_error", calls=1, bound_nanos=RESERVE)
         try:
             response = self.transport(dict(SETTINGS, input=prompt))
             if response["model"] != MODEL or response["service_tier"] != "default":
-                self.stopped = True
-                return None, entry
+                self.stop_reason = "provider_stop"
+                return None, dict(entry, status="settings_mismatch")
             usage = response["usage"]
             inputs, outputs = usage["input_tokens"], usage["output_tokens"]
             bound = usage_bound(inputs, outputs)

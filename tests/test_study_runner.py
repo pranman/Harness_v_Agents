@@ -21,6 +21,44 @@ def reseal(record):
 
 
 class RunnerTests(unittest.TestCase):
+    def test_timeout_cannot_justify_a_funded_stop(self):
+        client = OpenAI(opt_in=True, budget="0.30", transport=Mock(side_effect=TimeoutError))
+        record = run(client, RECIPES)
+        record["protocol"]["budget_nanos"] = 10**9
+        record["freeze_sha256"] = fingerprint(record["protocol"])
+        reseal(record)
+        with self.assertRaisesRegex(ValueError, "available funds"):
+            verify(record)
+
+    def test_provider_halt_is_distinct_and_sticky(self):
+        client = OpenAI(opt_in=True, budget="5", transport=Mock(return_value={"model": "wrong"}))
+        record = run(client, RECIPES)
+        client.transport.assert_called_once()
+        first, second = [b["attempts"][0] for b in record["builds"]]
+        self.assertEqual(first["usage"]["status"], "settings_mismatch")
+        self.assertEqual(second["usage"]["status"], "provider_stop")
+        self.assertEqual(verify(record), 16)
+        second["usage"]["status"] = "budget_stop"
+        reseal(record)
+        with self.assertRaisesRegex(ValueError, "stop reason"):
+            verify(record)
+
+    def test_rehashed_durations_must_be_nonnegative_serial_integer_intervals(self):
+        original = run(recipes=RECIPES)
+        for field, value in (("elapsed_ns", -1), ("elapsed_ns", True), ("elapsed_ns", 1),
+                             ("elapsed_ns", 1.0), ("elapsed_ns", 2**63),
+                             ("execution_ns", -2), ("grading_ns", 2**60)):
+            record = deepcopy(original)
+            target = record if field == "elapsed_ns" else record["rows"][0]
+            target[field] = value
+            reseal(record)
+            with self.assertRaises(ValueError):
+                verify(record)
+        original["builds"][0]["attempts"][0]["elapsed_ns"] = -1
+        reseal(original)
+        with self.assertRaises(ValueError):
+            verify(original)
+
     def test_pairing_saved_tools_and_offline_replay(self):
         with patch("socket.socket", side_effect=AssertionError):
             record = run(recipes=RECIPES)

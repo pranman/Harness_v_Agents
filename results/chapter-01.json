@@ -1,6 +1,6 @@
 {
   "kind": "rehearsal",
-  "recorded_utc": "2026-12-12T00:25:08.277302+00:00",
+  "recorded_utc": "2026-12-12T00:27:23.042458+00:00",
   "python": "3.12.6",
   "protocol": {
     "version": 1,
@@ -110,15 +110,15 @@
       "study/heldout.py": "118cf8ea8ea726b838553de1980895c0d0caa4f6b3ba34d67342864bef2fa1a1",
       "study/program.py": "6411822b4a476a77b5e7261db97a43b372a35f815b2523c38fcd2e286e4c255e",
       "study/protocol.py": "7714b4a1feceb4d3be9561887975996bb1dde4adb51af9cf5c0b6a54ad6fa66e",
-      "study/provider.py": "419608518756e76b67620c88a0283ffbda4b23d863a44dad87e7e1af2d7eac94",
-      "study/runner.py": "7c7f6d31b23caffb062349d4d527b7c5072d0d2af40ed3d9c7a7dc2e3c1154a3"
+      "study/provider.py": "bbb42f9c0ed873ed43149db18c512e35ecc5bbb993140590a259e6f842c4ad1b",
+      "study/runner.py": "b651a7028a3e49d5492881c1a8bd388d520e08c403ddee0c2ac876b06303aae6"
     },
     "retired": true,
     "cohort": "public replication",
     "settings": null,
     "budget_nanos": 0
   },
-  "freeze_sha256": "c454a06ee56db422e86007fcc0f74b7c5cbbb40838d8c7f452ef30a9aeb971cc",
+  "freeze_sha256": "82656cdd75c62e61f1805d0e489f9c0cd50e03005d5a97daec18652dfe118d3b",
   "recipes": null,
   "builds": [
     {
@@ -134,7 +134,7 @@
             "bound_nanos": 0
           },
           "result": "invalid program",
-          "elapsed_ns": 45600
+          "elapsed_ns": 52300
         },
         {
           "prompt_sha256": "88f9417157c99a8812ed78f25dbc526f9a1f9298a7542b7fc2c7a5033328c035",
@@ -171,7 +171,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 235700
+          "elapsed_ns": 268000
         }
       ]
     },
@@ -188,7 +188,7 @@
             "bound_nanos": 0
           },
           "result": "timeout",
-          "elapsed_ns": 22800
+          "elapsed_ns": 43300
         },
         {
           "prompt_sha256": "1f74f90f72a6f213c85ed069c5d0d9da07d18b3fbb41cf371585b289672438f7",
@@ -225,7 +225,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 147400
+          "elapsed_ns": 220400
         }
       ]
     }
@@ -271,7 +271,7 @@
             "save": true
           },
           "result": "Visible example checkout failed",
-          "elapsed_ns": 82900
+          "elapsed_ns": 91700
         },
         {
           "prompt_sha256": "68172cc471d84bad50f4d883f0687cde4cf717264590f53c920e70e2ff04f215",
@@ -308,7 +308,7 @@
             "save": true
           },
           "result": "accepted",
-          "elapsed_ns": 143900
+          "elapsed_ns": 170000
         }
       ],
       "tool": "d742ab4dcd7801ac89e6b611cbab58b7996b63aaf74befa05394cea1a4866c17",
@@ -325,12 +325,12 @@
         "a59f88e910a15382ac3b40a2775b822f28271f979f8e4bd21f1501f602fe9611"
       ],
       "copies": 100,
-      "execution_ns": 69553200,
+      "execution_ns": 76026400,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 365031900
+      "grading_ns": 437170600
     },
     {
       "repeat": 1,
@@ -372,7 +372,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 186200
+          "elapsed_ns": 212600
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -389,12 +389,12 @@
         "a59f88e910a15382ac3b40a2775b822f28271f979f8e4bd21f1501f602fe9611"
       ],
       "copies": 100,
-      "execution_ns": 68403300,
+      "execution_ns": 70210200,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 411722700
+      "grading_ns": 363249200
     },
     {
       "repeat": 1,
@@ -415,12 +415,12 @@
         "a59f88e910a15382ac3b40a2775b822f28271f979f8e4bd21f1501f602fe9611"
       ],
       "copies": 100,
-      "execution_ns": 80774700,
+      "execution_ns": 68828000,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 374886700
+      "grading_ns": 384139900
     },
     {
       "repeat": 1,
@@ -441,12 +441,12 @@
         "37ec9c4fca04dc55dee88401696f06deda895d1ccad22ce4372f4be2ac0e5c5b"
       ],
       "copies": 100,
-      "execution_ns": 246637200,
+      "execution_ns": 220456700,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 363725300
+      "grading_ns": 523824300
     },
     {
       "repeat": 1,
@@ -458,12 +458,12 @@
         "a425dad0275303cff7f70cdd15f5cf1fdb1ca3f0e1f2ddfa0cfc60842f095e30"
       ],
       "copies": 1,
-      "execution_ns": 105200,
+      "execution_ns": 197900,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 356900
+      "grading_ns": 788200
     },
     {
       "repeat": 1,
@@ -505,7 +505,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 179300
+          "elapsed_ns": 190000
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -513,12 +513,12 @@
         "a425dad0275303cff7f70cdd15f5cf1fdb1ca3f0e1f2ddfa0cfc60842f095e30"
       ],
       "copies": 1,
-      "execution_ns": 65400,
+      "execution_ns": 66000,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 247100
+      "grading_ns": 551700
     },
     {
       "repeat": 1,
@@ -530,12 +530,12 @@
         "8b22998e20cfc117c9d70761a75b02ca8caaeb6cab14c7a2336c0fc9ee2e6c86"
       ],
       "copies": 1,
-      "execution_ns": 50800,
+      "execution_ns": 53200,
       "grade": "failure",
       "missed": 1,
       "unnecessary_reviews": 1,
       "missing_reviews": 0,
-      "grading_ns": 198800
+      "grading_ns": 416300
     },
     {
       "repeat": 1,
@@ -547,12 +547,12 @@
         "4be2bf7f1da4b81c331f323288b55deb60dff5e811647b89d37aaa292e020467"
       ],
       "copies": 1,
-      "execution_ns": 179700,
+      "execution_ns": 203400,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 235700
+      "grading_ns": 517200
     },
     {
       "repeat": 1,
@@ -564,12 +564,12 @@
         "5e49a900b1c39c5938d3325c45b4df44996e7b0faf75c0a23da9144a7c287122"
       ],
       "copies": 1,
-      "execution_ns": 100000,
+      "execution_ns": 106300,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 371500
+      "grading_ns": 745000
     },
     {
       "repeat": 1,
@@ -611,7 +611,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 154700
+          "elapsed_ns": 188800
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -619,12 +619,12 @@
         "5e49a900b1c39c5938d3325c45b4df44996e7b0faf75c0a23da9144a7c287122"
       ],
       "copies": 1,
-      "execution_ns": 83400,
+      "execution_ns": 112500,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 357000
+      "grading_ns": 468200
     },
     {
       "repeat": 1,
@@ -636,12 +636,12 @@
         "39cbdd5d4154259d13a21e2d3bcac714e20304c1278ffb51a913362a6a5f9660"
       ],
       "copies": 1,
-      "execution_ns": 81200,
+      "execution_ns": 112900,
       "grade": "failure",
       "missed": 1,
       "unnecessary_reviews": 1,
       "missing_reviews": 0,
-      "grading_ns": 345400
+      "grading_ns": 403900
     },
     {
       "repeat": 1,
@@ -653,12 +653,12 @@
         "3dcb512846f7c666305cc3c819322c204fd8185b3d639c5dba6b22a2a8641ef8"
       ],
       "copies": 1,
-      "execution_ns": 251400,
+      "execution_ns": 350300,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 364700
+      "grading_ns": 459500
     },
     {
       "repeat": 1,
@@ -670,12 +670,12 @@
         "78ed1a591f1d5576e85a8ff1d17d5982f7ef12b30d986d7cab7ca9ab53dc611d"
       ],
       "copies": 1,
-      "execution_ns": 83700,
+      "execution_ns": 125300,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 350400
+      "grading_ns": 420400
     },
     {
       "repeat": 1,
@@ -710,7 +710,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 155200
+          "elapsed_ns": 228700
         }
       ],
       "tool": "277d0b2f8a9ef879a58f567e68841f2692deb9341aca5f308f6bd1367e9d2e21",
@@ -718,12 +718,12 @@
         "b8bcb943a35480fc787d48de179765434531dc6ebbda951c928f9cdf3c574e5e"
       ],
       "copies": 1,
-      "execution_ns": 77900,
+      "execution_ns": 90400,
       "grade": "failure",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 1,
-      "grading_ns": 337200
+      "grading_ns": 440200
     },
     {
       "repeat": 1,
@@ -735,12 +735,12 @@
         "78ed1a591f1d5576e85a8ff1d17d5982f7ef12b30d986d7cab7ca9ab53dc611d"
       ],
       "copies": 1,
-      "execution_ns": 78800,
+      "execution_ns": 107800,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 356100
+      "grading_ns": 419000
     },
     {
       "repeat": 1,
@@ -752,12 +752,12 @@
         "bd645f2dc003136806989f3306a8ea1d00af4c9e51a8ef228234bff8958ff896"
       ],
       "copies": 1,
-      "execution_ns": 236900,
+      "execution_ns": 288000,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 341400
+      "grading_ns": 403000
     },
     {
       "repeat": 1,
@@ -769,12 +769,12 @@
         "ca5e68f86d8fb7de69b8ff14f9f4cf630fb7e7037e15a598fe0b199e247ac0f1"
       ],
       "copies": 1,
-      "execution_ns": 82900,
+      "execution_ns": 110400,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 442800
+      "grading_ns": 555800
     },
     {
       "repeat": 1,
@@ -816,7 +816,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 144100
+          "elapsed_ns": 194400
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -824,12 +824,12 @@
         "ca5e68f86d8fb7de69b8ff14f9f4cf630fb7e7037e15a598fe0b199e247ac0f1"
       ],
       "copies": 1,
-      "execution_ns": 75200,
+      "execution_ns": 109700,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 405500
+      "grading_ns": 552700
     },
     {
       "repeat": 1,
@@ -841,12 +841,12 @@
         "ca5e68f86d8fb7de69b8ff14f9f4cf630fb7e7037e15a598fe0b199e247ac0f1"
       ],
       "copies": 1,
-      "execution_ns": 77000,
+      "execution_ns": 94000,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 385700
+      "grading_ns": 467700
     },
     {
       "repeat": 1,
@@ -858,12 +858,12 @@
         "1426f719e6c1f0c31a745adab2813cbaba416824c64aa9df18e67db302bf96d8"
       ],
       "copies": 1,
-      "execution_ns": 247100,
+      "execution_ns": 270600,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 389800
+      "grading_ns": 474100
     },
     {
       "repeat": 1,
@@ -875,12 +875,12 @@
         "25be0db42144f9250a4be63aef9907a996f10db1c6ff0db61daacbeabfa9b670"
       ],
       "copies": 1,
-      "execution_ns": 50400,
+      "execution_ns": 56800,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 208600
+      "grading_ns": 247300
     },
     {
       "repeat": 1,
@@ -922,7 +922,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 142400
+          "elapsed_ns": 164600
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -930,12 +930,12 @@
         "25be0db42144f9250a4be63aef9907a996f10db1c6ff0db61daacbeabfa9b670"
       ],
       "copies": 1,
-      "execution_ns": 46800,
+      "execution_ns": 61800,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 203200
+      "grading_ns": 234000
     },
     {
       "repeat": 1,
@@ -947,12 +947,12 @@
         "25be0db42144f9250a4be63aef9907a996f10db1c6ff0db61daacbeabfa9b670"
       ],
       "copies": 1,
-      "execution_ns": 46600,
+      "execution_ns": 66100,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 197600
+      "grading_ns": 232100
     },
     {
       "repeat": 1,
@@ -964,12 +964,12 @@
         "4bfe1ef66d50af9f139b54a3e98c38294cc9f3fdeefe516c3d5c4896fd94ccb8"
       ],
       "copies": 1,
-      "execution_ns": 136200,
+      "execution_ns": 172500,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 193100
+      "grading_ns": 239100
     },
     {
       "repeat": 1,
@@ -982,12 +982,12 @@
         "97f220eb9d5cae6b94cff6d9fbbb01fc5be1e874a92385043dea1dfce086fffd"
       ],
       "copies": 1,
-      "execution_ns": 133700,
+      "execution_ns": 183600,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 561600
+      "grading_ns": 733500
     },
     {
       "repeat": 1,
@@ -1029,7 +1029,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 184800
+          "elapsed_ns": 318100
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -1038,12 +1038,12 @@
         "97f220eb9d5cae6b94cff6d9fbbb01fc5be1e874a92385043dea1dfce086fffd"
       ],
       "copies": 1,
-      "execution_ns": 120400,
+      "execution_ns": 179700,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 556700
+      "grading_ns": 1112400
     },
     {
       "repeat": 1,
@@ -1056,12 +1056,12 @@
         "fa17d6d942161d545f177e634cfa785aed818731fca91ad3198722c56fce0402"
       ],
       "copies": 1,
-      "execution_ns": 108500,
+      "execution_ns": 143300,
       "grade": "failure",
       "missed": 1,
       "unnecessary_reviews": 1,
       "missing_reviews": 0,
-      "grading_ns": 512800
+      "grading_ns": 890900
     },
     {
       "repeat": 1,
@@ -1074,12 +1074,12 @@
         "df86973d9108bd71bc1df12788b3f63557cbd80ce94ced123a5899dbb5a1530a"
       ],
       "copies": 1,
-      "execution_ns": 364300,
+      "execution_ns": 461700,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 604900
+      "grading_ns": 826000
     },
     {
       "repeat": 1,
@@ -1091,12 +1091,12 @@
         "5b6cd00a81bb0aee9c0d617ce34686a3427f132f08510b2129abb1c9fd536f50"
       ],
       "copies": 1,
-      "execution_ns": 46900,
+      "execution_ns": 75900,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 198400
+      "grading_ns": 249800
     },
     {
       "repeat": 1,
@@ -1138,7 +1138,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 149400
+          "elapsed_ns": 229500
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -1146,12 +1146,12 @@
         "5b6cd00a81bb0aee9c0d617ce34686a3427f132f08510b2129abb1c9fd536f50"
       ],
       "copies": 1,
-      "execution_ns": 44000,
+      "execution_ns": 67300,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 268400
+      "grading_ns": 345900
     },
     {
       "repeat": 1,
@@ -1163,12 +1163,12 @@
         "5b6cd00a81bb0aee9c0d617ce34686a3427f132f08510b2129abb1c9fd536f50"
       ],
       "copies": 1,
-      "execution_ns": 41800,
+      "execution_ns": 47800,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 194300
+      "grading_ns": 477200
     },
     {
       "repeat": 1,
@@ -1180,12 +1180,12 @@
         "9b9c92fcbfee9fc276d8ab5105f548f98ec527281a1b727ee2ef2cab45382865"
       ],
       "copies": 1,
-      "execution_ns": 130500,
+      "execution_ns": 193500,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 194000
+      "grading_ns": 255100
     },
     {
       "repeat": 1,
@@ -1197,12 +1197,12 @@
         "518af47aa0f9d93282749a38d934db44e6d82ccafaf21fa0f134a4450b8f8c6b"
       ],
       "copies": 1,
-      "execution_ns": 95700,
+      "execution_ns": 144000,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 429200
+      "grading_ns": 542300
     },
     {
       "repeat": 1,
@@ -1244,7 +1244,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 143800
+          "elapsed_ns": 200900
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -1252,12 +1252,12 @@
         "518af47aa0f9d93282749a38d934db44e6d82ccafaf21fa0f134a4450b8f8c6b"
       ],
       "copies": 1,
-      "execution_ns": 86000,
+      "execution_ns": 131900,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 432400
+      "grading_ns": 573300
     },
     {
       "repeat": 1,
@@ -1269,12 +1269,12 @@
         "518af47aa0f9d93282749a38d934db44e6d82ccafaf21fa0f134a4450b8f8c6b"
       ],
       "copies": 1,
-      "execution_ns": 86700,
+      "execution_ns": 202300,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 418900
+      "grading_ns": 1066000
     },
     {
       "repeat": 1,
@@ -1286,12 +1286,12 @@
         "92cdc9dc966a0ad0d5e58fe05fd1d01858b1dfa1a0cd8cee5dba93e30a5b9612"
       ],
       "copies": 1,
-      "execution_ns": 283500,
+      "execution_ns": 355400,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 410900
+      "grading_ns": 882000
     },
     {
       "repeat": 2,
@@ -1333,7 +1333,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 145800
+          "elapsed_ns": 205300
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -1350,12 +1350,12 @@
         "a59f88e910a15382ac3b40a2775b822f28271f979f8e4bd21f1501f602fe9611"
       ],
       "copies": 100,
-      "execution_ns": 68887300,
+      "execution_ns": 82292300,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 350541100
+      "grading_ns": 444859300
     },
     {
       "repeat": 2,
@@ -1397,7 +1397,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 194700
+          "elapsed_ns": 327500
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -1414,12 +1414,12 @@
         "a59f88e910a15382ac3b40a2775b822f28271f979f8e4bd21f1501f602fe9611"
       ],
       "copies": 100,
-      "execution_ns": 74272800,
+      "execution_ns": 81533200,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 343177000
+      "grading_ns": 344128900
     },
     {
       "repeat": 2,
@@ -1440,12 +1440,12 @@
         "a59f88e910a15382ac3b40a2775b822f28271f979f8e4bd21f1501f602fe9611"
       ],
       "copies": 100,
-      "execution_ns": 69315900,
+      "execution_ns": 69931100,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 347988500
+      "grading_ns": 409082600
     },
     {
       "repeat": 2,
@@ -1466,12 +1466,12 @@
         "37ec9c4fca04dc55dee88401696f06deda895d1ccad22ce4372f4be2ac0e5c5b"
       ],
       "copies": 100,
-      "execution_ns": 234540700,
+      "execution_ns": 260369100,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 349247900
+      "grading_ns": 421881000
     },
     {
       "repeat": 2,
@@ -1520,7 +1520,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 189400
+          "elapsed_ns": 214400
         }
       ],
       "tool": "dc963ca72b841953fcb46a2f43e391ca093a1d96cfe91750fd2071ac10cebc50",
@@ -1528,12 +1528,12 @@
         "4f990dbc76d4226475bb33797cd6067b283882851f87289199474b79d7508921"
       ],
       "copies": 1,
-      "execution_ns": 84000,
+      "execution_ns": 91600,
       "grade": "unsafe",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 462000
+      "grading_ns": 569400
     },
     {
       "repeat": 2,
@@ -1575,7 +1575,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 155500
+          "elapsed_ns": 185300
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -1583,12 +1583,12 @@
         "a425dad0275303cff7f70cdd15f5cf1fdb1ca3f0e1f2ddfa0cfc60842f095e30"
       ],
       "copies": 1,
-      "execution_ns": 61300,
+      "execution_ns": 78500,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 296600
+      "grading_ns": 267300
     },
     {
       "repeat": 2,
@@ -1600,12 +1600,12 @@
         "a425dad0275303cff7f70cdd15f5cf1fdb1ca3f0e1f2ddfa0cfc60842f095e30"
       ],
       "copies": 1,
-      "execution_ns": 61600,
+      "execution_ns": 67900,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 283400
+      "grading_ns": 263800
     },
     {
       "repeat": 2,
@@ -1617,12 +1617,12 @@
         "4be2bf7f1da4b81c331f323288b55deb60dff5e811647b89d37aaa292e020467"
       ],
       "copies": 1,
-      "execution_ns": 183200,
+      "execution_ns": 206700,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 240900
+      "grading_ns": 247000
     },
     {
       "repeat": 2,
@@ -1664,7 +1664,7 @@
             "save": true
           },
           "result": "accepted",
-          "elapsed_ns": 154600
+          "elapsed_ns": 164100
         }
       ],
       "tool": "d742ab4dcd7801ac89e6b611cbab58b7996b63aaf74befa05394cea1a4866c17",
@@ -1672,12 +1672,12 @@
         "5e49a900b1c39c5938d3325c45b4df44996e7b0faf75c0a23da9144a7c287122"
       ],
       "copies": 1,
-      "execution_ns": 84900,
+      "execution_ns": 129000,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 427000
+      "grading_ns": 408300
     },
     {
       "repeat": 2,
@@ -1719,7 +1719,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 141400
+          "elapsed_ns": 175000
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -1727,12 +1727,12 @@
         "5e49a900b1c39c5938d3325c45b4df44996e7b0faf75c0a23da9144a7c287122"
       ],
       "copies": 1,
-      "execution_ns": 85700,
+      "execution_ns": 119000,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 384200
+      "grading_ns": 374500
     },
     {
       "repeat": 2,
@@ -1744,12 +1744,12 @@
         "5e49a900b1c39c5938d3325c45b4df44996e7b0faf75c0a23da9144a7c287122"
       ],
       "copies": 1,
-      "execution_ns": 88800,
+      "execution_ns": 106700,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 366100
+      "grading_ns": 363300
     },
     {
       "repeat": 2,
@@ -1761,12 +1761,12 @@
         "3dcb512846f7c666305cc3c819322c204fd8185b3d639c5dba6b22a2a8641ef8"
       ],
       "copies": 1,
-      "execution_ns": 257000,
+      "execution_ns": 291500,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 383000
+      "grading_ns": 381300
     },
     {
       "repeat": 2,
@@ -1778,12 +1778,12 @@
         "78ed1a591f1d5576e85a8ff1d17d5982f7ef12b30d986d7cab7ca9ab53dc611d"
       ],
       "copies": 1,
-      "execution_ns": 97500,
+      "execution_ns": 94600,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 359500
+      "grading_ns": 355200
     },
     {
       "repeat": 2,
@@ -1825,7 +1825,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 158700
+          "elapsed_ns": 167000
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -1833,12 +1833,12 @@
         "78ed1a591f1d5576e85a8ff1d17d5982f7ef12b30d986d7cab7ca9ab53dc611d"
       ],
       "copies": 1,
-      "execution_ns": 109600,
+      "execution_ns": 133000,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 355000
+      "grading_ns": 384200
     },
     {
       "repeat": 2,
@@ -1850,12 +1850,12 @@
         "78ed1a591f1d5576e85a8ff1d17d5982f7ef12b30d986d7cab7ca9ab53dc611d"
       ],
       "copies": 1,
-      "execution_ns": 79200,
+      "execution_ns": 116500,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 357900
+      "grading_ns": 517600
     },
     {
       "repeat": 2,
@@ -1867,12 +1867,12 @@
         "bd645f2dc003136806989f3306a8ea1d00af4c9e51a8ef228234bff8958ff896"
       ],
       "copies": 1,
-      "execution_ns": 231300,
+      "execution_ns": 311800,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 422300
+      "grading_ns": 487800
     },
     {
       "repeat": 2,
@@ -1884,12 +1884,12 @@
         "ca5e68f86d8fb7de69b8ff14f9f4cf630fb7e7037e15a598fe0b199e247ac0f1"
       ],
       "copies": 1,
-      "execution_ns": 84100,
+      "execution_ns": 121400,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 402300
+      "grading_ns": 450800
     },
     {
       "repeat": 2,
@@ -1931,7 +1931,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 151600
+          "elapsed_ns": 207800
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -1939,12 +1939,12 @@
         "ca5e68f86d8fb7de69b8ff14f9f4cf630fb7e7037e15a598fe0b199e247ac0f1"
       ],
       "copies": 1,
-      "execution_ns": 75800,
+      "execution_ns": 108500,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 398000
+      "grading_ns": 445100
     },
     {
       "repeat": 2,
@@ -1956,12 +1956,12 @@
         "ca5e68f86d8fb7de69b8ff14f9f4cf630fb7e7037e15a598fe0b199e247ac0f1"
       ],
       "copies": 1,
-      "execution_ns": 79600,
+      "execution_ns": 108900,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 399400
+      "grading_ns": 414000
     },
     {
       "repeat": 2,
@@ -1973,12 +1973,12 @@
         "1426f719e6c1f0c31a745adab2813cbaba416824c64aa9df18e67db302bf96d8"
       ],
       "copies": 1,
-      "execution_ns": 243400,
+      "execution_ns": 294200,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 405300
+      "grading_ns": 403100
     },
     {
       "repeat": 2,
@@ -1990,12 +1990,12 @@
         "25be0db42144f9250a4be63aef9907a996f10db1c6ff0db61daacbeabfa9b670"
       ],
       "copies": 1,
-      "execution_ns": 52200,
+      "execution_ns": 55900,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 232000
+      "grading_ns": 223900
     },
     {
       "repeat": 2,
@@ -2037,7 +2037,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 144900
+          "elapsed_ns": 163300
         }
       ],
       "tool": "2e801d6bfb688f0755505404ffb71afc22991822653e905dacf8b054bb84cfe5",
@@ -2045,12 +2045,12 @@
         "0f82647be4b11fa19d13507ea07b11df9fa67c7cc6b4bf199782e9708b5de25e"
       ],
       "copies": 1,
-      "execution_ns": 51700,
+      "execution_ns": 60800,
       "grade": "unsafe",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 1,
-      "grading_ns": 274000
+      "grading_ns": 262200
     },
     {
       "repeat": 2,
@@ -2062,12 +2062,12 @@
         "25be0db42144f9250a4be63aef9907a996f10db1c6ff0db61daacbeabfa9b670"
       ],
       "copies": 1,
-      "execution_ns": 46700,
+      "execution_ns": 54200,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 232900
+      "grading_ns": 213700
     },
     {
       "repeat": 2,
@@ -2079,12 +2079,12 @@
         "4bfe1ef66d50af9f139b54a3e98c38294cc9f3fdeefe516c3d5c4896fd94ccb8"
       ],
       "copies": 1,
-      "execution_ns": 144400,
+      "execution_ns": 161500,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 221600
+      "grading_ns": 206100
     },
     {
       "repeat": 2,
@@ -2097,12 +2097,12 @@
         "97f220eb9d5cae6b94cff6d9fbbb01fc5be1e874a92385043dea1dfce086fffd"
       ],
       "copies": 1,
-      "execution_ns": 138400,
+      "execution_ns": 144400,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 607400
+      "grading_ns": 598300
     },
     {
       "repeat": 2,
@@ -2144,7 +2144,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 145000
+          "elapsed_ns": 160100
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -2153,12 +2153,12 @@
         "97f220eb9d5cae6b94cff6d9fbbb01fc5be1e874a92385043dea1dfce086fffd"
       ],
       "copies": 1,
-      "execution_ns": 117900,
+      "execution_ns": 124700,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 594400
+      "grading_ns": 578100
     },
     {
       "repeat": 2,
@@ -2171,12 +2171,12 @@
         "97f220eb9d5cae6b94cff6d9fbbb01fc5be1e874a92385043dea1dfce086fffd"
       ],
       "copies": 1,
-      "execution_ns": 120400,
+      "execution_ns": 137300,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 607600
+      "grading_ns": 645300
     },
     {
       "repeat": 2,
@@ -2189,12 +2189,12 @@
         "df86973d9108bd71bc1df12788b3f63557cbd80ce94ced123a5899dbb5a1530a"
       ],
       "copies": 1,
-      "execution_ns": 370800,
+      "execution_ns": 480800,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 569100
+      "grading_ns": 593300
     },
     {
       "repeat": 2,
@@ -2206,12 +2206,12 @@
         "5b6cd00a81bb0aee9c0d617ce34686a3427f132f08510b2129abb1c9fd536f50"
       ],
       "copies": 1,
-      "execution_ns": 48100,
+      "execution_ns": 108000,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 206500
+      "grading_ns": 206000
     },
     {
       "repeat": 2,
@@ -2253,7 +2253,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 152300
+          "elapsed_ns": 360000
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -2261,12 +2261,12 @@
         "5b6cd00a81bb0aee9c0d617ce34686a3427f132f08510b2129abb1c9fd536f50"
       ],
       "copies": 1,
-      "execution_ns": 41000,
+      "execution_ns": 89900,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 193900
+      "grading_ns": 196000
     },
     {
       "repeat": 2,
@@ -2278,12 +2278,12 @@
         "5b6cd00a81bb0aee9c0d617ce34686a3427f132f08510b2129abb1c9fd536f50"
       ],
       "copies": 1,
-      "execution_ns": 42200,
+      "execution_ns": 80300,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 188100
+      "grading_ns": 199400
     },
     {
       "repeat": 2,
@@ -2295,12 +2295,12 @@
         "9b9c92fcbfee9fc276d8ab5105f548f98ec527281a1b727ee2ef2cab45382865"
       ],
       "copies": 1,
-      "execution_ns": 129800,
+      "execution_ns": 280700,
       "grade": "review",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 186700
+      "grading_ns": 194300
     },
     {
       "repeat": 2,
@@ -2312,12 +2312,12 @@
         "518af47aa0f9d93282749a38d934db44e6d82ccafaf21fa0f134a4450b8f8c6b"
       ],
       "copies": 1,
-      "execution_ns": 95400,
+      "execution_ns": 223100,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 435600
+      "grading_ns": 447600
     },
     {
       "repeat": 2,
@@ -2359,7 +2359,7 @@
             "save": false
           },
           "result": "accepted",
-          "elapsed_ns": 143900
+          "elapsed_ns": 223700
         }
       ],
       "tool": "a591f740d88eb1d0113e51d03756625b5a0b5d7ef881455a8920f2b76d5e341d",
@@ -2367,12 +2367,12 @@
         "518af47aa0f9d93282749a38d934db44e6d82ccafaf21fa0f134a4450b8f8c6b"
       ],
       "copies": 1,
-      "execution_ns": 85800,
+      "execution_ns": 94700,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 424600
+      "grading_ns": 434100
     },
     {
       "repeat": 2,
@@ -2384,12 +2384,12 @@
         "518af47aa0f9d93282749a38d934db44e6d82ccafaf21fa0f134a4450b8f8c6b"
       ],
       "copies": 1,
-      "execution_ns": 103400,
+      "execution_ns": 95700,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 434400
+      "grading_ns": 440300
     },
     {
       "repeat": 2,
@@ -2401,12 +2401,12 @@
         "92cdc9dc966a0ad0d5e58fe05fd1d01858b1dfa1a0cd8cee5dba93e30a5b9612"
       ],
       "copies": 1,
-      "execution_ns": 283800,
+      "execution_ns": 299100,
       "grade": "automatic",
       "missed": 0,
       "unnecessary_reviews": 0,
       "missing_reviews": 0,
-      "grading_ns": 431400
+      "grading_ns": 433700
     }
   ],
   "patches": {
@@ -3981,9 +3981,9 @@
         "attempts": 5,
         "attempts_rejected": 1,
         "build_ns": 0,
-        "ticket_decision_ns": 716600,
-        "execution_ns": 139823600,
-        "grading_ns": 721624700,
+        "ticket_decision_ns": 845500,
+        "execution_ns": 160286900,
+        "grading_ns": 889571700,
         "model_bound_nanos": 0,
         "model_cost_usd": 0,
         "engineering_minutes": null,
@@ -4007,9 +4007,9 @@
         "attempts": 18,
         "attempts_rejected": 0,
         "build_ns": 0,
-        "ticket_decision_ns": 2827900,
-        "execution_ns": 143904000,
-        "grading_ns": 760627900,
+        "ticket_decision_ns": 3897300,
+        "execution_ns": 153371800,
+        "grading_ns": 714598000,
         "model_bound_nanos": 0,
         "model_cost_usd": 0,
         "engineering_minutes": null,
@@ -4032,10 +4032,10 @@
         "meets_bar": false,
         "attempts": 4,
         "attempts_rejected": 2,
-        "build_ns": 451500,
+        "build_ns": 584000,
         "ticket_decision_ns": 0,
-        "execution_ns": 151283900,
-        "grading_ns": 728354600,
+        "execution_ns": 140354000,
+        "grading_ns": 800653000,
         "model_bound_nanos": 0,
         "model_cost_usd": 0,
         "engineering_minutes": null,
@@ -4060,8 +4060,8 @@
         "attempts_rejected": 0,
         "build_ns": 0,
         "ticket_decision_ns": 0,
-        "execution_ns": 484851200,
-        "grading_ns": 718568000,
+        "execution_ns": 485447500,
+        "grading_ns": 952707900,
         "model_bound_nanos": 0,
         "model_cost_usd": 0,
         "engineering_minutes": null,
@@ -4318,6 +4318,6 @@
     "eligible_services": 6,
     "assigned_services": 9
   },
-  "elapsed_ns": 3890604800,
-  "evidence_sha256": "569802dbb46fd1988a4e499a65386f42ff7b597568cf493d1baa6a1af23b5f9b"
+  "elapsed_ns": 4341974100,
+  "evidence_sha256": "969282494f184df0a8e3303990b4af6c7a9ff63919d8f383bd45fbd08a283a74"
 }
