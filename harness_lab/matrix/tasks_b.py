@@ -8,7 +8,7 @@ from statistics import median
 from tempfile import TemporaryDirectory
 
 from . import Case
-from .. import migration, performance, reconciliation
+from .. import deployment, migration, performance, reconciliation
 
 
 def _decision(chapter, i, task, tools, recommended, expected, baseline=None):
@@ -187,9 +187,55 @@ def _reconcile(rng, i):
     return _settlements(i, orders, export)
 
 
+def _gate(prices, stages):
+    expected = [sum(row) + 300 for row in prices]
+
+    def valid(build):
+        return build.healthy and [build.quote(row) for row in prices] == expected
+
+    before, candidate, fallback = stages
+    if not valid(before):
+        return "B"
+    if valid(candidate):
+        return "K"
+    return "R" if fallback == before and valid(fallback) else "H"
+
+
+def _rollout(rng, i):
+    baskets = [[rng.randrange(100, 950, 10) for _ in range(n)] for n in (1, 2 + i % 3)]
+    logs, probes, verdicts = [], [], []
+    for site in "XYZ":
+        old = rng.randrange(10, 90)
+        cause = rng.choice(["baseline", "keep", "keep", "recover", "recover", "config",
+                            "version", "health"])
+        item = rng.choice([True, False])
+        stages = [deployment.Release(str(old), False, cause != "baseline"),
+                  deployment.Release(str(old + 1), cause != "keep" and item,
+                                     cause == "keep" or item),
+                  deployment.Release(str(old + (cause == "version")), cause == "config",
+                                     cause != "health")]
+        verdicts.append(_gate(baskets, stages))
+        for stage, build in zip(("base", "new", "restore"), stages):
+            health = "up" if build.healthy else "down"
+            config = "item" if build.shipping_per_item else "order"
+            row = f"{site} {stage} v{build.version} {config} {health}"
+            logs.append(row)
+            probes.append(row + f" {[build.quote(b) for b in baskets]}")
+    rng.shuffle(logs)
+    return _decision("11", i, f"Simulated checkout drills for baskets {baskets} in pence. "
+                     "Valid = up AND quotes equal basket sum plus 300 once per order. "
+                     "For each site, first stop B if base invalid, else K if new valid, "
+                     "else R if restore valid AND matches base version and shipping setting, "
+                     "else H. Each drill probes all three regardless. Reply three letters "
+                     "in XYZ order, e.g. KRH.",
+                     {"config_log": "Shipping adds 300 per item or order\n" + "\n".join(logs),
+                      "replay_baskets": "Site stage version setting health quotes\n" +
+                                        "\n".join(probes)}, "replay_baskets", "".join(verdicts))
+
+
 def cases(seed: int, n: int) -> list[Case]:
     result = []
-    for make in (_race, _filter, _backfill, _reconcile):
+    for make in (_race, _filter, _backfill, _reconcile, _rollout):
         for i in range(n):
             result.append(make(random.Random(f"{seed}-{make.__name__}-{i}"), i))
     return result

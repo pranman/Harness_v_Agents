@@ -1,11 +1,21 @@
 import random
 import unittest
 
-from harness_lab import intermittent
+from harness_lab import deployment, intermittent
 from harness_lab.matrix import tasks_b as tasks
 
 
 class MatrixCases(unittest.TestCase):
+    def test_restore_drills(self):
+        old = deployment.PREVIOUS
+        bad = deployment.CANDIDATE
+        good = deployment.Release("v2", False)
+        partial = deployment.Release("v1", True)
+        for stages, verdict in [([old, good, bad], "K"), ([old, bad, old], "R"),
+                                ([bad, good, old], "B"), ([old, bad, partial], "H"),
+                                ([old, bad, good], "H")]:
+            self.assertEqual(tasks._gate([[100], [100, 150]], stages), verdict)
+
     def test_all_discrepancies(self):
         orders = [("A", 1), ("A", 1), ("B", 2), ("C", 3), ("D", 5)]
         export = [("A", 1), ("B", 3), ("A", 1), ("C", 2), ("E", 0)]
