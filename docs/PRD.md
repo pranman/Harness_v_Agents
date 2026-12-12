@@ -1,6 +1,6 @@
 # Harness v Agents · Product requirements
 
-**Proposed** · [Issue #4](https://github.com/pranman/Harness_v_Agents/issues/4) · [Project overview](../README.md) · [Delivery plan](PLAN.md)
+**Offline lessons and study tools available** · [Original brief](https://github.com/pranman/Harness_v_Agents/issues/4) · [Project overview](../README.md) · [Delivery plan](PLAN.md)
 
 ## The decision
 
@@ -31,6 +31,25 @@ evidence is too weak to recommend one. Production payment processing, a
 general-purpose agent platform and a model leaderboard are outside scope.
 The first study covers one fictional Python SDK migration. Wider claims
 require further studies.
+
+## Evidence for each requirement
+
+The [scripted rehearsal](../results/chapter-01.json) covers 72 assignments
+with no paid calls. Its decisions are fixtures. A claim about performance
+on unseen work remains open. See the [study report](STUDY.md) for the
+protocol, separate live trial status and limits on interpretation.
+
+| Requirement | What a reader can verify | Limits |
+| --- | --- | --- |
+| R1 · Offline lesson | Run `python -m harness_lab 01` or [edit the practice files](../chapters/01-payments/README.md). | The 14 [lessons](../README.md#choose-a-problem-like-yours) use fictional inputs. |
+| R2 · Contract | Compare the [supported forms](../chapters/01-payments/contract.md) with the [recorded effects](../harness_lab/payments/sdk.py). | Ambiguous payment calls need review. Known unrelated calls stay untouched. |
+| R3 · Four approaches | Inspect [how choices are made](../harness_lab/study/decisions.py) and [what each arm reuses](../harness_lab/study/runner.py). | The [conventional script](../chapters/01-payments/contract.md#inspect-d-on-one-file) was AI-assisted. Human-only effort is unknown. |
+| R4 · Fresh tickets | Check the [workload and stopping rules](../harness_lab/study/protocol.py) and the [private input checks](../harness_lab/study/heldout.py). | Published examples are retired. An independent custodian still needs to verify new families. |
+| R5 · Grading | Follow the [checker](../harness_lab/payments/check.py), [ticket verdicts](../harness_lab/study/grading.py) and [paired analysis](../harness_lab/study/analysis.py). | Two scripted repeats cannot establish model reliability. Referrals still need people. |
+| R6 · Cost | Change [ticket frequency and review time](../chapters/13-economics/README.md) and inspect the [forecast](../harness_lab/study/forecast.py). | Prices in the exercise are illustrative. A measured break-even needs equal quality and complete costs. |
+| R7 · Controls | Inspect the [bounded rule language](../harness_lab/study/program.py) and [spending checks](../tests/test_study_provider.py). | Candidates can declare rewrite rules only. Arbitrary generated Python would require separate isolation. |
+| R8 · Reproduction | [Regrade the saved patches](STUDY.md#find-the-double-charge) and [inspect verification tests](../tests/test_study_evidence.py). | Replaying a decision cannot establish how often a model would make it. |
+| R9 · Static guide | Open [the guide](../site/index.html) locally and follow the [release checks](WEBSITE.md). | Hosting and DNS are separate decisions. |
 
 ## R1 · Make the first lesson work offline
 
@@ -191,11 +210,12 @@ appear as measured results.
 
 ## R9 · Keep the optional site small
 
-A proposed static companion at `harnesses.pranman.com` may present the
-ticket, a readable diff, outcomes and a cost comparison. Link each result
-to its versioned evidence and the local walkthrough. Before measured data
-exists, show the lesson and study status. The site must work without
-accounts, API keys or live inference. Deployment is outside this scope.
+The static companion presents the ticket, a readable diff, outcomes and a
+cost comparison. Keep each result linked to its versioned evidence and the
+local walkthrough. Distinguish teaching examples, scripted records, live
+trials and cost projections. The site must work without accounts, API keys
+or live inference. Publishing to the proposed host `harnesses.pranman.com`
+is a separate release decision.
 
 ## How we know the product works
 
