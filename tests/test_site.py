@@ -1,6 +1,7 @@
 """Static release checks that work without a browser or network."""
 
 import re
+import sys
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -62,3 +63,37 @@ class SiteTests(unittest.TestCase):
 
     def test_walkthrough_in_reading_order(self):
         self.assertEqual(self.page.steps, ["Ticket", "Patch", "Grader", "Review", "Late branch"])
+
+    def test_all_challenges_have_distinct_deep_links_and_commands(self):
+        html = (SITE / "index.html").read_text(encoding="utf-8")
+        for n in range(1, 15):
+            num = f"{n:02d}"
+            self.assertIn("chapter-" + num, self.page.ids)
+            self.assertEqual(html.count(f"<code>python -m harness_lab {num}</code>"), 1)
+            links = re.findall(rf"/blob/main/chapters/{num}-[\w-]+/README\.md", html)
+            self.assertEqual(len(links), 1)
+
+
+def check_release_links():
+    """Check all linked repository paths against the checkout used for publication."""
+    page = Page((SITE / "index.html").read_text(encoding="utf-8"))
+    missing = []
+    for tag, href in page.references:
+        if tag != "a" or not href.startswith("https://"):
+            continue
+        path = urlsplit(href).path.removeprefix("/pranman/Harness_v_Agents")
+        if not path:
+            continue
+        match = re.fullmatch(r"/(?:tree|blob)/(?:main|[0-9a-f]{40})/(.+)", path)
+        if not match or not (SITE.parent / match[1]).exists():
+            missing.append(href)
+    if missing:
+        raise SystemExit("Missing repository paths\n" + "\n".join(missing))
+    print("Website repository links resolve in this checkout.")
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--release"]:
+        check_release_links()
+    else:
+        unittest.main()

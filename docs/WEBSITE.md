@@ -18,10 +18,11 @@ The proposed host is `harnesses.pranman.com`. Publishing and DNS setup are separ
 
 ## Check a release locally
 
-Run the following from the repository root. The first two checks use the Python standard library. The third uses Node.js with no packages. Node is only used to exercise the browser’s cost formulas during development.
+Run the following from the repository root. The first three checks use the Python standard library. The last uses Node.js with no packages. Node is only used to exercise the browser’s cost formulas during development.
 
 ```sh
 python -m unittest discover -s tests -p "test_site*.py"
+python tests/test_site.py --release
 python -m harness_lab.study verify results/chapter-01.json
 node tests/test_site_costs.cjs
 ```
@@ -31,7 +32,8 @@ node tests/test_site_costs.cjs
 3. Review the duplicate charge, inspect the grader, find both uncertain calls, then check the one-penny late branch. Disable JavaScript and check that all five steps remain readable.
 4. Inspect Harbour in the rehearsal. A is unsafe on repeat two, C fails on repeat one. Try Donation and Station. The four rows should each account for 18 assignments. Verify the evidence link points to the exact record used.
 5. At 24 tickets the **illustrative** costs should be £528, £414, £360 and £416 for A through D. Select C and reduce the workload to one ticket. Then move review time to 60 minutes. Check the difference between a later crossover and never catching up. Reset the example and compare with `python -m harness_lab.study forecast results/chapter-01.json`.
-6. Repeat against the local HTTP preview. Check the browser console, then reload with an empty cache. Every required asset should come from the preview itself.
+6. In the challenge index, filter by topic. Choose a chapter and use its example to start a test plan. Try a one-off task and a high-impact decision. Download the plain text file and check the chosen test and advice. The browser creates this file locally. Reloading the page can discard the draft.
+7. Repeat against the local HTTP preview. Check the browser console, then reload with an empty cache. Every required asset should come from the preview itself.
 
 ## Evidence and maintenance
 
