@@ -2,14 +2,16 @@
 
 For a weekly report, a recurring edit or a build that keeps failing, I’d like to come away with a command I can run next time.
 
-Set aside one example and the result you expect, outside the agent’s workspace. Give the agent a different example to work with. Open a copy of your project in Codex or Claude Code and paste this in.
+I’d keep one example and the answer I expect outside the agent’s workspace. That gives me something fresh to try at the end. Here’s the prompt I’d use with a copy of the project in Codex or Claude Code.
 
 ```prompt
-Help me automate a recurring job. Ask me what I do and for an example with the result I expect. Find out what must stay unchanged and when a person should decide. Wait for my reply.
+Help me automate a recurring job. Ask me for an example, the result I expect, what must stay unchanged and when a person should decide. Wait for my reply.
 
-Look for code or tests we can reuse. Put the repeatable steps in a small local command. Tell me where a model would help, if anywhere. Work on disposable copies and flag ambiguous cases for review.
+Work on copies in a separate writable folder. Reuse existing code and tests. Give me a local command for the repeatable steps. Flag ambiguous cases for review. Where would a model help, if anywhere?
 
-Write and run a test that catches a plausible wrong answer. If it fails, fix the tool and rerun the test. Show me the output and give me the command to try on a fresh example myself.
+Show that a new test catches a plausible mistake and passes on a known good example if available. Keep the expected results fixed. Rerun all the tests after each edit. Keep the earlier version if a change breaks something that worked.
+
+Leave time and budget for a final independent check. Show me what passed, what’s uncertain and the command to try on a fresh example.
 ```
 
 ## An example from a supplier’s price list
@@ -87,11 +89,11 @@ Three of the five headers still need a person to look at them. This check says n
 
 ## When the check fails
 
-Try the search and replace in a copy of the example. Change the `updated =` line to `updated = tuple(name.replace("qty", "quantity") for name in header)`. Run `python check.py` again. It stops on the first case. Here’s the feedback I’d give the agent.
+I’d like to know whether the check would catch an accidental rename. I kept the working version and tried a search and replace in a separate copy. I changed the `updated =` line to `updated = tuple(name.replace("qty", "quantity") for name in header)` and ran `python check.py` again. It stopped on the first case. Here’s the feedback I’d give the agent.
 
 > The first case returned `quantity_note` where I expected `qty_note`. Match the whole column name. Keep the expected answers as they are and run the check again.
 
-The offline fix is to restore the original line. A second pass alone would have missed this bug. After the first rename there’s a `quantity` column, so the function leaves the incorrect header alone.
+Restoring the original line makes all five checks pass again. A second pass alone would have missed this bug. After the first rename there’s a `quantity` column, so the function leaves the incorrect header alone.
 
 ## The next file
 
@@ -127,7 +129,7 @@ def propose(header):
     return "change", tuple("quantity" if name in aliases else name for name in header)
 ```
 
-Counting matching positions catches repeated names as well as mixed aliases. Run `python check.py` again and check the final three lines.
+One tempting fix is to replace the old alias `qty` with `units` in the rule. That would handle the new supplier and break the first file I tried. I’d keep the original until I had a version that passed the old checks as well. With the function above, `python check.py` prints the same five lines followed by these three.
 
 ```text
 change sku,quantity
@@ -141,7 +143,7 @@ change units_note,quantity
 
 For a failed build, I’d give the agent a short, anonymised log and the line I think caused the failure. I’d ask it to trace the steps the failed job depended on and pull out those lines. If the reason still needs interpreting, those lines could go to a model. That’s the idea behind the [build log experiment](../site/confirmation.html).
 
-Now run the command on a copy of the example you kept back. Compare the result with the answer you wrote down, including anything that needed review. If it’s wrong, save the failure as a test. After a fix, try another fresh example.
+I’d leave enough time to run the command myself on a copy of the example I kept back. Did the output match the answer I wrote down? Did the tool flag the cases I wanted to review? If it missed one, I’d add that example to the regular checks and keep a different one aside for the next attempt.
 
 For a longer trial, use the [test plan](../site/workbench.html#plan) to compare the old and new approaches on the same jobs. Include time spent on setup, reviews and repairs in the [cost comparison](../chapters/13-economics/README.md). If the expected answer is hard to agree on, [chapter 14](../chapters/14-judgement/README.md) looks at decisions that need human judgement.
 

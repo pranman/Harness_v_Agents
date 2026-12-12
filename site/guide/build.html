@@ -32,12 +32,14 @@
 <h1>A prompt for Codex or Claude Code</h1>
 <details class="reader-toc"><summary>On this page</summary><ul><li><a href="#an-example-from-a-suppliers-price-list">An example from a supplier’s price list</a></li><li><a href="#checking-the-answer">Checking the answer</a></li><li><a href="#when-the-check-fails">When the check fails</a></li><li><a href="#the-next-file">The next file</a></li><li><a href="#trying-it-on-your-own-work">Trying it on your own work</a></li></ul></details>
 <p>For a weekly report, a recurring edit or a build that keeps failing, I’d like to come away with a command I can run next time.</p>
-<p>Set aside one example and the result you expect, outside the agent’s workspace. Give the agent a different example to work with. Open a copy of your project in Codex or Claude Code and paste this in.</p>
-<pre tabindex="0"><code class="language-prompt">Help me automate a recurring job. Ask me what I do and for an example with the result I expect. Find out what must stay unchanged and when a person should decide. Wait for my reply.
+<p>I’d keep one example and the answer I expect outside the agent’s workspace. That gives me something fresh to try at the end. Here’s the prompt I’d use with a copy of the project in Codex or Claude Code.</p>
+<pre tabindex="0"><code class="language-prompt">Help me automate a recurring job. Ask me for an example, the result I expect, what must stay unchanged and when a person should decide. Wait for my reply.
 
-Look for code or tests we can reuse. Put the repeatable steps in a small local command. Tell me where a model would help, if anywhere. Work on disposable copies and flag ambiguous cases for review.
+Work on copies in a separate writable folder. Reuse existing code and tests. Give me a local command for the repeatable steps. Flag ambiguous cases for review. Where would a model help, if anywhere?
 
-Write and run a test that catches a plausible wrong answer. If it fails, fix the tool and rerun the test. Show me the output and give me the command to try on a fresh example myself.
+Show that a new test catches a plausible mistake and passes on a known good example if available. Keep the expected results fixed. Rerun all the tests after each edit. Keep the earlier version if a change breaks something that worked.
+
+Leave time and budget for a final independent check. Show me what passed, what’s uncertain and the command to try on a fresh example.
 </code></pre>
 <h2 id="an-example-from-a-suppliers-price-list">An example from a supplier’s price list</h2>
 <p>The importer expects a column called <code>quantity</code>. One supplier calls it <code>qty</code>. A search and replace would also rename <code>qty_note</code>, a separate field that the importer needs.</p>
@@ -124,11 +126,11 @@ review sku,qty_note
 </code></pre>
 <p>Three of the five headers still need a person to look at them. This check says nothing about the values in the rows.</p>
 <h2 id="when-the-check-fails">When the check fails</h2>
-<p>Try the search and replace in a copy of the example. Change the <code>updated =</code> line to <code>updated = tuple(name.replace("qty", "quantity") for name in header)</code>. Run <code>python check.py</code> again. It stops on the first case. Here’s the feedback I’d give the agent.</p>
+<p>I’d like to know whether the check would catch an accidental rename. I kept the working version and tried a search and replace in a separate copy. I changed the <code>updated =</code> line to <code>updated = tuple(name.replace("qty", "quantity") for name in header)</code> and ran <code>python check.py</code> again. It stopped on the first case. Here’s the feedback I’d give the agent.</p>
 <blockquote>
 <p>The first case returned <code>quantity_note</code> where I expected <code>qty_note</code>. Match the whole column name. Keep the expected answers as they are and run the check again.</p>
 </blockquote>
-<p>The offline fix is to restore the original line. A second pass alone would have missed this bug. After the first rename there’s a <code>quantity</code> column, so the function leaves the incorrect header alone.</p>
+<p>Restoring the original line makes all five checks pass again. A second pass alone would have missed this bug. After the first rename there’s a <code>quantity</code> column, so the function leaves the incorrect header alone.</p>
 <h2 id="the-next-file">The next file</h2>
 <p>For the next supplier, the quantity comes first. Once the five checks pass, you can try a different header with one command.</p>
 <pre tabindex="0"><code class="language-sh">python -c &quot;from rename_column import propose; print(propose(('qty', 'sku', 'price')))&quot;
@@ -151,7 +153,7 @@ review sku,qty_note
         return &quot;keep&quot;, header
     return &quot;change&quot;, tuple(&quot;quantity&quot; if name in aliases else name for name in header)
 </code></pre>
-<p>Counting matching positions catches repeated names as well as mixed aliases. Run <code>python check.py</code> again and check the final three lines.</p>
+<p>One tempting fix is to replace the old alias <code>qty</code> with <code>units</code> in the rule. That would handle the new supplier and break the first file I tried. I’d keep the original until I had a version that passed the old checks as well. With the function above, <code>python check.py</code> prints the same five lines followed by these three.</p>
 <pre tabindex="0"><code class="language-text">change sku,quantity
 review qty,units
 change units_note,quantity
@@ -159,7 +161,7 @@ change units_note,quantity
 </details>
 <h2 id="trying-it-on-your-own-work">Trying it on your own work</h2>
 <p>For a failed build, I’d give the agent a short, anonymised log and the line I think caused the failure. I’d ask it to trace the steps the failed job depended on and pull out those lines. If the reason still needs interpreting, those lines could go to a model. That’s the idea behind the <a href="../confirmation.html">build log experiment</a>.</p>
-<p>Now run the command on a copy of the example you kept back. Compare the result with the answer you wrote down, including anything that needed review. If it’s wrong, save the failure as a test. After a fix, try another fresh example.</p>
+<p>I’d leave enough time to run the command myself on a copy of the example I kept back. Did the output match the answer I wrote down? Did the tool flag the cases I wanted to review? If it missed one, I’d add that example to the regular checks and keep a different one aside for the next attempt.</p>
 <p>For a longer trial, use the <a href="../workbench.html#plan">test plan</a> to compare the old and new approaches on the same jobs. Include time spent on setup, reviews and repairs in the <a href="13-economics.html">cost comparison</a>. If the expected answer is hard to agree on, <a href="14-judgement.html">chapter 14</a> looks at decisions that need human judgement.</p>
 <details>
 <summary>A worksheet for a longer trial</summary>

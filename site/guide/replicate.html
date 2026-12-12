@@ -29,8 +29,8 @@
 <div class="reader-links"><a href="index.html">Guide</a></div>
 <article class="lesson">
 <h1>Replicate</h1>
-<details class="reader-toc"><summary>On this page</summary><ul><li><a href="#get-the-examples">Get the examples</a></li><li><a href="#which-error-would-you-fix">A seven-line build log</a></li><li><a href="#check-the-three-model-comparison">Check the three-model comparison</a></li><li><a href="#try-the-earlier-experiments">Earlier experiments</a></li><li><a href="#run-your-own-comparison">A new comparison</a></li></ul></details>
-<p>I’ve included the code to recreate the 290 cases I used for the three-model comparison and to check the figures I published. The commands on this page run offline once you’ve downloaded the code. They use the Python standard library and don’t need an API key.</p>
+<details class="reader-toc"><summary>On this page</summary><ul><li><a href="#get-the-examples">Get the examples</a></li><li><a href="#the-delivery-quote">The delivery quote</a></li><li><a href="#which-error-would-you-fix">A seven-line build log</a></li><li><a href="#check-the-three-model-comparison">Check the three-model comparison</a></li><li><a href="#try-the-earlier-experiments">Earlier experiments</a></li><li><a href="#run-your-own-comparison">A new comparison</a></li></ul></details>
+<p>I’ve included the code to try a change to a delivery quote, replay the proposals I got back and recreate the 290 cases I used in an earlier comparison. The commands on this page run offline once you’ve downloaded the code. They use the Python standard library and don’t need an API key.</p>
 <h2 id="get-the-examples">Get the examples</h2>
 <p>On the <a href="https://github.com/pranman/Harness_v_Agents">GitHub project</a>, <strong>Code → Download ZIP</strong> gives you a copy of the repo. Unzip it and open a terminal in the folder containing <code>harness_lab</code>, <code>results</code> and <code>tests</code>.</p>
 <p>To get the code with Git, run these two commands.</p>
@@ -38,6 +38,45 @@
 cd Harness_v_Agents
 </code></pre>
 <p>The examples need Python 3.11 or later. I used 3.12.6 for the comparison. On some systems the command is <code>python3</code> or <code>py -3</code> in place of <code>python</code>.</p>
+<h2 id="the-delivery-quote"><a id="repair"></a>The delivery quote</h2>
+<p>The <a href="06-api.html#repair">practice ticket from chapter 06</a> has five examples of existing calls and eight more checks I used to try out a repair.</p>
+<pre tabindex="0"><code class="language-sh">python -m repair_lab
+</code></pre>
+<p>The command prints the ticket and runs two versions of the pricing rule. With the arguments swapped, all five original checks pass, along with two of the extra eight. The reference version passes all 13.</p>
+<details>
+<summary>Two more attempts at the same change</summary>
+<p>From the root of the repo, <code>python</code> opens a prompt where you can paste this example.</p>
+<pre tabindex="0"><code class="language-python">from repair_lab.compat import PRACTICE, assess, demo
+
+for fault in (&quot;swap&quot;, &quot;boundary&quot;, &quot;default&quot;, &quot;&quot;):
+    plan = demo(PRACTICE, fault)
+    result = assess(PRACTICE, plan)
+    counts = f&quot;{fault or 'reference'} {result.visible} {result.probes}&quot;
+    print(f&quot;{counts} {result.feedback}&quot;.rstrip())
+</code></pre>
+<p>An empty line after the loop runs it. The first number counts the original five checks that passed. The second counts the extra eight. The last line is the working version.</p>
+<pre tabindex="0"><code class="language-text">swap 5 2 probe quote(2, 3) expected 305, got 270
+boundary 5 7 probe quote(10, 2, tracked=True) expected 750, got 650
+default 5 6 probe quote(6) expected 315, got 390
+reference 5 8
+</code></pre>
+<p>The command <code>exit()</code> closes the Python prompt.</p>
+</details>
+<p>I used four different pricing rules in the experiment. This command checks the examples and the code I used to grade them.</p>
+<pre tabindex="0"><code class="language-sh">python -m unittest discover -s tests -p test_repair_compat.py
+</code></pre>
+<p>The tests include an example that passes all 13 checks and fails on a fresh call. They run locally without asking a model to write or repair anything.</p>
+<h3 id="regrade-the-models-proposals">Regrade the models’ proposals</h3>
+<p>I had 12 changes to try with three models. I wanted to see whether running the extra checks automatically made any difference when the model could already ask for them.</p>
+<pre tabindex="0"><code class="language-sh">python -m repair_lab check
+python -m repair_lab verify
+python -m repeat_lab check
+python -m repeat_lab verify
+</code></pre>
+<p>The first command checks that I can recreate the same tasks, model assignments and grading calls. The second replays <a href="https://github.com/pranman/Harness_v_Agents/blob/main/results/repair.json">my first run</a>. A timeout interrupted it after 25 of the 36 assignments had finished. I’ve kept the timed-out request and the ten assignments I never started in the record.</p>
+<p>For <a href="https://github.com/pranman/Harness_v_Agents/blob/main/results/repair-repeat.json">the second run</a> I used 12 fresh changes and allowed longer for a response. All 36 assignments finished. The third command checks the new sample and the fourth replays both runs. Each <code>verify</code> command prints <code>Verified</code> and a hash for each result it reproduces.</p>
+<p>I kept 60 calls per ticket out of the repair process. Once I’d chosen the proposals, I graded them on the original five examples, 40 fresh calls checking the old prices and 20 using the new option.</p>
+<p>On the second run, 32 proposals worked first time. I got two more after telling the model that I couldn’t run its answer. All 34 working proposals came with a request for the extra checks. Running them automatically made no difference here.</p>
 <h2 id="which-error-would-you-fix">A seven-line build log</h2>
 <pre tabindex="0"><code class="language-sh">python -m harness_lab 03
 </code></pre>
@@ -75,7 +114,8 @@ python -m unittest discover -s tests -p test_study_live_totals.py
 <details id="r8">
 <summary>Which answers can I check again?</summary>
 <p>For the <a href="study.html#find-the-double-charge">scripted rehearsal</a>, I saved the patches so that anyone could rerun the checks on each one. That was requirement R8.</p>
-<p>For the live experiments I’ve published the totals and kept the individual model replies private. You can check the arithmetic, but you’d need the replies to regrade each answer.</p>
+<p>For the delivery quotes I’ve published the pricing rules I could run, along with the decisions and scores. I recorded a failed validation for proposals I couldn’t run. The original text of each reply stays private.</p>
+<p>For the earlier live experiments on build logs, payments and the 290 cases, I published the totals. You can check the arithmetic, but you’d need the individual replies to regrade each answer.</p>
 </details>
 <h2 id="run-your-own-comparison">A new comparison</h2>
 <p>For a job like checking a supplier’s price list, I’d put one file aside and write down what I expected to change. Once I’d <a href="build.html">built the tool</a> using other files, I’d have a fresh example to try it on. I’ve included <a href="../workbench.html#plan">a test plan</a> for a longer comparison.</p>

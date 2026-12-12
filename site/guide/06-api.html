@@ -87,6 +87,61 @@ a keyword-only <code>tracked=False</code>. Turning it on changes the quote to
 <p>For another example, <code>quote(2, 2)</code> returns 230p whichever way round
 the parameters go. It took a different weight and zone to show up
 the problem at the counter.</p>
+<h2 id="five-passing-tests-and-a-35p-shortfall"><a id="repair"></a>Five passing tests and a 35p shortfall</h2>
+<p>I tried a second version of the ticket. This time the zone defaults
+to 1. Tracking adds £1 below 10 kg and £2 from 10 kg upwards.</p>
+<p>I started with five examples of the old prices. Three passed both
+arguments by name. The other two were <code>quote(1, 1)</code> and <code>quote(4, 4)</code>.
+All five passed when I swapped the arguments. I could have added
+another hundred examples like those and still missed the problem.</p>
+<p>So I tried a check on the test itself. I ran <code>quote(2, 3)</code> against a
+version I knew worked and got 305p. With the arguments swapped I got
+270p. That gave me a test I could use when I asked for a repair. It’s
+the same idea as <a href="05-mutation.html">changing the postage rule</a>
+to find out which tests catch it.</p>
+<p>Here are three changes I tried in the <a href="replicate.html#repair">practice example</a>.
+The harness runs eight extra checks. Each one has to pass on the
+working version and fail on a version with a deliberate mistake.</p>
+<div class="reader-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Proposed change</th>
+<th style="text-align: right;">Original five</th>
+<th style="text-align: right;">Extra eight</th>
+<th>First failure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Swap weight and zone</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td>The counter charges 270p</td>
+</tr>
+<tr>
+<td>Restore the order but charge £2 only above 10 kg</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+<td>Tracking at 10 kg is £1 too cheap</td>
+</tr>
+<tr>
+<td>Include 10 kg but change the default zone to 2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td><code>quote(6)</code> costs 390p instead of 315p</td>
+</tr>
+</tbody>
+</table></div>
+<p>I’d keep the second version while I worked on the weight limit.
+The third fixed that limit but broke a call that already worked.
+I can check that by keeping a list of which calls passed and running
+the whole list again after every change.</p>
+<p>With the original order, zone 1 as the default and the £2 charge
+starting at 10 kg, all 13 checks pass. I’d still want to try some
+fresh calls. In the <a href="https://github.com/pranman/Harness_v_Agents/blob/main/tests/test_repair_compat.py">offline tests</a>
+I included a version that passes all 13 but quotes zero above 12 kg.
+That’s one reason I kept a separate set of calls out of the repair
+process.</p>
 <h2 id="replaying-calls-from-other-clients">Replaying calls from other clients <a id="apply-the-check-before-releasing-an-api"></a></h2>
 <p>I’d take sanitised examples of calls from real clients, including
 positional, named and mixed arguments, omitted defaults and expected

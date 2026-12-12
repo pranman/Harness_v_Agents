@@ -1,6 +1,6 @@
 # Replicate
 
-I’ve included the code to recreate the 290 cases I used for the three-model comparison and to check the figures I published. The commands on this page run offline once you’ve downloaded the code. They use the Python standard library and don’t need an API key.
+I’ve included the code to try a change to a delivery quote, replay the proposals I got back and recreate the 290 cases I used in an earlier comparison. The commands on this page run offline once you’ve downloaded the code. They use the Python standard library and don’t need an API key.
 
 ## Get the examples
 
@@ -14,6 +14,71 @@ cd Harness_v_Agents
 ```
 
 The examples need Python 3.11 or later. I used 3.12.6 for the comparison. On some systems the command is `python3` or `py -3` in place of `python`.
+
+## <a id="repair"></a>The delivery quote
+
+The [practice ticket from chapter 06](../../chapters/06-api/README.md#repair) has five examples of existing calls and eight more checks I used to try out a repair.
+
+```sh
+python -m repair_lab
+```
+
+The command prints the ticket and runs two versions of the pricing rule. With the arguments swapped, all five original checks pass, along with two of the extra eight. The reference version passes all 13.
+
+<details>
+<summary>Two more attempts at the same change</summary>
+
+From the root of the repo, `python` opens a prompt where you can paste this example.
+
+```python
+from repair_lab.compat import PRACTICE, assess, demo
+
+for fault in ("swap", "boundary", "default", ""):
+    plan = demo(PRACTICE, fault)
+    result = assess(PRACTICE, plan)
+    counts = f"{fault or 'reference'} {result.visible} {result.probes}"
+    print(f"{counts} {result.feedback}".rstrip())
+```
+
+An empty line after the loop runs it. The first number counts the original five checks that passed. The second counts the extra eight. The last line is the working version.
+
+```text
+swap 5 2 probe quote(2, 3) expected 305, got 270
+boundary 5 7 probe quote(10, 2, tracked=True) expected 750, got 650
+default 5 6 probe quote(6) expected 315, got 390
+reference 5 8
+```
+
+The command `exit()` closes the Python prompt.
+
+</details>
+
+I used four different pricing rules in the experiment. This command checks the examples and the code I used to grade them.
+
+```sh
+python -m unittest discover -s tests -p test_repair_compat.py
+```
+
+The tests include an example that passes all 13 checks and fails on a fresh call. They run locally without asking a model to write or repair anything.
+
+### Regrade the models’ proposals
+
+I had 12 changes to try with three models. I wanted to see whether running the extra checks automatically made any difference when the model could already ask for them.
+
+```sh
+python -m repair_lab check
+python -m repair_lab verify
+python -m repeat_lab check
+python -m repeat_lab verify
+```
+
+The first command checks that I can recreate the same tasks, model assignments and grading calls. The second replays [my first run](../../results/repair.json). A timeout interrupted it after 25 of the 36 assignments had finished. I’ve kept the timed-out request and the ten assignments I never started in the record.
+
+For [the second run](../../results/repair-repeat.json) I used 12 fresh changes and allowed longer for a response. All 36 assignments finished. The third command checks the new sample and the fourth replays both runs. Each `verify` command prints `Verified` and a hash for each result it reproduces.
+
+I kept 60 calls per ticket out of the repair process. Once I’d chosen the proposals, I graded them on the original five examples, 40 fresh calls checking the old prices and 20 using the new option.
+
+On the second run, 32 proposals worked first time. I got two more after telling the model that I couldn’t run its answer. All 34 working proposals came with a request for the extra checks. Running them automatically made no difference here.
 
 ## A seven-line build log {#which-error-would-you-fix}
 
@@ -81,7 +146,9 @@ python -m unittest discover -s tests -p test_study_live_totals.py
 
 For the [scripted rehearsal](../../docs/STUDY.md#find-the-double-charge), I saved the patches so that anyone could rerun the checks on each one. That was requirement R8.
 
-For the live experiments I’ve published the totals and kept the individual model replies private. You can check the arithmetic, but you’d need the replies to regrade each answer.
+For the delivery quotes I’ve published the pricing rules I could run, along with the decisions and scores. I recorded a failed validation for proposals I couldn’t run. The original text of each reply stays private.
+
+For the earlier live experiments on build logs, payments and the 290 cases, I published the totals. You can check the arithmetic, but you’d need the individual replies to regrade each answer.
 
 </details>
 
