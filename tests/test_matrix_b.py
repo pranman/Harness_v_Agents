@@ -6,6 +6,15 @@ from harness_lab.matrix import tasks_b as tasks
 
 
 class MatrixCases(unittest.TestCase):
+    def test_optimization(self):
+        reference = [[3, 1, 3]]
+        outputs = {"A": [[3, 1]], "B": reference, "C": reference, "D": [[1, 3, 3]]}
+        fast = [[(0, 1)] * 3] * 2
+        times = {"A": fast, "D": fast, "B": [[(0, 3)] * 3, [(0, 28)] * 3],
+                 "C": [[(6, 2)] * 3, [(6, 5), (6, 4), (6, 80)]]}
+        self.assertEqual(tasks._winner(reference, outputs, times, [5, 1]), "B:43")
+        self.assertEqual(tasks._winner(reference, outputs, times, [1, 4]), "C:52")
+
     def test_interleavings(self):
         for order in intermittent.SCHEDULES:
             for guard in (False, True):

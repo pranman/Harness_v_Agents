@@ -3,8 +3,10 @@
 import random
 import sqlite3
 from contextlib import closing
+from statistics import median
 
 from . import Case
+from .. import performance
 
 
 def _decision(chapter, i, task, tools, recommended, expected, baseline=None):
@@ -57,9 +59,53 @@ def _race(rng, i):
                       "merge_timeline": "\n".join(timeline)}, "merge_timeline", answer)
 
 
+def _winner(reference, outputs, times, weights):
+    # Compare complete requests. Setup and lookup from a given run stay paired.
+    def cost(name):
+        return sum(weight * median(sum(pair) for pair in samples)
+                   for weight, samples in zip(weights, times[name]))
+
+    best = min((name for name in outputs if outputs[name] == reference), key=lambda k: (cost(k), k))
+    return f"{best}:{cost(best)}"
+
+
+def _filter(rng, i):
+    low, mid, high = sorted(rng.sample(range(1, 10), 3))
+    allowed = [mid, low, high]
+    lines = [[high, 0, low, mid], [mid, low, 0, mid, high], [0, 0]]
+    rng.shuffle(lines)
+    reference = [[x for x in row if x in allowed] for row in lines]
+    methods = [performance.scan, performance.indexed, performance.shortcut,
+               (lambda row, ids: sorted(performance.scan(row, ids))) if i % 2 else
+               (lambda row, ids: list(dict.fromkeys(performance.scan(row, ids))))]
+    # Illustrative setup/lookup distributions for small and large production calls.
+    profiles = [(0, rng.randint(2, 6), rng.randint(18, 38)),
+                (rng.randint(3, 8), 3, rng.randint(4, 9)), (1, 1, 2), (0, 2, 3)]
+    weights = [rng.randint(1, 12), rng.randint(1, 4)]
+    outputs, times = {}, {}
+    for name, j in zip("ABCD", rng.sample(range(4), 4)):
+        outputs[name] = [methods[j](row, allowed) for row in lines]
+        setup, small, large = profiles[j]
+        times[name] = [rng.sample([(setup, t - 1), (setup, t), (setup, t + 5)], 3)
+                       for t in (small, large)]
+    checks = f"Allowed {allowed}, requests {lines}\n" + "\n".join(
+        f"{key} {rows}" for key, rows in outputs.items())
+    raw = "\n".join(f"{k} {a} {b}" for k, (a, b) in times.items())
+    combined = "\n".join(f"{k} {[sum(x) for x in a]} {[sum(x) for x in b]}"
+                         for k, (a, b) in times.items())
+    return _decision("08", i, "Choose a shipment filter preserving all allowed lines in request "
+                     "order, including duplicates, on EVERY replay. Synthetic times in us. "
+                     f"Score = {weights[0]} x median small + {weights[1]} x median large. "
+                     "Include setup on each call. Return lowest eligible letter and score "
+                     "as B:75 (alphabetical tie-break).",
+                     {"raw_trials": checks + "\nSmall then large (setup,lookup)\n" + raw,
+                      "whole_call_trials": checks + "\nSmall then large totals per call\n" + combined},
+                     "whole_call_trials", _winner(reference, outputs, times, weights))
+
+
 def cases(seed: int, n: int) -> list[Case]:
     result = []
-    for make in (_race,):
+    for make in (_race, _filter):
         for i in range(n):
             result.append(make(random.Random(f"{seed}-{make.__name__}-{i}"), i))
     return result
