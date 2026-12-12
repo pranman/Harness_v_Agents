@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ed">
+  <title>Research · Harness v Agents</title>
+  <meta name="description" content="What AlphaEvolve left in production, when a tool still needs a model, and how two research teams tested the effect of changing a harness.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+  <script src="navigation.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html">Essay</a>
+        <a href="results.html">Experiments</a>
+        <a href="research.html" aria-current="page">Research</a>
+        <a href="costs.html">Costs</a>
+        <a href="workbench.html">Workbench</a>
+        <a href="https://github.com/pranman/Harness_v_Agents">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <article id="reading">
+      <h1>The formula Google kept</h1>
+      <p class="deck">Two machines can take the same job. Pick the wrong one and the job consumes the last of the memory, leaving processors idle. Borg, Google’s scheduler, makes that choice whenever a job arrives.</p>
+      <section id="alphaevolve">
+        <h2>Finding a better rule</h2>
+        <div>
+          <p>Borg already knew which machines could run a job. Google DeepMind used <a href="https://arxiv.org/abs/2506.13131">AlphaEvolve</a> to improve how Borg ranked those machines. Gemini models proposed code changes. A simulator replayed past workloads to score them. The team tested the most promising rule on fresh data and then deployed it.</p>
+          <p>The result fits in <a href="https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/AlphaEvolve.pdf#page=14">a few lines of code</a>. DeepMind <a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/">reports</a> that the change recovered an average of <strong>0.7% of Google’s worldwide computing capacity</strong> that would otherwise have sat idle. The team could pay for the search once and evaluate the formula on every job. The figure alone doesn’t reveal what the search cost.</p>
+          <p>Haoran Ye and colleagues put a similar idea to work on routes. In <a href="https://arxiv.org/pdf/2402.01145">ReEvo</a>, a model compared two scored rules and suggested another. On 21 travelling salesman instances, its routes averaged 14.6% above optimal length. Always going to the nearest remaining stop averaged 25.4% above optimal (Table 2).</p>
+        </div>
+      </section>
+      <section id="reuse">
+        <h2>Who runs it next?</h2>
+        <div>
+          <p>In <a href="https://arxiv.org/abs/2209.07753">Code as Policies</a>, Jacky Liang and colleagues had a model write robot controllers. The robot already knew how to locate and move objects. The program could read a fresh position before choosing its next move. Our <a href="results.html#approaches">payments interpreter</a> makes a similar division of labour. The model chooses when to convert a call. The interpreter handles decimal arithmetic.</p>
+          <p>Reusing code can still involve a model. In <a href="https://arxiv.org/abs/2305.17126">Large Language Models as Tool Makers</a>, Tianle Cai and colleagues used GPT-4 to write tools for reasoning problems. GPT-3.5 chose how to use them on each new request.</p>
+          <p>Atharva Naik and colleagues used worked examples to build seven search programs in <a href="https://arxiv.org/pdf/2605.05485">ReaComp</a>. Together, the programs solved 84.7% of PBEBench-Hard with no model calls at test time (Table 2). The tasks had a restricted language of possible answers. The search itself still needed compute.</p>
+        </div>
+      </section>
+      <section id="harnesses">
+        <h2>Isolate the harness</h2>
+        <div>
+          <p>Anthropic’s engineering essay <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a> distinguishes steps fixed by the developer from decisions left to the model. Two studies put numbers on how much that surrounding software can matter.</p>
+          <p>Lu Zhao, Christopher Poskitt and David Lo ran three models in six harnesses on 100 SWE-bench Verified tasks. Qwen3-Coder-Next resolved <strong>63 tasks with OpenHands and 19 with AutoCodeRover</strong>. That was the widest spread in <a href="https://arxiv.org/pdf/2610.32131">Pairing Matters</a> (Table III). The rankings changed with the model.</p>
+          <p>Yangze Liu and Zhongyi Han added an important control in <a href="https://arxiv.org/abs/2610.04433">What Does a Harness Buy? Tokens, Mostly</a>. On 45 hard tasks, swapping harnesses flipped a median 13% of outcomes. Repeating the original configuration flipped just as many (Figure 2). The tasks and systems differed between studies. A flip can be a loss or a gain.</p>
+          <p>For a team choosing a harness, that suggests a useful baseline. Keep everything fixed and run the same tickets again. How much does the answer change before anyone touches the harness?</p>
+          <p><a href="workbench.html#plan">Draft a test on your own workload →</a></p>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="wrap">
+    <a href="index.html"><img src="mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+    <a href="https://github.com/pranman/Harness_v_Agents/blob/main/CONTRIBUTING.md">Contribute ↗</a>
+    <a href="#top">Top ↑</a>
+  </footer>
+</body>
+</html>

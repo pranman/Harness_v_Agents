@@ -19,6 +19,7 @@
       <nav id="navigation" aria-label="Main">
         <a href="index.html" aria-current="page">Essay</a>
         <a href="results.html">Experiments</a>
+        <a href="research.html">Research</a>
         <a href="costs.html">Costs</a>
         <a href="workbench.html">Workbench</a>
         <a href="https://github.com/pranman/Harness_v_Agents">GitHub <span aria-hidden="true">↗</span></a>
@@ -68,7 +69,8 @@
       </figure>
       <div class="copy">
         <p>How much of a recurring job needs a fresh model call? A <strong>harness</strong> is the software that gives a model its tools and context. For a payments migration, it might list every call to the old library and check the receipts after each edit. If the rules are precise enough, the model can write a program that runs on its own.</p>
-        <p>That was the bet in our pilot. We gave one model a small language of rewrite rules. The general agent saved its own program on the first assignment of each run. It needed just two model calls in total, half as many as it took to build the programs up front.</p>
+        <p>Google DeepMind’s <a href="research.html#alphaevolve">AlphaEvolve</a> found a short formula for ranking machines in Google’s scheduler. The team reports it recovered an average of 0.7% of Google’s worldwide computing capacity. Finding the formula took a search. Using it takes a little arithmetic.</p>
+        <p>In our pilot the model had a small language of rewrite rules. The general agent saved its own program on the first assignment of each run. It needed just two model calls in total, half as many as it took to build the programs up front.</p>
         <h2>The cost of silence</h2>
         <p>Suppose a late branch brings back <code>charge(customer, quote(), "GBP")</code>. Does <code>quote()</code> return pence or pounds? If the migration leaves that line alone, it avoids making a bad edit. If it also stays silent, the developer still thinks the job is done.</p>
         <p>That distinction cost the general agent six failures. Our specialised harness did worse still, with eight. A conventional script matched the program built in advance. We saw no unsafe edits, and the small pilot <a href="results.html">couldn’t establish a winner</a>.</p>

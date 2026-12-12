@@ -103,6 +103,21 @@ th, td { padding: 10px 15px; text-align: right; border-bottom: 1px solid var(--l
 th:first-child { padding-left: 0; text-align: left; }
 th { font-weight: 620; }
 
+#reading section {
+  display: grid;
+  grid-template-columns: 29% 1fr;
+  gap: 9%;
+  border-top: 1px solid var(--line);
+  padding-top: 36px;
+  margin-top: 54px;
+}
+#reading h2 { font-size: clamp(29px, 3vw, 42px); }
+#reading section div { max-width: 650px; font: 420 clamp(19px, 1.5vw, 21px)/1.55 var(--serif); }
+@media (max-width: 760px) {
+  #reading section { display: block; margin-top: 36px; padding-top: 26px; }
+  #reading h2 { margin-bottom: 16px; }
+}
+
 .cover h1 { font-size: min(6.8vw, 88px); line-height: 1.02; }
 .deck { max-width: 36em; font-size: clamp(21px, 2vw, 26px); letter-spacing: -.025em; line-height: 1.42; margin-top: .95em; }
 .print { margin: clamp(32px, 3.8vw, 46px) 0 54px; }

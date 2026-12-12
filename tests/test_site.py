@@ -11,9 +11,13 @@ from xml.etree import ElementTree
 SITE = Path(__file__).resolve().parents[1] / "site"
 
 
+EXTERNAL_SOURCES = {
+    "github.com", "deepmind.google", "storage.googleapis.com", "arxiv.org", "www.anthropic.com",
+}
+
+
 def read_page(name):
     return (SITE / name).read_text(encoding="utf-8")
-
 
 
 class Page(HTMLParser):
@@ -39,7 +43,7 @@ class Page(HTMLParser):
 def check_references(page):
     for tag, raw in page.references:
         url = urlsplit(raw)
-        if tag == "a" and url.scheme == "https" and url.netloc == "github.com":
+        if tag == "a" and url.scheme == "https" and url.netloc in EXTERNAL_SOURCES:
             continue
         if url.path:
             path = (SITE / url.path).resolve()
@@ -91,6 +95,14 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(len(strokes) * 6, 48)
         self.assertEqual(sum(p.get("stroke") == "currentColor" for p in strokes), 1)
         self.assertIn("Each line represents six assignments", read_page("index.html"))
+
+    def test_research_links_lead_to_the_primary_sources(self):
+        links = {urlsplit(url).path for tag, url in self.pages["research.html"].references if tag == "a"}
+        for paper in ("2506.13131", "2402.01145", "2209.07753", "2305.17126",
+                      "2605.05485", "2610.32131", "2610.04433"):
+            self.assertTrue({f"/pdf/{paper}", f"/abs/{paper}"} & links, paper)
+        self.assertIn("/research/building-effective-agents", links)
+        self.assertTrue(any(path.endswith("/AlphaEvolve.pdf") for path in links))
 
     def test_walkthrough_in_reading_order(self):
         self.assertEqual(self.pages["review.html"].steps, ["Ticket", "Patch", "Grader", "Review", "Late branch"])
