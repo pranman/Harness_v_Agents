@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ed">
   <title>Essay · When is it worth tailoring a coding agent? · Harness v Agents</title>
-  <meta name="description" content="I tried a small change to the harness around a model. What happens if I give it the relevant bits of a build log before it asks for them?">
+  <meta name="description" content="I tried giving a coding agent the relevant parts of a build log and a way to check a change to a delivery quote. How much of the work could I do in code?">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="guide.css">
   <link rel="stylesheet" href="article.css">
@@ -79,8 +79,9 @@
       <div class="copy">
         <h2>What’s a harness?</h2>
         <p>A harness is the software around a model that gives it access to tools and feeds the results back to it. If the model asks to run a test, the harness runs it and sends back the output. The model then decides what to try next. An ordinary coding agent already uses a harness.</p>
-        <p>I’d had a go at building one in a Kaggle competition. I was using a small model and was quite surprised at how much better the code got when I tailored the harness to a particular set of problems.</p>
-        <p>So I was curious about the jobs where I’d still want the model’s help each time. Say a build fails to publish a package. I’d want to know which of the earlier steps had failed and why.</p>
+        <p>While experimenting with coding agents for a Kaggle competition, I ran into a fairly mundane problem. The instructions suggested writing a test in a temporary directory. The tool the agent was using to write files couldn’t write there.</p>
+        <p>I gave the tool its own directory for tests and had the harness run them against the proposed change. In another version I kept a copy of the test that reproduced the bug and ran it again after each edit. If the agent had fixed one problem and I asked it to fix another, <a href="#quote">would the first one stay fixed?</a></p>
+        <p>I’d changed several things at once and it was hard to tell which of them had helped. For the comparison below I started with one. Say a build fails to publish a package. Was there any point in asking the model where to start looking?</p>
         <p>I tried this two ways. With the <strong>Agent</strong> I suggested starting with the steps the publish job depended on and let the model decide which bits of the log to ask for. With the tailored <strong>Harness</strong> my code traced those steps and gave the model the relevant lines straight away.</p>
         <p>Either way, the same model could ask for the full log. It still had to work out what went wrong or say when there wasn’t enough information to tell.</p>
         <p>The model calls often cost fractions of a cent, so I’ve put them on the same scale. If I spent $10 on the agent, what would the same work cost with the tailored harness?</p>
@@ -125,6 +126,47 @@
         <p>I also tried two questions about <a href="case.html">a real bug in Click</a>. A command printed every line it should have, then exited with an error. In the previous version the command worked but Click could ignore a flag. All three models got both questions right either way.</p>
         <p>That brought me to 39 comparisons. In all 38 where I had usage figures for both, the estimated model charges were lower with the tailored harness. One failed request had no usage figures.</p>
         <p>What I found interesting was how often the agent asked for exactly what I’d have given it anyway. Across the three models that happened on <a href="guide/methods.html#synthetic-cases-by-model">846 of the 864 runs on synthetic cases</a>. Asking for it took a model call.</p>
+        <h2 id="quote">Where did the 35p go?</h2>
+        <p>In the API comparison I’d asked the model to spot a change that would break an existing call. What if I asked it to make the change itself?</p>
+        <p>Here’s a little example I made up. A parcel costs 40p per kilo plus 75p times the delivery zone. For a 2 kg parcel going to zone 3 that comes to £3.05. I want to offer tracking for an extra £1 below 10 kg and £2 from 10 kg upwards. Anyone who doesn’t ask for it should pay the same as before.</p>
+        <p>The original function takes the weight first. I’ve deliberately swapped the two arguments in this draft.</p>
+      </div>
+      <figure class="quote-demo" aria-labelledby="quote">
+        <div class="quote-head">
+          <code>quote(<b id="argument-order">zone, weight=1</b>, <wbr>*, tracked=False)</code>
+          <strong id="quote-tally">5 of 7 passed</strong>
+        </div>
+        <details>
+          <summary>How did the first five pass?</summary>
+          <p>Three calls name both arguments. In the other two, the weight and the zone happen to be the same.</p>
+          <table>
+            <thead><tr><th scope="col">Call</th><th scope="col">Original</th><th scope="col">Draft</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>quote(weight=2, zone=3)</code></th><td>305p</td><td>305p</td></tr>
+              <tr><th scope="row"><code>quote(weight=4, zone=1)</code></th><td>235p</td><td>235p</td></tr>
+              <tr><th scope="row"><code>quote(weight=1, zone=4)</code></th><td>340p</td><td>340p</td></tr>
+              <tr><th scope="row"><code>quote(1, 1)</code></th><td>115p</td><td>115p</td></tr>
+              <tr><th scope="row"><code>quote(4, 4)</code></th><td>460p</td><td>460p</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <table id="other-calls">
+          <thead><tr><th scope="col">Call</th><th scope="col">Expected</th><th scope="col">Got</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Counter <code>quote(2, 3)</code></th><td>305p</td><td data-swap="270p">270p</td></tr>
+            <tr><th scope="row">Mobile app <code>quote(2, zone=3)</code></th><td>305p</td><td data-swap="Rejected">Rejected</td></tr>
+            <tr hidden><th scope="row">With tracking <code>quote(10, 2, tracked=True)</code></th><td>750p</td><td data-boundary="650p">750p</td></tr>
+          </tbody>
+        </table>
+        <figcaption>
+          <p id="quote-result" role="status">The counter charges 35p too little. The mobile app supplies the zone twice. Putting the weight first again restores both calls.</p>
+          <button type="button" id="run-quote" hidden>Check the counter and mobile app</button>
+          <noscript>At exactly 10 kg in zone 2, tracking brings the price to 750p. If I charge £2 only above 10 kg, it falls to 650p. The other seven calls still pass.</noscript>
+        </figcaption>
+      </figure>
+      <div class="copy">
+        <p>That’s a replay of a few calls from the <a href="guide/06-api.html">Python example in the Guide</a>. I can save those calls and the last version that passed them. The next time the agent suggests an edit, I’ve got something to compare it with.</p>
+        <p>It took just one extra call from the counter to spot the 35p difference. I’ve written a little more about <a href="research.html#checks">how I chose which calls to keep</a>.</p>
         <h2>How much of this could I do in code?</h2>
         <p>In <a href="confirmation.html">an earlier experiment with build logs</a> I’d gone a bit further. If I could recognise a familiar error in code, I could save the model call for the ones I wasn’t sure about.</p>
       </div>

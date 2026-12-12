@@ -57,6 +57,15 @@
           <p>I suggested Sol look at the jobs the failed build depended on. It asked to see them in all 24 cases. When I put them in the first prompt, the number of model calls went from 51 to 25. Sol got all 24 decisions right both ways.</p>
         </div>
       </section>
+      <section id="checks">
+        <h2>How do I check the test?</h2>
+        <div>
+          <p>While working on a Kaggle competition I’d ask a coding agent to write a test that failed on the original code. Where I had a known fix, I could try the agent’s test against that too, after the run. Sometimes it still failed. I’d have been asking the agent to keep editing code that already did what I wanted.</p>
+          <p>In my <a href="index.html#quote">delivery example</a> I can try this both ways. I know how to calculate the price of a parcel and I can deliberately put the arguments in the wrong order. A test using <code>quote(2, 2)</code> gets 230p either way. With <code>quote(2, 3)</code> I get 305p from the original and 270p from the faulty version. That gives me a test for this particular mistake.</p>
+          <p>The original function can tell me what an existing customer should pay. It can’t tell me what to charge for tracking. For that I need the new pricing rule. I’d want a parcel on either side of the weight limit and one exactly on it.</p>
+          <p>On a real ticket I rarely have a working fix to compare with. I can still keep a copy of the last version that passed, save the exact calls I tried and leave enough time to run them on the final edit. If the agent changes the test as well, I’d like to see what happens with the old test before I decide which version to keep.</p>
+        </div>
+      </section>
       <section id="reruns">
         <h2>Running it again</h2>
         <div>

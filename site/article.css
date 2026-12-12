@@ -141,6 +141,39 @@
 #all-tasks { font-weight: 590; }
 .earlier { margin-block: 28px; border-color: var(--line); }
 .earlier .print { margin-bottom: 26px; }
+.quote-demo {
+  max-width: 740px;
+  margin: 30px auto;
+  border-block: 1px solid var(--ink);
+  padding: 24px 30px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.quote-head, .quote-demo figcaption { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; }
+.quote-head { justify-content: space-between; }
+.quote-head code { font-size: 1.05em; }
+.quote-head b { font-weight: 650; background: var(--soft); padding: 3px 2px; }
+#quote-tally { font-size: 19px; }
+.quote-demo details { margin-block: 16px; }
+.quote-demo summary { font-weight: 530; text-decoration: underline; text-underline-offset: .23em; }
+.quote-demo details p { color: var(--muted); }
+.quote-demo table { margin-block: 12px 20px; white-space: normal; }
+.quote-demo :is(th, td) { padding: 9px 0 9px 12px; }
+.quote-demo th:first-child { padding-left: 0; }
+.quote-demo thead th { color: var(--muted); font-size: 14px; }
+#other-calls code { margin-left: .5em; font-weight: 400; }
+#quote-tally, .quote-demo td:last-child { color: var(--green); font-weight: 650; }
+#quote-tally.miss, .quote-demo td.miss { color: var(--rust); }
+#quote-result { flex: 1 1 270px; }
+.quote-demo button { font-size: 15px; }
+@media (max-width: 740px) {
+  .quote-demo { padding: 18px 0; }
+  .quote-head code { font-size: 15px; }
+  #other-calls code { display: block; margin-left: 0; }
+  .quote-demo table { font-size: 14px; }
+  .quote-demo :is(th, td) { padding-left: 8px; }
+  .quote-demo button { width: 100%; }
+}
 @media (max-width: 830px) {
   .opening { display: block; margin: 26px auto; max-width: 680px; }
   .routes { margin: 30px auto; max-width: 580px; }
