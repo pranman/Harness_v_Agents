@@ -81,6 +81,39 @@ I included a version that passes all 13 but quotes zero above 12 kg.
 That’s one reason I kept a separate set of calls out of the repair
 process.
 
+## <a id="pricing-tests"></a>How all 13 checks missed 6p
+
+I tried changing one thing at a time in 48 other pricing rules. In
+one of them, express delivery on orders of 10 units or more adds
+`8p × area`, with a minimum of 40p and a maximum of 96p. I changed
+the 8p to 7p. All 13 checks passed.
+
+The express orders that qualified had areas of 2, 4 and 24. The first
+two paid the minimum and the third paid the maximum at either rate.
+I hadn’t tried an order in between.
+
+For `quote(10, 6, express=True)`, the basic price is
+`85 × 10 + 50 × 6 = 1,150` pence. Express delivery adds 48p.
+The changed rule adds 42p and quotes **£11.92 instead of £11.98**.
+
+My [script](../../tools/audit_quote_checks.py) made 1,080 changes.
+I compared the prices for all 3,200 possible inputs to each rule.
+I set aside 48 changes that reproduced mistakes I’d used to design
+the checks and 12 duplicates.
+
+Of the 1,020 distinct mistakes left, the original five checks caught
+348 and the next eight caught another 655. They missed 17, including
+16 in rules with a cap. I generated these mistakes to test the checks.
+They tell me little about how often a model would make them.
+
+The [audit plan](https://github.com/pranman/Harness_v_Agents/issues/103)
+describes the earlier trial and the fresh sample. This command
+reproduces the figures and the 6p difference.
+
+```sh
+python -m tools.audit_quote_checks
+```
+
 ## Replaying calls from other clients <a id="apply-the-check-before-releasing-an-api"></a>
 
 I’d take sanitised examples of calls from real clients, including

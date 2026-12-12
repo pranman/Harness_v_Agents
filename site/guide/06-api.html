@@ -29,7 +29,7 @@
 <div class="reader-links"><a href="index.html">Guide</a> <span>Chapter 06 · API compatibility</span> <a href="replicate.html#get-the-examples">Get the code</a> <a href="../compare.html#luna-06">Compare this task</a></div>
 <article class="lesson">
 <h1>The 35p difference between two delivery quotes</h1>
-
+<details class="reader-toc"><summary>On this page</summary><ul><li><a href="#how-the-three-callers-pass-their-arguments">How the three callers pass their arguments</a></li><li><a href="#five-passing-tests-and-a-35p-shortfall">Five passing tests and a 35p shortfall</a></li><li><a href="#how-all-13-checks-missed-6p">How all 13 checks missed 6p</a></li><li><a href="#replaying-calls-from-other-clients">Replaying calls from other clients</a></li></ul></details>
 <p>I wanted to add optional tracking to a delivery quote without changing
 what existing customers paid. The quote is in pence. A 2 kg parcel
 going to zone 3 costs <code>40 × 2 + 75 × 3 = 305</code> pence.</p>
@@ -142,6 +142,30 @@ fresh calls. In the <a href="https://github.com/pranman/Harness_v_Agents/blob/ma
 I included a version that passes all 13 but quotes zero above 12 kg.
 That’s one reason I kept a separate set of calls out of the repair
 process.</p>
+<h2 id="how-all-13-checks-missed-6p"><a id="pricing-tests"></a>How all 13 checks missed 6p</h2>
+<p>I tried changing one thing at a time in 48 other pricing rules. In
+one of them, express delivery on orders of 10 units or more adds
+<code>8p × area</code>, with a minimum of 40p and a maximum of 96p. I changed
+the 8p to 7p. All 13 checks passed.</p>
+<p>The express orders that qualified had areas of 2, 4 and 24. The first
+two paid the minimum and the third paid the maximum at either rate.
+I hadn’t tried an order in between.</p>
+<p>For <code>quote(10, 6, express=True)</code>, the basic price is
+<code>85 × 10 + 50 × 6 = 1,150</code> pence. Express delivery adds 48p.
+The changed rule adds 42p and quotes <strong>£11.92 instead of £11.98</strong>.</p>
+<p>My <a href="https://github.com/pranman/Harness_v_Agents/blob/main/tools/audit_quote_checks.py">script</a> made 1,080 changes.
+I compared the prices for all 3,200 possible inputs to each rule.
+I set aside 48 changes that reproduced mistakes I’d used to design
+the checks and 12 duplicates.</p>
+<p>Of the 1,020 distinct mistakes left, the original five checks caught
+348 and the next eight caught another 655. They missed 17, including
+16 in rules with a cap. I generated these mistakes to test the checks.
+They tell me little about how often a model would make them.</p>
+<p>The <a href="https://github.com/pranman/Harness_v_Agents/issues/103">audit plan</a>
+describes the earlier trial and the fresh sample. This command
+reproduces the figures and the 6p difference.</p>
+<pre tabindex="0"><code class="language-sh">python -m tools.audit_quote_checks
+</code></pre>
 <h2 id="replaying-calls-from-other-clients">Replaying calls from other clients <a id="apply-the-check-before-releasing-an-api"></a></h2>
 <p>I’d take sanitised examples of calls from real clients, including
 positional, named and mixed arguments, omitted defaults and expected
