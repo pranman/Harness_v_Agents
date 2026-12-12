@@ -1,0 +1,264 @@
+{
+  "hint": {
+    "repro": [
+      "['Usage: cli child [OPTIONS]', \"Try 'cli child --help' for help.\", '', 'Error: missing']"
+    ],
+    "neighbors": [
+      "['Usage: cli child [OPTIONS]', \"Try 'cli child --help' for help.\", '', 'Error: missing']",
+      "['Usage: cli child [OPTIONS]', \"Try 'cli child -h' for help.\", '', 'Error: missing']"
+    ],
+    "preserve": [
+      "['Usage: cli child [OPTIONS]', \"Try 'cli child --man' for help.\", '', 'Error: missing']",
+      "['Usage: cli child [OPTIONS]', '', 'Error: missing']"
+    ],
+    "correction": [
+      "['Usage: cli child [OPTIONS]', \"Try 'cli child --what' for help.\", '', 'Error: missing']",
+      "['Usage: cli child [OPTIONS]', \"Try 'cli child --docs' for help.\", '', 'Error: missing']",
+      "['Usage: cli child [OPTIONS]', \"Try 'cli child --about' for help.\", '', 'Error: missing']"
+    ],
+    "preservation": [
+      "['Usage: cli child [OPTIONS]', \"Try 'cli child --about' for help.\", '', 'Error: missing']",
+      "['Usage: cli child [OPTIONS]', '', 'Error: missing']",
+      "['Usage: cli child [OPTIONS]', '', 'Error: missing']"
+    ]
+  },
+  "switches": {
+    "repro": [
+      "(True, 'DEFAULT')"
+    ],
+    "neighbors": [
+      "(True, 'DEFAULT')",
+      "(True, 'ENVIRONMENT')",
+      "('b', 'DEFAULT')"
+    ],
+    "preserve": [
+      "(True, 'DEFAULT')",
+      "(True, 'COMMANDLINE')",
+      "(False, 'DEFAULT_MAP')"
+    ],
+    "correction": [
+      "(None, 'DEFAULT')",
+      "(True, 'DEFAULT')",
+      "('high', 'DEFAULT')",
+      "(False, 'ENVIRONMENT')",
+      "(True, 'ENVIRONMENT')",
+      "(False, 'ENVIRONMENT')"
+    ],
+    "preservation": [
+      "(False, 'DEFAULT')",
+      "(False, 'COMMANDLINE')",
+      "('last', 'DEFAULT')",
+      "(True, 'DEFAULT_MAP')",
+      "(True, 'COMMANDLINE')"
+    ]
+  },
+  "maps": {
+    "repro": [
+      "((3, 4), 'DEFAULT_MAP')"
+    ],
+    "neighbors": [
+      "(('node', 7), 'DEFAULT_MAP')",
+      "((11, 42), 'DEFAULT_MAP')",
+      "(('LEFT', 'RIGHT'), 'DEFAULT_MAP')"
+    ],
+    "preserve": [
+      "('two words', 'DEFAULT_MAP')",
+      "((1, 2), 'DEFAULT_MAP')",
+      "((9, 8), 'COMMANDLINE')"
+    ],
+    "correction": [
+      "((2.5, 3.5, -4.0), 'DEFAULT_MAP')",
+      "(('aa', 'b', 'cc'), 'DEFAULT_MAP')",
+      "((13, 14), 'DEFAULT_MAP')",
+      "(('A', 'TWO WORDS'), 'DEFAULT_MAP')",
+      "((17, 23), 'DEFAULT_MAP')",
+      "(('alpha', 42), 'DEFAULT_MAP')"
+    ],
+    "preservation": [
+      "((2, 7), 'DEFAULT_MAP')",
+      "((9, 10), 'ENVIRONMENT')",
+      "((2.0, 1.0, 0.0), 'DEFAULT_MAP')",
+      "raises BadParameter",
+      "(('already split', 'other'), 'DEFAULT_MAP')",
+      "(' a b ', 'DEFAULT_MAP')"
+    ]
+  },
+  "cleanup": {
+    "repro": [
+      "([(0, 'failure')], True)"
+    ],
+    "neighbors": [
+      "([(0, 'failure'), 'propagated'], True)",
+      "([(1, 'failure'), (0, 'clean')], True)",
+      "(['after nested', 'callback', (1, 'failure'), (0, 'clean')], True)"
+    ],
+    "preserve": [
+      "([(0, 'clean')], True)",
+      "([(1, 'clean'), (0, 'clean'), None], True)"
+    ],
+    "correction": [
+      "([(1, 'failure'), (0, 'failure')], True)",
+      "([(1, 'failure'), (0, 'failure'), 'propagated'], True)",
+      "([(2, 'failure'), (1, 'failure'), (0, 'clean')], True)",
+      "(['after nested', 'callback', (1, 'failure'), (0, 'failure'), 'propagated'], True)",
+      "([(0, 'failure'), (0, 'clean')], True)",
+      "([(0, 'failure'), 'propagated', (0, 'clean')], True)"
+    ],
+    "preservation": [
+      "([(2, 'clean'), (1, 'clean'), (0, 'clean')], True)",
+      "(['after defer', (0, 'clean'), (0, 'clean')], True)",
+      "(['after defer', (0, 'clean'), (1, 'clean'), (0, 'clean')], True)",
+      "([(1, 'clean'), (0, 'clean'), None], True)"
+    ]
+  },
+  "variadic": {
+    "repro": [
+      "((7,), None, 'DEFAULT')"
+    ],
+    "neighbors": [
+      "((12, 4), None, 'DEFAULT')",
+      "((8, 9), None, 'COMMANDLINE')",
+      "((2, 3), None, 'DEFAULT_MAP')"
+    ],
+    "preserve": [
+      "((), None, None)",
+      "((1, 2), None, 'DEFAULT')"
+    ],
+    "correction": [
+      "((1, -3), None, 'DEFAULT')",
+      "((4,), 'out', 'DEFAULT')",
+      "((6, 7), 'out', 'COMMANDLINE')",
+      "((4, 5), None, 'ENVIRONMENT')",
+      "((9,), None, 'COMMANDLINE')",
+      "((0,), None, 'DEFAULT_MAP')",
+      "raises BadParameter"
+    ],
+    "preservation": [
+      "((), None, None)",
+      "((1, 0), None, 'COMMANDLINE')",
+      "raises MissingParameter",
+      "raises BadArgumentUsage",
+      "((2, 3), None, 'COMMANDLINE')",
+      "((5, 1), None, 'ENVIRONMENT')"
+    ]
+  },
+  "source": {
+    "repro": [
+      "(['DEFAULT'], 'plain', 'DEFAULT')"
+    ],
+    "neighbors": [
+      "(['COMMANDLINE'], None, 'COMMANDLINE')",
+      "(['COMMANDLINE'], 'cli', 'COMMANDLINE')",
+      "(['DEFAULT'], True, 'ENVIRONMENT')"
+    ],
+    "preserve": [
+      "([], True, 'ENVIRONMENT')",
+      "([], None, 'DEFAULT')"
+    ],
+    "correction": [
+      "(['DEFAULT'], None, 'DEFAULT')",
+      "(['COMMANDLINE'], None, 'COMMANDLINE')",
+      "(['ENVIRONMENT'], 'env', 'ENVIRONMENT')",
+      "(['DEFAULT_MAP'], 'mapped', 'DEFAULT_MAP')",
+      "(['DEFAULT'], False, 'ENVIRONMENT')",
+      "(['COMMANDLINE'], 'x', 'COMMANDLINE')"
+    ],
+    "preservation": [
+      "([], False, 'COMMANDLINE')",
+      "([], 'manual', 'DEFAULT')",
+      "([], True, 'DEFAULT_MAP')",
+      "([], False, 'DEFAULT')"
+    ]
+  },
+  "wrapping": {
+    "repro": [
+      "'\\x1b[38;2;38;139;210m\\x1b[1mUsage:\\x1b[0m cli [OPTIONS]\\n'"
+    ],
+    "neighbors": [
+      "'\\x1b[31malpha\\x1b[0m beta\\ngamma'",
+      "'\\x1b[31mabcde\\nfghij\\x1b[0m'",
+      "'one two\\n\\x1b[31m> \\x1b[0mthree'"
+    ],
+    "preserve": [
+      "'longw\\nord\\nnext'",
+      "'> a b\\n  c d'"
+    ],
+    "correction": [
+      "'\\x1b[31m#\\x1b[0mabc def'",
+      "'\\x1b[31mone\\x1b[0m \\x1b[31mtwo\\x1b[0m'",
+      "'ab\\x1b[31mc\\ndef\\ngh\\x1b[0m'",
+      "'alpha\\x1b[32m!\\x1b[0m'",
+      "'first\\n\\n\\x1b[31mlast\\x1b[0m two'",
+      "'go \\x1b[31mhome\\x1b[0m'",
+      "'alpha beta\\n\\x1b[31m  \\x1b[0mgamma\\n\\x1b[31m  \\x1b[0mdelta'"
+    ],
+    "preservation": [
+      "'Example: cli [ARGS]\\n'",
+      "'a b\\n\\nc d'",
+      "'abcde\\nzz'",
+      "'ab cd\\nef gh'",
+      "''",
+      "'a  b c'"
+    ]
+  },
+  "activation": {
+    "repro": [
+      "(False, 'ENVIRONMENT')"
+    ],
+    "neighbors": [
+      "('False', 'ENVIRONMENT')",
+      "('False', 'DEFAULT')",
+      "('loud', 'COMMANDLINE')",
+      "raises BadParameter"
+    ],
+    "preserve": [
+      "(True, 'ENVIRONMENT')",
+      "('fast', 'ENVIRONMENT')",
+      "(((1, 2), (3, 4)), 'ENVIRONMENT')"
+    ],
+    "correction": [
+      "(False, 'ENVIRONMENT')",
+      "('slow', 'DEFAULT')",
+      "('False', 'ENVIRONMENT')",
+      "('fast', 'ENVIRONMENT')",
+      "('quiet', 'DEFAULT')",
+      "('safe', 'DEFAULT')",
+      "(True, 'COMMANDLINE')",
+      "('False', 'DEFAULT')"
+    ],
+    "preservation": [
+      "('fast', 'ENVIRONMENT')",
+      "('fast', 'COMMANDLINE')",
+      "(False, 'DEFAULT')",
+      "(True, 'ENVIRONMENT')",
+      "(((9, 2),), 'ENVIRONMENT')",
+      "('Fast', 'ENVIRONMENT')"
+    ]
+  },
+  "callbacks": {
+    "repro": [
+      "([(True, None, {'left': None, 'prior': 'ready', 'right': None}), {'left': 'unset', 'prior': 'ready', 'right': 'unset'}], {'left': None, 'observe': 'result', 'prior': 'ready', 'right': None})"
+    ],
+    "neighbors": [
+      "([(True, None, {'left': None, 'prior': 'ready', 'right': None}), {'added': 'new', 'left': 'edited', 'prior': 'ready', 'right': 'unset'}], {'added': 'new', 'left': 'edited', 'observe': 'result', 'prior': 'ready', 'right': None})",
+      "([(True, None, {'left': None, 'prior': 'ready', 'right': None}), {'left': 'unset', 'prior': 'ready', 'right': 'unset'}], {'left': None, 'observe': 'result', 'prior': 'ready', 'right': 'later'})",
+      "([(True, None, {'left': 'item', 'prior': 'ready', 'right': None}), {'left': 'item', 'prior': 'ready', 'right': 'unset'}], {'left': 'item', 'observe': 'result', 'prior': 'ready', 'right': None})"
+    ],
+    "preserve": [
+      "([(True, None, {'left': 'item', 'prior': 'ready', 'right': 'ok'}), {'left': 'item', 'prior': 'ready', 'right': 'ok'}], {'left': 'item', 'observe': 'result', 'prior': 'ready', 'right': 'ok'})"
+    ],
+    "correction": [
+      "([(True, None, {'left': None, 'prior': 'ready', 'right': None}), {'prior': 'ready', 'right': 'unset'}], {'observe': 'result', 'prior': 'ready', 'right': None})",
+      "([(True, None, {'left': None, 'prior': 'ready', 'right': None}), {'left': 'unset', 'prior': None, 'right': 'unset'}], {'left': None, 'observe': 'result', 'prior': None, 'right': None})",
+      "([(True, None, {'left': 'item', 'prior': 'ready', 'right': None}), {'added': 'new', 'left': 'edited', 'prior': 'ready', 'right': 'unset'}], {'added': 'new', 'left': 'edited', 'observe': 'result', 'prior': 'ready', 'right': None})",
+      "([(True, None, {'left': None, 'prior': 'ready', 'right': None}), {'left': 'unset', 'prior': 'ready', 'right': 0}], {'left': None, 'observe': 'result', 'prior': 'ready', 'right': 0})",
+      "([(True, None, {'left': None, 'prior': 'ready', 'right': 'set'}), {'left': 'unset', 'prior': 'ready', 'right': 'set'}], {'left': None, 'observe': 'result', 'prior': 'ready', 'right': 'set'})",
+      "([(True, None, {'left': '0', 'prior': 'ready', 'right': None}), {'left': '0', 'prior': 'ready', 'right': 'unset'}], {'left': '0', 'observe': 'result', 'prior': 'ready', 'right': 'later'})"
+    ],
+    "preservation": [
+      "([(True, None, {'left': 'L', 'prior': 'ready', 'right': 'R'}), {'left': 'L', 'prior': None, 'right': 'R'}], {'left': 'L', 'observe': 'result', 'prior': None, 'right': 'R'})",
+      "([(True, None, {'left': 'x', 'prior': 'ready', 'right': 'y'}), {'prior': 'ready', 'right': 'y'}], {'observe': 'result', 'prior': 'ready', 'right': 'y'})",
+      "([(True, None, {'left': 'left', 'prior': 'ready', 'right': 'right'}), {'added': 'new', 'left': 'edited', 'prior': 'ready', 'right': 'right'}], {'added': 'new', 'left': 'edited', 'observe': 'result', 'prior': 'ready', 'right': 'right'})"
+    ]
+  }
+}
