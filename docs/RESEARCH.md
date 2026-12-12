@@ -1,104 +1,138 @@
-# The function Google kept
+# Notes on the papers
 
-Two machines can run the same job. Put it on one and it uses up the
-last of the memory, leaving processors idle. Put it on the other and
-there’s room for another job. A scheduler makes that choice again and again.
-
-Google DeepMind [reports that a change to Google’s scheduler](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)
-recovered an average of **0.7% of Google’s worldwide computing capacity**
-that would otherwise have gone unused. By the time the team wrote about
-it in May 2025, the change had been running in production for over a year.
-
-The code fits in a few lines. [Figure 6 of the AlphaEvolve paper](https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/AlphaEvolve.pdf#page=14)
-shows a function that compares a job’s CPU and memory demands with what
-a machine has left. Borg, Google’s scheduler, already knew which machines
-could run the job. The new function helped rank those machines.
-
-Much of the work happened before Borg used that function for the first time.
-As [Alexander Novikov and colleagues describe](https://arxiv.org/abs/2506.13131),
-Gemini models proposed code changes. AlphaEvolve ran candidates, kept
-scores and fed promising programs back into the search. For Borg, the
-team simulated historical workloads, tested the winning rule on fresh
-data and checked the effect after rollout. Each new job gets the benefit
-of the search for the price of evaluating a short formula.
-
-That last distinction matters to anyone budgeting for a tool. The 0.7%
-measures recovered capacity. It tells us little about how much the team
-spent finding the rule, or how many times a smaller team would need to
-use a program to justify building it.
+I wanted to know how much work a program could do on the next ticket
+without asking the model again. Where I still needed the model, I was
+interested in how much difference the code around it made. These are
+the parts of the papers I drew on for [the experiments](../site/compare.html).
 
 ## What makes a rule worth keeping?
 
-Suppose a driver always visits the nearest remaining stop. That’s a
-cheap decision, but it might leave a long trip home. In [ReEvo](https://ai4co.github.io/reevo/),
-Haoran Ye and colleagues had a model compare pairs of scored rules and
-suggest changes for the next generation. One rule weighs distances to
-the stops still to come when choosing the next one. On 21 travelling
-salesman examples, its tours averaged 14.6% above the optimal length.
-The nearest-neighbour baseline averaged 25.4% above it.
-[Table 2 and Heuristic 12, NeurIPS 2024](https://arxiv.org/pdf/2402.01145)
-give the comparisons and the rule itself.
+In [AlphaEvolve, section 3.3.1](https://arxiv.org/abs/2506.13131),
+Alexander Novikov and colleagues describe a useful restriction on the
+search. Borg, Google’s scheduler, had already ruled out machines that
+couldn’t run a job. The code they were changing contributed to the
+ranking of the machines that were left.
 
-A longer route can still be a valid tour. A faster payments migration
-that charges one customer twice has failed. In our [scripted rehearsal](STUDY.md#find-the-double-charge),
-a patch did exactly that and then passed the check for an empty second
-edit. Running the program twice answered a useful question. Counting
-the charges answered a more important one.
+[Figure 6](https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/AlphaEvolve.pdf#page=14)
+gives the function. If `c` is the fraction of a machine’s free CPU
+the job needs and `m` the equivalent for memory, the score is
+`-(c + m + m/c + c/m)`. For the same sum of the two fractions, the
+score is highest when they’re equal. Borg could calculate it without
+calling Gemini.
+
+Gemini models had suggested changes to the existing code. A simulator
+scored the candidates on past workloads and machine capacities. The
+team compared the new function with the one in production on recent
+data held back from the search. They measured the effect again after
+rolling it out across Google’s fleet.
+
+By May 2025, [DeepMind reported](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)
+that the function had been in production for over a year. It recovered
+an average of **0.7% of Google’s worldwide computing capacity** that
+would otherwise have gone unused. I can’t infer the cost of the search
+or the time it took Google to recover that cost from this figure.
+
+I was interested in the choice of comparison in [ReEvo](https://ai4co.github.io/reevo/).
+Haoran Ye and colleagues had a model compare pairs of rules and suggest
+improvements. For the travelling salesman problem, their
+[rule for choosing the next stop](https://arxiv.org/pdf/2402.01145#page=32)
+takes account of the distances to the stops still to come.
+
+[Table 2](https://arxiv.org/pdf/2402.01145#page=7) reports the average
+gap above the shortest tour on 21 TSPLIB problems. The authors averaged
+ReEvo’s results over three starting points and took both comparisons
+from an earlier study.
+
+| Rule | Average gap |
+| --- | ---: |
+| Nearest neighbour | 25.4% |
+| Generated by GHPP using genetic programming | 16.7% |
+| Generated by ReEvo | 14.6% |
+
+For my payments experiment I needed a way to reject a bad edit before
+comparing costs. In the [scripted rehearsal](STUDY.md#find-the-double-charge),
+one patch passed the check that running the migration a second time
+left the file alone. The first pass had already duplicated a charge.
+I could see that by running the edited code against a test payments
+library and counting the calls.
 
 ## Does the next job still need a model?
 
-In [Code as Policies](https://arxiv.org/abs/2209.07753), Jacky Liang and
-colleagues had a language model write robot controllers. A program could
-read an object’s current position and call an existing movement routine.
-The robot already had ways to see and move. Likewise, our [payments interpreter](../harness_lab/study/program.py)
-can already parse a call and format a decimal amount. The model writes
-rules for when to use those operations. Give it a different set of
-operations and the difficulty of the assignment changes.
+In [Large Language Models as Tool Makers](https://arxiv.org/pdf/2305.17126#page=5),
+Tianle Cai and colleagues used GPT-4 to write Python functions. The
+tests supplied examples of how to turn a question into a function call.
+GPT-3.5 Turbo used those examples to write a fresh call for each new
+question. I’d have to include the cost of those calls if I used this
+approach.
 
-Even a reusable function may need someone to call it. In [Large Language Models as Tool Makers](https://arxiv.org/abs/2305.17126),
-Tianle Cai and colleagues used GPT-4 to write tools for reasoning tasks
-and GPT-3.5 to apply them to new problems. They report comparable
-performance at lower inference cost than using GPT-4 for both jobs.
-Every new request still had a model in the loop.
+In [ReaComp](https://arxiv.org/pdf/2605.05485#page=6), Atharva Naik and
+colleagues gave coding agents worked examples and a way to check their
+answers. On PBEBench-Hard, the resulting programs searched for sequences
+of up to 20 string replacements. Each replacement could match one to
+three characters and replace them with up to three. That narrow range
+of operations made it possible to try a candidate and check its output
+against the examples.
 
-[ReaComp](https://arxiv.org/pdf/2605.05485) went a step further.
-Atharva Naik and colleagues gave coding agents worked examples of
-reasoning and asked them to build search programs. On PBEBench-Hard,
-the programs had to infer a sequence of string replacements from
-examples. Taken together, seven solvers found a correct answer on
-84.7% of tasks without any model calls at test time (Table 2).
-That result depends on a restricted language of possible answers.
-Building the solvers and running their searches still cost something.
+The seven programs together solved 84.7% of the 1,216 tasks without
+calling a model at test time (Table 2). The authors also tried calling
+a model when the programs couldn’t find a solution. That brought the
+figure to 85.8%. Both approaches still had to run the searches.
 
-In our [live payments pilot](STUDY.md#live-pilot), even the general agent
-saved a tool on its first ticket in each run. It matched the program built
-in advance on automatic completions. On six assignments it also left
-ambiguous work untouched without telling anyone. The useful distinction
-between those two programs was what happened when they **couldn’t** finish.
+The example I found useful in [Code as Policies](https://arxiv.org/pdf/2209.07753#page=4)
+was a loop that moved a block and checked its position again. Jacky
+Liang and colleagues had supplied the functions that located and moved
+the block. In my own [payments interpreter](../harness_lab/study/program.py),
+I supplied the operations for parsing a call and converting pence to
+pounds. The model could specify which calls to change and which to
+refer for review.
+
+In the [live pilot](STUDY.md#live-pilot) I ran the migration twice on
+24 fictional services. The general agent saved a program on the first
+ticket each time. It made two model calls in total. Building a program
+in advance for each run took four calls, with none on the tickets.
+Both approaches finished 42 of the 48 assignments automatically. The
+programs built in advance flagged all six exceptions for review. The
+general agent missed all six. Both met the [original minimum for automatic completion](STUDY.md#what-clears-the-bar).
 
 ## How much difference did the harness make?
 
-Anthropic’s [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
-draws a useful line between workflows whose steps the developer specifies
-and agents that choose their own next step. It’s engineering guidance.
-To measure the effect of a particular choice, such as which build logs to
-show the model, we need a comparison on the same jobs.
+By a harness I mean the software that gives the model instructions,
+runs tools and returns their output to the model. Anthropic’s
+[Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+describes which decisions a developer can make in advance and which
+can be left to the model.
 
-In [Pairing Matters](https://arxiv.org/pdf/2610.32131), Lu Zhao,
-Christopher M. Poskitt and David Lo ran three coding models with six
-harnesses on 100 SWE-bench Verified tasks. Qwen3-Coder-Next resolved
-63 tasks with OpenHands and 19 with AutoCodeRover (Table III). That
-44-point spread was the largest they observed. With another model,
-the order changed.
+Lu Zhao, Christopher M. Poskitt and David Lo compared six whole
+harnesses with three models on a sample of 100 SWE-bench Verified
+tasks. These are two rows from [Table III of Pairing Matters](https://arxiv.org/pdf/2610.32131#page=5).
 
-Yangze Liu and Zhongyi Han added a telling control in [What Does a Harness Buy? Tokens, Mostly](https://arxiv.org/abs/2610.04433)
-(version 2, Figure 2). In a different study of seven models and three
-harnesses, they also reran unchanged configurations. On 45 hard tasks,
-swapping harnesses flipped a median 13% of pass/fail outcomes. Simply
-running again flipped the same proportion. A flip can go either way.
-Some model and harness pairings still showed substantial differences.
+| Harness | Qwen3-Coder-Next | GLM-4.7-Flash |
+| --- | ---: | ---: |
+| OpenHands | 63 | 42 |
+| AutoCodeRover | 19 | 28 |
 
-That’s why the [payment results](STUDY.md#what-clears-the-bar) count
-24 distinct services even though we have 192 grades. Four approaches
-and two runs let us compare answers to the same ticket. Only a new
-service can tell us how the rule fares on the next one.
+With Qwen3-Coder-Next, OpenHands resolved the most tasks of the six.
+With GLM-4.7-Flash, OpenCode and SWE-agent shared first place at 51.
+The results give me a reason to try a harness with the model I intend
+to use. They can’t tell me which feature made the difference.
+
+Yangze Liu and Zhongyi Han asked how much the results changed even
+when they kept both model and harness the same. In
+[Figure 2 of What Does a Harness Buy? Tokens, Mostly](https://arxiv.org/pdf/2610.04433#page=7)
+(version 2), they compared pairs of runs on a different set of 45 hard
+tasks. For each pair they counted the proportion that passed in one
+run and failed in the other. The median was 13% across 22 pairs of
+repeat runs and 13% across 21 pairs with different harnesses. A task
+can change in either direction, so the totals can be much closer.
+
+In [my comparison](MATRIX.md#what-changed-between-the-two-approaches)
+both versions had a harness. I changed whether it opened a recommended
+view of the evidence before the first model call. On the
+[24 reconciliation cases](../site/compare.html#luna-10), the Luna agent
+got two right that the tailored harness missed. The harness got one
+right where the agent returned no usable answer. The scores were 23
+and 22. The fixed script got all 24 right without a model call.
+
+I ran each version once on those cases. My [intervals](MATRIX.md#how-to-read-a-paired-difference)
+describe variation in the cases I sampled. They can’t tell me whether
+the agent would have kept its lead on another run.
