@@ -1,0 +1,2886 @@
+{
+  "protocol": 1,
+  "models": {
+    "Luna": "gpt-6-luna",
+    "Terra": "gpt-6.1-terra",
+    "Sol": "gpt-6.2-sol"
+  },
+  "rates_nanos": {
+    "Luna": {
+      "ordinary": 100,
+      "read": 10,
+      "write": 125,
+      "output": 500
+    },
+    "Terra": {
+      "ordinary": 1000,
+      "read": 50,
+      "write": 1250,
+      "output": 5000
+    },
+    "Sol": {
+      "ordinary": 2000,
+      "read": 100,
+      "write": 2500,
+      "output": 10000
+    }
+  },
+  "seal": {
+    "source_sha256": "c553337da07e8007ca088c8767549d9e669052d46f541305869dc0a325bd4863",
+    "sample_sha256": "1cc566fb9fc9d4ed60a8eff8354e92d2e5692d41c9ef92f48661faaeb531c713",
+    "seed": 227642379478188,
+    "cases": 290,
+    "settings": {
+      "service_tier": "default",
+      "store": false,
+      "tools": [],
+      "reasoning": {
+        "effort": "low"
+      },
+      "max_output_tokens": 1024
+    },
+    "models": {
+      "Luna": "gpt-6-luna",
+      "Terra": "gpt-6.1-terra",
+      "Sol": "gpt-6.2-sol"
+    },
+    "turns": 3,
+    "workers": 10
+  },
+  "practice": {
+    "calls": 3,
+    "statuses": {
+      "returned": 3
+    },
+    "input_tokens": 81,
+    "output_tokens": 15,
+    "reasoning_tokens": 0,
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "unknown_calls": 0,
+    "metered_nanos": 161200,
+    "cost_nanos": 161200,
+    "bound_nanos": 358050
+  },
+  "rows": [
+    {
+      "chapter": "01",
+      "model": "Luna",
+      "n": 24,
+      "needs_review": 4,
+      "baseline": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 48,
+        "statuses": {
+          "returned": 48
+        },
+        "input_tokens": 10834,
+        "output_tokens": 6246,
+        "reasoning_tokens": 5045,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 4206400,
+        "cost_nanos": 4206400,
+        "bound_nanos": 8132300,
+        "elapsed_ms": 90826.118,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 6370,
+        "output_tokens": 5132,
+        "reasoning_tokens": 4485,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 3203000,
+        "cost_nanos": 3203000,
+        "bound_nanos": 5985650,
+        "elapsed_ms": 42492.75,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 24,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "chapter": "01",
+      "model": "Terra",
+      "n": 24,
+      "needs_review": 4,
+      "baseline": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 48,
+        "statuses": {
+          "returned": 48
+        },
+        "input_tokens": 10834,
+        "output_tokens": 2088,
+        "reasoning_tokens": 1137,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 21274000,
+        "cost_nanos": 21274000,
+        "bound_nanos": 47019500,
+        "elapsed_ms": 74855.199,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 6370,
+        "output_tokens": 1704,
+        "reasoning_tokens": 1057,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 14890000,
+        "cost_nanos": 14890000,
+        "bound_nanos": 31575500,
+        "elapsed_ms": 43792.444,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 24,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "chapter": "01",
+      "model": "Sol",
+      "n": 24,
+      "needs_review": 4,
+      "baseline": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 48,
+        "statuses": {
+          "returned": 48
+        },
+        "input_tokens": 10834,
+        "output_tokens": 863,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 30298000,
+        "cost_nanos": 30298000,
+        "bound_nanos": 73826500,
+        "elapsed_ms": 53001.707,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 6370,
+        "output_tokens": 599,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 18730000,
+        "cost_nanos": 18730000,
+        "bound_nanos": 44918500,
+        "elapsed_ms": 26604.172,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 24,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "chapter": "02",
+      "model": "Luna",
+      "n": 24,
+      "needs_review": 4,
+      "baseline": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 22,
+        "correct_reviews": 3,
+        "extra_reviews": 1,
+        "solved": 19,
+        "wrong": 0,
+        "guesses": 1,
+        "failed": 0,
+        "calls": 57,
+        "statuses": {
+          "returned": 57
+        },
+        "input_tokens": 13903,
+        "output_tokens": 7159,
+        "reasoning_tokens": 6493,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 4969800,
+        "cost_nanos": 4969800,
+        "bound_nanos": 9729500,
+        "elapsed_ms": 97136.557,
+        "inspections": 33,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 31,
+        "statuses": {
+          "returned": 31
+        },
+        "input_tokens": 8695,
+        "output_tokens": 5839,
+        "reasoning_tokens": 5483,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 3789000,
+        "cost_nanos": 3789000,
+        "bound_nanos": 7208300,
+        "elapsed_ms": 67122.285,
+        "inspections": 31,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 22,
+        "agent_only": 0,
+        "harness_only": 2,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          20.833333
+        ]
+      }
+    },
+    {
+      "chapter": "02",
+      "model": "Terra",
+      "n": 24,
+      "needs_review": 4,
+      "baseline": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 52,
+        "statuses": {
+          "returned": 52
+        },
+        "input_tokens": 12038,
+        "output_tokens": 1317,
+        "reasoning_tokens": 765,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 18623000,
+        "cost_nanos": 18623000,
+        "bound_nanos": 43969750,
+        "elapsed_ms": 76221.557,
+        "inspections": 28,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 28,
+        "statuses": {
+          "returned": 28
+        },
+        "input_tokens": 7548,
+        "output_tokens": 865,
+        "reasoning_tokens": 547,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 11873000,
+        "cost_nanos": 11873000,
+        "bound_nanos": 27893250,
+        "elapsed_ms": 59598.785,
+        "inspections": 28,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 24,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "chapter": "02",
+      "model": "Sol",
+      "n": 24,
+      "needs_review": 4,
+      "baseline": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 52,
+        "statuses": {
+          "returned": 52
+        },
+        "input_tokens": 12038,
+        "output_tokens": 432,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 28396000,
+        "cost_nanos": 28396000,
+        "bound_nanos": 73337000,
+        "elapsed_ms": 50895.236,
+        "inspections": 28,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 28,
+        "statuses": {
+          "returned": 28
+        },
+        "input_tokens": 7548,
+        "output_tokens": 264,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 17736000,
+        "cost_nanos": 17736000,
+        "bound_nanos": 45870000,
+        "elapsed_ms": 49356.666,
+        "inspections": 28,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 24,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "chapter": "03",
+      "model": "Luna",
+      "n": 24,
+      "needs_review": 4,
+      "baseline": {
+        "exact": 16,
+        "correct_reviews": 4,
+        "extra_reviews": 8,
+        "solved": 12,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 23,
+        "correct_reviews": 4,
+        "extra_reviews": 1,
+        "solved": 19,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 49,
+        "statuses": {
+          "returned": 49
+        },
+        "input_tokens": 10887,
+        "output_tokens": 4670,
+        "reasoning_tokens": 4028,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 3423700,
+        "cost_nanos": 3423700,
+        "bound_nanos": 6846675,
+        "elapsed_ms": 77423.112,
+        "inspections": 25,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 25,
+        "statuses": {
+          "returned": 25
+        },
+        "input_tokens": 6618,
+        "output_tokens": 3075,
+        "reasoning_tokens": 2789,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 2199300,
+        "cost_nanos": 2199300,
+        "bound_nanos": 4356825,
+        "elapsed_ms": 35548.089,
+        "inspections": 25,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 23,
+        "agent_only": 0,
+        "harness_only": 1,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          12.5
+        ]
+      }
+    },
+    {
+      "chapter": "03",
+      "model": "Terra",
+      "n": 24,
+      "needs_review": 4,
+      "baseline": {
+        "exact": 16,
+        "correct_reviews": 4,
+        "extra_reviews": 8,
+        "solved": 12,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 51,
+        "statuses": {
+          "returned": 51
+        },
+        "input_tokens": 11691,
+        "output_tokens": 1367,
+        "reasoning_tokens": 856,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 18526000,
+        "cost_nanos": 18526000,
+        "bound_nanos": 43428000,
+        "elapsed_ms": 72170.887,
+        "inspections": 27,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 27,
+        "statuses": {
+          "returned": 27
+        },
+        "input_tokens": 7401,
+        "output_tokens": 1079,
+        "reasoning_tokens": 775,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 12796000,
+        "cost_nanos": 12796000,
+        "bound_nanos": 29254500,
+        "elapsed_ms": 39165.188,
+        "inspections": 27,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 24,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "chapter": "03",
+      "model": "Sol",
+      "n": 24,
+      "needs_review": 4,
+      "baseline": {
+        "exact": 16,
+        "correct_reviews": 4,
+        "extra_reviews": 8,
+        "solved": 12,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 51,
+        "statuses": {
+          "returned": 51
+        },
+        "input_tokens": 11691,
+        "output_tokens": 420,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 27582000,
+        "cost_nanos": 27582000,
+        "bound_nanos": 71230500,
+        "elapsed_ms": 61083.731,
+        "inspections": 27,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 4,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 25,
+        "statuses": {
+          "returned": 25
+        },
+        "input_tokens": 6599,
+        "output_tokens": 236,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 15558000,
+        "cost_nanos": 15558000,
+        "bound_nanos": 40188500,
+        "elapsed_ms": 24111.392,
+        "inspections": 25,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 24,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "chapter": "04",
+      "model": "Luna",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 22,
+        "correct_reviews": 0,
+        "extra_reviews": 1,
+        "solved": 22,
+        "wrong": 1,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 47,
+        "statuses": {
+          "returned": 47
+        },
+        "input_tokens": 10658,
+        "output_tokens": 4149,
+        "reasoning_tokens": 3389,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 3140300,
+        "cost_nanos": 3140300,
+        "bound_nanos": 6353875,
+        "elapsed_ms": 59526.41,
+        "inspections": 23,
+        "recommended": 23
+      },
+      "harness": {
+        "exact": 23,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 23,
+        "wrong": 1,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 7114,
+        "output_tokens": 1777,
+        "reasoning_tokens": 1497,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 1599900,
+        "cost_nanos": 1599900,
+        "bound_nanos": 3422375,
+        "elapsed_ms": 26784.05,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 22,
+        "agent_only": 0,
+        "harness_only": 1,
+        "neither": 1,
+        "ci_pp": [
+          0.0,
+          12.5
+        ]
+      }
+    },
+    {
+      "chapter": "04",
+      "model": "Terra",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 48,
+        "statuses": {
+          "returned": 48
+        },
+        "input_tokens": 10970,
+        "output_tokens": 773,
+        "reasoning_tokens": 267,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 14835000,
+        "cost_nanos": 14835000,
+        "bound_nanos": 36544750,
+        "elapsed_ms": 60912.981,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 7114,
+        "output_tokens": 380,
+        "reasoning_tokens": 128,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 9014000,
+        "cost_nanos": 9014000,
+        "bound_nanos": 22698500,
+        "elapsed_ms": 40538.038,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 24,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "chapter": "04",
+      "model": "Sol",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 48,
+        "statuses": {
+          "returned": 48
+        },
+        "input_tokens": 10970,
+        "output_tokens": 450,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 26440000,
+        "cost_nanos": 26440000,
+        "bound_nanos": 67760000,
+        "elapsed_ms": 46142.806,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 7114,
+        "output_tokens": 234,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 16568000,
+        "cost_nanos": 16568000,
+        "bound_nanos": 42988000,
+        "elapsed_ms": 23989.578,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 24,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "chapter": "05",
+      "model": "Luna",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 19,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 19,
+        "wrong": 4,
+        "guesses": 0,
+        "failed": 1,
+        "calls": 47,
+        "statuses": {
+          "returned": 46,
+          "http_400": 1
+        },
+        "input_tokens": 11471,
+        "output_tokens": 11184,
+        "reasoning_tokens": 10628,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 1,
+        "metered_nanos": 6739100,
+        "cost_nanos": null,
+        "bound_nanos": 301976125,
+        "elapsed_ms": 118945.431,
+        "inspections": 23,
+        "recommended": 20
+      },
+      "harness": {
+        "exact": 21,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 21,
+        "wrong": 3,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 7680,
+        "output_tokens": 10069,
+        "reasoning_tokens": 9724,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 5802500,
+        "cost_nanos": 5802500,
+        "bound_nanos": 10418925,
+        "elapsed_ms": 73078.44,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 17,
+        "agent_only": 2,
+        "harness_only": 4,
+        "neither": 1,
+        "ci_pp": [
+          -12.5,
+          29.166667
+        ]
+      }
+    },
+    {
+      "chapter": "05",
+      "model": "Terra",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 48,
+        "statuses": {
+          "returned": 48
+        },
+        "input_tokens": 12192,
+        "output_tokens": 2377,
+        "reasoning_tokens": 1819,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 24077000,
+        "cost_nanos": 24077000,
+        "bound_nanos": 53138250,
+        "elapsed_ms": 75230.457,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 7680,
+        "output_tokens": 2179,
+        "reasoning_tokens": 1831,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 18575000,
+        "cost_nanos": 18575000,
+        "bound_nanos": 39096750,
+        "elapsed_ms": 48807.624,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 24,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "chapter": "05",
+      "model": "Sol",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 23,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 23,
+        "wrong": 1,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 48,
+        "statuses": {
+          "returned": 48
+        },
+        "input_tokens": 12192,
+        "output_tokens": 516,
+        "reasoning_tokens": 44,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 29544000,
+        "cost_nanos": 29544000,
+        "bound_nanos": 75570000,
+        "elapsed_ms": 46679.04,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 23,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 23,
+        "wrong": 1,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 7680,
+        "output_tokens": 350,
+        "reasoning_tokens": 49,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 18860000,
+        "cost_nanos": 18860000,
+        "bound_nanos": 48015000,
+        "elapsed_ms": 24820.96,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 22,
+        "agent_only": 1,
+        "harness_only": 1,
+        "neither": 0,
+        "ci_pp": [
+          -12.5,
+          12.5
+        ]
+      }
+    },
+    {
+      "chapter": "06",
+      "model": "Luna",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 13,
+        "correct_reviews": 0,
+        "extra_reviews": 2,
+        "solved": 13,
+        "wrong": 4,
+        "guesses": 0,
+        "failed": 5,
+        "calls": 64,
+        "statuses": {
+          "returned": 59,
+          "incomplete": 5
+        },
+        "input_tokens": 14594,
+        "output_tokens": 16805,
+        "reasoning_tokens": 15791,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 9861900,
+        "cost_nanos": 9861900,
+        "bound_nanos": 17877475,
+        "elapsed_ms": 149215.466,
+        "inspections": 40,
+        "recommended": 18
+      },
+      "harness": {
+        "exact": 12,
+        "correct_reviews": 0,
+        "extra_reviews": 4,
+        "solved": 12,
+        "wrong": 4,
+        "guesses": 0,
+        "failed": 4,
+        "calls": 44,
+        "statuses": {
+          "returned": 40,
+          "incomplete": 4
+        },
+        "input_tokens": 11068,
+        "output_tokens": 13569,
+        "reasoning_tokens": 12780,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 7891300,
+        "cost_nanos": 7891300,
+        "bound_nanos": 14238125,
+        "elapsed_ms": 115170.22,
+        "inspections": 44,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 7,
+        "agent_only": 6,
+        "harness_only": 5,
+        "neither": 6,
+        "ci_pp": [
+          -29.166667,
+          20.833333
+        ]
+      }
+    },
+    {
+      "chapter": "06",
+      "model": "Terra",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 57,
+        "statuses": {
+          "returned": 57
+        },
+        "input_tokens": 12684,
+        "output_tokens": 2876,
+        "reasoning_tokens": 1746,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 27064000,
+        "cost_nanos": 27064000,
+        "bound_nanos": 58608000,
+        "elapsed_ms": 91211.191,
+        "inspections": 33,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 37,
+        "statuses": {
+          "returned": 37
+        },
+        "input_tokens": 9208,
+        "output_tokens": 2387,
+        "reasoning_tokens": 1457,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 21143000,
+        "cost_nanos": 21143000,
+        "bound_nanos": 45014750,
+        "elapsed_ms": 64957.878,
+        "inspections": 37,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 24,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "chapter": "06",
+      "model": "Sol",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 57,
+        "statuses": {
+          "returned": 57
+        },
+        "input_tokens": 12708,
+        "output_tokens": 1049,
+        "reasoning_tokens": 31,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 35906000,
+        "cost_nanos": 35906000,
+        "bound_nanos": 87202500,
+        "elapsed_ms": 61276.995,
+        "inspections": 33,
+        "recommended": 21
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 35,
+        "statuses": {
+          "returned": 35
+        },
+        "input_tokens": 8675,
+        "output_tokens": 840,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 25750000,
+        "cost_nanos": 25750000,
+        "bound_nanos": 61572500,
+        "elapsed_ms": 38418.182,
+        "inspections": 35,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 24,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "chapter": "07",
+      "model": "Luna",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": null,
+      "agent": {
+        "exact": 19,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 19,
+        "wrong": 5,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 48,
+        "statuses": {
+          "returned": 48
+        },
+        "input_tokens": 9264,
+        "output_tokens": 5671,
+        "reasoning_tokens": 5048,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 3761900,
+        "cost_nanos": 3761900,
+        "bound_nanos": 7226175,
+        "elapsed_ms": 69636.222,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 19,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 19,
+        "wrong": 5,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 5208,
+        "output_tokens": 5386,
+        "reasoning_tokens": 5070,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 3213800,
+        "cost_nanos": 3213800,
+        "bound_nanos": 5875650,
+        "elapsed_ms": 46458.573,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 16,
+        "agent_only": 3,
+        "harness_only": 3,
+        "neither": 2,
+        "ci_pp": [
+          -20.833333,
+          20.833333
+        ]
+      }
+    },
+    {
+      "chapter": "07",
+      "model": "Terra",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": null,
+      "agent": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 48,
+        "statuses": {
+          "returned": 48
+        },
+        "input_tokens": 9264,
+        "output_tokens": 1766,
+        "reasoning_tokens": 1212,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 18094000,
+        "cost_nanos": 18094000,
+        "bound_nanos": 40045500,
+        "elapsed_ms": 94583.706,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 5208,
+        "output_tokens": 1330,
+        "reasoning_tokens": 1016,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 11858000,
+        "cost_nanos": 11858000,
+        "bound_nanos": 25294500,
+        "elapsed_ms": 45048.634,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 24,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "chapter": "07",
+      "model": "Sol",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": null,
+      "agent": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 48,
+        "statuses": {
+          "returned": 48
+        },
+        "input_tokens": 9264,
+        "output_tokens": 458,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 23108000,
+        "cost_nanos": 23108000,
+        "bound_nanos": 58509000,
+        "elapsed_ms": 51469.228,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 5208,
+        "output_tokens": 314,
+        "reasoning_tokens": 44,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 13556000,
+        "cost_nanos": 13556000,
+        "bound_nanos": 33825000,
+        "elapsed_ms": 23768.091,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 24,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "chapter": "08",
+      "model": "Luna",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": null,
+      "agent": {
+        "exact": 23,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 23,
+        "wrong": 1,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 48,
+        "statuses": {
+          "returned": 48
+        },
+        "input_tokens": 11980,
+        "output_tokens": 6223,
+        "reasoning_tokens": 5516,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 4309500,
+        "cost_nanos": 4309500,
+        "bound_nanos": 8428475,
+        "elapsed_ms": 92704.786,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 23,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 23,
+        "wrong": 1,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 8500,
+        "output_tokens": 4650,
+        "reasoning_tokens": 4434,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 3175000,
+        "cost_nanos": 3175000,
+        "bound_nanos": 6173750,
+        "elapsed_ms": 59964.98,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 23,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 1,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "chapter": "08",
+      "model": "Terra",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": null,
+      "agent": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 70,
+        "statuses": {
+          "returned": 70
+        },
+        "input_tokens": 25564,
+        "output_tokens": 2404,
+        "reasoning_tokens": 1770,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 37584000,
+        "cost_nanos": 37584000,
+        "bound_nanos": 90134000,
+        "elapsed_ms": 99978.557,
+        "inspections": 46,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 46,
+        "statuses": {
+          "returned": 46
+        },
+        "input_tokens": 22086,
+        "output_tokens": 1875,
+        "reasoning_tokens": 1461,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 31461000,
+        "cost_nanos": 31461000,
+        "bound_nanos": 76205250,
+        "elapsed_ms": 70878.81,
+        "inspections": 46,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 24,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "chapter": "08",
+      "model": "Sol",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": null,
+      "agent": {
+        "exact": 22,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 22,
+        "wrong": 2,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 48,
+        "statuses": {
+          "returned": 48
+        },
+        "input_tokens": 11980,
+        "output_tokens": 360,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 27560000,
+        "cost_nanos": 27560000,
+        "bound_nanos": 71830000,
+        "elapsed_ms": 44922.846,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 8500,
+        "output_tokens": 168,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 18680000,
+        "cost_nanos": 18680000,
+        "bound_nanos": 49522000,
+        "elapsed_ms": 23792.617,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 22,
+        "agent_only": 0,
+        "harness_only": 2,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          20.833333
+        ]
+      }
+    },
+    {
+      "chapter": "09",
+      "model": "Luna",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": null,
+      "agent": {
+        "exact": 19,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 19,
+        "wrong": 5,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 48,
+        "statuses": {
+          "returned": 48
+        },
+        "input_tokens": 8613,
+        "output_tokens": 5147,
+        "reasoning_tokens": 4486,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 3434800,
+        "cost_nanos": 3434800,
+        "bound_nanos": 6614850,
+        "elapsed_ms": 67189.779,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 20,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 4,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 4869,
+        "output_tokens": 3012,
+        "reasoning_tokens": 2728,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 1992900,
+        "cost_nanos": 1992900,
+        "bound_nanos": 3823875,
+        "elapsed_ms": 33202.296,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 17,
+        "agent_only": 2,
+        "harness_only": 3,
+        "neither": 2,
+        "ci_pp": [
+          -12.5,
+          20.833333
+        ]
+      }
+    },
+    {
+      "chapter": "09",
+      "model": "Terra",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": null,
+      "agent": {
+        "exact": 23,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 23,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 1,
+        "calls": 47,
+        "statuses": {
+          "returned": 47
+        },
+        "input_tokens": 8401,
+        "output_tokens": 1542,
+        "reasoning_tokens": 1065,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 16111000,
+        "cost_nanos": 16111000,
+        "bound_nanos": 35824250,
+        "elapsed_ms": 67429.831,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 25,
+        "statuses": {
+          "returned": 25
+        },
+        "input_tokens": 5125,
+        "output_tokens": 1382,
+        "reasoning_tokens": 1085,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 12035000,
+        "cost_nanos": 12035000,
+        "bound_nanos": 25495250,
+        "elapsed_ms": 76152.193,
+        "inspections": 25,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 23,
+        "agent_only": 0,
+        "harness_only": 1,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          12.5
+        ]
+      }
+    },
+    {
+      "chapter": "09",
+      "model": "Sol",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": null,
+      "agent": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 48,
+        "statuses": {
+          "returned": 48
+        },
+        "input_tokens": 8613,
+        "output_tokens": 410,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 21326000,
+        "cost_nanos": 21326000,
+        "bound_nanos": 54136500,
+        "elapsed_ms": 48574.34,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 4869,
+        "output_tokens": 242,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 12158000,
+        "cost_nanos": 12158000,
+        "bound_nanos": 30772500,
+        "elapsed_ms": 25453.833,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 24,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "chapter": "10",
+      "model": "Luna",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 23,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 23,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 1,
+        "calls": 47,
+        "statuses": {
+          "returned": 46,
+          "invalid_text": 1
+        },
+        "input_tokens": 8338,
+        "output_tokens": 4541,
+        "reasoning_tokens": 3746,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 3104300,
+        "cost_nanos": 3104300,
+        "bound_nanos": 6039275,
+        "elapsed_ms": 61474.326,
+        "inspections": 23,
+        "recommended": 23
+      },
+      "harness": {
+        "exact": 22,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 22,
+        "wrong": 2,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 5419,
+        "output_tokens": 1873,
+        "reasoning_tokens": 1555,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 1478400,
+        "cost_nanos": 1478400,
+        "bound_nanos": 3035450,
+        "elapsed_ms": 50945.585,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 21,
+        "agent_only": 2,
+        "harness_only": 1,
+        "neither": 0,
+        "ci_pp": [
+          -16.666667,
+          8.333333
+        ]
+      }
+    },
+    {
+      "chapter": "10",
+      "model": "Terra",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 48,
+        "statuses": {
+          "returned": 48
+        },
+        "input_tokens": 8563,
+        "output_tokens": 1201,
+        "reasoning_tokens": 679,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 14568000,
+        "cost_nanos": 14568000,
+        "bound_nanos": 33456500,
+        "elapsed_ms": 64524.205,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 25,
+        "statuses": {
+          "returned": 25
+        },
+        "input_tokens": 5784,
+        "output_tokens": 1045,
+        "reasoning_tokens": 718,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 11009000,
+        "cost_nanos": 11009000,
+        "bound_nanos": 24527250,
+        "elapsed_ms": 40325.742,
+        "inspections": 25,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 24,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "chapter": "10",
+      "model": "Sol",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 50,
+        "statuses": {
+          "returned": 50
+        },
+        "input_tokens": 9333,
+        "output_tokens": 480,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 23466000,
+        "cost_nanos": 23466000,
+        "bound_nanos": 59251500,
+        "elapsed_ms": 51307.762,
+        "inspections": 26,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 26,
+        "statuses": {
+          "returned": 26
+        },
+        "input_tokens": 6189,
+        "output_tokens": 288,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 15258000,
+        "cost_nanos": 15258000,
+        "bound_nanos": 38791500,
+        "elapsed_ms": 37634.853,
+        "inspections": 26,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 24,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "chapter": "11",
+      "model": "Luna",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": null,
+      "agent": {
+        "exact": 17,
+        "correct_reviews": 0,
+        "extra_reviews": 3,
+        "solved": 17,
+        "wrong": 3,
+        "guesses": 0,
+        "failed": 1,
+        "calls": 44,
+        "statuses": {
+          "returned": 44
+        },
+        "input_tokens": 9769,
+        "output_tokens": 4909,
+        "reasoning_tokens": 4320,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 3431400,
+        "cost_nanos": 3431400,
+        "bound_nanos": 6736400,
+        "elapsed_ms": 63727.378,
+        "inspections": 21,
+        "recommended": 21
+      },
+      "harness": {
+        "exact": 22,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 22,
+        "wrong": 2,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 6897,
+        "output_tokens": 4255,
+        "reasoning_tokens": 4065,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 2817200,
+        "cost_nanos": 2817200,
+        "bound_nanos": 5407050,
+        "elapsed_ms": 41664.566,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 17,
+        "agent_only": 0,
+        "harness_only": 5,
+        "neither": 2,
+        "ci_pp": [
+          4.166667,
+          37.5
+        ]
+      }
+    },
+    {
+      "chapter": "11",
+      "model": "Terra",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": null,
+      "agent": {
+        "exact": 23,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 23,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 1,
+        "calls": 47,
+        "statuses": {
+          "returned": 47
+        },
+        "input_tokens": 10615,
+        "output_tokens": 1227,
+        "reasoning_tokens": 830,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 16750000,
+        "cost_nanos": 16750000,
+        "bound_nanos": 39314000,
+        "elapsed_ms": 64801.449,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 6897,
+        "output_tokens": 953,
+        "reasoning_tokens": 762,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 11662000,
+        "cost_nanos": 11662000,
+        "bound_nanos": 26829000,
+        "elapsed_ms": 35711.405,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 23,
+        "agent_only": 0,
+        "harness_only": 1,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          12.5
+        ]
+      }
+    },
+    {
+      "chapter": "11",
+      "model": "Sol",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": null,
+      "agent": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 48,
+        "statuses": {
+          "returned": 48
+        },
+        "input_tokens": 10905,
+        "output_tokens": 335,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 25160000,
+        "cost_nanos": 25160000,
+        "bound_nanos": 65505000,
+        "elapsed_ms": 69381.335,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 6897,
+        "output_tokens": 143,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 15224000,
+        "cost_nanos": 15224000,
+        "bound_nanos": 40293000,
+        "elapsed_ms": 46855.584,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 24,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "chapter": "12",
+      "model": "Luna",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 21,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 21,
+        "wrong": 3,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 49,
+        "statuses": {
+          "returned": 49
+        },
+        "input_tokens": 9788,
+        "output_tokens": 7573,
+        "reasoning_tokens": 7022,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 4765300,
+        "cost_nanos": 4765300,
+        "bound_nanos": 8939425,
+        "elapsed_ms": 108532.895,
+        "inspections": 25,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 22,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 22,
+        "wrong": 2,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 25,
+        "statuses": {
+          "returned": 25
+        },
+        "input_tokens": 5852,
+        "output_tokens": 6532,
+        "reasoning_tokens": 6256,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 3851200,
+        "cost_nanos": 3851200,
+        "bound_nanos": 6998200,
+        "elapsed_ms": 55944.139,
+        "inspections": 25,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 19,
+        "agent_only": 2,
+        "harness_only": 3,
+        "neither": 0,
+        "ci_pp": [
+          -12.5,
+          20.833333
+        ]
+      }
+    },
+    {
+      "chapter": "12",
+      "model": "Terra",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 48,
+        "statuses": {
+          "returned": 48
+        },
+        "input_tokens": 9528,
+        "output_tokens": 2377,
+        "reasoning_tokens": 1850,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 21413000,
+        "cost_nanos": 21413000,
+        "bound_nanos": 45812250,
+        "elapsed_ms": 92255.843,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 5592,
+        "output_tokens": 1946,
+        "reasoning_tokens": 1681,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 15322000,
+        "cost_nanos": 15322000,
+        "bound_nanos": 31432500,
+        "elapsed_ms": 47365.779,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 24,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "chapter": "12",
+      "model": "Sol",
+      "n": 24,
+      "needs_review": 0,
+      "baseline": {
+        "exact": 24,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 24,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0
+      },
+      "agent": {
+        "exact": 20,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 20,
+        "wrong": 4,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 48,
+        "statuses": {
+          "returned": 48
+        },
+        "input_tokens": 9528,
+        "output_tokens": 436,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 23416000,
+        "cost_nanos": 23416000,
+        "bound_nanos": 59598000,
+        "elapsed_ms": 49772.62,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "harness": {
+        "exact": 23,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 23,
+        "wrong": 1,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 24,
+        "statuses": {
+          "returned": 24
+        },
+        "input_tokens": 5592,
+        "output_tokens": 218,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 13364000,
+        "cost_nanos": 13364000,
+        "bound_nanos": 34353000,
+        "elapsed_ms": 26161.372,
+        "inspections": 24,
+        "recommended": 24
+      },
+      "paired": {
+        "both": 19,
+        "agent_only": 1,
+        "harness_only": 4,
+        "neither": 0,
+        "ci_pp": [
+          -4.166667,
+          29.166667
+        ]
+      }
+    },
+    {
+      "chapter": "15",
+      "model": "Luna",
+      "n": 2,
+      "needs_review": 0,
+      "baseline": null,
+      "agent": {
+        "exact": 2,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 2,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 4,
+        "statuses": {
+          "returned": 4
+        },
+        "input_tokens": 1004,
+        "output_tokens": 423,
+        "reasoning_tokens": 353,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 311900,
+        "cost_nanos": 311900,
+        "bound_nanos": 625075,
+        "elapsed_ms": 5198.12,
+        "inspections": 2,
+        "recommended": 2
+      },
+      "harness": {
+        "exact": 2,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 2,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 2,
+        "statuses": {
+          "returned": 2
+        },
+        "input_tokens": 733,
+        "output_tokens": 222,
+        "reasoning_tokens": 192,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 184300,
+        "cost_nanos": 184300,
+        "bound_nanos": 384725,
+        "elapsed_ms": 2329.428,
+        "inspections": 2,
+        "recommended": 2
+      },
+      "paired": {
+        "both": 2,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": null
+      }
+    },
+    {
+      "chapter": "15",
+      "model": "Terra",
+      "n": 2,
+      "needs_review": 0,
+      "baseline": null,
+      "agent": {
+        "exact": 2,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 2,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 4,
+        "statuses": {
+          "returned": 4
+        },
+        "input_tokens": 1004,
+        "output_tokens": 82,
+        "reasoning_tokens": 38,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 1414000,
+        "cost_nanos": 1414000,
+        "bound_nanos": 3437500,
+        "elapsed_ms": 5227.721,
+        "inspections": 2,
+        "recommended": 2
+      },
+      "harness": {
+        "exact": 2,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 2,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 2,
+        "statuses": {
+          "returned": 2
+        },
+        "input_tokens": 733,
+        "output_tokens": 80,
+        "reasoning_tokens": 50,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 1133000,
+        "cost_nanos": 1133000,
+        "bound_nanos": 2675750,
+        "elapsed_ms": 2954.131,
+        "inspections": 2,
+        "recommended": 2
+      },
+      "paired": {
+        "both": 2,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": null
+      }
+    },
+    {
+      "chapter": "15",
+      "model": "Sol",
+      "n": 2,
+      "needs_review": 0,
+      "baseline": null,
+      "agent": {
+        "exact": 2,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 2,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 4,
+        "statuses": {
+          "returned": 4
+        },
+        "input_tokens": 1004,
+        "output_tokens": 40,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 2408000,
+        "cost_nanos": 2408000,
+        "bound_nanos": 6182000,
+        "elapsed_ms": 4972.946,
+        "inspections": 2,
+        "recommended": 2
+      },
+      "harness": {
+        "exact": 2,
+        "correct_reviews": 0,
+        "extra_reviews": 0,
+        "solved": 2,
+        "wrong": 0,
+        "guesses": 0,
+        "failed": 0,
+        "calls": 2,
+        "statuses": {
+          "returned": 2
+        },
+        "input_tokens": 733,
+        "output_tokens": 26,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "unknown_calls": 0,
+        "metered_nanos": 1726000,
+        "cost_nanos": 1726000,
+        "bound_nanos": 4460500,
+        "elapsed_ms": 1831.709,
+        "inspections": 2,
+        "recommended": 2
+      },
+      "paired": {
+        "both": 2,
+        "agent_only": 0,
+        "harness_only": 0,
+        "neither": 0,
+        "ci_pp": null
+      }
+    }
+  ],
+  "wall_ms": 434938,
+  "stop": null,
+  "budget_nanos": 75000000000,
+  "bound_nanos": 2791446075,
+  "python": "3.12.6",
+  "date": "2026-12-12",
+  "interruption": {
+    "stop": "http_400",
+    "started": 300,
+    "requests": 469,
+    "bound_nanos": 698794525,
+    "wall_ms": 74784,
+    "remaining": 1440,
+    "order_sha256": "6ea379a2fe756771ac4b2831a6986d6ae17ea29c499978c20ae9b7b59661401d",
+    "source_sha256": "d91e31430671a1dd980b38a83d32572e5fb7125abd32d3ee1b9d81c3f2098f93",
+    "protocol_sha256": "6e037164515fc28275cfc7df9d5c601ce3955d63893bf5dcabbe602d066744bd",
+    "prior_bound_nanos": 698794525
+  },
+  "aggregate_sha256": "efb0c33426e58c8cf05ee3c03895c99cbd55cd5d0e66faa5c7b76d6f1d06a1b1"
+}
