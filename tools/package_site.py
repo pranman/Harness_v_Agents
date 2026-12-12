@@ -15,7 +15,7 @@ ASSETS = (
     "index.html", "results.html", "research.html", "evidence.html", "review.html", "workbench.html", "costs.html",
     "case.html", "case.css", "confirmation.html", "builds.html", "builds.css", "builds.js",
     "mark.svg", "paths.svg", "navigation.js", "review.css",
-    "guide.css", "costs.css", "challenges.css", "pilot.css",
+    "guide.css", "costs.css", "challenges.css", "pilot.css", "database-reader.zip",
     "guide.js", "costs.js", "challenges.js", "evidence.js", "record.js", "pilot.js",
     "guide/index.html", "guide/reader.css", "guide/prompt.js",
     "guide/01-payments.html", "guide/02-regression.html", "guide/03-build-logs.html",

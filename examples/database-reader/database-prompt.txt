@@ -1,0 +1,9 @@
+Build me a local harness that catches an N+1 query even when the page still looks right. Read the repo instructions and run the nearest test. Find a list endpoint or reader that loads related rows. Tell me which function assembles the response and how the tests set up the database. If several targets look equally likely, ask me which one to use.
+
+Use the existing test runner and a disposable local database. Keep production code unchanged. Seed 3 parents, then 100, with no children on one, two on another and tied sort keys where the contract defines a tie-break. Write down the expected ordered response from the fixture independently of the reader. Check every field, duplicate and empty list.
+
+Count SQL from the first read through complete serialisation. Exclude setup, use a fresh session each time and fail if the counter cannot see a known query. Use the repo’s documented budget. If there isn’t one, report the counts and flag growth with input size. For orders and lines I’d expect two reads at both sizes.
+
+In test doubles, try a lookup per parent and a faster inner join that loses the empty parent. Show that the first fails on query count and the second on data. Keep both as tests of the harness. Rerun unchanged with different IDs and a different empty parent. Don’t raise the budget to make a failure pass.
+
+Leave the fixtures, tests and one offline command I can run after each edit. Run it twice from clean data. Return non-zero on a regression or an incomplete check. Show me the command, observed counts and first differing row for any mismatch. Say what you couldn’t run.

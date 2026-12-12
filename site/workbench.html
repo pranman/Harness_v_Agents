@@ -156,6 +156,13 @@ Leave the fixtures, tests and one offline command I can run after each edit. Run
                 <a href="guide/04-queries.html">Open chapter 04 →</a>
               </div>
               <a class="permalink" href="#chapter-04">Link to this prompt</a>
+              <details class="sample">
+                <summary>What one run produced</summary>
+                <p>I tried this prompt once in a fresh session with a small SQLite order reader and invented data. The agent wrote five tests alongside the one I’d supplied.</p>
+                <p>The reader used two queries for 3 orders and two for 100. The tests caught both faults I’d asked the agent to introduce. One version made 4 and 101 queries. The other used just one and lost the order with no lines.</p>
+                <p><a href="database-reader.zip" download>Download the example (ZIP) ↓</a><br><a href="https://github.com/pranman/Harness_v_Agents/tree/main/examples/database-reader">Read the five files on GitHub →</a></p>
+                <p>Extract the ZIP and run <code>python -m unittest -v</code> in the <code>database-reader</code> folder. All six tests should pass, including the ones that reject the two faulty versions.</p>
+              </details>
             </div>
           </div>
         </details>
