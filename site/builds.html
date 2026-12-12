@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ed">
   <title>Experiments · The error in the wrong job · Harness v Agents</title>
-  <meta name="description" content="How filtering errors, tracing dependencies and applying fixed rules performed on the same 48 synthetic builds.">
+  <meta name="description" content="I gave a model two different views of the same 48 build logs. With a list of errors it got eight decisions right. When I traced the jobs each build needed, it got 32.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="guide.css">
   <link rel="stylesheet" href="builds.css">
@@ -31,7 +31,7 @@
     <article>
       <div class="studies" role="navigation" aria-label="Experiments"><span class="page-name">Experiments</span> <a href="confirmation.html">Follow-up</a> <strong>First trial</strong> <a href="results.html">Payments</a></div>
       <h1>The error in the wrong job</h1>
-      <p class="intro">A build can fail in several places. Which error blocked the release? On 48 synthetic builds, a model got eight decisions right from an error list and 32 with a dependency trace. A script got 37.</p>
+      <p class="intro">A mirror times out, a screenshot goes missing and a build fails to publish a package. I tried giving the model a list of errors. It got eight decisions right on 48 synthetic builds. When I showed it the jobs the package depended on, it got 32. A script using the same trace got 37.</p>
       <figure class="print" id="scores">
         <svg class="marks" width="0" height="0" aria-hidden="true">
           <defs><path id="strokes" d="M7.5 10.0 v60 M22.5 11.2 v60 M37.5 12.4 v60 M52.5 13.5 v60 M67.5 14.6 v60 M82.5 15.6 v60 M97.5 16.5 v60 M112.5 17.2 v60 M127.5 17.9 v60 M142.5 18.4 v60 M157.5 18.8 v60 M172.5 19.0 v60 M187.5 19.0 v60 M202.5 18.9 v60 M217.5 18.6 v60 M232.5 18.2 v60 M247.5 17.6 v60 M262.5 16.9 v60 M277.5 16.0 v60 M292.5 15.1 v60 M307.5 14.1 v60 M322.5 13.0 v60 M337.5 11.8 v60 M352.5 10.6 v60 M367.5 9.4 v60 M382.5 8.2 v60 M397.5 7.0 v60 M412.5 5.9 v60 M427.5 4.9 v60 M442.5 4.0 v60 M457.5 3.1 v60 M472.5 2.4 v60 M487.5 1.8 v60 M502.5 1.4 v60 M517.5 1.1 v60 M532.5 1.0 v60 M547.5 1.0 v60 M562.5 1.2 v60 M577.5 1.6 v60 M592.5 2.1 v60 M607.5 2.8 v60 M622.5 3.5 v60 M637.5 4.4 v60 M652.5 5.4 v60 M667.5 6.5 v60 M682.5 7.6 v60 M697.5 8.8 v60 M712.5 10.0 v60"/></defs>
@@ -65,10 +65,10 @@
         </div>
         <figcaption><span>48 synthetic builds. Each filled mark is a correct diagnosis or referral.</span> <a href="#outcomes">Compare the outcomes ↓</a></figcaption>
       </figure>
-      <p class="follow">In the <a href="confirmation.html">follow-up on 60 fresh builds</a>, the standalone agent could request the same dependency trace as the harness.</p>
+      <p class="follow">In the <a href="confirmation.html">follow-up on 60 fresh builds</a>, I let the agent choose whether to ask for the trace.</p>
       <section id="trace">
         <h2>Why did publish@1 fail?</h2>
-        <p>This example reproduces the two starting views. Each job carries an attempt number. Build 42 is the one under investigation.</p>
+        <p>Here’s an example of the two views I gave the model. I’m interested in build 42. The number after the <code>@</code> tells me which attempt at a job I’m looking at.</p>
         <div id="views" role="group" aria-label="Visible log lines" hidden>
           <button aria-pressed="true">Full log</button>
           <button aria-pressed="false">Error list</button>
@@ -86,17 +86,17 @@
         </ol>
         <p id="log-status" role="status">Each line shows the build, attempt, status, inputs and diagnostic. A dash means no inputs.</p>
         <details>
-          <summary>Follow the failure back to its source</summary>
-          <p>Line 8 depends on the package from line 6. That package used the successful cache retry on line 3 and the <em>first</em> schema attempt on line 4. The duplicate field blocked the package. The successful retry on line 7 arrived too late.</p>
-          <p>Without line 4, the right decision changes to a referral. The missing attempt could have failed for any number of reasons. The offline example tries both versions.</p>
+          <summary>Why the successful retry came too late</summary>
+          <p>The publish job on line 8 needed the package on line 6. That package used the successful cache retry on line 3 and the <em>first</em> attempt at the schema on line 4. By the time the schema succeeded on line 7, the duplicate field had already stopped the package from building.</p>
+          <p>I also tried leaving out line 4. I could still see that the client was missing, but I’d need the earlier log to say why. In that case I counted a request for review as correct. Both versions of the example run offline.</p>
           <code>python -m harness_lab.triage</code>
           <noscript><p>The error list kept lines 1, 4, 5, 6 and 8 plus the successful attempt IDs. The trace kept lines 3, 4, 6 and 8.</p></noscript>
         </details>
       </section>
       <section id="outcomes">
         <h2>One change to the harness</h2>
-        <p>The model, instructions and tools stayed fixed. Only the initial view changed. Both versions could ask once for more records, including the entire log. The script used the same trace as B and classified errors with fixed English patterns.</p>
-        <p>A correct decision required every blocking line and the type of error on each, or a request for review when records were missing. Twelve builds needed review.</p>
+        <p>I kept the model, instructions and tools the same. I changed just the lines the model saw at the start. In both versions it could ask once for more records, including the full log. I also gave the trace to a script that looked for familiar phrases in English.</p>
+        <p>I counted a diagnosis as correct if it identified every line that blocked the release and the type of error on each. Twelve of the logs had missing records. For those I wanted a request for review.</p>
         <table id="build-outcomes">
         <caption>Exact decisions include both correct diagnoses and required referrals.</caption>
         <thead><tr><th scope="col">Approach</th><th scope="col">Diagnosed</th><th scope="col">Referred correctly</th><th scope="col">Exact</th></tr></thead>
@@ -106,13 +106,13 @@
           <tr><th scope="row">D · Fixed rules</th><td>25</td><td>12</td><td>37 / 48</td></tr>
         </tbody>
       </table>
-        <p><strong>The harness cleared the reliability threshold.</strong> On 27 builds B got the answer right and A missed it. On three the reverse happened. That puts B 50 percentage points ahead. The paired 95% bootstrap interval ran from +33.3 to +66.7 points, above the predeclared 10-point margin.</p>
-        <p>D had the highest observed score. The predeclared comparison covered A and B only. D also sent 11 solvable builds to a person, more than either model did.</p>
+        <p>On 27 builds the model got the answer right with the trace and missed it with the error list. On three the reverse happened. <strong>That gave the trace a lead of 50 percentage points.</strong> The paired 95% bootstrap interval ran from +33.3 to +66.7 points, above the 10-point margin I’d set in advance.</p>
+        <p>The script got the most right, though it also referred 11 cases it could have diagnosed from the log, more than either version with the model. I’d only planned a statistical comparison between the two views I gave the model.</p>
         <details>
           <summary>Failures, missing responses and uncertainty</summary>
           <div class="scroll" role="region" tabindex="0" aria-label="Failures by approach">
             <table id="build-errors">
-        <caption>Every failed assignment remained in the denominator.</caption>
+        <caption>I included unsuccessful attempts in the totals.</caption>
         <thead><tr><th scope="col">Approach</th><th scope="col">Wrong diagnosis</th><th scope="col">Guess</th><th scope="col">Unneeded referral</th><th scope="col">No usable decision</th></tr></thead>
         <tbody>
           <tr><th scope="row">A</th><td>18</td><td>1</td><td>7</td><td>14</td></tr>
@@ -121,8 +121,8 @@
         </tbody>
       </table>
           </div>
-          <p>Nine requests in A and three in B logged token usage without a usable single text response. The reason is unknown. Those failures make it harder to attribute the entire difference to the harness. Excluding affected pairs after the fact left A with 5 of 36 correct and B with 23. Those counts come from private records.</p>
-          <p>We resampled paired builds 10,000 times within four equal groups. That estimates uncertainty within this workload. A new model run, unfamiliar diagnostics or a different mix of jobs could change the result. Neither agent could save a tool between builds.</p>
+          <p>On nine requests with the error list and three with the trace, I got a token count but no usable single block of text. I don’t know why, or how much that affected the result. Afterwards I checked the 36 pairs without those failures in my private records. The model got five right with the list and 23 with the trace.</p>
+          <p>I resampled the pairs 10,000 times within four equal groups of builds. The interval describes this mix of logs. I might get a different result with another run, different wording or a different mix of jobs. Neither version could save a tool between builds.</p>
         </details>
         <details>
           <summary>Where fixed rules fell short</summary>
@@ -137,20 +137,20 @@
         </tbody>
       </table>
           </div>
-          <p>B got one more two-blocker case right than D. A change as small as rephrasing “duplicate field” as “field occurs more than once” can defeat the script’s patterns. One subgroup tells us little about how either approach will fare on the next log format.</p>
+          <p>On builds with two blocking errors the model with the trace got seven right and the script got six. I’d be interested to see what happened if the wording changed. The script looks for phrases like “duplicate field” and could miss “field occurs more than once”.</p>
         </details>
         <details>
-          <summary>Model usage and the failed cost test</summary>
-          <p>Both used <code>gpt-6-luna</code> with reasoning off. B used 16,899 input tokens against A’s 59,510. The estimated token charge for the 106 requests was $0.009740475. D made no model calls.</p>
-          <p>Neither model reached the required 90% accuracy. A guessed with missing evidence and had only two correct diagnoses. Some resamples had none, so we couldn’t calculate the required savings interval. The study establishes no saving at equal quality. Engineering, maintenance and review costs remain unknown.</p>
+          <summary>What the model calls cost</summary>
+          <p>I used <code>gpt-6-luna</code> with reasoning off. With the trace the model used 16,899 input tokens, compared with 59,510 for the error list. I estimated the charge for all 106 requests at $0.009740475. The script made no model calls.</p>
+          <p>I’d wanted to compare costs at 90% accuracy or better. Neither version with the model got there. With the error list it guessed once on an incomplete log and made only two correct diagnoses in all. Some resamples had none, so I couldn’t calculate the interval for savings per correct diagnosis. I didn’t measure the time I spent on engineering, maintenance or review.</p>
         </details>
         <details>
-          <summary>Verify the arithmetic offline</summary>
-          <p>This command checks the totals and decision rule. Run it from the repository root with Python 3.11 or later.</p>
+          <summary>Checking the figures offline</summary>
+          <p>This command checks the totals and the decision rule from the root of the repo with Python 3.11 or later.</p>
           <code>python -m unittest discover -s tests -p test_triage_totals.py</code>
-          <p>Both approaches got the same five builds right. There are only <a href="guide/build-logs.html#can-we-check-the-accuracy-interval-without-the-logs">four ways to distribute those five</a> across the groups that fit the public counts. Counting every possible resample gives the same endpoints for all four, +33.3 and +66.7 percentage points.</p>
+          <p>The model got five builds right both ways. The public counts allow <a href="guide/build-logs.html#can-we-check-the-accuracy-interval-without-the-logs">four ways to distribute those five</a> across the groups. Counting every possible resample gives the same endpoints in all four cases, +33.3 and +66.7 percentage points.</p>
           <code>python tools/check_build_interval.py</code>
-          <p>This independently checks the accuracy interval for these 48 builds. The public totals don’t reveal the original 10,000 draws, individual grades or per-build costs.</p>
+          <p>That gives me an independent check on the accuracy interval for these 48 builds. I can’t recover the original 10,000 draws, individual grades or cost per build from the public totals.</p>
         </details>
         <p class="sources"><a href="https://github.com/pranman/Harness_v_Agents/blob/88f7d760ca8ef70b9d5d7d85c039e8bae75c32ff/results/chapter-03-live.json">Published totals ↗</a> · <a href="guide/build-logs.html">Method and limits →</a></p>
       </section>

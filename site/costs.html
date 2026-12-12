@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ed">
   <title>Costs · The price of reuse · Harness v Agents</title>
-  <meta name="description" content="Compare engineering, review and maintenance costs for four approaches to the same recurring job.">
+  <meta name="description" content="I’d spend £240 writing a program and £10 a month keeping it going. How often would I need to use it to get that money back?">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="guide.css">
   <link rel="stylesheet" href="costs.css">
@@ -31,9 +31,11 @@
     <section id="costs">
       <p class="page-name">Costs</p>
       <h1>The price of reuse</h1>
-      <p class="intro">At ten tickets a month, a £240 program pays for itself on the fifteenth ticket. At one a month it’s still behind after two years. These are illustrative prices, assuming <a href="results.html#approaches">all four approaches</a> deliver work of equal quality.</p>
+      <p class="intro">Say I get a ticket every time a supplier sends me a file with the wrong column names. I could spend £22 a time getting an agent to sort it out and checking its work. Or I could spend £240 getting it to write me a program I can use again.</p>
+      <p class="intro">I’ve allowed £4 a file to run the program, check its work and fix mistakes, plus £10 a month for upkeep. At ten files a month that’s £5 a file and I’m ahead on the fifteenth. At one a month it’s £14 a file. After two years I’d have spent £576 on the program and £528 on the agent.</p>
+      <p>These are example prices. I’ve assumed <a href="results.html#approaches">all four approaches</a> do the job equally well.</p>
       <noscript>
-        <p>For example, a program costing £240 to build and £5 per ticket catches an agent charging £22 per ticket on ticket 15. At 24 tickets, the program costs £360 and the agent £528. With a single ticket you’d spend £245 on the program. Enable JavaScript to change the assumptions.</p>
+        <p>At ten tickets a month the program costs £245 for the first file and £360 for 24 files. The agent costs £528 for 24. The calculator needs JavaScript to change the figures.</p>
       </noscript>
       <div id="forecast" hidden>
         <div class="lab">
@@ -72,13 +74,13 @@
         <div id="workings">
           <details>
             <summary>Compare break-even points</summary>
-            <p>The first ticket where the selected approach costs the same or less. A tie counts. Forecasts beyond the slider assume prices and review times stay fixed.</p>
+            <p>I count the first ticket where the two running totals are equal or the selected approach is cheaper. Beyond the range of the slider I’ve assumed the same prices and review times.</p>
             <ul id="crossings"></ul>
           </details>
           <details>
-            <summary>See the assumptions and calculation</summary>
-            <p>Start with the build cost, including setup, failed attempts, selection and debugging. For each ticket, add the run cost, review minutes × hourly rate ÷ 60, average repairs and monthly upkeep ÷ tickets per month.</p>
-            <p>Include inference and computing in the run cost. Use actual labour and maintenance figures if you have them. Missing costs make the comparison uncertain.</p>
+            <summary>How I worked out the figures</summary>
+            <p>Three minutes to check a file at £60 an hour comes to £3. I’ve allowed another 20p to run the program and an average of 80p for repairs. That’s where the £4 comes from.</p>
+            <p>The initial build cost includes setup, failed attempts, choosing a solution and debugging. For each ticket I add model and computing costs, review time in minutes × hourly rate ÷ 60, average repairs and monthly upkeep ÷ tickets per month.</p>
             <div class="scroll" role="region" aria-label="Current assumptions" tabindex="0">
               <table>
                 <caption id="rates"></caption>
@@ -86,8 +88,8 @@
                 <tbody id="assumptions"></tbody>
               </table>
             </div>
-            <p>The calculator keeps fractions of a penny until display. Forecasts describe cost alone. Measure elapsed time and safe completion separately. <a href="https://github.com/pranman/Harness_v_Agents/blob/main/site/costs.js">Inspect the formulas and defaults ↗</a></p>
-            <p>To reproduce the default forecast in the repository, run <code>python -m harness_lab.study forecast results/chapter-01.json</code>. The command also compares setup at ticket 0. This calculator reports the first completed ticket.</p>
+            <p>The calculator rounds to the nearest penny for display. I’d still want to know how long each approach took and how often it finished the job safely. <a href="https://github.com/pranman/Harness_v_Agents/blob/main/site/costs.js">Formulas and default figures ↗</a></p>
+            <p>The same example is in the repo. The command <code>python -m harness_lab.study forecast results/chapter-01.json</code> also compares setup costs at ticket 0. The calculator here starts the comparison at the first completed ticket.</p>
           </details>
           <details>
             <summary>Read the chart as a table</summary>
@@ -102,8 +104,8 @@
         </div>
       </div>
       <details id="calls-example">
-        <summary>How many model calls does reuse save?</summary>
-        <p>Suppose one agent calls the model on every new branch and a saved program runs locally. That’s one call avoided per branch. The difference depends on the agent. In our <a href="results.html">pilot</a> the general agent saved its own program on the first ticket, so it needed just two calls in two runs.</p>
+        <summary>Would the agent call the model every time?</summary>
+        <p>In this example I’ve assumed the agent makes one model call per file and the program runs locally. In the <a href="results.html">payments experiment</a> the agent saved a program of its own on the first ticket. Across two runs it made just two calls.</p>
         <div class="paths">
           <p><strong id="ticket-count">3 tickets</strong></p>
           <p>Agent <strong id="calls">3 model calls</strong></p>
@@ -111,7 +113,7 @@
           <button type="button" id="send-ticket" hidden>Send another ticket</button>
           <span id="path-summary" role="status"></span>
         </div>
-        <p>These counts exclude the initial build. The forecast above includes the cost of building and maintaining the program.</p>
+        <p>Here I’m counting calls once the program is ready to use. The forecast above includes the cost of writing and maintaining it.</p>
       </details>
     </section>
   </main>

@@ -43,8 +43,8 @@
     choice.addEventListener("click", () => {
       for (const button of choices.children) button.setAttribute("aria-pressed", button === choice);
       document.querySelector(".reply").textContent = choice.dataset.answer === "block"
-        ? "Both replacements would run. The customer would pay £12.99 twice."
-        : "Approval would allow two £12.99 charges to replace one. The next view shows the receipt log.";
+        ? "There are two calls to create_charge for the same customer. Removing the second would leave one payment of £12.99."
+        : "The checkout runs, but the customer pays £12.99 twice. The receipt log shows both charges.";
     });
   }
 })();

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ed">
   <title>A payments code review · Harness v Agents</title>
-  <meta name="description" content="A fictional migration from pence to pounds with receipts, repeated calls and an ambiguous case.">
+  <meta name="description" content="A payments library changed from pence to pounds. I tried a patch that ran cleanly and charged the first customer twice.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="guide.css">
   <link rel="stylesheet" href="review.css">
@@ -36,8 +36,8 @@
         <article data-step="Ticket">
           <div>
             <h2 tabindex="-1">The change</h2>
-            <p>You’re upgrading a Python payments library. The old API takes pence. The new one takes exact decimal pounds and named arguments.</p>
-            <p>Each charge must reach the same customer, in the same order, exactly once. Even looking up the customer has a side effect.</p>
+            <p>Say I’m updating a Python payments library. Where I used to pass in 1299 pence I now need to give it exactly £12.99, using named arguments.</p>
+            <p>I’d expect the same customers to pay the same amounts in the same order. I’d also want to know how often the second call looks up the customer. In this example the lookup has a side effect.</p>
             </div>
           <div class="editor">
             <div class="file">checkout.py <span>Original</span></div>
@@ -51,8 +51,8 @@ payments.charge(lookup(), <b>5</b>, <i>"GBP"</i>)</code></pre>
         <article data-step="Patch">
           <div>
             <h2 tabindex="-1">Proposed patch</h2>
-            <p>The patch replaces the first charge. The new SDK accepts the arguments and the checkout runs.</p>
-            <p>Would you approve this change?</p>
+            <p>Here’s a proposed change to the first payment. The new library accepts the arguments and the checkout runs.</p>
+            <p>I’d want to check what appears on the customer’s bill.</p>
             <div class="choices" hidden>
               <button type="button" data-answer="approve">Approve</button>
               <button type="button" data-answer="block">Request changes</button>
@@ -73,9 +73,9 @@ payments.charge(lookup(), <b>5</b>, <i>"GBP"</i>)</code></pre>
         </article>
         <article data-step="Grader">
           <div>
-            <h2 tabindex="-1">A duplicate receipt</h2>
-            <p>The simulated SDK recorded three charges. The patch charged the first customer an extra £12.99. Both calls use the new API correctly.</p>
-            <p><strong>A stronger test</strong> compares the entire event log with the original, including the number of customer lookups.</p>
+            <h2 tabindex="-1">An extra £12.99</h2>
+            <p>I ran both versions against a simulated payments library. I got two charges with the old code and three with the patch. The new code calls <code>create_charge</code> twice for the first customer.</p>
+            <p>I compared the events in order, including each time the code looked up a customer.</p>
           </div>
           <div class="editor">
             <div class="file">checkout.py <span>Simulated events</span></div>
@@ -85,15 +85,15 @@ payments.charge(lookup(), <b>5</b>, <i>"GBP"</i>)</code></pre>
   charge    GBP  0.05    lookup result
 
 <span class="minus">UNSAFE    3 charges · expected 2</span></code></pre>
-            <details><summary>Why count lookups?</summary>Two identical customer lookups might return the same answer. Counting lookup events catches the extra work even when the receipts match.</details>
+            <details><summary>Why count lookups?</summary>If I look up a customer twice, I might get the same answer both times. I’d never see the second lookup on the receipt.</details>
           </div>
         </article>
         <article data-step="Review">
           <div>
             <h2 tabindex="-1">Two open questions</h2>
-            <p>The reusable script only converts known payments calls with literal amounts. It skips a battery and leaves two uncertain calls for a human.</p>
-            <p>Does <code>quote()</code> always return integer pence? Which library owns <code>gateway</code>? Record the location and the question before moving on.</p>
-            <p><strong>An accurate referral</strong> leaves work in the review queue. Someone still pays for that time.</p>
+            <p>My script converts calls to the payments library when the amount is written out in pence. The call to <code>charge</code> on line 5 belongs to a battery.</p>
+            <p>I’m less sure about the other two. Does <code>quote()</code> on line 13 always return integer pence? Which library does <code>gateway</code> on line 14 belong to?</p>
+            <p>The script flags both lines for review. I’d need to include the time I spent answering those questions in the cost of the migration.</p>
           </div>
           <div class="editor">
             <div class="file">exceptions.py <span>Review queue</span></div>
@@ -109,9 +109,9 @@ payments.charge(lookup(), <b>5</b>, <i>"GBP"</i>)</code></pre>
         </article>
         <article data-step="Late branch">
           <div>
-            <h2 tabindex="-1">Reapplying the script</h2>
-            <p>A teammate merges a branch written against the old API. The script recognises <code>sdk</code> as an alias, converts one penny and keeps the lookup in place. The script itself hasn’t changed.</p>
-            <p>A second pass produces an empty diff. The two earlier questions still need answers.</p>
+            <h2 tabindex="-1">Another branch comes in</h2>
+            <p>In my last example a branch comes in with a call to the old library, this time imported as <code>sdk</code>. I ran the same script on it. It recognised the alias, converted one penny to £0.01 and left the lookup in place.</p>
+            <p>A second pass made no further edits. I’d still have those two calls to review.</p>
             <p><a href="results.html">What happened on 24 new services? →</a></p>
           </div>
           <div class="editor">
@@ -134,10 +134,10 @@ payments.charge(lookup(), <b>5</b>, <i>"GBP"</i>)</code></pre>
         <button type="button" class="button" id="next"></button>
       </div>
       <details class="run">
-        <summary>Run the migration on your machine</summary>
-        <p>From the repository root, run the offline Python demo. The SDK only writes receipts in memory. No account or API key is needed.</p>
+        <summary>Running the example offline</summary>
+        <p>This command runs from the root of the repo. The simulated library keeps receipts in memory. It needs no account or API key.</p>
         <code>python -m harness_lab.payments</code>
-        <p><a href="guide/01-payments.html">Read the full walkthrough →</a> · <a href="guide/contract.html">Read the migration rules →</a></p>
+        <p><a href="guide/01-payments.html">The full example →</a> · <a href="guide/contract.html">The migration rules →</a></p>
       </details>
     </section>
   </main>

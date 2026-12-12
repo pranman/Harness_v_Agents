@@ -26,10 +26,10 @@
   followLink();
 
   const advice = {
-    stable: "Try a small script first. Freeze its rules, test the fresh case and count every referral. Keep it only if it meets the quality bar and saves enough time.",
-    once: "Make the focused fix and keep a regression test. Revisit the investment if a second independent ticket arrives.",
-    variable: "Give the agent a repeatable way to collect evidence and run the check. Ask a person to resolve new exceptions before expanding the rules.",
-    sensitive: "Automate the checks in a disposable copy. Keep a human approval step before any real change, and specify what should stop the trial."
+    stable: "I’d try a small script on the case I kept aside, without changing its rules. How often would I still need to step in, and how much time would I save if it got the job right?",
+    once: "For a one-off I’d fix the problem and keep the regression test. If another ticket came in, I’d look at how much of the first fix I could use again.",
+    variable: "I’d try automating the part that stays the same, like collecting the logs or running a test. I’d review a new exception before adding a rule for it.",
+    sensitive: "I’d run the checks on a disposable copy and agree when to stop the trial. I’d leave approval of any real change to a person."
   };
   function advise() {
     get("suggestion").textContent = advice[get("recurs").value];
@@ -69,7 +69,7 @@
     const sections = fields.map(field => field.labels[0].textContent + "\n" + field.value.trim());
     sections.unshift("Harness v Agents · Test plan");
     sections.push(get("recurs").selectedOptions[0].textContent + "\n" + get("suggestion").textContent);
-    sections.push("What to record\nSetup, execution, review, repairs and upkeep. Count automatic completions, referrals, failures and unsafe edits separately. Stop on an unsafe edit.");
+    sections.push("What to record\nTime and cost of setup, execution, review, repairs and upkeep. Separate counts for automatic completions, referrals, failures and unsafe edits. The trial stops on an unsafe edit.");
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([sections.join("\n\n") + "\n"], { type: "text/plain;charset=utf-8" }));
     link.download = "ticket-test-plan.txt";

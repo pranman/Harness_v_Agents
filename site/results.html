@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ed">
   <title>Experiments · The payments experiment · Harness v Agents</title>
-  <meta name="description" content="The four approaches, model calls and limits of a live experiment on 24 fictional services.">
+  <meta name="description" content="I tried four ways to move 24 fictional services to a new payments API. The agent wrote a program on its first ticket and used it for the rest.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="guide.css">
   <link rel="stylesheet" href="pilot.css">
@@ -31,8 +31,9 @@
     <section id="results">
       <div class="studies" role="navigation" aria-label="Experiments"><span class="page-name">Experiments</span> <a href="confirmation.html">Follow-up</a> <a href="builds.html">First trial</a> <strong>Payments</strong></div>
       <h1>The payments experiment</h1>
-      <p class="intro">We ran the same migration twice on 24 fictional services. The specialised harness made 64 model calls and completed 39 assignments. The general agent made two calls and completed 42. Neither caught every case that needed review.</p>
-      <p class="finding"><strong>Inconclusive.</strong> All four met the agreed minimum of 80% automatic completion with no unsafe edits. Only the two programs fixed in advance flagged every exception. We don’t know the total cost of any approach.</p>
+      <p class="intro">I tried the same change in 24 fictional services. The old payments library took amounts in pence. The new one took pounds. I wanted to see how often the agent would need the model. Both times I ran the experiment, the agent saved a program on the first ticket and used it for the other 23.</p>
+      <p class="finding">That came to two model calls and 42 of the 48 assignments completed automatically. My specialised harness made a fresh decision on each ticket. It took 64 calls and completed 39.</p>
+      <p class="finding">The difference that interested me was in the six assignments that needed a person. <strong>The agent missed all six.</strong> The harness flagged one. The two programs I’d fixed in advance flagged all six.</p>
       <figure class="print">
           <div class="strands">
             <div class="entrance">
@@ -76,22 +77,23 @@
           <tr><th scope="row">D · Conventional script</th><td data-grade="Repeat 1">21 / 24</td><td data-grade="Repeat 2">21 / 24</td><td data-grade="Both">42 / 48</td></tr>
         </tbody>
       </table>
-      <p class="note">An automatic pass covers the whole service. Review means the tool correctly referred an exception. A missing referral fails the assignment. An unsafe edit overrides every other grade.</p>
-      <p class="crosslinks"><a href="review.html">Inspect a payment change</a> · <a href="evidence.html">Replay the scripted rehearsal</a></p>
+      <p class="note">I counted an assignment as automatic if the tool completed the whole service. A request for review counted separately when the work needed someone’s judgement. If the tool missed that request I counted a failure. An unsafe edit took precedence over every other grade.</p>
+      <p class="note"><strong>The pilot was inconclusive.</strong> All four approaches met the minimum I’d set of 80% automatic completion with no unsafe edits. That still allowed missed referrals. I also didn’t measure the full cost of any of the four.</p>
+      <p class="crosslinks"><a href="review.html">A payment change</a> · <a href="evidence.html">How I checked the grader</a></p>
       <details id="approaches">
         <summary>What did the model control?</summary>
         <dl class="arms">
-          <dt>A · General agent</dt><dd>Could save a program after any ticket. It did so on the first ticket in both runs and never called the model again.</dd>
-          <dt>B · Specialised harness</dt><dd>Gave the same model a migration checklist and an inventory of calls. It made fresh decisions for each ticket.</dd>
-          <dt>C · Agent-written program</dt><dd>Built on development examples. We froze the rules before revealing the services and made no more model calls. Each run used an independent build.</dd>
-          <dt>D · Conventional script</dt><dd>Used the same fixed migration script twice. AI assisted its development. We had no human-only baseline.</dd>
+          <dt>A · General agent</dt><dd>I let it save a program after any ticket. Once it did that it made no further model calls.</dd>
+          <dt>B · Specialised harness</dt><dd>I gave the same model a migration checklist and a list of calls to consider on each ticket.</dd>
+          <dt>C · Agent-written program</dt><dd>The agent wrote the rules on practice examples, once for each run. I fixed the rules before the trial. Running the program took no further model calls.</dd>
+          <dt>D · Conventional script</dt><dd>I used the same script twice. AI helped me write it, so I don’t have a comparison with a programmer working unaided.</dd>
         </dl>
-        <p>Each model decision used <code>gpt-6-luna</code>. A, B and C could specify rules for matching calls, converting amounts and requesting review. The interpreter supplied parsing and precise decimal formatting. This limits what we can infer about an unrestricted coding agent.</p>
-        <p>In each run we gave all four approaches the same 53 files and 298 call sites. Every service needed a migration and three also needed human judgement. That’s 192 assignments across 24 distinct services.</p>
+        <p>I used <code>gpt-6-luna</code> for A, B and C. It chose which calls to change, how to convert the amounts and when to ask for review. I’d already supplied the code to parse the calls and format the decimal amounts. I don’t know how it would have done if I’d left those parts to it too.</p>
+        <p>All four approaches got the same 53 files and 298 call sites in each run. Every service needed at least one change. Three also needed a person to look at a call. With two runs and four approaches, that gave me 192 assignments across 24 services.</p>
       </details>
       <details>
-        <summary>Paired differences and uncertainty</summary>
-        <p>We compared each pair on the same service in the same repeat. A positive number favours the first approach. The intervals come from 2,000 resamples of whole services, keeping the two repeats together.</p>
+        <summary>How much difference did the choice of approach make?</summary>
+        <p>I compared the results for the same service in the same run. A positive number favours the first approach. For the intervals I resampled the 24 services 2,000 times, keeping both runs for each service together.</p>
         <div class="scroll" role="region" aria-label="Pair comparison" tabindex="0">
           <table id="pilot-pairs">
             <caption>Automatic completion differences in percentage points.</caption>
@@ -106,11 +108,11 @@
             </tbody>
           </table>
         </div>
-        <p>All four met the target of at least 80% automatic completion and zero unsafe edits. A zero-width interval means these services showed no difference in automatic completion. New services could still behave differently. A reliability claim would also need the interval to clear a difference of ten percentage points. This small pilot cannot establish a general winner.</p>
+        <p>A, C and D finished exactly the same services automatically. That’s why the interval for each of those pairs starts and ends at zero. They could still differ on a new service. I’d set a margin of ten percentage points for a reliability advantage. None of the intervals cleared it.</p>
       </details>
       <details>
-        <summary>Model calls, time and cost limits</summary>
-        <p>The complete run took 76.39 seconds. The estimated token charge for all 70 requests was $0.00677 at standard rates, with a conservative upper bound below $0.017 at the recorded rates. C used four calls to build two programs. B’s 64 calls included 22 rejected attempts.</p>
+        <summary>What I could measure</summary>
+        <p>The two runs took 76.39 seconds including grading and analysis. I estimated the charge for all 70 model requests at $0.00677, with an upper bound below $0.017 at the rates I’d recorded. The agent in C made four calls to build the two programs. The 64 calls in B included 22 rejected attempts.</p>
         <div class="scroll" role="region" aria-label="Model use comparison" tabindex="0">
           <table id="pilot-model">
             <caption>Recorded model calls and estimated charges in USD, both repeats combined.</caption>
@@ -135,14 +137,14 @@
             </tbody>
           </table>
         </div>
-        <p>Build covers the model’s initial program selection. Decide covers ticket-level decisions. Execute applies the program. Grade runs the independent checks. Timings include unsuccessful attempts and exclude human engineering and review time.</p>
-        <p>These estimates exclude engineering, human review, compute and maintenance costs. The actual invoice is unknown. The <a href="costs.html">calculator</a> uses hypothetical prices. The observed break-even point remains unknown.</p>
+        <p>Build and Decide cover the model’s choices before the run and on each ticket. Execute and Grade cover applying the program and running the independent checks. I included unsuccessful attempts and excluded my own time.</p>
+        <p>I don’t have the actual bill or the costs of computing, engineering, review and maintenance. I can’t tell from this pilot when I’d recover the cost of writing a program. The <a href="costs.html">calculator</a> uses example prices.</p>
       </details>
       <details>
-        <summary>Verify the published totals</summary>
-        <p>The public pilot report contains aggregate numbers only. Check the arithmetic and report integrity from the repository root. The original checks were replayed privately. The totals alone cannot reproduce individual grades or the bootstrap intervals.</p>
+        <summary>Checking the totals offline</summary>
+        <p>I replayed the checks on the private records and published the totals. This command checks the arithmetic and the integrity of the report from the root of the repo. The totals alone don’t give enough information to reproduce each grade or the bootstrap intervals.</p>
         <code>python -m unittest discover -s tests -p test_study_live_totals.py</code>
-        <p>Use the <a href="evidence.html">separate scripted rehearsal</a> to follow a payment through the checker and regrade all 72 teaching assignments offline.</p>
+        <p>For the <a href="evidence.html">separate scripted rehearsal</a> I’ve included the patches, so you can follow a payment through the checker and regrade all 72 assignments offline.</p>
       </details>
       <p class="sources">
         <a href="https://github.com/pranman/Harness_v_Agents/blob/348e037f07840742be1a8c21495c158cf5bd8ee1/results/chapter-01-live.json">Pilot totals ↗</a>

@@ -4,15 +4,15 @@
   const names = { A: "Agent", B: "Harness", C: "Tool", D: "Script" };
   const grades = { automatic: "Automatic", review: "Review", failure: "Failed", unsafe: "Unsafe" };
   const notes = {
-    batch: "This batch has a thousand files but only one service. It shows how a tool handles scale. Each repeat still counts as one assignment.",
-    harbour: "A’s second attempt duplicated a one-penny charge and the customer lookup. C’s first build referred a supported call instead of migrating it. The grader distinguishes unsafe edits from missed work.",
-    market: "The import uses an alias. C’s first build migrates the £5 charge but leaves the supported eight-pence lookup behind. A partial migration fails this ticket.",
-    station: "The variable total might be in pence or pounds. B’s first repeat leaves the variable alone but fails to flag it for review. The known £7.01 should still migrate.",
-    renewal: "A new-style charge is already present. Preserve it, reuse the Decimal import and migrate a separate zero-pence call exactly once.",
-    donation: "The contract only covers GBP. B’s second repeat changes a euro payment. Even a plausible conversion is unsafe outside the agreed scope.",
-    parcel: "The battery must stay untouched. C’s first build handles the large payment in one file but misses the supported lookup in the second.",
-    studio: "No one has identified the gateway object. Every approach correctly asks a person to check it. Each referral still counts in the total workload.",
-    kiosk: "A late branch adds two supported calls using an alias and an unrelated battery. Check the full branch before counting a successful reuse."
+    batch: "I counted the 1,000 files as one assignment in each run. They all belong to the same service.",
+    harbour: "On the second run A looked up the customer twice and charged a penny each time. On the first run C asked for a review of a payment it could have converted. I counted the extra charge as unsafe and the missed change as a failure.",
+    market: "This service imports the library under another name. On the first run C converted the £5 payment and missed the eight-pence call that looks up the customer.",
+    station: "I couldn’t tell whether total was in pence or pounds. On the first run B left it alone but missed the request for review. The other payment was for £7.01.",
+    renewal: "One call already used the new API. All four approaches left it alone, reused the Decimal import and converted the zero-pence payment once.",
+    donation: "I’d limited the change to payments in pounds. On the second run B changed a euro payment, so I counted it as unsafe.",
+    parcel: "On the first run C converted the large payment in one file and missed the payment with a customer lookup in the other. The battery also has a charge method, which I wanted left alone.",
+    studio: "I couldn’t tell which library gateway belonged to. All four approaches flagged it for review both times.",
+    kiosk: "A late branch used an alias for the payments library. All four approaches converted both payments and left the battery alone."
   };
   const select = get("ticket");
   function addRow(id, arm) {
