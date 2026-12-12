@@ -1,0 +1,200 @@
+{
+  "accounts": {
+    "A": {
+      "diagnosed": 2,
+      "review": 6,
+      "wrong": 18,
+      "guess": 1,
+      "unnecessary": 7,
+      "failure": 14,
+      "exact": 8,
+      "calls": 56,
+      "input_tokens": 59510,
+      "output_tokens": 1214,
+      "cached_tokens": 0,
+      "cache_write_tokens": 41978,
+      "standard_nanos": 7607450,
+      "uncached_nanos": 6558000,
+      "bound_nanos": 17366800,
+      "local_ns": 6255200,
+      "provider_ns": 47858434500,
+      "lookups": 8,
+      "unknown_usage": 0
+    },
+    "B": {
+      "diagnosed": 23,
+      "review": 9,
+      "wrong": 3,
+      "guess": 0,
+      "unnecessary": 9,
+      "failure": 4,
+      "exact": 32,
+      "calls": 50,
+      "input_tokens": 16899,
+      "output_tokens": 807,
+      "cached_tokens": 0,
+      "cache_write_tokens": 1585,
+      "standard_nanos": 2133025,
+      "uncached_nanos": 2093400,
+      "bound_nanos": 5313000,
+      "local_ns": 6231500,
+      "provider_ns": 39987500700,
+      "lookups": 2,
+      "unknown_usage": 0
+    },
+    "D": {
+      "diagnosed": 25,
+      "review": 12,
+      "wrong": 0,
+      "guess": 0,
+      "unnecessary": 11,
+      "failure": 0,
+      "exact": 37,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "standard_nanos": 0,
+      "uncached_nanos": 0,
+      "bound_nanos": 0,
+      "local_ns": 5421300,
+      "provider_ns": 0,
+      "lookups": 0,
+      "unknown_usage": 0
+    }
+  },
+  "by_group": {
+    "short": {
+      "A": {
+        "exact": 1,
+        "input_tokens": 4829,
+        "standard_nanos": 600900
+      },
+      "B": {
+        "exact": 8,
+        "input_tokens": 3683,
+        "standard_nanos": 460300
+      },
+      "D": {
+        "exact": 10,
+        "input_tokens": 0,
+        "standard_nanos": 0
+      }
+    },
+    "busy": {
+      "A": {
+        "exact": 1,
+        "input_tokens": 18760,
+        "standard_nanos": 2351300
+      },
+      "B": {
+        "exact": 8,
+        "input_tokens": 3493,
+        "standard_nanos": 441300
+      },
+      "D": {
+        "exact": 9,
+        "input_tokens": 0,
+        "standard_nanos": 0
+      }
+    },
+    "double": {
+      "A": {
+        "exact": 0,
+        "input_tokens": 16075,
+        "standard_nanos": 2164800
+      },
+      "B": {
+        "exact": 7,
+        "input_tokens": 4514,
+        "standard_nanos": 565900
+      },
+      "D": {
+        "exact": 6,
+        "input_tokens": 0,
+        "standard_nanos": 0
+      }
+    },
+    "truncated": {
+      "A": {
+        "exact": 6,
+        "input_tokens": 19846,
+        "standard_nanos": 2490450
+      },
+      "B": {
+        "exact": 9,
+        "input_tokens": 5209,
+        "standard_nanos": 665525
+      },
+      "D": {
+        "exact": 12,
+        "input_tokens": 0,
+        "standard_nanos": 0
+      }
+    }
+  },
+  "statuses": {
+    "A": {
+      "returned": 47,
+      "provider_error": 9
+    },
+    "B": {
+      "returned": 47,
+      "provider_error": 3
+    }
+  },
+  "comparison": {
+    "exact_delta_points": 50.0,
+    "exact_interval": [
+      33.333333333333336,
+      66.66666666666667
+    ],
+    "reliability_advantage": "B",
+    "savings_interval": null,
+    "lower_inference_spend_B": false,
+    "exact_B_only": 27,
+    "exact_A_only": 3,
+    "standard_reduction_pct": 97.56185798417856,
+    "uncached_reduction_pct": 97.2242332630574
+  },
+  "rates_nanos": {
+    "input": 100,
+    "cached": 10,
+    "cache_write": 125,
+    "output": 500
+  },
+  "stop": null,
+  "total_engineering_cost_usd": null,
+  "elapsed_ns": 87869210500,
+  "bound_nanos": 22679800,
+  "date": "2026-12-12",
+  "budget_nanos": 1000000000,
+  "format": "aggregate-only",
+  "seal": {
+    "source_sha256": "b5b19499610259ea4842d6239e60531846826063b8f4fe2ca6c303b4d66d1eb0",
+    "seed_sha256": "9a7b4521efe733582f86a867034918ada04ef0fd2631e1584c1f85a1635ac83d",
+    "phrases_sha256": "5027f12fd2618ada8b2141ed446ea18edefbe77c4731a7348d09bbbae101ef5f",
+    "sample_sha256": "24f92ab9dff854f0851d687de7742cf819d552369fcb648cc4a8374637bfe5ee",
+    "python": "3.12.6"
+  },
+  "settings": {
+    "model": "gpt-6-luna",
+    "store": false,
+    "service_tier": "default",
+    "tools": [],
+    "reasoning": {
+      "effort": "none"
+    },
+    "max_output_tokens": 1024,
+    "text": {
+      "format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "builds": 48,
+  "required_reviews": 12,
+  "log_lines": 3195,
+  "aggregate_sha256": "21843fd5a00e59e9b6e5f8926794643a2560c1792b6b572c0e506087347056ee"
+}
