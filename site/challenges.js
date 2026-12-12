@@ -1,22 +1,5 @@
 (() => {
   const get = id => document.getElementById(id);
-  const menu = get("menu");
-  const nav = get("navigation");
-  menu.hidden = false;
-  nav.classList.add("collapsible");
-  function openMenu(open) {
-    menu.setAttribute("aria-expanded", open);
-    nav.classList.toggle("expanded", open);
-  }
-  menu.addEventListener("click", () => openMenu(!nav.classList.contains("expanded")));
-  nav.addEventListener("click", () => openMenu(false));
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && nav.classList.contains("expanded")) {
-      openMenu(false);
-      menu.focus();
-    }
-  });
-
   const topics = document.querySelector(".topics");
   const filters = topics.querySelectorAll("button");
   const chapters = Array.from(document.querySelectorAll(".chapter"));
@@ -27,7 +10,7 @@
       chapter.hidden = selected !== filters[0] && chapter.dataset.topic !== selected.textContent;
       if (!chapter.hidden) matches++;
     }
-    get("match-count").textContent = matches + " chapters";
+    get("match-count").textContent = matches + (matches === 1 ? " chapter" : " chapters");
   }
   topics.hidden = false;
   for (const button of filters) button.addEventListener("click", () => filter(button));
@@ -72,7 +55,7 @@
       edited = false;
       get("work").focus({preventScroll: true});
       get("plan").scrollIntoView({block: "start"});
-      get("plan-status").textContent = "Example loaded. Adapt it to your own ticket.";
+      get("plan-status").textContent = "Example copied to this draft.";
     });
   }
 

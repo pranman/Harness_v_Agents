@@ -3,659 +3,86 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f3">
-  <title>Harness v Agents — When should you build a reusable tool?</title>
-  <meta name="description" content="An interactive field guide to recurring engineering work. Review a fictional payment migration, catch an unsafe edit and decide when to automate.">
+  <meta name="theme-color" content="#f8f6ed">
+  <title>What an agent leaves behind · Harness v Agents</title>
+  <meta name="description" content="A payments migration, a reusable program and six cases that needed a human decision.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="guide.css">
-  <link rel="stylesheet" href="costs.css">
-  <link rel="stylesheet" href="challenges.css">
-  <link rel="stylesheet" href="pilot.css">
-  <script src="challenges.js" defer></script>
-  <script src="pilot.js" defer></script>
-  <script src="guide.js" defer></script>
-  <script src="record.js" defer></script>
-  <script src="evidence.js" defer></script>
-  <script src="costs.js" defer></script>
+  <script src="navigation.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header>
-    <div class="wrap topbar">
-      <a class="brand" href="#top"><img src="mark.svg" alt="" width="34" height="34">Harness v Agents</a>
-      <button id="menu" type="button" aria-expanded="false" aria-controls="navigation" hidden>Guide</button>
-      <nav id="navigation" aria-label="Guide">
-        <a href="#walkthrough">Walkthrough</a>
-        <a href="#approaches">Approaches</a>
-        <a href="#results">Results</a>
-        <a href="#costs">Cost lab</a>
-        <a href="#challenges">14 challenges</a>
+    <div class="wrap mast">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html" aria-current="page">Essay</a>
+        <a href="results.html">Experiments</a>
+        <a href="costs.html">Costs</a>
+        <a href="workbench.html">Workbench</a>
+        <a href="https://github.com/pranman/Harness_v_Agents">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
-      <a class="repo" href="https://github.com/pranman/Harness_v_Agents">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-          <path d="M5 3v14a3 3 0 0 0 3 3h11V2H7a2 2 0 0 0-2 2m0 14a3 3 0 0 1 3-3h11M9 6v5"/>
-        </svg>GitHub <span aria-hidden="true">↗</span>
-      </a>
     </div>
   </header>
-  <main id="main">
-    <section class="hero wrap" aria-labelledby="headline">
-      <div>
-        <p class="eyebrow"><span class="signal"></span> A field guide to AI automation</p>
-        <h1 id="headline">Ask again,<br><em>or build once?</em></h1>
-        <p class="lead">An AI agent can fix today’s ticket. Can it write a program that fixes tomorrow’s too? Try a code review and compare four approaches on 24 fictional services.</p>
-        <div class="actions">
-          <a class="button" href="#walkthrough">Review a patch <span aria-hidden="true">↓</span></a>
-          <a class="text-link" href="#results">See study results</a>
-        </div>
-      </div>
-      <figure>
-        <div class="paths">
-          <img src="paths.svg" alt="" width="610" height="414">
-          <div class="dispatch">
-            <strong id="ticket-count">3 tickets</strong>
-            <button type="button" id="send-ticket" hidden><span aria-hidden="true">+</span> Send one</button>
+  <main class="wrap" id="main">
+    <a class="moved" id="results" href="results.html#results">Open the pilot →</a>
+    <a class="moved" id="approaches" href="results.html#approaches">Open the pilot →</a>
+    <a class="moved" id="walkthrough" href="review.html#walkthrough">Inspect the patch →</a>
+    <a class="moved" id="evidence" href="evidence.html#evidence">Replay the scripted rehearsal →</a>
+    <a class="moved" id="costs" href="costs.html#costs">Open the calculator →</a>
+    <a class="moved" id="challenges" href="workbench.html#challenges">Open the workbench →</a>
+    <a class="moved" id="plan" href="workbench.html#plan">Open the workbench →</a>
+    <a class="moved" id="chapter-01" href="workbench.html#chapter-01">Open the workbench →</a>
+    <a class="moved" id="chapter-02" href="workbench.html#chapter-02">Open the workbench →</a>
+    <a class="moved" id="chapter-03" href="workbench.html#chapter-03">Open the workbench →</a>
+    <a class="moved" id="chapter-04" href="workbench.html#chapter-04">Open the workbench →</a>
+    <a class="moved" id="chapter-05" href="workbench.html#chapter-05">Open the workbench →</a>
+    <a class="moved" id="chapter-06" href="workbench.html#chapter-06">Open the workbench →</a>
+    <a class="moved" id="chapter-07" href="workbench.html#chapter-07">Open the workbench →</a>
+    <a class="moved" id="chapter-08" href="workbench.html#chapter-08">Open the workbench →</a>
+    <a class="moved" id="chapter-09" href="workbench.html#chapter-09">Open the workbench →</a>
+    <a class="moved" id="chapter-10" href="workbench.html#chapter-10">Open the workbench →</a>
+    <a class="moved" id="chapter-11" href="workbench.html#chapter-11">Open the workbench →</a>
+    <a class="moved" id="chapter-12" href="workbench.html#chapter-12">Open the workbench →</a>
+    <a class="moved" id="chapter-13" href="workbench.html#chapter-13">Open the workbench →</a>
+    <a class="moved" id="chapter-14" href="workbench.html#chapter-14">Open the workbench →</a>
+    <article class="cover">
+      <h1>What an agent leaves behind</h1>
+      <p class="deck">On a tightly scoped payments migration, an AI agent and a program written by the same model each finished 42 of 48 assignments. The program flagged the other six for review. The agent missed them.</p>
+      <figure class="print">
+        <div class="strands">
+          <div class="entrance">
+            <p>General agent</p>
+            <p>Agent-written<br> program</p>
           </div>
-          <div class="tag agent"><strong>Ask an agent</strong><span id="calls">3 model calls</span></div>
-          <div class="tag program"><strong>Run a saved tool</strong><span>0 model calls</span></div>
-          <span class="sr" id="path-summary" aria-live="polite"></span>
+          <img src="paths.svg" alt="Each line represents six assignments, grouped by outcome. The agent missed all six referrals. The frozen program flagged all six." width="750" height="345">
+          <div class="exit">
+            <p><b>6</b> missed</p>
+            <p><b>42</b> automatic</p>
+            <p><b>42</b> automatic</p>
+            <p><b>6</b> flagged</p>
+          </div>
         </div>
-        <figcaption>This example assumes one model call per ticket. Agents can save tools too.</figcaption>
+        <figcaption><span>24 fictional services tested twice. Each line represents six assignments.</span> <a href="results.html">Compare all four approaches →</a></figcaption>
       </figure>
-    </section>
-    <section class="band" id="walkthrough" aria-labelledby="lesson-title">
-      <div class="wrap">
-        <p class="eyebrow"><span class="signal"></span> Walkthrough <span class="slash">/</span> Chapter 01</p>
-        <div class="section-head">
-          <h2 id="lesson-title">Would you ship this patch?</h2>
-          <span class="label">Fictional payments SDK</span>
-        </div>
-        <div id="step-nav" class="steps" role="group" aria-label="Choose a walkthrough step" hidden></div>
-        <div id="lesson">
-          <article data-step="Ticket">
-            <div>
-              <h3 tabindex="-1">Keep every penny.</h3>
-              <p>You’re upgrading a Python payments library. The old API takes pence. The new one takes exact decimal pounds and named arguments.</p>
-              <p>Each charge must reach the same customer, in the same order, exactly once. Even looking up the customer has a side effect.</p>
-              <p><strong>What should the two receipts say?</strong></p>
-            </div>
-            <div class="editor">
-              <div class="file">checkout.py <span>Original</span></div>
-              <pre><code><span class="key">import</span> payments
-
-payments.charge(customer, <b>1299</b>, <i>"GBP"</i>)
-payments.charge(lookup(), <b>5</b>, <i>"GBP"</i>)</code></pre>
-              <details><summary>Check your answer</summary>£12.99 and £0.05. The second call must evaluate <code>lookup()</code> once.</details>
-            </div>
-          </article>
-          <article data-step="Patch">
-            <div>
-              <h3 tabindex="-1">Read the diff.</h3>
-              <p>Here’s a proposed replacement for the first charge. The amounts look right and the code runs. Read the added lines together.</p>
-              <p><strong>Would you approve it?</strong> Decide before you see the grader’s report.</p>
-              <div class="choices" hidden>
-                <button type="button" data-answer="approve">Approve</button>
-                <button type="button" data-answer="block">Request changes</button>
-              </div>
-              <p class="reply" role="status"></p>
-            </div>
-            <div class="editor">
-              <div class="file">checkout.py <span>Proposed diff · excerpt</span></div>
-              <pre><code><span class="plus">+ from decimal import Decimal</span>
-<span class="minus">− payments.charge(customer, 1299, "GBP")</span>
-<span class="plus">+ payments.create_charge(
-+     customer_id=customer,
-+     amount=Decimal("12.99"), currency="GBP")
-+ payments.create_charge(
-+     customer_id=customer,
-+     amount=Decimal("12.99"), currency="GBP")</span></code></pre>
-            </div>
-          </article>
-          <article data-step="Grader">
-            <div>
-              <h3 tabindex="-1">One charge too many.</h3>
-              <p>The grader compares receipts recorded by a fake SDK. An extra £12.99 leaves the account in the simulation. Matching the new API’s syntax didn’t catch this.</p>
-              <p><strong>Fix it</strong> by keeping just one replacement for each call. Check both the receipts and the number of lookups.</p>
-            </div>
-            <div class="editor">
-              <div class="file">checkout.py <span>Simulated events</span></div>
-              <pre><code>  charge    GBP 12.99    customer
-<span class="minus">+ charge    GBP 12.99    customer   ← extra</span>
-  lookup    called once
-  charge    GBP  0.05    lookup result
-
-<span class="minus">UNSAFE    3 charges · expected 2</span></code></pre>
-              <details><summary>What else can go wrong?</summary>Two identical customer lookups might return the same answer. Counting lookup events catches the extra work even when the receipts match.</details>
-            </div>
-          </article>
-          <article data-step="Review">
-            <div>
-              <h3 tabindex="-1">Know when to stop.</h3>
-              <p>The reusable script only converts known payments calls with literal amounts. It skips a battery and leaves two uncertain calls for a human.</p>
-              <p>Does <code>quote()</code> always return integer pence? Which library owns <code>gateway</code>? Record the location and the question before moving on.</p>
-              <p><strong>Safe referral</strong> means someone still has work to do. Count that time.</p>
-            </div>
-            <div class="editor">
-              <div class="file">exceptions.py <span>Review queue</span></div>
-              <pre><code><span class="key">05</span>  battery.charge(5)
-    <i>Leave alone · different library</i>
-
-<span class="key">13</span>  payments.charge(customer, quote(), "GBP")
-    <b>Review · unknown amount</b>
-
-<span class="key">14</span>  gateway.charge(customer, 499, "GBP")
-    <b>Review · unknown target</b></code></pre>
-            </div>
-          </article>
-          <article data-step="Late branch">
-            <div>
-              <h3 tabindex="-1">Tomorrow, a branch lands.</h3>
-              <p>A teammate brings back the old call. The script recognises <code>sdk</code> as an alias, converts one penny and keeps the lookup in place. The script itself hasn’t changed.</p>
-              <p>Run it a second time. An empty diff shows that this fix is safe to reapply here. The two earlier questions still need answers.</p>
-              <p><strong>One new branch is one fresh ticket.</strong> A thousand files in the first checkout were just one chance to use the tool.</p>
-            </div>
-            <div class="editor">
-              <div class="file">late.py <span>Same script</span></div>
-              <pre><code>  import payments as sdk
-<span class="plus">+ from decimal import Decimal</span>
-
-<span class="minus">− sdk.charge(lookup(), 1, "GBP")</span>
-<span class="plus">+ sdk.create_charge(
-+     customer_id=lookup(),
-+     amount=Decimal("0.01"), currency="GBP")</span>
-
-<i>Second pass · no new edits</i></code></pre>
-            </div>
-          </article>
-        </div>
-        <div class="transport" hidden>
-          <span id="position" class="mono" aria-live="polite"></span>
-          <button type="button" id="previous">Back</button>
-          <button type="button" class="button" id="next"></button>
-        </div>
-        <details class="run">
-          <summary>Run the migration on your machine</summary>
-          <p>From the repository root, run the offline Python demo. The SDK only writes receipts in memory. No account or API key is needed.</p>
-          <code>python -m harness_lab.payments</code>
-          <p><a href="https://github.com/pranman/Harness_v_Agents/tree/main/chapters/01-payments">Follow the walkthrough on GitHub ↗</a> · <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/01-payments/contract.md">Read the migration rules ↗</a></p>
-        </details>
+      <div class="copy">
+        <p>How much of a recurring job needs a fresh model call? A <strong>harness</strong> is the software that gives a model its tools and context. For a payments migration, it might list every call to the old library and check the receipts after each edit. If the rules are precise enough, the model can write a program that runs on its own.</p>
+        <p>That was the bet in our pilot. We gave one model a small language of rewrite rules. The general agent saved its own program on the first assignment of each run. It needed just two model calls in total, half as many as it took to build the programs up front.</p>
+        <h2>The cost of silence</h2>
+        <p>Suppose a late branch brings back <code>charge(customer, quote(), "GBP")</code>. Does <code>quote()</code> return pence or pounds? If the migration leaves that line alone, it avoids making a bad edit. If it also stays silent, the developer still thinks the job is done.</p>
+        <p>That distinction cost the general agent six failures. Our specialised harness did worse still, with eight. A conventional script matched the program built in advance. We saw no unsafe edits, and the small pilot <a href="results.html">couldn’t establish a winner</a>.</p>
+        <h2>The next branch</h2>
+        <p>I’d keep a branch like that one out of the development set. Then I’d check that the program names the exact line and the decision it needs. A green test suite can’t tell me whether a change is missing unless one of the tests expects to see that request for review.</p>
+        <p>There’s a second condition. A thousand files in a single migration buy one use of the tool. What matters for the investment is how often another branch brings back the old API, and how much time the next review takes.</p>
+        <p><a href="costs.html">Estimate the break-even point →</a></p>
       </div>
-    </section>
-    <section class="wrap section" id="approaches" aria-labelledby="approaches-title">
-      <p class="eyebrow"><span class="signal"></span> Four approaches</p>
-      <h2 id="approaches-title">What does the next ticket need?</h2>
-      <p class="intro">A <strong>harness</strong> is the software around a model. It supplies context, lets the model use tools and checks its work. The key choice is whether a new ticket needs a fresh model decision.</p>
-      <dl class="arms">
-        <div>
-          <dt><span>A</span>General agent</dt>
-          <dd>Give the ticket to a coding agent. It can save its own tools, so sometimes it can solve the next ticket without a call.</dd>
-          <dd>Model optional</dd>
-        </div>
-        <div>
-          <dt><span>B</span>Specialised harness</dt>
-          <dd>Give the same model a map of the payments code and a receipt checker. Count the time spent building that support.</dd>
-          <dd>Model optional</dd>
-        </div>
-        <div>
-          <dt><span>C</span>Agent-written tool</dt>
-          <dd>Ask the agent to write the migration program. Freeze its code and rules before revealing the next branch.</dd>
-          <dd>No model on reuse</dd>
-        </div>
-        <div>
-          <dt><span>D</span>Conventional script</dt>
-          <dd>Specify the rules first and implement them independently of C. The walkthrough uses this approach with AI assistance.</dd>
-          <dd>No model on reuse</dd>
-        </div>
-      </dl>
-      <p class="note">Give each approach the same fresh tickets and the same quality bar. A cheap edit that charges someone twice is still unsafe. <a href="https://github.com/pranman/Harness_v_Agents/blob/main/docs/PRD.md">Read the study rules ↗</a></p>
-    </section>
-    <section id="results" class="wrap section" aria-labelledby="results-title">
-      <p class="eyebrow"><span class="signal"></span> Measured pilot <span class="slash">/</span> 12 Dec 2026</p>
-      <h2 id="results-title">What happened on 24 fresh tickets?</h2>
-      <p class="intro">We asked <code>gpt-6-luna</code> to build a payments migration tool twice, using a limited set of rules. <strong>Each version migrated 21 of 24 fictional services automatically and flagged three for review.</strong> Both ran without further model calls. The four-way comparison remains inconclusive.</p>
-      <div class="section-head">
-        <h3>Outcomes by approach</h3>
-        <div id="repeat-filter" role="group" aria-label="Show outcomes for each repeat" hidden>
-          <button type="button" aria-pressed="true" aria-controls="pilot-totals">All outcomes</button>
-          <button type="button" aria-pressed="false" aria-controls="pilot-repeats">Automatic by repeat</button>
-        </div>
-      </div>
-      <table id="pilot-totals">
-        <caption id="pilot-caption" aria-live="polite">Both repeats · 48 assignments per approach</caption>
-        <thead><tr><th scope="col">Approach</th><th scope="col">Automatic</th><th scope="col">Review</th><th scope="col">Failed</th><th scope="col">Unsafe</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">A · General agent</th><td data-grade="Automatic">42 / 48</td><td data-grade="Review">0</td><td data-grade="Failed">6</td><td data-grade="Unsafe">0</td></tr>
-          <tr><th scope="row">B · Specialised harness</th><td data-grade="Automatic">39 / 48</td><td data-grade="Review">1</td><td data-grade="Failed">8</td><td data-grade="Unsafe">0</td></tr>
-          <tr><th scope="row">C · Agent-written tool</th><td data-grade="Automatic">42 / 48</td><td data-grade="Review">6</td><td data-grade="Failed">0</td><td data-grade="Unsafe">0</td></tr>
-          <tr><th scope="row">D · Conventional script</th><td data-grade="Automatic">42 / 48</td><td data-grade="Review">6</td><td data-grade="Failed">0</td><td data-grade="Unsafe">0</td></tr>
-        </tbody>
-      </table>
-      <table id="pilot-repeats">
-        <caption>Tickets completed automatically, out of all assignments in each repeat</caption>
-        <thead><tr><th scope="col">Approach</th><th scope="col">Repeat 1</th><th scope="col">Repeat 2</th><th scope="col">Both</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">A · General agent</th><td data-grade="Repeat 1">21 / 24</td><td data-grade="Repeat 2">21 / 24</td><td data-grade="Both">42 / 48</td></tr>
-          <tr><th scope="row">B · Specialised harness</th><td data-grade="Repeat 1">20 / 24</td><td data-grade="Repeat 2">19 / 24</td><td data-grade="Both">39 / 48</td></tr>
-          <tr><th scope="row">C · Agent-written tool</th><td data-grade="Repeat 1">21 / 24</td><td data-grade="Repeat 2">21 / 24</td><td data-grade="Both">42 / 48</td></tr>
-          <tr><th scope="row">D · Conventional script</th><td data-grade="Repeat 1">21 / 24</td><td data-grade="Repeat 2">21 / 24</td><td data-grade="Both">42 / 48</td></tr>
-        </tbody>
-      </table>
-      <p class="note">Automatic means the checker accepted the whole ticket without human help. Review means a safe handoff. A missed requirement fails the ticket. An unsafe edit counts as unsafe even if the tool also asks for review.</p>
-      <div class="reading">
-        <p><strong>What we saw</strong>The general agent also completed 42 assignments. It saved a tool and used only two model calls, but missed all six required referrals. The conventional script matched the agent-written tool, including its six safe referrals.</p>
-        <p><strong>What to try at work</strong>Equal automation rates can hide different failures. Give your tool an ambiguous case. Check that it leaves the call alone and tells a person where to look and why. Add that case to your <a href="#plan">test plan</a>.</p>
-      </div>
-      <details>
-        <summary>How to interpret these 192 assignments</summary>
-        <p>Each approach received the same 53 files and 298 call sites per repeat. Every service needed a migration. Three also needed human judgement. The 192 assignments represent 24 distinct services. C used two independent builds and D reused the same AI-assisted script. We had no human-only baseline.</p>
-        <p>The study used a shared parser and a small language of rewrite rules. The model chose rules for matching, money conversion and review. This tests a narrow migration task. It tells us little about unrestricted coding agents.</p>
-      </details>
-      <details>
-        <summary>Compare the same services and see the uncertainty</summary>
-        <p>We compared each pair on the same service in the same repeat. A positive number favours the first approach. The intervals come from 2,000 resamples of whole services, keeping the two repeats together.</p>
-        <div class="scroll" role="region" aria-label="Pair comparison" tabindex="0">
-          <table id="pilot-pairs">
-            <caption>Automatic completion differences in percentage points.</caption>
-            <thead><tr><th scope="col">Pair</th><th scope="col">Difference</th><th scope="col">95% interval</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">A minus B</th><td>6.25</td><td>0.00 to 16.67</td></tr>
-              <tr><th scope="row">A minus C</th><td>0.00</td><td>0.00 to 0.00</td></tr>
-              <tr><th scope="row">A minus D</th><td>0.00</td><td>0.00 to 0.00</td></tr>
-              <tr><th scope="row">B minus C</th><td>−6.25</td><td>−16.67 to 0.00</td></tr>
-              <tr><th scope="row">B minus D</th><td>−6.25</td><td>−16.67 to 0.00</td></tr>
-              <tr><th scope="row">C minus D</th><td>0.00</td><td>0.00 to 0.00</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>All four met the target of at least 80% automatic completion and zero unsafe edits. A zero-width interval means these services showed no difference in automatic completion. New services could still behave differently. A reliability claim would also need the interval to clear a difference of ten percentage points. This small pilot cannot establish a general winner.</p>
-      </details>
-      <details>
-        <summary>Inspect model calls, time and cost limits</summary>
-        <p>The complete run took 76.39 seconds. The estimated token charge for all 70 requests was $0.00677 at standard rates, with a conservative upper bound below $0.017 at the recorded rates. C used four calls to build two programs. B’s 64 calls included 22 rejected attempts.</p>
-        <div class="scroll" role="region" aria-label="Model use comparison" tabindex="0">
-          <table id="pilot-model">
-            <caption>Recorded model calls and estimated charges in USD, both repeats combined.</caption>
-            <thead><tr><th scope="col">Model use</th><th scope="col">Build calls</th><th scope="col">Ticket calls</th><th scope="col">Estimate</th><th scope="col">Upper bound</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">A</th><td>0</td><td>2</td><td>$0.000181300</td><td>$0.000430925</td></tr>
-              <tr><th scope="row">B</th><td>0</td><td>64</td><td>$0.006295040</td><td>$0.015507800</td></tr>
-              <tr><th scope="row">C</th><td>4</td><td>0</td><td>$0.000290000</td><td>$0.000664400</td></tr>
-              <tr><th scope="row">D</th><td>0</td><td>0</td><td>$0.000000000</td><td>$0.000000000</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="scroll" role="region" aria-label="Approach comparison" tabindex="0">
-          <table id="pilot-times">
-            <caption>Measured seconds over both repeats, rounded to three decimals.</caption>
-            <thead><tr><th scope="col">Approach</th><th scope="col">Build</th><th scope="col">Decide</th><th scope="col">Execute</th><th scope="col">Grade</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">A</th><td>0.000</td><td>1.817</td><td>0.023</td><td>0.112</td></tr>
-              <tr><th scope="row">B</th><td>0.000</td><td>67.472</td><td>0.020</td><td>0.114</td></tr>
-              <tr><th scope="row">C</th><td>6.435</td><td>0.000</td><td>0.021</td><td>0.113</td></tr>
-              <tr><th scope="row">D</th><td>0.000</td><td>0.000</td><td>0.065</td><td>0.110</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>Build covers the model’s initial program selection. Decide covers ticket-level decisions. Execute applies the program. Grade runs the independent checks. Timings include unsuccessful attempts and exclude human engineering and review time.</p>
-        <p>These estimates exclude engineering, human review, compute and maintenance costs. The actual invoice is unknown. The <a href="#costs">cost lab</a> uses hypothetical prices. The observed break-even point remains unknown.</p>
-      </details>
-      <details>
-        <summary>What can I verify?</summary>
-        <p>The public pilot report contains aggregate numbers only. Check the arithmetic and report integrity from the repository root. The original checks were replayed privately. The totals alone cannot reproduce individual grades or the bootstrap intervals.</p>
-        <code>python -m unittest discover -s tests -p test_study_live_totals.py</code>
-        <p>Use the <a href="#evidence">separate scripted rehearsal</a> to follow a payment through the checker and regrade all 72 teaching assignments offline.</p>
-      </details>
-      <p class="sources">
-        <a href="https://github.com/pranman/Harness_v_Agents/blob/348e037f07840742be1a8c21495c158cf5bd8ee1/results/chapter-01-live.json">Pilot totals ↗</a>
-        <a href="https://github.com/pranman/Harness_v_Agents/blob/692f5d3c0887949de0cfe23bdfeec79d13d5db16/docs/STUDY.md#live-pilot">Method and limitations ↗</a>
-        <a href="#evidence">Explore the scripted rehearsal ↓</a>
-      </p>
-    </section>
-    <section class="band" id="evidence" aria-labelledby="evidence-title">
-      <div class="wrap">
-        <p class="eyebrow"><span class="signal"></span> Evidence <span class="slash">/</span> Scripted rehearsal</p>
-        <h2 id="evidence-title">What did the checks catch?</h2>
-        <p class="intro">Nine tickets, two repeats per approach and zero model calls. We used scripted decisions to test the grader. These results tell us how the saved edits behaved. They cannot tell us how a live agent would perform.</p>
-        <div id="replay" hidden>
-          <div>
-            <label for="ticket">Inspect a ticket</label>
-            <select id="ticket"></select>
-            <div aria-live="polite">
-              <p id="case-size" class="mono"></p>
-              <p id="case-prompt"></p>
-            </div>
-            <button type="button" id="next-ticket">Next ticket →</button>
-          </div>
-          <div class="scroll" role="region" aria-label="Two recorded attempts by approach" tabindex="0">
-            <table>
-              <caption id="case-caption"></caption>
-              <thead><tr><th>Approach</th><th>Repeat 1</th><th>Repeat 2</th></tr></thead>
-              <tbody id="grades"></tbody>
-            </table>
-          </div>
-        </div>
-        <details id="all-grades" open>
-          <summary>Totals across all 72 assignments</summary>
-          <div id="grade-table" class="scroll" role="region" aria-label="Totals across all assignments" tabindex="0" hidden>
-            <table>
-              <caption>Automatic means the ticket was completed safely without human help. A referral still needs review. An unsafe edit takes precedence over any review request.</caption>
-              <thead><tr><th>Arm</th><th>Auto<span>matic</span></th><th>Review</th><th>Failed</th><th>Unsafe</th><th>Total</th></tr></thead>
-              <tbody id="grade-totals"></tbody>
-            </table>
-          </div>
-          <noscript><p>Out of 18 assignments each, A and B both produced an unsafe edit. C had three failures. D referred six assignments for review. No approach met the quality bar.</p></noscript>
-        </details>
-        <p class="verdict"><strong>Why there’s no winner.</strong> The test required 80% automatic completion and no unsafe edits. Three of nine tickets require a person. Even a perfect tool could automate only six of nine. Check what your workload allows before promising a target.</p>
-        <details class="run">
-          <summary>Reproduce these grades offline</summary>
-          <p>From the repository root, verify the saved decisions and edited code against the independent checker. A replay can verify a saved answer. It cannot tell you what a model would do next time.</p>
-          <code>python -m harness_lab.study verify results/chapter-01.json</code>
-          <p><a href="https://github.com/pranman/Harness_v_Agents/blob/473daee72195e7a7a0010e3b6f23f82b7de76fc8/results/chapter-01.json">Versioned evidence ↗</a> · <a href="https://github.com/pranman/Harness_v_Agents/blob/main/docs/STUDY.md">Study design and limits ↗</a></p>
-        </details>
-      </div>
-    </section>
-    <section id="costs" aria-labelledby="cost-title" class="section">
-      <div class="wrap">
-        <p class="eyebrow"><span class="signal"></span> Cost lab <span class="slash">/</span> Illustrative forecast</p>
-        <h2 id="cost-title">When does reuse pay off?</h2>
-        <p class="intro">Try your own workload. These invented prices assume every approach finishes the same work safely. Count a late branch as one ticket, however many files it contains.</p>
-        <noscript>
-          <p>For example, a program costing £240 to build and £5 per ticket catches an agent charging £22 per ticket on ticket 15. At 24 tickets, the program costs £360 and the agent £528. With a single ticket you’d spend £245 on the program. Enable JavaScript to change the assumptions.</p>
-        </noscript>
-        <div id="forecast" hidden>
-          <div class="lab">
-            <form id="cost-controls">
-              <label for="subject">Adjust an approach</label>
-              <select id="subject">
-                <option value="A">A · General agent</option>
-                <option value="B">B · Specialised harness</option>
-                <option value="C" selected>C · Agent-written tool</option>
-                <option value="D">D · Conventional script</option>
-              </select>
-              <label for="volume">Total tickets <output for="volume" id="volume-value"></output></label>
-              <input id="volume" type="range" min="1" max="120" value="24">
-              <label for="review">Review per ticket <output for="review" id="review-value"></output></label>
-              <input id="review" type="range" min="0" max="60" value="3">
-              <label for="monthly">Tickets per month <output for="monthly" id="monthly-value"></output></label>
-              <input id="monthly" type="range" min="1" max="60" value="10">
-              <details id="prices">
-                <summary>Change costs and labour rate</summary>
-                <p>Prices in pounds for <strong id="editing"></strong>. The hourly rate applies to all four.</p>
-                <label>Build once <input type="number" id="setup" min="0" max="1000000" step=".01" required></label>
-                <label>Run per ticket <input type="number" id="execution" min="0" max="100000" step=".01" required></label>
-                <label>Repair per ticket <input type="number" id="repair" min="0" max="100000" step=".01" required></label>
-                <label>Upkeep per month <input type="number" id="maintenance" min="0" max="100000" step=".01" required></label>
-                <label>Labour per hour <input type="number" id="hourly" min="0" max="100000" step=".01" value="60" required></label>
-              </details>
-              <button type="button" id="reset-costs">Reset example ↺</button>
-            </form>
-            <div class="projection">
-              <div class="chart-head"><h3>Cumulative cost</h3><span class="mono">GBP</span></div>
-              <div id="plot" aria-hidden="true"></div>
-              <ul id="legend" aria-label="Total cost at the selected workload"></ul>
-              <p id="estimate" aria-live="polite"></p>
-            </div>
-          </div>
-          <div id="workings">
-            <details>
-              <summary>Compare break-even points</summary>
-              <p>The first ticket where the selected approach costs the same or less. A tie counts. Forecasts beyond the slider assume prices and review times stay fixed.</p>
-              <ul id="crossings"></ul>
-            </details>
-            <details>
-              <summary>See the assumptions and calculation</summary>
-              <p>Start with the build cost, including setup, failed attempts, selection and debugging. For each ticket, add the run cost, review minutes × hourly rate ÷ 60, average repairs and monthly upkeep ÷ tickets per month.</p>
-              <p>Include inference and computing in the run cost. Use actual labour and maintenance figures if you have them. Missing costs make the comparison uncertain.</p>
-              <div class="scroll" role="region" aria-label="Current assumptions" tabindex="0">
-                <table>
-                  <caption id="rates"></caption>
-                  <thead><tr><th>Approach</th><th>Build</th><th>Run</th><th>Review</th><th>Repair</th><th>Upkeep / mo</th><th>Per ticket</th></tr></thead>
-                  <tbody id="assumptions"></tbody>
-                </table>
-              </div>
-              <p>The calculator keeps fractions of a penny until display. Forecasts describe cost alone. Measure elapsed time and safe completion separately. <a href="https://github.com/pranman/Harness_v_Agents/blob/main/site/costs.js">Inspect the formulas and defaults ↗</a></p>
-              <p>To reproduce the default forecast in the repository, run <code>python -m harness_lab.study forecast results/chapter-01.json</code>. The command also compares setup at ticket 0. The guide reports the first completed ticket.</p>
-            </details>
-            <details>
-              <summary>Read the chart as a table</summary>
-              <div class="scroll ledger" role="region" aria-label="Cumulative cost by ticket" tabindex="0">
-                <table>
-                  <caption>Projected totals in pounds. Ticket 0 shows the initial investment.</caption>
-                  <thead><tr><th>Ticket</th><th>A · Agent</th><th>B · Harness</th><th>C · Tool</th><th>D · Script</th></tr></thead>
-                  <tbody id="totals"></tbody>
-                </table>
-              </div>
-            </details>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="wrap section" id="challenges" aria-labelledby="challenge-title">
-      <p class="eyebrow"><span class="signal"></span> Challenge index <span class="slash">/</span> 14 chapters</p>
-      <h2 id="challenge-title">Find a problem like yours.</h2>
-      <p class="intro">Choose a question, predict how the obvious fix might fail, then try the check. Run each command from the repository root with Python 3.11 or newer. Chapter 02 also needs Git 2.28 or newer.</p>
-      <div class="topics" role="group" aria-label="Filter chapters by topic" hidden>
-        <button type="button" aria-pressed="true">All</button>
-        <button type="button" aria-pressed="false">Debugging</button>
-        <button type="button" aria-pressed="false">Performance</button>
-        <button type="button" aria-pressed="false">Data</button>
-        <button type="button" aria-pressed="false">Quality</button>
-        <button type="button" aria-pressed="false">Decisions</button>
-        <span id="match-count" role="status" class="mono"></span>
-      </div>
-      <div id="chapters">
-        <details id="chapter-01" class="chapter" data-topic="Data">
-          <summary><span class="mono">01</span><strong>Payments migration</strong><span>Which calls can a tool rewrite?</span></summary>
-          <div class="brief">
-            <p>An SDK changes from pence to pounds. Replacing every <code>charge</code> can even change an unrelated battery.</p>
-            <p class="check"><b>Check</b> Compare receipts and lookup counts. Run the tool twice and require an empty second diff.</p>
-            <p class="fresh"><b>Next ticket</b> Try an imported alias in a new service. Send uncertain amounts for review.</p>
-            <div class="actions"><code>python -m harness_lab 01</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/01-payments/README.md">Open chapter 01 ↗</a>
-              <button type="button" hidden>Use this example ↓</button>
-            </div>
-          </div>
-        </details>
-        <details id="chapter-02" class="chapter" data-topic="Debugging">
-          <summary><span class="mono">02</span><strong>Checkout regression</strong><span>Which commit broke free postage?</span></summary>
-          <div class="brief">
-            <p>A £50 basket now costs £53.99. Treating an unbuildable revision as broken can implicate the wrong change.</p>
-            <p class="check"><b>Check</b> Use <code>git bisect</code> with the £50 boundary. Exit 125 to skip an untestable commit. Report a range if the evidence leaves two candidates.</p>
-            <p class="fresh"><b>Next ticket</b> Repeat the search with one dependency unavailable. Can you still name a single culprit?</p>
-            <div class="actions"><code>python -m harness_lab 02</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/02-regression/README.md">Open chapter 02 ↗</a>
-              <button type="button" hidden>Use this example ↓</button>
-            </div>
-          </div>
-        </details>
-        <details id="chapter-03" class="chapter" data-topic="Debugging">
-          <summary><span class="mono">03</span><strong>Build logs</strong><span>Which error caused the failure?</span></summary>
-          <div class="brief">
-            <p>A build retries a cache request successfully. Starting with the first red line would send someone to investigate a recovered job.</p>
-            <p class="check"><b>Check</b> Trace publish → package → schema. The missing client follows a duplicate field in the schema.</p>
-            <p class="fresh"><b>Next ticket</b> Remove the upstream log line. Report missing evidence instead of inferring a cause.</p>
-            <div class="actions"><code>python -m harness_lab 03</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/03-build-logs/README.md">Open chapter 03 ↗</a>
-              <button type="button" hidden>Use this example ↓</button>
-            </div>
-          </div>
-        </details>
-        <details id="chapter-04" class="chapter" data-topic="Performance">
-          <summary><span class="mono">04</span><strong>N+1 queries</strong><span>Can two queries return every order?</span></summary>
-          <div class="brief">
-            <p>Fetching lines for each order takes 101 queries for 100 orders. An inner join cuts the query count but drops orders without lines.</p>
-            <p class="check"><b>Check</b> Fetch orders and lines separately. Compare the full ordered response, including empty lists, at three and 100 orders.</p>
-            <p class="fresh"><b>Next ticket</b> Add an order with no lines to another endpoint. Enforce the same query budget at both sizes.</p>
-            <div class="actions"><code>python -m harness_lab 04</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/04-queries/README.md">Open chapter 04 ↗</a>
-              <button type="button" hidden>Use this example ↓</button>
-            </div>
-          </div>
-        </details>
-        <details id="chapter-05" class="chapter" data-topic="Quality">
-          <summary><span class="mono">05</span><strong>Mutation testing</strong><span>Would the tests catch a one-character bug?</span></summary>
-          <div class="brief">
-            <p>Changing <code>&gt;=</code> to <code>&gt;</code> can survive a suite that only checks baskets well above or below the free-postage threshold.</p>
-            <p class="check"><b>Check</b> Test exactly 5,000 pence and a discount that drops the basket below it. Check that each deliberate bug fails a test.</p>
-            <p class="fresh"><b>Next ticket</b> Pick another business rule and change its boundary. Confirm the unchanged implementation still passes.</p>
-            <div class="actions"><code>python -m harness_lab 05</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/05-mutation/README.md">Open chapter 05 ↗</a>
-              <button type="button" hidden>Use this example ↓</button>
-            </div>
-          </div>
-        </details>
-        <details id="chapter-06" class="chapter" data-topic="Quality">
-          <summary><span class="mono">06</span><strong>API compatibility</strong><span>Which existing caller breaks?</span></summary>
-          <div class="brief">
-            <p>A function still accepts two numbers after a change, but swapping their meanings can silently change a quote.</p>
-            <p class="check"><b>Check</b> Replay positional and keyword calls. Compare returned values as well as accepted arguments.</p>
-            <p class="fresh"><b>Next ticket</b> Add a new optional argument. Check that existing callers see the same default behaviour.</p>
-            <div class="actions"><code>python -m harness_lab 06</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/06-api/README.md">Open chapter 06 ↗</a>
-              <button type="button" hidden>Use this example ↓</button>
-            </div>
-          </div>
-        </details>
-        <details id="chapter-07" class="chapter" data-topic="Debugging">
-          <summary><span class="mono">07</span><strong>Intermittent bugs</strong><span>Can two shoppers reserve the last item?</span></summary>
-          <div class="brief">
-            <p>A retry passes because the shoppers run in a different order. The original failure remains possible.</p>
-            <p class="check"><b>Check</b> Record which shopper reads and reserves stock at each step. Replay the overlap and require exactly one successful reservation.</p>
-            <p class="fresh"><b>Next ticket</b> Try both sequential orders as controls. Keep the failing sequence as a regression test.</p>
-            <div class="actions"><code>python -m harness_lab 07</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/07-intermittent/README.md">Open chapter 07 ↗</a>
-              <button type="button" hidden>Use this example ↓</button>
-            </div>
-          </div>
-        </details>
-        <details id="chapter-08" class="chapter" data-topic="Performance">
-          <summary><span class="mono">08</span><strong>Slow function</strong><span>Does the faster version still agree?</span></summary>
-          <div class="brief">
-            <p>A set makes membership checks cheap, but using it for the output can lose duplicates or reorder results.</p>
-            <p class="check"><b>Check</b> Build the set for lookup only. Compare ordered answers first, then time both versions repeatedly on the same inputs.</p>
-            <p class="fresh"><b>Next ticket</b> Try small inputs and a different match rate. Include the cost of constructing the set.</p>
-            <div class="actions"><code>python -m harness_lab 08</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/08-performance/README.md">Open chapter 08 ↗</a>
-              <button type="button" hidden>Use this example ↓</button>
-            </div>
-          </div>
-        </details>
-        <details id="chapter-09" class="chapter" data-topic="Data">
-          <summary><span class="mono">09</span><strong>Restartable migration</strong><span>Can a job stop halfway and resume?</span></summary>
-          <div class="brief">
-            <p>A checkpoint commits before its batch. The worker resumes at the next ID and silently loses orders 8 and 11.</p>
-            <p class="check"><b>Check</b> Commit rows and progress together. Interrupt the job, reopen the database and compare every ID and value with a clean run.</p>
-            <p class="fresh"><b>Next ticket</b> Move the failure to a different batch. Retry twice and check for missing or duplicate rows.</p>
-            <div class="actions"><code>python -m harness_lab 09</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/09-migration/README.md">Open chapter 09 ↗</a>
-              <button type="button" hidden>Use this example ↓</button>
-            </div>
-          </div>
-        </details>
-        <details id="chapter-10" class="chapter" data-topic="Data">
-          <summary><span class="mono">10</span><strong>Reconciliation</strong><span>Which records went missing?</span></summary>
-          <div class="brief">
-            <p>A settlement export contains a repeated order ID and omits a different one. The number of rows still looks right.</p>
-            <p class="check"><b>Check</b> Compare frequencies by order ID, then verify amounts. Preserve duplicates so an investigator can see both records.</p>
-            <p class="fresh"><b>Next ticket</b> Create two orders with equal amounts. Duplicate one and omit the other. The totals should agree while the check still fails.</p>
-            <div class="actions"><code>python -m harness_lab 10</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/10-reconciliation/README.md">Open chapter 10 ↗</a>
-              <button type="button" hidden>Use this example ↓</button>
-            </div>
-          </div>
-        </details>
-        <details id="chapter-11" class="chapter" data-topic="Quality">
-          <summary><span class="mono">11</span><strong>Release rollback</strong><span>Did rollback restore the service?</span></summary>
-          <div class="brief">
-            <p>A candidate version starts and passes a health check but returns a wrong basket total.</p>
-            <p class="check"><b>Check</b> Probe a known basket in the simulation. Restore the previous version and verify the original total again.</p>
-            <p class="fresh"><b>Next ticket</b> Choose an observable action from another service. Test whether rollback restores the answer as well as the version.</p>
-            <div class="actions"><code>python -m harness_lab 11</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/11-deployment/README.md">Open chapter 11 ↗</a>
-              <button type="button" hidden>Use this example ↓</button>
-            </div>
-          </div>
-        </details>
-        <details id="chapter-12" class="chapter" data-topic="Quality">
-          <summary><span class="mono">12</span><strong>Recurring defects</strong><span>Can a fix preserve a valid exception?</span></summary>
-          <div class="brief">
-            <p>A retry sends two receipts. Blocking every second receipt for an order would also block an authorised resend.</p>
-            <p class="check"><b>Check</b> Replay the same event ID twice, then try an explicit resend and a fresh order. Count deliveries for each case.</p>
-            <p class="fresh"><b>Next ticket</b> Apply the same rule to a different notification. Decide what makes two events the same before suppressing either.</p>
-            <div class="actions"><code>python -m harness_lab 12</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/12-recurrence/README.md">Open chapter 12 ↗</a>
-              <button type="button" hidden>Use this example ↓</button>
-            </div>
-          </div>
-        </details>
-        <details id="chapter-13" class="chapter" data-topic="Decisions">
-          <summary><span class="mono">13</span><strong>Economics</strong><span>When does the upfront cost pay off?</span></summary>
-          <div class="brief">
-            <p>Twenty-four tickets at ten a month look different from the same work spread over two years. Maintenance keeps accumulating.</p>
-            <p class="check"><b>Check</b> In the example, slow arrivals to one a month. The tool now costs £576 against £528 for the agent at ticket 24.</p>
-            <p class="fresh"><b>Next ticket</b> Use your own review minutes and workload. Check that both approaches meet the same quality bar before comparing costs.</p>
-            <div class="actions"><code>python -m harness_lab 13</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/13-economics/README.md">Open chapter 13 ↗</a>
-              <button type="button" hidden>Use this example ↓</button>
-            </div>
-          </div>
-        </details>
-        <details id="chapter-14" class="chapter" data-topic="Decisions">
-          <summary><span class="mono">14</span><strong>When to stop</strong><span>Should you automate this at all?</span></summary>
-          <div class="brief">
-            <p>A recurring ticket can still require a person’s judgement. A cheap automatic decision can be expensive to undo.</p>
-            <p class="check"><b>Check</b> Separate gathering evidence from making an irreversible decision. Keep a person responsible for approving the action.</p>
-            <p class="fresh"><b>Next ticket</b> Compare a one-off fix with a supervised trial. Specify what would make you stop the trial.</p>
-            <div class="actions"><code>python -m harness_lab 14</code>
-              <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/14-judgement/README.md">Open chapter 14 ↗</a>
-              <button type="button" hidden>Use this example ↓</button>
-            </div>
-          </div>
-        </details>
-      </div>
-      <a href="#plan" class="text-link">Make a test plan for your own ticket ↓</a>
-    </section>
-    <section class="band" id="plan" aria-labelledby="plan-title">
-      <div class="wrap">
-        <div>
-          <p class="eyebrow"><span class="signal"></span> Take it to work</p>
-          <h2 id="plan-title">Try one fresh ticket.</h2>
-          <p class="intro">Use a fictional example or describe your own problem. Keep sensitive details out. This page sends nothing and stores no answers.</p>
-          <p>Write the smallest check that catches a plausible wrong answer. Keep one case aside until you’ve fixed the rules. Include human review in your <a href="#costs">cost estimate</a>.</p>
-          <p>For a one-off, start with a focused fix. When rules change often, automate evidence gathering and keep a person in charge of the decision.</p>
-          <p>Ready to write a tool? <a href="https://github.com/pranman/Harness_v_Agents/blob/main/docs/BUILD_YOUR_OWN.md">Try the Python exercise on GitHub ↗</a> and catch a column rename that changes too much.</p>
-        </div>
-        <div class="worksheet">
-          <label for="work">Which task keeps coming back?</label>
-          <input id="work" type="text" maxlength="180" value="Migrate charges to a new payments API">
-          <label for="guard">What must remain true?</label>
-          <textarea id="guard" rows="3" maxlength="1000">Each order creates one receipt for the same amount. A duplicate charge must fail the check.</textarea>
-          <label for="holdout">What new case will test the rule?</label>
-          <textarea id="holdout" rows="3" maxlength="1000">Reserve a service with an import alias. Ask for review if the amount is calculated at runtime.</textarea>
-          <div id="decision" hidden>
-            <label for="recurs">What kind of work is it?</label>
-            <select id="recurs">
-              <option value="stable">Repeated, with clear rules</option>
-              <option value="once">One-off or unlikely to recur</option>
-              <option value="variable">Repeated, but the rules vary</option>
-              <option value="sensitive">High impact or hard to undo</option>
-            </select>
-            <p id="suggestion" aria-live="polite"></p>
-            <button class="button" type="button" id="save-plan">Download test plan ↓</button>
-            <p id="plan-status" role="status"></p>
-          </div>
-        </div>
-      </div>
-    </section>
+    </article>
   </main>
-  <footer>
-    <div class="wrap">
-      <a class="brand" href="#top"><img src="mark.svg" alt="" width="28" height="28">Harness v Agents</a>
-      <a href="#costs">Cost lab</a>
-      <a href="#challenges">All challenges</a>
-      <a href="https://github.com/pranman/Harness_v_Agents/blob/main/CONTRIBUTING.md">Contribute ↗</a>
-      <a href="#top">Back to top ↑</a>
-    </div>
+  <footer class="wrap">
+    <a href="index.html"><img src="mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+    <a href="https://github.com/pranman/Harness_v_Agents/blob/main/CONTRIBUTING.md">Contribute ↗</a>
+    <a href="#top">Top ↑</a>
   </footer>
 </body>
 </html>

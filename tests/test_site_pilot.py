@@ -22,7 +22,7 @@ class PilotSiteTests(unittest.TestCase):
     def setUpClass(cls):
         record = ROOT / "results" / "chapter-01-live.json"
         cls.pilot = json.loads(record.read_text(encoding="utf-8"))
-        page = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+        page = (ROOT / "site" / "results.html").read_text(encoding="utf-8")
         cls.page = page.split('id="results"', 1)[1].split("</section>", 1)[0]
 
     def test_evidence_scope(self):

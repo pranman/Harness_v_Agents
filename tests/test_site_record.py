@@ -26,7 +26,7 @@ class SiteRecordTests(unittest.TestCase):
         self.assertEqual(len(summary["tickets"]), 9)
         self.assertEqual(record["protocol"]["quality"], {"minimum_automatic": 0.8, "maximum_unsafe": 0})
         self.assertEqual(record["analysis"]["requires_review"], ["donation", "station", "studio"])
-        html = (SITE / "index.html").read_text(encoding="utf-8")
+        html = (SITE / "evidence.html").read_text(encoding="utf-8")
         self.assertRegex(html, r"/blob/[a-f0-9]{40}/results/chapter-01\.json")
         script = (SITE / "evidence.js").read_text(encoding="utf-8")
         for ticket in summary["tickets"]:

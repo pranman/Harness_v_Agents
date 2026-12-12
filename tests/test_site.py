@@ -6,8 +6,14 @@ import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
+from xml.etree import ElementTree
 
 SITE = Path(__file__).resolve().parents[1] / "site"
+
+
+def read_page(name):
+    return (SITE / name).read_text(encoding="utf-8")
+
 
 
 class Page(HTMLParser):
@@ -40,32 +46,57 @@ def check_references(page):
             if (url.scheme or url.netloc or url.path.startswith("/")
                     or not path.is_relative_to(SITE) or not path.is_file()):
                 raise ValueError(raw)
+            if url.fragment and url.fragment not in Page(read_page(path)).ids:
+                raise ValueError(raw)
         elif url.fragment not in page.ids:
             raise ValueError(raw)
 
 
 class SiteTests(unittest.TestCase):
     def setUp(self):
-        self.page = Page((SITE / "index.html").read_text(encoding="utf-8"))
+        self.pages = {p.name: Page(read_page(p)) for p in SITE.glob("*.html")}
 
     def test_assets_and_unique_anchors(self):
-        self.assertEqual(len(self.page.ids), len(set(self.page.ids)))
-        check_references(self.page)
+        for name, page in self.pages.items():
+            with self.subTest(name=name):
+                self.assertEqual(len(page.ids), len(set(page.ids)))
+                self.assertEqual(read_page(name).count("<h1>"), 1)
+                check_references(page)
         for css in SITE.glob("*.css"):
             for url in re.findall(r'url\(["\']?([^)"\']+)', css.read_text(encoding="utf-8")):
                 check_references(Page(f'<link href="{url}">'))
 
     def test_broken_anchors_and_external_dependencies_fail(self):
-        for broken in ('<a href="#missing">', '<script src="https://github.com/lib.js">',
+        for broken in ('<a href="#missing">', '<a href="costs.html#missing">',
+                       '<script src="https://github.com/lib.js">',
                        '<img src="../README.md">', '<link href="/guide.css">'):
             with self.subTest(broken=broken), self.assertRaises(ValueError):
                 check_references(Page(broken))
 
+    def test_old_bookmarks_have_navigable_fallbacks(self):
+        for slug, fragments in {
+            "review": ["walkthrough"],
+            "results": ["results", "approaches"],
+            "evidence": ["evidence"],
+            "costs": ["costs"],
+            "workbench": ["challenges", "plan"] + [f"chapter-{n:02d}" for n in range(1, 15)],
+        }.items():
+            for key in fragments:
+                self.assertIn(f'id="{key}" href="{slug}.html#{key}"', read_page("index.html"))
+
+    def test_cover_lines_each_represent_six_assignments(self):
+        figure = ElementTree.parse(SITE / "paths.svg")
+        self.assertEqual(len(figure.findall(".//{*}use")), 2)
+        strokes = figure.findall(".//{*}path")
+        self.assertEqual(len(strokes) * 6, 48)
+        self.assertEqual(sum(p.get("stroke") == "currentColor" for p in strokes), 1)
+        self.assertIn("Each line represents six assignments", read_page("index.html"))
+
     def test_walkthrough_in_reading_order(self):
-        self.assertEqual(self.page.steps, ["Ticket", "Patch", "Grader", "Review", "Late branch"])
+        self.assertEqual(self.pages["review.html"].steps, ["Ticket", "Patch", "Grader", "Review", "Late branch"])
 
     def test_all_challenges_have_distinct_deep_links_and_commands(self):
-        html = (SITE / "index.html").read_text(encoding="utf-8")
+        html = read_page("workbench.html")
         chapters = re.findall(r'<details id="chapter-(\d+)".*?>(.*?)</details>', html, re.S)
         self.assertEqual([num for num, _ in chapters], [f"{n:02d}" for n in range(1, 15)])
         for num, brief in chapters:
@@ -79,10 +110,10 @@ class SiteTests(unittest.TestCase):
 
 def check_release_links():
     """Check all linked repository paths against the checkout used for publication."""
-    page = Page((SITE / "index.html").read_text(encoding="utf-8"))
+    pages = [Page(read_page(p)) for p in SITE.glob("*.html")]
     missing = []
-    for tag, href in page.references:
-        if tag != "a" or not href.startswith("https://"):
+    for tag, href in (pair for page in pages for pair in page.references):
+        if tag != "a" or not href.startswith("https://github.com/pranman/Harness_v_Agents"):
             continue
         path = urlsplit(href).path.removeprefix("/pranman/Harness_v_Agents")
         if not path:

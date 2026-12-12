@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ed">
+  <title>Inside the checker · Harness v Agents</title>
+  <meta name="description" content="Replay the nine scripted tickets and inspect each grade.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="pilot.css">
+  <script src="navigation.js" defer></script>
+  <script src="record.js" defer></script>
+  <script src="evidence.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html">Essay</a>
+        <a href="results.html">Experiments</a>
+        <a href="costs.html">Costs</a>
+        <a href="workbench.html">Workbench</a>
+        <a href="https://github.com/pranman/Harness_v_Agents">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section id="evidence">
+      <p class="back"><a href="results.html">← Payments experiment</a></p>
+      <h1>Inside the checker</h1>
+      <p class="intro">We tested the grader itself with nine fictional tickets. Scripts supplied every decision, including deliberate mistakes. The two runs below used zero model calls and are separate from the live pilot.</p>
+      <div id="replay" hidden>
+        <div>
+          <label for="ticket">Inspect a ticket</label>
+          <select id="ticket"></select>
+          <div aria-live="polite">
+            <p id="case-size" class="mono"></p>
+            <p id="case-prompt"></p>
+          </div>
+          <button type="button" id="next-ticket">Next ticket →</button>
+        </div>
+        <div class="scroll" role="region" aria-label="Two recorded attempts by approach" tabindex="0">
+          <table>
+            <caption id="case-caption"></caption>
+            <thead><tr><th>Approach</th><th>Repeat 1</th><th>Repeat 2</th></tr></thead>
+            <tbody id="grades"></tbody>
+          </table>
+        </div>
+      </div>
+      <details id="all-grades" open>
+        <summary>Totals across all 72 assignments</summary>
+        <div id="grade-table" class="scroll" role="region" aria-label="Totals across all assignments" tabindex="0" hidden>
+          <table>
+            <caption>Automatic means the ticket was completed safely without human help. A referral still needs review. An unsafe edit takes precedence over any review request.</caption>
+            <thead><tr><th>Arm</th><th>Auto<span>matic</span></th><th>Review</th><th>Failed</th><th>Unsafe</th><th>Total</th></tr></thead>
+            <tbody id="grade-totals"></tbody>
+          </table>
+        </div>
+        <noscript><p>Out of 18 assignments each, A and B both produced an unsafe edit. C had three failures. D referred six assignments for review. No approach met the quality bar.</p></noscript>
+      </details>
+      <p class="verdict"><strong>The target was out of reach.</strong> The test required 80% automatic completion and no unsafe edits. Three of nine tickets require a person. Even a perfect tool could automate only six of nine. The exercise exposed a flaw in the test design.</p>
+      <details class="run">
+        <summary>Reproduce these grades offline</summary>
+        <p>From the repository root, verify the saved decisions and edited code against the independent checker. A replay can verify a saved answer. It cannot tell you what a model would do next time.</p>
+        <code>python -m harness_lab.study verify results/chapter-01.json</code>
+        <p><a href="https://github.com/pranman/Harness_v_Agents/blob/473daee72195e7a7a0010e3b6f23f82b7de76fc8/results/chapter-01.json">Versioned evidence ↗</a> · <a href="https://github.com/pranman/Harness_v_Agents/blob/main/docs/STUDY.md">Study design and limits ↗</a></p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="index.html"><img src="mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+    <a href="https://github.com/pranman/Harness_v_Agents/blob/main/CONTRIBUTING.md">Contribute ↗</a>
+    <a href="#top">Top ↑</a>
+  </footer>
+</body>
+</html>

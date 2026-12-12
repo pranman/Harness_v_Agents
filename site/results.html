@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ed">
+  <title>The payments experiment · Harness v Agents</title>
+  <meta name="description" content="The four approaches, model calls and limits of a live experiment on 24 fictional services.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="pilot.css">
+  <script src="navigation.js" defer></script>
+  <script src="pilot.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html">Essay</a>
+        <a href="results.html" aria-current="page">Experiments</a>
+        <a href="costs.html">Costs</a>
+        <a href="workbench.html">Workbench</a>
+        <a href="https://github.com/pranman/Harness_v_Agents">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section id="results">
+      <h1>The payments experiment</h1>
+      <p class="intro">We ran the same migration twice on 24 fictional services. The specialised harness made 64 model calls and completed 39 assignments. The general agent made two calls and completed 42. Neither caught every case that needed review.</p>
+      <p class="finding"><strong>Inconclusive.</strong> All four met the agreed minimum of 80% automatic completion with no unsafe edits. Only the two programs fixed in advance flagged every exception. We don’t know the total cost of any approach.</p>
+      <div class="section-head">
+        <h2>Outcomes by approach</h2>
+        <div id="repeat-filter" role="group" aria-label="Show outcomes for each repeat" hidden>
+          <button type="button" aria-pressed="true" aria-controls="pilot-totals">All outcomes</button>
+          <button type="button" aria-pressed="false" aria-controls="pilot-repeats">Automatic by repeat</button>
+        </div>
+      </div>
+      <table id="pilot-totals">
+        <caption id="pilot-caption" aria-live="polite">Both repeats · 48 assignments per approach</caption>
+        <thead><tr><th scope="col">Approach</th><th scope="col">Automatic</th><th scope="col">Review</th><th scope="col">Failed</th><th scope="col">Unsafe</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A · General agent</th><td data-grade="Automatic">42 / 48</td><td data-grade="Review">0</td><td data-grade="Failed">6</td><td data-grade="Unsafe">0</td></tr>
+          <tr><th scope="row">B · Specialised harness</th><td data-grade="Automatic">39 / 48</td><td data-grade="Review">1</td><td data-grade="Failed">8</td><td data-grade="Unsafe">0</td></tr>
+          <tr><th scope="row">C · Agent-written tool</th><td data-grade="Automatic">42 / 48</td><td data-grade="Review">6</td><td data-grade="Failed">0</td><td data-grade="Unsafe">0</td></tr>
+          <tr><th scope="row">D · Conventional script</th><td data-grade="Automatic">42 / 48</td><td data-grade="Review">6</td><td data-grade="Failed">0</td><td data-grade="Unsafe">0</td></tr>
+        </tbody>
+      </table>
+      <table id="pilot-repeats">
+        <caption>Tickets completed automatically, out of all assignments in each repeat</caption>
+        <thead><tr><th scope="col">Approach</th><th scope="col">Repeat 1</th><th scope="col">Repeat 2</th><th scope="col">Both</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A · General agent</th><td data-grade="Repeat 1">21 / 24</td><td data-grade="Repeat 2">21 / 24</td><td data-grade="Both">42 / 48</td></tr>
+          <tr><th scope="row">B · Specialised harness</th><td data-grade="Repeat 1">20 / 24</td><td data-grade="Repeat 2">19 / 24</td><td data-grade="Both">39 / 48</td></tr>
+          <tr><th scope="row">C · Agent-written tool</th><td data-grade="Repeat 1">21 / 24</td><td data-grade="Repeat 2">21 / 24</td><td data-grade="Both">42 / 48</td></tr>
+          <tr><th scope="row">D · Conventional script</th><td data-grade="Repeat 1">21 / 24</td><td data-grade="Repeat 2">21 / 24</td><td data-grade="Both">42 / 48</td></tr>
+        </tbody>
+      </table>
+      <p class="note">An automatic pass covers the whole service. Review means the tool correctly referred an exception. A missing referral fails the assignment. An unsafe edit overrides every other grade.</p>
+      <p class="crosslinks"><a href="review.html">Inspect a payment change</a> · <a href="evidence.html">Replay the scripted rehearsal</a></p>
+      <details id="approaches">
+        <summary>What did the model control?</summary>
+        <dl class="arms">
+          <dt>A · General agent</dt><dd>Could save a program after any ticket. It did so on the first ticket in both runs and never called the model again.</dd>
+          <dt>B · Specialised harness</dt><dd>Gave the same model a migration checklist and an inventory of calls. It made fresh decisions for each ticket.</dd>
+          <dt>C · Agent-written program</dt><dd>Built on development examples. We froze the rules before revealing the services and made no more model calls. Each run used an independent build.</dd>
+          <dt>D · Conventional script</dt><dd>Used the same fixed migration script twice. AI assisted its development. We had no human-only baseline.</dd>
+        </dl>
+        <p>Each model decision used <code>gpt-6-luna</code>. A, B and C could specify rules for matching calls, converting amounts and requesting review. The interpreter supplied parsing and precise decimal formatting. This limits what we can infer about an unrestricted coding agent.</p>
+        <p>In each run we gave all four approaches the same 53 files and 298 call sites. Every service needed a migration and three also needed human judgement. That’s 192 assignments across 24 distinct services.</p>
+      </details>
+      <details>
+        <summary>Paired differences and uncertainty</summary>
+        <p>We compared each pair on the same service in the same repeat. A positive number favours the first approach. The intervals come from 2,000 resamples of whole services, keeping the two repeats together.</p>
+        <div class="scroll" role="region" aria-label="Pair comparison" tabindex="0">
+          <table id="pilot-pairs">
+            <caption>Automatic completion differences in percentage points.</caption>
+            <thead><tr><th scope="col">Pair</th><th scope="col">Difference</th><th scope="col">95% interval</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A minus B</th><td>6.25</td><td>0.00 to 16.67</td></tr>
+              <tr><th scope="row">A minus C</th><td>0.00</td><td>0.00 to 0.00</td></tr>
+              <tr><th scope="row">A minus D</th><td>0.00</td><td>0.00 to 0.00</td></tr>
+              <tr><th scope="row">B minus C</th><td>−6.25</td><td>−16.67 to 0.00</td></tr>
+              <tr><th scope="row">B minus D</th><td>−6.25</td><td>−16.67 to 0.00</td></tr>
+              <tr><th scope="row">C minus D</th><td>0.00</td><td>0.00 to 0.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>All four met the target of at least 80% automatic completion and zero unsafe edits. A zero-width interval means these services showed no difference in automatic completion. New services could still behave differently. A reliability claim would also need the interval to clear a difference of ten percentage points. This small pilot cannot establish a general winner.</p>
+      </details>
+      <details>
+        <summary>Model calls, time and cost limits</summary>
+        <p>The complete run took 76.39 seconds. The estimated token charge for all 70 requests was $0.00677 at standard rates, with a conservative upper bound below $0.017 at the recorded rates. C used four calls to build two programs. B’s 64 calls included 22 rejected attempts.</p>
+        <div class="scroll" role="region" aria-label="Model use comparison" tabindex="0">
+          <table id="pilot-model">
+            <caption>Recorded model calls and estimated charges in USD, both repeats combined.</caption>
+            <thead><tr><th scope="col">Model use</th><th scope="col">Build calls</th><th scope="col">Ticket calls</th><th scope="col">Estimate</th><th scope="col">Upper bound</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A</th><td>0</td><td>2</td><td>$0.000181300</td><td>$0.000430925</td></tr>
+              <tr><th scope="row">B</th><td>0</td><td>64</td><td>$0.006295040</td><td>$0.015507800</td></tr>
+              <tr><th scope="row">C</th><td>4</td><td>0</td><td>$0.000290000</td><td>$0.000664400</td></tr>
+              <tr><th scope="row">D</th><td>0</td><td>0</td><td>$0.000000000</td><td>$0.000000000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="scroll" role="region" aria-label="Approach comparison" tabindex="0">
+          <table id="pilot-times">
+            <caption>Measured seconds over both repeats, rounded to three decimals.</caption>
+            <thead><tr><th scope="col">Approach</th><th scope="col">Build</th><th scope="col">Decide</th><th scope="col">Execute</th><th scope="col">Grade</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A</th><td>0.000</td><td>1.817</td><td>0.023</td><td>0.112</td></tr>
+              <tr><th scope="row">B</th><td>0.000</td><td>67.472</td><td>0.020</td><td>0.114</td></tr>
+              <tr><th scope="row">C</th><td>6.435</td><td>0.000</td><td>0.021</td><td>0.113</td></tr>
+              <tr><th scope="row">D</th><td>0.000</td><td>0.000</td><td>0.065</td><td>0.110</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Build covers the model’s initial program selection. Decide covers ticket-level decisions. Execute applies the program. Grade runs the independent checks. Timings include unsuccessful attempts and exclude human engineering and review time.</p>
+        <p>These estimates exclude engineering, human review, compute and maintenance costs. The actual invoice is unknown. The <a href="costs.html">calculator</a> uses hypothetical prices. The observed break-even point remains unknown.</p>
+      </details>
+      <details>
+        <summary>Verify the published totals</summary>
+        <p>The public pilot report contains aggregate numbers only. Check the arithmetic and report integrity from the repository root. The original checks were replayed privately. The totals alone cannot reproduce individual grades or the bootstrap intervals.</p>
+        <code>python -m unittest discover -s tests -p test_study_live_totals.py</code>
+        <p>Use the <a href="evidence.html">separate scripted rehearsal</a> to follow a payment through the checker and regrade all 72 teaching assignments offline.</p>
+      </details>
+      <p class="sources">
+        <a href="https://github.com/pranman/Harness_v_Agents/blob/348e037f07840742be1a8c21495c158cf5bd8ee1/results/chapter-01-live.json">Pilot totals ↗</a>
+        <a href="https://github.com/pranman/Harness_v_Agents/blob/692f5d3c0887949de0cfe23bdfeec79d13d5db16/docs/STUDY.md#live-pilot">Method and limitations ↗</a>
+      </p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="index.html"><img src="mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+    <a href="https://github.com/pranman/Harness_v_Agents/blob/main/CONTRIBUTING.md">Contribute ↗</a>
+    <a href="#top">Top ↑</a>
+  </footer>
+</body>
+</html>

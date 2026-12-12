@@ -86,7 +86,7 @@ if (typeof document !== "undefined") {
     }
     for (let i = 0; i <= ticks; i++) {
       const value = step * i;
-      shape("path", { d: "M" + left + " " + y(value) + "H" + x(volume), stroke: "#414453" });
+      shape("path", { d: "M" + left + " " + y(value) + "H" + x(volume), stroke: "#c8c8ba" });
       shape("text", { x: left - 10, y: y(value) + 4, "text-anchor": "end" }, format(value));
     }
     const intervals = Math.min(width < 420 ? 3 : 6, volume);
@@ -108,8 +108,8 @@ if (typeof document !== "undefined") {
     if (first > 1 && first <= volume) {
       const cx = x(first);
       const cy = y(lines[subject].total(first));
-      shape("path", { d: "M" + cx + " " + cy + "V" + y(0), stroke: "#e7e8f0", "stroke-dasharray": "3 4" });
-      shape("circle", { cx, cy, r: 5, fill: "#191c2b", stroke: "white", "stroke-width": 2 });
+      shape("path", { d: "M" + cx + " " + cy + "V" + y(0), stroke: "#1b2826", "stroke-dasharray": "3 4" });
+      shape("circle", { cx, cy, r: 5, fill: "#aa3516", stroke: "white", "stroke-width": 2 });
     }
     plot.replaceChildren(svg);
   }
@@ -188,4 +188,16 @@ if (typeof document !== "undefined") {
   get("forecast").hidden = false;
   reset();
   new ResizeObserver(draw).observe(plot);
+
+  // A separate example. The live pilot also let the general agent reuse code.
+  const send = get("send-ticket");
+  let tickets = 3;
+  send.hidden = false;
+  send.addEventListener("click", () => {
+    tickets++;
+    get("ticket-count").textContent = tickets + " tickets";
+    get("calls").textContent = tickets + " model calls";
+    get("path-summary").textContent = tickets + " tickets. The agent made " + tickets +
+      " model calls in this illustration. The saved tool made none.";
+  });
 }

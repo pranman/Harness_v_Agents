@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ed">
+  <title>The price of reuse · Harness v Agents</title>
+  <meta name="description" content="Compare engineering, review and maintenance costs for four approaches to the same recurring job.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="costs.css">
+  <script src="navigation.js" defer></script>
+  <script src="costs.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html">Essay</a>
+        <a href="results.html">Experiments</a>
+        <a href="costs.html" aria-current="page">Costs</a>
+        <a href="workbench.html">Workbench</a>
+        <a href="https://github.com/pranman/Harness_v_Agents">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section id="costs">
+      <h1>The price of reuse</h1>
+      <p class="intro">At ten tickets a month, a £240 program pays for itself on the fifteenth ticket. At one a month it’s still behind after two years. These are illustrative prices, assuming <a href="results.html#approaches">all four approaches</a> deliver work of equal quality.</p>
+      <noscript>
+        <p>For example, a program costing £240 to build and £5 per ticket catches an agent charging £22 per ticket on ticket 15. At 24 tickets, the program costs £360 and the agent £528. With a single ticket you’d spend £245 on the program. Enable JavaScript to change the assumptions.</p>
+      </noscript>
+      <div id="forecast" hidden>
+        <div class="lab">
+          <form id="cost-controls">
+            <label for="subject">Adjust an approach</label>
+            <select id="subject">
+              <option value="A">A · General agent</option>
+              <option value="B">B · Specialised harness</option>
+              <option value="C" selected>C · Agent-written tool</option>
+              <option value="D">D · Conventional script</option>
+            </select>
+            <label for="volume">Total tickets <output for="volume" id="volume-value"></output></label>
+            <input id="volume" type="range" min="1" max="120" value="24">
+            <label for="review">Review per ticket <output for="review" id="review-value"></output></label>
+            <input id="review" type="range" min="0" max="60" value="3">
+            <label for="monthly">Tickets per month <output for="monthly" id="monthly-value"></output></label>
+            <input id="monthly" type="range" min="1" max="60" value="10">
+            <details id="prices">
+              <summary>Change costs and labour rate</summary>
+              <p>Prices in pounds for <strong id="editing"></strong>. The hourly rate applies to all four.</p>
+              <label>Build once <input type="number" id="setup" min="0" max="1000000" step=".01" required></label>
+              <label>Run per ticket <input type="number" id="execution" min="0" max="100000" step=".01" required></label>
+              <label>Repair per ticket <input type="number" id="repair" min="0" max="100000" step=".01" required></label>
+              <label>Upkeep per month <input type="number" id="maintenance" min="0" max="100000" step=".01" required></label>
+              <label>Labour per hour <input type="number" id="hourly" min="0" max="100000" step=".01" value="60" required></label>
+            </details>
+            <button type="button" id="reset-costs">Reset example ↺</button>
+          </form>
+          <div class="projection">
+            <div class="chart-head"><h2>Cumulative cost</h2><span class="mono">GBP</span></div>
+            <div id="plot" aria-hidden="true"></div>
+            <ul id="legend" aria-label="Total cost at the selected workload"></ul>
+            <p id="estimate" aria-live="polite"></p>
+          </div>
+        </div>
+        <div id="workings">
+          <details>
+            <summary>Compare break-even points</summary>
+            <p>The first ticket where the selected approach costs the same or less. A tie counts. Forecasts beyond the slider assume prices and review times stay fixed.</p>
+            <ul id="crossings"></ul>
+          </details>
+          <details>
+            <summary>See the assumptions and calculation</summary>
+            <p>Start with the build cost, including setup, failed attempts, selection and debugging. For each ticket, add the run cost, review minutes × hourly rate ÷ 60, average repairs and monthly upkeep ÷ tickets per month.</p>
+            <p>Include inference and computing in the run cost. Use actual labour and maintenance figures if you have them. Missing costs make the comparison uncertain.</p>
+            <div class="scroll" role="region" aria-label="Current assumptions" tabindex="0">
+              <table>
+                <caption id="rates"></caption>
+                <thead><tr><th>Approach</th><th>Build</th><th>Run</th><th>Review</th><th>Repair</th><th>Upkeep / mo</th><th>Per ticket</th></tr></thead>
+                <tbody id="assumptions"></tbody>
+              </table>
+            </div>
+            <p>The calculator keeps fractions of a penny until display. Forecasts describe cost alone. Measure elapsed time and safe completion separately. <a href="https://github.com/pranman/Harness_v_Agents/blob/main/site/costs.js">Inspect the formulas and defaults ↗</a></p>
+            <p>To reproduce the default forecast in the repository, run <code>python -m harness_lab.study forecast results/chapter-01.json</code>. The command also compares setup at ticket 0. This calculator reports the first completed ticket.</p>
+          </details>
+          <details>
+            <summary>Read the chart as a table</summary>
+            <div class="scroll ledger" role="region" aria-label="Cumulative cost by ticket" tabindex="0">
+              <table>
+                <caption>Projected totals in pounds. Ticket 0 shows the initial investment.</caption>
+                <thead><tr><th>Ticket</th><th>A · Agent</th><th>B · Harness</th><th>C · Tool</th><th>D · Script</th></tr></thead>
+                <tbody id="totals"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </div>
+      <details id="calls-example">
+        <summary>How many model calls does reuse save?</summary>
+        <p>Suppose one agent calls the model on every new branch and a saved program runs locally. That’s one call avoided per branch. The difference depends on the agent. In our <a href="results.html">pilot</a> the general agent saved its own program on the first ticket, so it needed just two calls in two runs.</p>
+        <div class="paths">
+          <p><strong id="ticket-count">3 tickets</strong></p>
+          <p>Agent <strong id="calls">3 model calls</strong></p>
+          <p>Saved program <strong>0 model calls</strong></p>
+          <button type="button" id="send-ticket" hidden>Send another ticket</button>
+          <span id="path-summary" role="status"></span>
+        </div>
+        <p>These counts exclude the initial build. The forecast above includes the cost of building and maintaining the program.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="index.html"><img src="mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+    <a href="https://github.com/pranman/Harness_v_Agents/blob/main/CONTRIBUTING.md">Contribute ↗</a>
+    <a href="#top">Top ↑</a>
+  </footer>
+</body>
+</html>

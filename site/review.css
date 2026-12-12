@@ -1,0 +1,41 @@
+.steps, .transport, .choices { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.steps { border-bottom: 1px solid var(--ink); margin-top: 36px; scroll-margin-top: 15px; }
+.steps button { border: 0; border-radius: 0; padding: 14px 20px; color: var(--muted); }
+.steps button[aria-pressed=true] { color: var(--paper); background: var(--ink); }
+.steps span { font: 14px var(--mono); }
+#lesson article { margin: 36px 0; display: grid; grid-template-columns: .82fr 1.18fr; gap: 6%; align-items: start; }
+#lesson article > div { min-width: 0; }
+#lesson h2 { font-size: clamp(28px, 3vw, 38px); margin: 0 0 18px; }
+#lesson h2:focus { outline: none; }
+.choices { margin-top: 22px; }
+.choices button[aria-pressed=true] { background: var(--ink); color: white; }
+.reply:not(:empty) { margin-top: 16px; }
+.editor { background: var(--ink); color: var(--paper); }
+.file { display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 16px; padding: 16px 22px; border-bottom: 1px solid #65736b; }
+.file span { color: #c1cbc1; text-align: right; }
+pre { margin: 0; padding: 24px 22px; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.key, .editor b { color: #ffcb86; font-weight: normal; }
+.editor i, .plus { color: #95e0bf; font-style: normal; }
+.minus { color: #ffa688; }
+.editor details { padding: 14px 22px; font-size: 16px; border-top: 1px solid #65736b; }
+.editor summary:hover { color: #ffcb86; }
+.editor :focus-visible { outline-color: white; }
+.transport { padding-bottom: 32px; }
+.transport .mono { margin-right: auto; color: var(--muted); }
+.transport .button { min-width: 148px; }
+
+@media (max-width: 900px) {
+  #lesson article { display: block; }
+  .editor { margin-top: 20px; }
+  .steps button { padding: 10px; }
+}
+@media (max-width: 540px) {
+  .steps { gap: 0; margin-top: 24px; }
+  .steps button { font-size: 14px; gap: 6px; }
+  .steps span { display: none; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr) 1.3fr; }
+  .steps button { font-size: 13px; padding: 4px 0; }
+  pre, .file { padding: 14px; }
+  .transport button { padding-inline: 12px; font-size: 14px; }
+  .transport .mono { font-size: 13px; }
+}

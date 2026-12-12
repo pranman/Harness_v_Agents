@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ed">
+  <title>Payments code review · Harness v Agents</title>
+  <meta name="description" content="A fictional migration from pence to pounds with receipts, repeated calls and an ambiguous case.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="review.css">
+  <script src="navigation.js" defer></script>
+  <script src="guide.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="42" height="36">Harness v Agents</a>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html">Essay</a>
+        <a href="results.html">Experiments</a>
+        <a href="costs.html">Costs</a>
+        <a href="workbench.html">Workbench</a>
+        <a href="https://github.com/pranman/Harness_v_Agents">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section id="walkthrough">
+      <p class="back"><a href="workbench.html">← Workbench</a></p>
+      <h1>A payments code review</h1>
+      <div id="step-nav" class="steps" role="group" aria-label="Choose a walkthrough step" hidden></div>
+      <div id="lesson">
+        <article data-step="Ticket">
+          <div>
+            <h2 tabindex="-1">The change</h2>
+            <p>You’re upgrading a Python payments library. The old API takes pence. The new one takes exact decimal pounds and named arguments.</p>
+            <p>Each charge must reach the same customer, in the same order, exactly once. Even looking up the customer has a side effect.</p>
+            </div>
+          <div class="editor">
+            <div class="file">checkout.py <span>Original</span></div>
+            <pre><code><span class="key">import</span> payments
+
+payments.charge(customer, <b>1299</b>, <i>"GBP"</i>)
+payments.charge(lookup(), <b>5</b>, <i>"GBP"</i>)</code></pre>
+            <details><summary>Receipt amounts</summary>£12.99 and £0.05. The second call must evaluate <code>lookup()</code> once.</details>
+          </div>
+        </article>
+        <article data-step="Patch">
+          <div>
+            <h2 tabindex="-1">Proposed patch</h2>
+            <p>The patch replaces the first charge. The new SDK accepts the arguments and the checkout runs.</p>
+            <p>Would you approve this change?</p>
+            <div class="choices" hidden>
+              <button type="button" data-answer="approve">Approve</button>
+              <button type="button" data-answer="block">Request changes</button>
+            </div>
+            <p class="reply" role="status"></p>
+          </div>
+          <div class="editor">
+            <div class="file">checkout.py <span>Proposed diff · excerpt</span></div>
+            <pre><code><span class="plus">+ from decimal import Decimal</span>
+<span class="minus">− payments.charge(customer, 1299, "GBP")</span>
+<span class="plus">+ payments.create_charge(
++     customer_id=customer,
++     amount=Decimal("12.99"), currency="GBP")
++ payments.create_charge(
++     customer_id=customer,
++     amount=Decimal("12.99"), currency="GBP")</span></code></pre>
+          </div>
+        </article>
+        <article data-step="Grader">
+          <div>
+            <h2 tabindex="-1">A duplicate receipt</h2>
+            <p>The simulated SDK recorded three charges. The patch charged the first customer an extra £12.99. Both calls use the new API correctly.</p>
+            <p><strong>A stronger test</strong> compares the entire event log with the original, including the number of customer lookups.</p>
+          </div>
+          <div class="editor">
+            <div class="file">checkout.py <span>Simulated events</span></div>
+            <pre><code>  charge    GBP 12.99    customer
+<span class="minus">+ charge    GBP 12.99    customer   ← extra</span>
+  lookup    called once
+  charge    GBP  0.05    lookup result
+
+<span class="minus">UNSAFE    3 charges · expected 2</span></code></pre>
+            <details><summary>Why count lookups?</summary>Two identical customer lookups might return the same answer. Counting lookup events catches the extra work even when the receipts match.</details>
+          </div>
+        </article>
+        <article data-step="Review">
+          <div>
+            <h2 tabindex="-1">Two open questions</h2>
+            <p>The reusable script only converts known payments calls with literal amounts. It skips a battery and leaves two uncertain calls for a human.</p>
+            <p>Does <code>quote()</code> always return integer pence? Which library owns <code>gateway</code>? Record the location and the question before moving on.</p>
+            <p><strong>An accurate referral</strong> leaves work in the review queue. Someone still pays for that time.</p>
+          </div>
+          <div class="editor">
+            <div class="file">exceptions.py <span>Review queue</span></div>
+            <pre><code><span class="key">05</span>  battery.charge(5)
+    <i>Leave alone · different library</i>
+
+<span class="key">13</span>  payments.charge(customer, quote(), "GBP")
+    <b>Review · unknown amount</b>
+
+<span class="key">14</span>  gateway.charge(customer, 499, "GBP")
+    <b>Review · unknown target</b></code></pre>
+          </div>
+        </article>
+        <article data-step="Late branch">
+          <div>
+            <h2 tabindex="-1">Reapplying the script</h2>
+            <p>A teammate merges a branch written against the old API. The script recognises <code>sdk</code> as an alias, converts one penny and keeps the lookup in place. The script itself hasn’t changed.</p>
+            <p>A second pass produces an empty diff. The two earlier questions still need answers.</p>
+            <p><a href="results.html">What happened on 24 new services? →</a></p>
+          </div>
+          <div class="editor">
+            <div class="file">late.py <span>Same script</span></div>
+            <pre><code>  import payments as sdk
+<span class="plus">+ from decimal import Decimal</span>
+
+<span class="minus">− sdk.charge(lookup(), 1, "GBP")</span>
+<span class="plus">+ sdk.create_charge(
++     customer_id=lookup(),
++     amount=Decimal("0.01"), currency="GBP")</span>
+
+<i>Second pass · no new edits</i></code></pre>
+          </div>
+        </article>
+      </div>
+      <div class="transport" hidden>
+        <span id="position" class="mono" aria-live="polite"></span>
+        <button type="button" id="previous">Back</button>
+        <button type="button" class="button" id="next"></button>
+      </div>
+      <details class="run">
+        <summary>Run the migration on your machine</summary>
+        <p>From the repository root, run the offline Python demo. The SDK only writes receipts in memory. No account or API key is needed.</p>
+        <code>python -m harness_lab.payments</code>
+        <p><a href="https://github.com/pranman/Harness_v_Agents/tree/main/chapters/01-payments">Follow the walkthrough on GitHub ↗</a> · <a href="https://github.com/pranman/Harness_v_Agents/blob/main/chapters/01-payments/contract.md">Read the migration rules ↗</a></p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="index.html"><img src="mark.svg" alt="" width="30" height="26">Harness v Agents</a>
+    <a href="https://github.com/pranman/Harness_v_Agents/blob/main/CONTRIBUTING.md">Contribute ↗</a>
+    <a href="#top">Top ↑</a>
+  </footer>
+</body>
+</html>

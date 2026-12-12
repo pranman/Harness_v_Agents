@@ -1,6 +1,6 @@
 # Static field guide
 
-Open [site/index.html](../site/index.html) from the checkout in a modern browser. The HTML, scripts, styles, diagrams and fonts all live in [site/](../site/). You can disconnect first. JavaScript turns the walkthrough into a stepper, recalculates the forecast and displays the recorded grades. The core lesson also reads in order with scripts disabled. Only the links back to GitHub need a network connection.
+Open [site/index.html](../site/index.html) from the checkout in a modern browser. The HTML, scripts, styles, diagrams and fonts all live in [site/](../site/). You can disconnect first. Each destination is a separate HTML file. The essay, reports and examples remain readable with scripts disabled. JavaScript enables the interactive controls. Older links such as [#results](../site/index.html#results) redirect to the relevant page and offer a normal link when scripts are disabled. Only external links need a connection.
 
 ## Preview and publish
 
@@ -45,20 +45,20 @@ node tests/test_site_costs.cjs
 ```
 
 1. With the network off, open the local file. Try widths of 320, 390, 768 and 1440 pixels. Use Tab, Enter, Space and the arrow keys. Check for clipped controls, visible focus and movement with reduced motion enabled.
-2. Send a ticket. The agent counter advances and the saved tool remains at zero model calls. These are illustrative assumptions about reuse. The initial build has a cost.
-3. Review the duplicate charge, inspect the grader, find both uncertain calls, then check the one-penny late branch. Disable JavaScript and check that all five steps remain readable.
-4. Inspect Harbour in the rehearsal. A is unsafe on repeat two, C fails on repeat one. Try Donation and Station. The four rows should each account for 18 assignments. Verify the evidence link points to the exact record used.
+2. Follow the main navigation and browser Back. On [Costs](../site/costs.html), open the model calls example and send a ticket. The agent counter advances and the saved tool remains at zero model calls. These are illustrative assumptions about reuse. The initial build has a cost.
+3. In the [payments code review](../site/review.html), review the duplicate charge, inspect the grader, find both uncertain calls, then check the one-penny late branch. Disable JavaScript and check that all five steps remain readable.
+4. Inspect Harbour in the [rehearsal](../site/evidence.html). A is unsafe on repeat two, C fails on repeat one. Try Donation and Station. The four rows should each account for 18 assignments. Verify the evidence link points to the exact record used.
 5. At 24 tickets the **illustrative** costs should be £528, £414, £360 and £416 for A through D. Select C and reduce the workload to one ticket. Then move review time to 60 minutes. Check the difference between a later crossover and never catching up. Reset the example and compare with `python -m harness_lab.study forecast results/chapter-01.json`.
-6. In the challenge index, filter by topic. Choose a chapter and use its example to start a test plan. Try a one-off task and a high-impact decision. Download the plain text file and check the chosen test and advice. The browser creates this file locally. Reloading the page can discard the draft.
+6. In the [workbench](../site/workbench.html), filter by topic. Choose a chapter and use its example to start a test plan. Try a one-off task and a high-impact decision. Download the plain text file and check the chosen test and advice. The browser creates this file locally. Reloading the page can discard the draft.
 7. Repeat against the local HTTP preview. Check the browser console, then reload with an empty cache. Every required asset should come from the preview itself.
 
 ## Check the measured pilot
 
-Follow **See study results** to the [measured pilot](../site/index.html#results). Switch between **All outcomes** and **Automatic by repeat**. A and C each show 42 automatic completions across 48 assignments. A missed six required referrals. C made all six. Disable scripts and both tables should remain readable.
+Open the [measured pilot](../site/results.html). Switch between **All outcomes** and **Automatic by repeat**. A and C each show 42 automatic completions across 48 assignments. A missed six required referrals. C made all six. Disable scripts and both tables should remain readable.
 
 The [public pilot report](../results/chapter-01-live.json) contains aggregates only. The site tests compare both tables, the six paired intervals, model call counts, charge estimates and phase timings against those figures. The separate [pilot checks](../tests/test_study_live_totals.py) verify the digest and arithmetic. Readers cannot independently regrade the live assignments or reconstruct the intervals. See the [method and limitations](STUDY.md#live-pilot).
 
-The HTML contains the reviewed aggregate tables. [pilot.js](../site/pilot.js) switches the view and draws bars from the displayed counts. Model charge bounds and estimates are in USD. The actual invoice, engineering, human review, compute and maintenance costs remain unknown. The calculator below the evidence uses a separate hypothetical GBP scenario.
+The HTML contains the reviewed aggregate tables. [pilot.js](../site/pilot.js) switches the view and draws bars from the displayed counts. Model charge bounds and estimates are in USD. The actual invoice, engineering, human review, compute and maintenance costs remain unknown. The [calculator](../site/costs.html) uses a separate hypothetical GBP scenario.
 
 Keep the versioned links to the aggregate report and method aligned with these tables. Individual service data, attempts and private run files must stay out of the static bundle.
 
@@ -66,7 +66,7 @@ Keep the versioned links to the aggregate report and method aligned with these t
 
 The [public record](../results/chapter-01.json) is a **scripted rehearsal**. [record.js](../site/record.js) embeds just its summary so local files work without a fetch. [evidence.js](../site/evidence.js) counts all outcomes again and explains the individual cases. Each approach ran twice on each ticket with zero model calls. These results cannot establish live performance. Read the [study design](STUDY.md) before interpreting the counts.
 
-For an intentional change to this public rehearsal, verify the source file first. Rebuild its summary with the following command from the repository root. Review the diff for private data and check the examples against the new grades. Update the pinned evidence URL in `site/index.html` with the full commit returned by the final command. Updating captions, prompts and tests together matters if the ticket set or decision rule changes. Keep live runs separate.
+For an intentional change to this public rehearsal, verify the source file first. Rebuild its summary with the following command from the repository root. Review the diff for private data and check the examples against the new grades. Update the pinned evidence URL in `site/evidence.html` with the full commit returned by the final command. Updating captions, prompts and tests together matters if the ticket set or decision rule changes. Keep live runs separate.
 
 ```sh
 python -c "import json, sys; sys.path.insert(0, 'tests'); from test_site_record import RECORD, SITE, bundle; (SITE / 'record.js').write_text(bundle(json.loads(RECORD.read_text(encoding='utf-8'))['summary']), encoding='utf-8')"
@@ -75,4 +75,4 @@ git log -1 --format=%H -- results/chapter-01.json
 
 [costs.js](../site/costs.js) uses the assumptions in the [Python forecast](../harness_lab/study/forecast.py). Maintenance is prorated by monthly ticket volume. Both implementations retain fractional costs during comparison. The Python output also includes setup at ticket zero. The guide compares completed tickets starting at one and can show a projected crossover beyond the selected workload. The forecast assumes equal quality and uses no rehearsal grades or timings.
 
-The local Latin fonts are DM Sans (Fontsource variable package 5.3.1) and Source Serif 4 Italic (5.3.2). See the bundled [DM Sans licence](../site/fonts/dm-sans-OFL.txt) and [Source Serif licence](../site/fonts/source-serif-4-OFL.txt). Both are under the SIL Open Font License 1.1.
+The local Latin fonts are DM Sans (Fontsource variable package 5.3.1) and Source Serif 4, upright and italic (5.3.2). See the bundled [DM Sans licence](../site/fonts/dm-sans-OFL.txt) and [Source Serif licence](../site/fonts/source-serif-4-OFL.txt). Both are under the SIL Open Font License 1.1.
