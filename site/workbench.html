@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ed">
   <title>Workbench · Harness v Agents</title>
-  <meta name="description" content="Find an example by topic. Each of the 15 chapters has a command to run offline, a check and a second case to try.">
+  <meta name="description" content="15 prompts for Codex or Claude Code to build and run a harness in your own repo. Each comes with a worked example you can try offline.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="guide.css">
   <link rel="stylesheet" href="challenges.css">
   <script src="navigation.js" defer></script>
+  <script src="guide/prompt.js" defer></script>
   <script src="challenges.js" defer></script>
 </head>
 <body id="top">
@@ -30,10 +31,11 @@
   <main class="wrap" id="main">
     <section id="challenges">
       <h1>Workbench</h1>
-      <p class="intro">Say a customer spends £50 and the checkout adds £3.99 for delivery. It was free last week. I’d like to find the change that added the charge and keep a test I can run next time.</p>
-      <p>That’s one of 15 examples you can run from the <a href="https://github.com/pranman/Harness_v_Agents">repo</a>. I’ve included the check I’d use and a second ticket to try it on. For a job in your own repo, I’ve written <a href="guide/build.html">a prompt for Codex or Claude Code</a> and worked through a supplier’s price list.</p>
-      <p class="tools">Python 3.11 or later · Chapter 02 and the optional Click replay also use Git 2.28 or later · <a href="review.html">Review a payments diff here →</a></p>
-      <div class="topics" role="group" aria-label="Filter chapters by topic" hidden>
+      <div class="opening">
+        <p class="intro">Pick a job and paste the prompt into Codex or Claude Code in your repo. Add the ticket or the name of the function you’re working on. I’ve asked for a harness, a bug it should catch and a command you can run after each edit.</p>
+        <p class="example-links"><a href="#chapter-04">Try the database prompt ↓</a><a href="guide/build.html">See a prompt and a worked reply →</a></p>
+      </div>
+      <div class="topics" role="group" aria-label="Filter prompts by topic" hidden>
         <button type="button" aria-pressed="true">All</button>
         <button type="button" aria-pressed="false">Debugging</button>
         <button type="button" aria-pressed="false">Performance</button>
@@ -46,169 +48,429 @@
         <details id="chapter-01" class="chapter" data-topic="Data">
           <summary><span class="mono">01</span><strong>Payments migration</strong><span>A second charge for £12.99</span></summary>
           <div class="brief">
-            <p>The new payments library takes pounds. The old one took pence. There’s also a <code>charge</code> method for a battery in the same file.</p>
-            <p class="check"><b>Check</b> The receipts and number of customer lookups match the original. Running the tool again makes no further edits.</p>
-            <p class="fresh"><b>Next ticket</b> Another service imports the library under an alias. The tool converts known amounts and flags uncertain ones for review.</p>
-            <div class="actions"><code>python -m harness_lab 01</code>
-              <a href="guide/01-payments.html">Open chapter 01 →</a>
+            <div class="prompt">
+              <h2>Catch a second charge before migrating a caller</h2>
+              <pre tabindex="0"><code class="language-prompt">Build me a local harness for this repo’s payment API migration. Read the repo instructions and run the existing payment tests. Trace one call through the old and new interfaces. Confirm the amount units, rounding, currency and idempotency key from code or tests. If either contract is missing, ask me for it before guessing a conversion.
+
+Keep the source files untouched. Run the actual migration on disposable copies of callers. Use the project’s test doubles to record every lookup, charge and receipt in order. Block network access and use invented accounts. If the migration tool doesn’t exist yet, make the runner accept a candidate copy of the caller and compare it with the original.
+
+For a change from pence to pounds, start with 1p, 1299p and 1300p. Expect £0.01, £12.99 and £13.00 exactly. Compare the normalised amounts, keys, call counts and receipts. Try an unrelated method called charge and a value whose units are unknown. Leave the first alone and refer the second for review.
+
+Prove that one extra charge fails even if the final receipt is identical. Then try an aliased import. If there’s a rewrite, run it twice and check the second diff is empty.
+
+Leave fixtures, tests and one offline command. Run it and show me the first divergent call, any skipped callers and the exit status. Fail on a mismatch or an incomplete run. Never use real payment credentials.</code></pre>
+            </div>
+            <div class="example">
+              <h3>In my example</h3>
+              <p>The new payments library takes pounds. The old one took pence. There’s also a <code>charge</code> method for a battery in the same file.</p>
+              <p class="check"><b>Check</b> The receipts and number of customer lookups match the original. Running the tool again makes no further edits.</p>
+              <p class="fresh"><b>Next ticket</b> Another service imports the library under an alias. The tool converts known amounts and flags uncertain ones for review.</p>
+              <div class="actions">
+                <code>python -m harness_lab 01</code>
+                <a href="guide/01-payments.html">Open chapter 01 →</a>
+                <a href="review.html">Review the payments diff →</a>
+              </div>
+              <a class="permalink" href="#chapter-01">Link to this prompt</a>
             </div>
           </div>
         </details>
         <details id="chapter-02" class="chapter" data-topic="Debugging">
           <summary><span class="mono">02</span><strong>Git history</strong><span>Which change broke free delivery?</span></summary>
           <div class="brief">
-            <p>A £50 basket now costs £53.99. Treating an unbuildable revision as broken can implicate the wrong change.</p>
-            <p class="check"><b>Check</b> The test I run with <code>git bisect</code> uses a basket worth exactly £50. Exit code 125 skips a revision that won’t build. If two commits could be responsible, the result includes both.</p>
-            <p class="fresh"><b>Next ticket</b> The revision immediately before the price change won’t build. The search should report the two possible commits.</p>
-            <div class="actions"><code>python -m harness_lab 02</code>
-              <a href="guide/02-regression.html">Open chapter 02 →</a>
+            <div class="prompt">
+              <h2>Find the first revision that broke a behaviour</h2>
+              <pre tabindex="0"><code class="language-prompt">Build a regression harness I can run against this repo’s history. Look for the affected function, its tests and the two trusted local revisions that bracket the change. If the symptom, expected result or revisions are unclear, ask me for the missing detail. Keep my checkout and any uncommitted work untouched.
+
+Write a small probe outside the history under test. Use the same offline fixture at every revision. For free delivery from £50, assert the actual charge at £49.99, £50.00 and £50.01. Source the amounts and expected charges from our contract. Verify the good endpoint passes and the bad one fails for the reported reason before starting a search.
+
+Run git bisect in a disposable local clone. Map pass to 0, the target failure to 1 and an unbuildable revision to 125. Abort on a broken probe or an unexpected error. Bound each run. Repeat any suspected boundary once from clean state. If the results disagree, keep both and report the uncertainty.
+
+Test your wrapper on a tiny local history with a known boundary. Make the preceding revision unbuildable and confirm both candidates remain in the report. Don’t pick one.
+
+Leave the probe, fixture, wrapper and a command that accepts the endpoints. Run it. Show each tested SHA, actual value, status and reason for any skip. Return non-zero if the search can’t establish a unique result.</code></pre>
+            </div>
+            <div class="example">
+              <h3>In my example</h3>
+              <p>A £50 basket now costs £53.99. Treating an unbuildable revision as broken can implicate the wrong change.</p>
+              <p class="check"><b>Check</b> The test I run with <code>git bisect</code> uses a basket worth exactly £50. Exit code 125 skips a revision that won’t build. If two commits could be responsible, the result includes both.</p>
+              <p class="fresh"><b>Next ticket</b> The revision immediately before the price change won’t build. The search should report the two possible commits.</p>
+              <div class="actions">
+                <code>python -m harness_lab 02</code>
+                <a href="guide/02-regression.html">Open chapter 02 →</a>
+              </div>
+              <a class="permalink" href="#chapter-02">Link to this prompt</a>
             </div>
           </div>
         </details>
         <details id="chapter-03" class="chapter" data-topic="Debugging">
           <summary><span class="mono">03</span><strong>Build logs</strong><span>Why the build couldn’t publish the archive</span></summary>
           <div class="brief">
-            <p><a href="builds.html">Open the build log experiment →</a></p><p>The first error is a timeout. The cache recovers on the next attempt, but there’s still no archive to publish.</p>
-            <p class="check"><b>Check</b> The log links publish to package and package to schema. A duplicate field explains why the client was never generated.</p>
-            <p class="fresh"><b>Next ticket</b> The schema error is missing from the log. The report should flag the gap and leave the cause open.</p>
-            <div class="actions"><code>python -m harness_lab 03</code>
-              <a href="guide/03-build-logs.html">Open chapter 03 →</a>
+            <div class="prompt">
+              <h2>Trace a failed build back to the relevant lines</h2>
+              <pre tabindex="0"><code class="language-prompt">Build me an offline harness that takes a build log and a failed job name. Read the repo’s build files and existing parser tests. Find how this project identifies stages, retries and dependencies. If the log format is missing, ask for one short redacted sample. Work from local files only. Don’t run a build, fetch logs or send them to a model.
+
+Make a synthetic fixture in that format. Start with a cache timeout followed by a successful retry. Then make schema generation fail on a duplicate field, packaging report a missing client and publish report a missing archive. Interleave an unrelated test failure.
+
+Preserve original line numbers and attempt IDs. Walk backwards from publish along the declared dependencies. Print the chain and the lines supporting each step. Check that the duplicate field is the first unresolved failure on this path. A rule that picks the first error must fail this test.
+
+Now remove the schema diagnostic. Require an explicit “missing evidence” result with the last supported step. Keep two plausible upstream causes separate. Never invent a cause. Rerun with renamed jobs and another retry to catch hard-coded names or line numbers.
+
+Leave the parser, fixtures, expected reports and tests. Give me one local command for a new log and run it on both cases. Show its output and exit codes. Distinguish a supported diagnosis, a case for review and unreadable input.</code></pre>
+            </div>
+            <div class="example">
+              <h3>In my example</h3>
+              <p>The first error is a timeout. The cache recovers on the next attempt, but there’s still no archive to publish.</p>
+              <p class="check"><b>Check</b> The log links publish to package and package to schema. A duplicate field explains why the client was never generated.</p>
+              <p class="fresh"><b>Next ticket</b> The schema error is missing from the log. The report should flag the gap and leave the cause open.</p>
+              <div class="actions">
+                <code>python -m harness_lab 03</code>
+                <a href="guide/03-build-logs.html">Open chapter 03 →</a>
+                <a href="builds.html">Open the build log experiment →</a>
+              </div>
+              <a class="permalink" href="#chapter-03">Link to this prompt</a>
             </div>
           </div>
         </details>
         <details id="chapter-04" class="chapter" data-topic="Performance">
           <summary><span class="mono">04</span><strong>Database queries</strong><span>Fetching 100 orders in two queries</span></summary>
           <div class="brief">
-            <p>Fetching lines for each order takes 101 queries for 100 orders. An inner join cuts the query count but drops orders without lines.</p>
-            <p class="check"><b>Check</b> Two queries fetch the orders and their lines. At both three and 100 orders the full response matches the original, including the order of the results and any empty lists.</p>
-            <p class="fresh"><b>Next ticket</b> Another endpoint includes an order with no lines. It should still return that order within the two-query limit at both sizes.</p>
-            <div class="actions"><code>python -m harness_lab 04</code>
-              <a href="guide/04-queries.html">Open chapter 04 →</a>
+            <div class="prompt">
+              <h2>Catch an N+1 query without losing any rows</h2>
+              <pre tabindex="0"><code class="language-prompt">Build me a local harness that catches an N+1 query even when the page still looks right. Read the repo instructions and run the nearest test. Find a list endpoint or reader that loads related rows. Tell me which function assembles the response and how the tests set up the database. If several targets look equally likely, ask me which one to use.
+
+Use the existing test runner and a disposable local database. Keep production code unchanged. Seed 3 parents, then 100, with no children on one, two on another and tied sort keys where the contract defines a tie-break. Write down the expected ordered response from the fixture independently of the reader. Check every field, duplicate and empty list.
+
+Count SQL from the first read through complete serialisation. Exclude setup, use a fresh session each time and fail if the counter cannot see a known query. Use the repo’s documented budget. If there isn’t one, report the counts and flag growth with input size. For orders and lines I’d expect two reads at both sizes.
+
+In test doubles, try a lookup per parent and a faster inner join that loses the empty parent. Show that the first fails on query count and the second on data. Keep both as tests of the harness. Rerun unchanged with different IDs and a different empty parent. Don’t raise the budget to make a failure pass.
+
+Leave the fixtures, tests and one offline command I can run after each edit. Run it twice from clean data. Return non-zero on a regression or an incomplete check. Show me the command, observed counts and first differing row for any mismatch. Say what you couldn’t run.</code></pre>
+            </div>
+            <div class="example">
+              <h3>In my example</h3>
+              <p>Fetching lines for each order takes 101 queries for 100 orders. An inner join cuts the query count but drops orders without lines.</p>
+              <p class="check"><b>Check</b> Two queries fetch the orders and their lines. At both three and 100 orders the full response matches the original, including the order of the results and any empty lists.</p>
+              <p class="fresh"><b>Next ticket</b> Another endpoint includes an order with no lines. It should still return that order within the two-query limit at both sizes.</p>
+              <div class="actions">
+                <code>python -m harness_lab 04</code>
+                <a href="guide/04-queries.html">Open chapter 04 →</a>
+              </div>
+              <a class="permalink" href="#chapter-04">Link to this prompt</a>
             </div>
           </div>
         </details>
         <details id="chapter-05" class="chapter" data-topic="Quality">
           <summary><span class="mono">05</span><strong>Mutation testing</strong><span>Two bugs the postage tests missed</span></summary>
           <div class="brief">
-            <p>Changing <code>&gt;=</code> to <code>&gt;</code> can survive a suite that only checks baskets well above or below the free-postage threshold.</p>
-            <p class="check"><b>Check</b> One test covers exactly 5,000 pence and another covers a discount that takes the basket below it. Each deliberate change to the code should fail a test.</p>
-            <p class="fresh"><b>Next ticket</b> A discount applies to orders of £100 or more. A test at exactly £100 should catch a change from <code>&gt;=</code> to <code>&gt;</code>.</p>
-            <div class="actions"><code>python -m harness_lab 05</code>
-              <a href="guide/05-mutation.html">Open chapter 05 →</a>
+            <div class="prompt">
+              <h2>Find out which changes the tests miss</h2>
+              <pre tabindex="0"><code class="language-prompt">Build me a small mutation harness around one business rule in this repo. Read the project guidance and run the narrowest existing suite for a threshold, discount or date boundary. Name the rule and cite what establishes the expected outcome. If it’s ambiguous, ask me before adding assertions.
+
+Run the unmodified code first. Stop on an existing failure. Use an installed mutation runner or make one change at a time in disposable copies. Keep application files untouched. Prove each variant loaded the changed code. Apply a timeout and separate assertion failures from syntax errors, failed imports and timeouts.
+
+For free postage from 5,000 pence after discounts, change &gt;= to &gt;, then separately calculate eligibility before the discount. Exercise 4,999, 5,000 and 5,001 pence, plus 5,100 with a 101 pence discount. Adapt the values to our rule. Record which test caught each change before adding any coverage.
+
+For a surviving change, find a concrete input where it alters the answer. Add a regression test against the documented outcome. Run the original and each variant again. Leave genuinely equivalent changes and untested cases visible. Check a second threshold with the same runner.
+
+Leave the runner, test cases and a single offline command. Show me the before and after results by variant and test name. Return non-zero for a surviving behavioural change or incomplete run.</code></pre>
+            </div>
+            <div class="example">
+              <h3>In my example</h3>
+              <p>Changing <code>&gt;=</code> to <code>&gt;</code> can survive a suite that only checks baskets well above or below the free-postage threshold.</p>
+              <p class="check"><b>Check</b> One test covers exactly 5,000 pence and another covers a discount that takes the basket below it. Each deliberate change to the code should fail a test.</p>
+              <p class="fresh"><b>Next ticket</b> A discount applies to orders of £100 or more. A test at exactly £100 should catch a change from <code>&gt;=</code> to <code>&gt;</code>.</p>
+              <div class="actions">
+                <code>python -m harness_lab 05</code>
+                <a href="guide/05-mutation.html">Open chapter 05 →</a>
+              </div>
+              <a class="permalink" href="#chapter-05">Link to this prompt</a>
             </div>
           </div>
         </details>
         <details id="chapter-06" class="chapter" data-topic="Quality">
           <summary><span class="mono">06</span><strong>API compatibility</strong><span>The 35p difference between two delivery quotes</span></summary>
           <div class="brief">
-            <p>The counter quotes £2.70 and the website quotes £3.05 for the same parcel. The counter supplies the arguments in order and the website names them.</p>
-            <p class="check"><b>Check</b> Positional, named and mixed calls still work and return the same quotes as before.</p>
-            <p class="fresh"><b>Next ticket</b> Tracking becomes optional. Existing callers get the original price unless they ask for tracking.</p>
-            <div class="actions"><code>python -m harness_lab 06</code>
-              <a href="guide/06-api.html">Open chapter 06 →</a>
+            <div class="prompt">
+              <h2>Replay real callers against a changed API</h2>
+              <pre tabindex="0"><code class="language-prompt">Build a compatibility harness for a public function that changed in this repo. Inspect its callers, docs and tests. Identify a trusted local baseline and the candidate. If you can’t tell which function or change I mean, ask. Keep production files untouched. Use the project’s runner, disposable inputs and fakes for all external calls.
+
+Turn the actual call shapes into a table of fixtures. Cover positional, named and mixed arguments where supported, omitted defaults, explicit false and a rejected argument. Choose distinct values so a swap matters. A quote for 2 kg going to zone 3 might cost £3.05 while 3 kg going to zone 2 costs £2.70.
+
+Run both versions in isolation. Record the bound arguments, return value, documented exception and observable side effects. Compare against the old behaviour and any agreed changes. Keep the original expectations fixed across edits. If the new code adds an optional argument, confirm old callers behave the same and test opting in separately.
+
+Prove a candidate that swaps two parameters fails even if every named call passes. Then replay a fresh caller using a different combination of defaults. Keep both cases.
+
+Leave runnable tests, the fixtures and one offline command to rerun the comparison. Show me the exact failing call and both outputs. Exit non-zero on an unexpected change, a missing baseline or a skipped required case.</code></pre>
+            </div>
+            <div class="example">
+              <h3>In my example</h3>
+              <p>The counter quotes £2.70 and the website quotes £3.05 for the same parcel. The counter supplies the arguments in order and the website names them.</p>
+              <p class="check"><b>Check</b> Positional, named and mixed calls still work and return the same quotes as before.</p>
+              <p class="fresh"><b>Next ticket</b> Tracking becomes optional. Existing callers get the original price unless they ask for tracking.</p>
+              <div class="actions">
+                <code>python -m harness_lab 06</code>
+                <a href="guide/06-api.html">Open chapter 06 →</a>
+              </div>
+              <a class="permalink" href="#chapter-06">Link to this prompt</a>
             </div>
           </div>
         </details>
         <details id="chapter-07" class="chapter" data-topic="Debugging">
           <summary><span class="mono">07</span><strong>Intermittent bugs</strong><span>Two buyers, one item, two confirmations</span></summary>
           <div class="brief">
-            <p>A retry passes because the shoppers run in a different order. The original failure remains possible.</p>
-            <p class="check"><b>Check</b> Replaying the same sequence of stock checks and reservations should leave exactly one shopper with the item.</p>
-            <p class="fresh"><b>Next ticket</b> One shopper finishes before the other starts. Both possible orders and the original overlap should each give one successful reservation.</p>
-            <div class="actions"><code>python -m harness_lab 07</code>
-              <a href="guide/07-intermittent.html">Open chapter 07 →</a>
+            <div class="prompt">
+              <h2>Reproduce two callers winning the same race</h2>
+              <pre tabindex="0"><code class="language-prompt">Build a local harness that can replay a race in this repo on demand. Trace the read, decision and write for the shared resource. Check how the existing tests create independent connections or workers. If the target is unclear, ask. Use only disposable state and fake all outbound effects. Leave application code unchanged.
+
+Start with one item and two distinct requests. Record the expected winner count, final balance, reservations and queued confirmations. Check A then B and B then A. Then use test hooks and barriers to pause between the availability read and the write where safe. Start the second worker before releasing the first. Don’t use sleeps or wait for a second worker to cross a lock the first holds.
+
+Log the exact sequence and give every wait a deadline. A timeout is inconclusive. If the test database serialises all writes or changes the locking rules, state what you couldn’t reproduce.
+
+Prove the harness catches a deliberately stale read in a test double. Replay each schedule from fresh data, including one with two items where both buyers should succeed. A later pass must never erase an earlier failure.
+
+Leave the fixtures, scheduler, tests and one offline command that accepts a schedule name. Run it and show the event trace, final state and violated rule for each failure. Return non-zero for a broken invariant or unfinished schedule.</code></pre>
+            </div>
+            <div class="example">
+              <h3>In my example</h3>
+              <p>A retry passes because the shoppers run in a different order. The original failure remains possible.</p>
+              <p class="check"><b>Check</b> Replaying the same sequence of stock checks and reservations should leave exactly one shopper with the item.</p>
+              <p class="fresh"><b>Next ticket</b> One shopper finishes before the other starts. Both possible orders and the original overlap should each give one successful reservation.</p>
+              <div class="actions">
+                <code>python -m harness_lab 07</code>
+                <a href="guide/07-intermittent.html">Open chapter 07 →</a>
+              </div>
+              <a class="permalink" href="#chapter-07">Link to this prompt</a>
             </div>
           </div>
         </details>
         <details id="chapter-08" class="chapter" data-topic="Performance">
           <summary><span class="mono">08</span><strong>Performance</strong><span>When is it worth building a set?</span></summary>
           <div class="brief">
-            <p>A set makes membership checks cheap, but using it for the output can lose duplicates or reorder results.</p>
-            <p class="check"><b>Check</b> A set handles the lookups. The results must match in order and number before I compare repeated timings on the same inputs.</p>
-            <p class="fresh"><b>Next ticket</b> The next list is shorter and more IDs match. I’d include the time it takes to build the set in the new comparison.</p>
-            <div class="actions"><code>python -m harness_lab 08</code>
-              <a href="guide/08-performance.html">Open chapter 08 →</a>
+            <div class="prompt">
+              <h2>Time the whole change and check every result</h2>
+              <pre tabindex="0"><code class="language-prompt">Build a local benchmark harness for the slow function in this repo. Read its callers and tests. Find the existing implementation and the candidate, or ask which versions to compare. Pin the public behaviour, especially ordering, duplicate handling and input mutation. Keep any experimental versions in the benchmark directory.
+
+Generate deterministic fixtures with a recorded seed. For a membership filter, try 20 and 20,000 inputs, sparse and frequent matches, repeated IDs, no matches and an empty lookup. Compare each candidate result with the reference element by element before timing it. Include a deliberately wrong variant that returns a set. Show which duplicate or position exposes it.
+
+Measure a complete call, including conversion to a set when that happens per call. Keep fixture construction outside the timer. Warm up both versions. Alternate their order over at least nine paired batches of equal work. Use a monotonic clock. Report the batch size, raw timings, median and spread. Keep slow samples. Flag noise or a reversal across sizes.
+
+Rerun on a new seed and a shorter, denser list. Don’t claim a speed-up for an incorrect result or a difference buried in noise.
+
+Leave the benchmark, fixtures, correctness tests and one offline command with seed and size options. Run it. Show the first differing element on failure. Return non-zero on any mismatch or incomplete measurement.</code></pre>
+            </div>
+            <div class="example">
+              <h3>In my example</h3>
+              <p>A set makes membership checks cheap, but using it for the output can lose duplicates or reorder results.</p>
+              <p class="check"><b>Check</b> A set handles the lookups. The results must match in order and number before I compare repeated timings on the same inputs.</p>
+              <p class="fresh"><b>Next ticket</b> The next list is shorter and more IDs match. I’d include the time it takes to build the set in the new comparison.</p>
+              <div class="actions">
+                <code>python -m harness_lab 08</code>
+                <a href="guide/08-performance.html">Open chapter 08 →</a>
+              </div>
+              <a class="permalink" href="#chapter-08">Link to this prompt</a>
             </div>
           </div>
         </details>
         <details id="chapter-09" class="chapter" data-topic="Data">
           <summary><span class="mono">09</span><strong>Restartable migrations</strong><span>Restarting a migration after an interruption</span></summary>
           <div class="brief">
-            <p>A checkpoint commits before its batch. The worker resumes at the next ID and silently loses orders 8 and 11.</p>
-            <p class="check"><b>Check</b> Each batch and its checkpoint commit together. After a restart every order ID and value matches an uninterrupted run.</p>
-            <p class="fresh"><b>Next ticket</b> The job stops in a different batch. Two retries should leave every row present once.</p>
-            <div class="actions"><code>python -m harness_lab 09</code>
-              <a href="guide/09-migration.html">Open chapter 09 →</a>
+            <div class="prompt">
+              <h2>Interrupt a migration on either side of a commit</h2>
+              <pre tabindex="0"><code class="language-prompt">Build a restart harness around this repo’s migration or batch worker. Find its source ordering, checkpoint, transaction boundary and existing test database setup. If you can’t confirm the target is disposable and local, stop and tell me what you need. Never use a real data export or live connection. Leave production code alone.
+
+Seed a temporary database with non-consecutive IDs such as 2, 5, 8, 11 and 20. Use batches of two and a final partial batch. Save the expected rows independently, then verify an uninterrupted run against them. Compare every key, value and copy count as well as the checkpoint.
+
+Through a test hook or isolated worker, stop once after a batch write but before commit, then in a separate run just after commit. Reopen from durable state with a new connection. Record the last saved checkpoint and resume twice. Check the result against the uninterrupted run after each recovery.
+
+Show that a deliberately broken variant which saves the checkpoint before the rows loses data and fails, even if a later run reports success. Move the interruption to a different batch and change the batch size. Keep every failed trace.
+
+Leave the runner, seed data, tests and one offline command. Run it and show the stop point, checkpoint and first missing, extra or changed row. Return non-zero on a mismatch or an interruption that never actually fired.</code></pre>
+            </div>
+            <div class="example">
+              <h3>In my example</h3>
+              <p>A checkpoint commits before its batch. The worker resumes at the next ID and silently loses orders 8 and 11.</p>
+              <p class="check"><b>Check</b> Each batch and its checkpoint commit together. After a restart every order ID and value matches an uninterrupted run.</p>
+              <p class="fresh"><b>Next ticket</b> The job stops in a different batch. Two retries should leave every row present once.</p>
+              <div class="actions">
+                <code>python -m harness_lab 09</code>
+                <a href="guide/09-migration.html">Open chapter 09 →</a>
+              </div>
+              <a class="permalink" href="#chapter-09">Link to this prompt</a>
             </div>
           </div>
         </details>
         <details id="chapter-10" class="chapter" data-topic="Data">
           <summary><span class="mono">10</span><strong>Reconciliation</strong><span>A missing order in a £22 settlement</span></summary>
           <div class="brief">
-            <p>A settlement export contains a repeated order ID and omits a different one. The number of rows still looks right.</p>
-            <p class="check"><b>Check</b> Each ID occurs the expected number of times with the right amounts. The report keeps both copies of a repeated order.</p>
-            <p class="fresh"><b>Next ticket</b> Each order appears once, but A17 is £1 short and B28 is £1 over. Both should show up in the report.</p>
-            <div class="actions"><code>python -m harness_lab 10</code>
-              <a href="guide/10-reconciliation.html">Open chapter 10 →</a>
+            <div class="prompt">
+              <h2>Find discrepancies that cancel each other out</h2>
+              <pre tabindex="0"><code class="language-prompt">Build me a read-only reconciliation harness for two exports. Read the repo’s importers, schemas and existing examples. Identify which fields define a transaction, its currency, sign and amount. Ask me about any ambiguous matching rule. Use only invented local fixtures. Leave both inputs unchanged and make no external calls.
+
+Reuse the repo’s parser and test runner. Keep the source row number of every occurrence. Compare exact minor units within each currency. Group by the agreed key and compare all occurrences. Never overwrite a repeated key or silently choose between possible matches. Report missing, extra, duplicated, malformed and changed rows separately.
+
+Start with A17 at £6, B28 at £6 and C39 at £10. Replace B28 with a second A17. Row count and £22 total still agree. Prove a totals-only check misses it and your report shows both A17 rows and the absent B28. Then put all IDs back, move £1 from A17 to B28 and require both signed differences.
+
+Shuffle the rows and repeat. Include a clean match, a partial refund and a missing currency. Flag anything that needs a decision. Never issue a correction.
+
+Leave fixtures, expected reports, tests and one offline command taking two paths. Run it and show the report and exit status for each case. Return zero only for a complete match. Distinguish discrepancies from unreadable input.</code></pre>
+            </div>
+            <div class="example">
+              <h3>In my example</h3>
+              <p>A settlement export contains a repeated order ID and omits a different one. The number of rows still looks right.</p>
+              <p class="check"><b>Check</b> Each ID occurs the expected number of times with the right amounts. The report keeps both copies of a repeated order.</p>
+              <p class="fresh"><b>Next ticket</b> Each order appears once, but A17 is £1 short and B28 is £1 over. Both should show up in the report.</p>
+              <div class="actions">
+                <code>python -m harness_lab 10</code>
+                <a href="guide/10-reconciliation.html">Open chapter 10 →</a>
+              </div>
+              <a class="permalink" href="#chapter-10">Link to this prompt</a>
             </div>
           </div>
         </details>
         <details id="chapter-11" class="chapter" data-topic="Quality">
           <summary><span class="mono">11</span><strong>Release rollback</strong><span>Did rollback restore the service?</span></summary>
           <div class="brief">
-            <p>In this simulation the new checkout passes its health check, then charges postage twice on a two-item basket.</p>
-            <p class="check"><b>Check</b> After rollback the same two items should cost £19 delivered again, down from £22.</p>
-            <p class="fresh"><b>Next ticket</b> A partial rollback restores the version label but leaves the shipping setting in place. The price check should still fail.</p>
-            <div class="actions"><code>python -m harness_lab 11</code>
-              <a href="guide/11-deployment.html">Open chapter 11 →</a>
+            <div class="prompt">
+              <h2>Check what a rollback actually restored</h2>
+              <pre tabindex="0"><code class="language-prompt">Build me a local harness to rehearse a rollback. Inspect this repo’s release configuration, tests and one user-visible path affected by a release. Identify which code and settings determine the result. Ask me for the expected behaviour if it’s unclear. Never invoke deployment tools, change shared settings, read secrets or contact a live service.
+
+Use the project’s test runner and an isolated fixture to represent the previous release, the candidate and the restored version. Call the actual calculation or request handler with fake dependencies. Mark any behaviour you can only simulate. Capture version, relevant non-secret settings, health status and the complete business result at each stage.
+
+For a two-item checkout with £16 of goods and £3 postage, require £19. Inject a setting that doubles postage. Show that health can pass while the customer pays £22. Restore just the version label and prove the check still fails. Then restore the setting too and require the original amount and exactly one shipping line.
+
+Repeat on a different basket. Rerun the restore step to check it doesn’t change the state again. Keep the failed partial rollback in the report.
+
+Leave the fixtures, tests and one offline command for this rehearsal. Run it and show the first difference at each stage. Exit non-zero if restoration is incomplete or the business check didn’t run. Say which deployment effects the rehearsal cannot verify.</code></pre>
+            </div>
+            <div class="example">
+              <h3>In my example</h3>
+              <p>In this simulation the new checkout passes its health check, then charges postage twice on a two-item basket.</p>
+              <p class="check"><b>Check</b> After rollback the same two items should cost £19 delivered again, down from £22.</p>
+              <p class="fresh"><b>Next ticket</b> A partial rollback restores the version label but leaves the shipping setting in place. The price check should still fail.</p>
+              <div class="actions">
+                <code>python -m harness_lab 11</code>
+                <a href="guide/11-deployment.html">Open chapter 11 →</a>
+              </div>
+              <a class="permalink" href="#chapter-11">Link to this prompt</a>
             </div>
           </div>
         </details>
         <details id="chapter-12" class="chapter" data-topic="Quality">
           <summary><span class="mono">12</span><strong>Recurring defects</strong><span>A receipt retry and a request for another copy</span></summary>
           <div class="brief">
-            <p>A retry queues a second receipt. Blocking every second receipt for an order would also block a copy the customer asked for.</p>
-            <p class="check"><b>Check</b> The same event arriving twice queues one receipt. An approved resend and a new order each add one more.</p>
-            <p class="fresh"><b>Next ticket</b> The approved resend itself gets retried. The queue should still contain a single copy for that request.</p>
-            <div class="actions"><code>python -m harness_lab 12</code>
-              <a href="guide/12-recurrence.html">Open chapter 12 →</a>
+            <div class="prompt">
+              <h2>Tell a delivery retry from a deliberate resend</h2>
+              <pre tabindex="0"><code class="language-prompt">Build a local harness for duplicate processing in this repo. Trace one event from handler to durable record and outbound effect. Find the key that identifies the request and how an authorised repeat is represented. Ask if the distinction is unclear. Use the real handler, a disposable store and a recording fake for dispatch. Never send anything.
+
+Make a fixture for order A and request R1. Deliver R1 twice. Expect one queued receipt. Deliver an approved resend R2 for A and expect a second receipt. Deliver a new request R3 for order B and expect a third. Check exact keys, recipients and payloads after each step, using synthetic values.
+
+Prove that removing deduplication fails on the retry. Then show that deduplicating by order alone wrongly blocks R2. Keep both faulty policies as tests of the harness. Restart the worker with the same store and replay R2. Try an interruption after the queue write but before acknowledgement. Distinguish what you can prove about queuing from actual delivery.
+
+Run each sequence again from fresh state. A passing retry must not replace the first failure. Keep production code unchanged.
+
+Leave the event fixtures, assertions and one offline command. Run it. Show the sequence, stored keys, expected and actual queue entries at the first divergence. Return non-zero for a mismatch or an unexercised failure point.</code></pre>
+            </div>
+            <div class="example">
+              <h3>In my example</h3>
+              <p>A retry queues a second receipt. Blocking every second receipt for an order would also block a copy the customer asked for.</p>
+              <p class="check"><b>Check</b> The same event arriving twice queues one receipt. An approved resend and a new order each add one more.</p>
+              <p class="fresh"><b>Next ticket</b> The approved resend itself gets retried. The queue should still contain a single copy for that request.</p>
+              <div class="actions">
+                <code>python -m harness_lab 12</code>
+                <a href="guide/12-recurrence.html">Open chapter 12 →</a>
+              </div>
+              <a class="permalink" href="#chapter-12">Link to this prompt</a>
             </div>
           </div>
         </details>
         <details id="chapter-13" class="chapter" data-topic="Decisions">
           <summary><span class="mono">13</span><strong>Economics</strong><span>When does the tool pay for itself?</span></summary>
           <div class="brief">
-            <p>In this example I’ve allowed £240 to build the program and £10 a month to maintain it. The same 24 tickets can take a few months or two years to arrive.</p>
-            <p class="check"><b>Check</b> At ten tickets a month, 24 tickets cost £360 with the program. At one a month they cost £576. The agent costs £528 either way.</p>
-            <p class="fresh"><b>Next ticket</b> If each change takes 30 minutes to review, the program costs more per ticket even when both approaches get the same results.</p>
-            <div class="actions"><code>python -m harness_lab 13</code>
-              <a href="guide/13-economics.html">Open chapter 13 →</a>
+            <div class="prompt">
+              <h2>Compare the cost of the same work over time</h2>
+              <pre tabindex="0"><code class="language-prompt">Build a local harness that compares a recurring job with and without a reusable tool. Inspect the repo’s existing run summaries and tests. Use its language and runner. Accept sanitised local records only. If no schema exists, create a tiny documented CSV fixture. Don’t make model calls, read invoices or pull live data.
+
+Pair by ticket ID and version. Include failures, retries, reviews and repairs in cost. Keep setup and monthly upkeep separate. Distinguish measured values from assumptions. Flag missing or duplicate assignments, mismatched outcomes and unsafe changes before recommending anything. Missing cost is unknown. Use exact decimal arithmetic.
+
+Check the calculation against this example. The baseline costs £22 per ticket. The tool costs £240 to build, £4 per ticket and £10 per month, prorated by volume. At ten tickets a month, verify the first saving at ticket 15 and totals of £528 versus £360 after 24. Drop to one ticket a month and verify £576 for the tool.
+
+Prove the check catches a calculation that omits upkeep. Add £27 of review per tool ticket and report that it never catches up. Then remove one failed ticket from only one side and require an incomplete comparison.
+
+Leave the input schema, fixtures, tests and one offline command. Run it and show paired counts, exclusions, totals and assumptions. Return non-zero if the data is incomplete or a check fails.</code></pre>
+            </div>
+            <div class="example">
+              <h3>In my example</h3>
+              <p>In this example I’ve allowed £240 to build the program and £10 a month to maintain it. The same 24 tickets can take a few months or two years to arrive.</p>
+              <p class="check"><b>Check</b> At ten tickets a month, 24 tickets cost £360 with the program. At one a month they cost £576. The agent costs £528 either way.</p>
+              <p class="fresh"><b>Next ticket</b> If each change takes 30 minutes to review, the program costs more per ticket even when both approaches get the same results.</p>
+              <div class="actions">
+                <code>python -m harness_lab 13</code>
+                <a href="guide/13-economics.html">Open chapter 13 →</a>
+                <a href="costs.html">Try different costs →</a>
+              </div>
+              <a class="permalink" href="#chapter-13">Link to this prompt</a>
             </div>
           </div>
         </details>
         <details id="chapter-14" class="chapter" data-topic="Decisions">
           <summary><span class="mono">14</span><strong>Human judgement</strong><span>Which decisions would I leave to a person?</span></summary>
           <div class="brief">
-            <p>I might use a script to find duplicate entries in a settlement file. I’d want a person to check what happened before issuing a refund.</p>
-            <p class="check"><b>Check</b> The trial runs on a copy. It can report a possible duplicate but only a person can authorise a refund.</p>
-            <p class="fresh"><b>Next ticket</b> A second row has the same order ID. I’d need the settlement references to tell a duplicate from a split payment.</p>
-            <div class="actions"><code>python -m harness_lab 14</code>
-              <a href="guide/14-judgement.html">Open chapter 14 →</a>
+            <div class="prompt">
+              <h2>Collect evidence for a decision that needs a person</h2>
+              <pre tabindex="0"><code class="language-prompt">Build a read-only harness for a decision in this repo that needs human approval. Find the relevant workflow, evidence fields and existing boundary for side effects. Tell me what can be verified mechanically and what needs judgement. If the approval rule or target is unclear, ask me. Do not create an approval or execution path.
+
+Use synthetic records and the repo’s test runner. For a suspected duplicate payment, try two rows with the same order ID and settlement reference. Then try a split payment with two distinct references and valid amounts. Finally omit one reference. Write down the expected evidence and review reason for each fixture before implementing the check.
+
+Return a small review report with source row numbers, matching fields, conflicting evidence and a specific question for the reviewer. Keep missing facts visible. An identical ID alone cannot settle the case. Exclude personal data. Replace writes, notifications and payment calls with test doubles that fail the test if invoked.
+
+Prove a rule that assumes every repeated order is a duplicate fails on the split payment. Change the amounts and row order and rerun. Assert zero attempted side effects even on malformed input.
+
+Leave the fixtures, expected reports, tests and one offline command. Run it and show a sample report. Distinguish a clean result, a referral and a failed check with separate exit codes. Leave all real decisions to a person.</code></pre>
+            </div>
+            <div class="example">
+              <h3>In my example</h3>
+              <p>I might use a script to find duplicate entries in a settlement file. I’d want a person to check what happened before issuing a refund.</p>
+              <p class="check"><b>Check</b> The trial runs on a copy. It can report a possible duplicate but only a person can authorise a refund.</p>
+              <p class="fresh"><b>Next ticket</b> A second row has the same order ID. I’d need the settlement references to tell a duplicate from a split payment.</p>
+              <div class="actions">
+                <code>python -m harness_lab 14</code>
+                <a href="guide/14-judgement.html">Open chapter 14 →</a>
+              </div>
+              <a class="permalink" href="#chapter-14">Link to this prompt</a>
             </div>
           </div>
         </details>
         <details id="chapter-15" class="chapter" data-topic="Debugging">
           <summary><span class="mono">15</span><strong>Click release history</strong><span>Both records arrived. Why did the command fail?</span></summary>
           <div class="brief">
-            <p><a href="case.html">Compare three real Click revisions →</a></p>
-            <p class="check"><b>Check</b> The file reader prints both lines, leaves standard error empty and exits with status 0. An unanswered prompt aborts, and the explicitly typed flag turns tracing on.</p>
-            <p class="fresh"><b>Next ticket</b> The input file is empty or ends without a newline. An empty line at a prompt should accept the default, while running out of input should abort.</p>
-            <div class="actions"><code>python -m harness_lab 15</code>
-              <a href="guide/15-click.html">Open chapter 15 →</a>
+            <div class="prompt">
+              <h2>Replay a command across releases, including its exit status</h2>
+              <pre tabindex="0"><code class="language-prompt">Build a local compatibility harness for this repo’s command line interface. Find the CLI entry point, current tests and two trusted versions available locally. If either version is missing, ask me for a path. Use the project’s test runner, fresh processes or isolated CLI runners, temporary files and no network. Record which code actually loaded each time.
+
+Capture standard output, standard error and exit status separately. For a Click file reader, pass a dash as the filename and pipe in red and blue on separate lines. Require both records, empty standard error and exit 0. Prove a command that prints both lines and then exits 1 fails this check.
+
+Exercise the prompt separately. A blank line accepts the documented default. End of input before an answer must abort. Test the Boolean flag with and without --trace, checking both value and status. Map these cases to the repo’s actual commands and flag names. Flag any missing equivalent explicitly.
+
+Repeat with an empty file and a final line without a newline. Apply a timeout to each probe. Keep the original expectations when you switch versions. Don’t let one corrected case hide a broken one.
+
+Leave the fixtures, expected outputs, tests and one offline command taking the version paths. Run it. Show a matrix of versions and probes plus exact stream and status differences. Return non-zero on a regression or an incomplete check.</code></pre>
+            </div>
+            <div class="example">
+              <h3>In my example</h3>
+              <p>Click printed both records and still exited with an error. Going back one release fixed the file reader but could break a flag.</p>
+              <p class="check"><b>Check</b> The file reader prints both lines, leaves standard error empty and exits with status 0. An unanswered prompt aborts, and the explicitly typed flag turns tracing on.</p>
+              <p class="fresh"><b>Next ticket</b> The input file is empty or ends without a newline. An empty line at a prompt should accept the default, while running out of input should abort.</p>
+              <div class="actions">
+                <code>python -m harness_lab 15</code>
+                <a href="guide/15-click.html">Open chapter 15 →</a>
+                <a href="case.html">Compare three Click revisions →</a>
+              </div>
+              <a class="permalink" href="#chapter-15">Link to this prompt</a>
             </div>
           </div>
         </details>
       </div>
+      <p class="tools">To run my examples, <a href="guide/replicate.html#get-the-examples">get the code</a> and run the command from the repo root with Python 3.11 or later. Chapter 02 and the optional Click replay also use Git 2.28 or later.</p>
     </section>
   </main>
   <footer class="wrap">

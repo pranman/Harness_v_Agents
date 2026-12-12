@@ -196,6 +196,35 @@ class SiteTests(unittest.TestCase):
                 self.assertIn('class="fresh"', brief)
         self.assertIn("guide/build.html", html)
 
+    def test_workbench_prompts_are_copyable_offline_and_match_the_task(self):
+        html = read_page("workbench.html")
+        self.assertIn('<script src="guide/prompt.js" defer>', html)
+        # Check the fault or boundary inside the copied text itself. The
+        # example and the chapter's command stay outside the clipboard.
+        cases = {
+            "01": "extra charge", "02": "125", "03": "missing evidence",
+            "04": "inner join", "05": "4,999", "06": "swaps two parameters",
+            "07": "stale read", "08": "returns a set", "09": "before commit",
+            "10": "B28", "11": "partial rollback", "12": "replay R2",
+            "13": "omits upkeep", "14": "split payment", "15": "exits 1",
+        }
+        prompts = set()
+        for num, fault in cases.items():
+            with self.subTest(chapter=num):
+                chapter = html.split(f'id="chapter-{num}"')[1].split("</details>")[0]
+                self.assertIn(f'href="#chapter-{num}"', chapter)
+                blocks = re.findall(
+                    r'<pre tabindex="0"><code class="language-prompt">([^<]+)</code></pre>',
+                    chapter,
+                )
+                self.assertEqual(len(blocks), 1)
+                prompt = blocks[0]
+                self.assertIn(fault, prompt)
+                self.assertIn("command", prompt)
+                self.assertNotIn("python -m harness_lab", prompt)
+                self.assertNotIn(prompt, prompts)
+                prompts.add(prompt)
+
 
 def check_release_links():
     """Check all linked repository paths against the checkout used for publication."""

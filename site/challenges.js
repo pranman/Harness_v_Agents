@@ -10,7 +10,7 @@
       chapter.hidden = selected !== filters[0] && chapter.dataset.topic !== selected.textContent;
       if (!chapter.hidden) matches++;
     }
-    get("match-count").textContent = matches + (matches === 1 ? " chapter" : " chapters");
+    get("match-count").textContent = matches + (matches === 1 ? " prompt" : " prompts");
   }
   topics.hidden = false;
   for (const button of filters) button.addEventListener("click", () => filter(button));
@@ -18,9 +18,15 @@
   function followLink() {
     const chapter = chapters.find(section => "#" + section.id === location.hash);
     if (!chapter) return;
-    filter(filters[0]);
+    if (chapter.hidden) filter(filters[0]);
     chapter.open = true;
     chapter.scrollIntoView({ block: "start" });
+  }
+  // A second visit to the same fragment won't fire hashchange.
+  for (const link of document.querySelectorAll('a[href^="#chapter-"]')) {
+    link.addEventListener("click", () => {
+      if (link.hash === location.hash) followLink();
+    });
   }
   window.addEventListener("hashchange", followLink);
   followLink();
