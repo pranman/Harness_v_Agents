@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 414" fill="none" stroke="#171924" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Two ways to process incoming tickets</title>
+  <desc>Identical tickets can go to an agent for a new decision each time, or through a previously built program.</desc>
+  <defs>
+    <pattern id="ink" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M-1 1 1-1M0 4 4 0M3 5 5 3" stroke-width=".8"/>
+    </pattern>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".75" fill="#171924" stroke="none"/>
+    </pattern>
+    <g id="ticket">
+      <path d="m0 0 88-44 63 32v6L63 38 0 6z" fill="#fffdf6"/>
+      <path d="m0 0 63 32 88-44M63 32v6"/>
+      <path d="m63 32 88-44v6L63 38z" fill="url(#ink)"/>
+      <path d="m29-4 52-26m-44 30 52-26m-42 31 32-16" stroke-width="3"/>
+      <path d="m69 13 19-10m-13 13 19-10m-12 13 19-10" stroke-width="1.5"/>
+      <path d="m68-33 63 31" stroke-dasharray="3 5" stroke-width="1.4"/>
+    </g>
+    <g id="base">
+      <path d="M-88 0 0-44 88 0 0 44z" transform="translate(0 31)" fill="url(#dots)" stroke="none"/>
+      <path d="M-88 0 0-44 88 0v22L0 66l-88-44z" fill="#fffdf6"/>
+      <path d="M-88 0 0 44 88 0M0 44v22"/>
+      <path d="M0 44 88 0v22L0 66z" fill="url(#ink)"/>
+      <path d="m-76 12 17 8.5m-17-3 17 8.5" stroke-width="2.5"/>
+      <circle cx="-15" cy="47" r="3" fill="#171924"/>
+    </g>
+    <g id="receipt">
+      <path d="M-26-29h39l13 13v48h-52z" transform="translate(5 5)" fill="url(#ink)" stroke="none"/>
+      <path d="M-26-29h39l13 13v48h-52z" fill="#fffdf6"/>
+      <path d="M13-29v13h13M-15-15H2m-17 8H9M-15 1H-3"/>
+      <circle cx="16" cy="21" r="18" fill="currentColor"/>
+      <path d="m8 21 6 6 11-13" stroke-width="3" stroke="var(--tick,white)"/>
+    </g>
+    <g id="plus" stroke="#909088" stroke-width="1.2">
+      <path d="M-5 0H5M0-5V5"/>
+    </g>
+  </defs>
+  <use href="#plus" x="32" y="62"/><use href="#plus" x="32" y="374"/>
+  <use href="#plus" x="582" y="62"/><use href="#plus" x="582" y="374"/>
+  <g stroke-width="2.25">
+    <path d="M117 209h58q15 0 15-15v-61q0-16 16-16h50m-81 92q15 0 15 15v75q0 16 16 16h50"/>
+    <path d="M395 117h106m-106 198h106" stroke-dasharray="5 6"/>
+    <path d="m229 111 8 6-8 6m0 186 8 6-8 6M485 111l8 6-8 6m0 186 8 6-8 6"/>
+    <circle cx="190" cy="209" r="5" fill="#fffdf6"/>
+  </g>
+  <g transform="translate(7 195)">
+    <path d="m0 0 88-44 63 32-88 44z" transform="translate(0 39)" fill="url(#dots)" stroke="none"/>
+    <use href="#ticket" y="28"/><use href="#ticket" y="14"/><use href="#ticket"/>
+  </g>
+  <g transform="translate(325 127)">
+    <use href="#base"/>
+    <ellipse rx="54" ry="18" fill="url(#dots)" stroke="none"/>
+    <g transform="translate(0 -53) rotate(-24)">
+      <circle r="58" fill="#ff8e43"/>
+      <g stroke-width="1.5">
+        <ellipse rx="40" ry="58"/><ellipse rx="18" ry="58"/>
+        <ellipse rx="58" ry="18"/><ellipse rx="58" ry="40"/>
+        <path d="M-58 0H58M0-58V58"/>
+      </g>
+      <path d="M-58 0a58 58 0 0 0 116 0c-9 39-89 47-116 0" fill="url(#dots)" stroke="none"/>
+      <path d="M-69 0h-9m147 0h9M0-69v-9M49-49l6-6m-104 6-6-6"/>
+    </g>
+    <path d="M-82-54q14-1 15-17 1 16 15 17-14 1-15 17-1-16-15-17zM49-98q10-1 11-13 1 12 11 13-10 1-11 13-1-12-11-13z" fill="#fffdf6"/>
+  </g>
+  <g transform="translate(325 326)">
+    <use href="#base"/>
+    <path d="m-62-2 62 31L62-2v-72L0-105l-62 31z" fill="#3459ed"/>
+    <path d="m-62-74 62 31L62-74 0-105z" fill="#738fff"/>
+    <path d="M0-43v72L62-2v-72z" fill="#2141c4"/>
+    <path d="M0-43v72L62-2v-72z" fill="url(#dots)" stroke="none"/>
+    <g stroke="#fffdf6" stroke-width="4">
+      <path d="m-43-42-10 5 10 15m24-8 10 15-10 5m-7-29-10 26" />
+      <path d="m26-32 23-11m-23 20 23-11" stroke-width="2.5"/>
+    </g>
+    <path d="m-26-74 26-13 26 13L0-61zM-26-66 0-53l26-13" stroke-width="2.5"/>
+  </g>
+  <use href="#receipt" x="542" y="117" color="#ff8e43" style="--tick:#171924"/>
+  <use href="#receipt" x="542" y="315" color="#3459ed"/>
+</svg>
