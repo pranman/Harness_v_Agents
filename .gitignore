@@ -19,3 +19,13 @@ htmlcov/
 
 # Disposable Chapter 01 source copies.
 .payments-lab/
+
+# Local examples in docs/STUDY.md. An interrupted run leaves its journal
+# at the same --out path as the completed record.
+/private.json
+/pilot.json
+/sample.json
+/rehearsal-local.json
+
+# Keep other unpublished recipes and runs here. Reviewed records go in results/.
+/.study-local/
