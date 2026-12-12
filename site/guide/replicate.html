@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Try it on your own machine · Harness v Agents</title>
+  <title>Replicate · Harness v Agents</title>
   <link rel="icon" href="../mark.svg">
   <link rel="stylesheet" href="../guide.css">
   <link rel="stylesheet" href="reader.css">
@@ -19,16 +19,16 @@
     <nav id="navigation" aria-label="Main">
       <a href="../index.html">Essay</a>
       <a href="../compare.html">Compare</a>
-      <a href="../research.html">Research</a>
-      <a href="../workbench.html">Try it</a>
+      <a href="index.html" data-guide aria-current="location">Guide</a>
+      <a href="../workbench.html">Workbench</a>
     </nav>
     <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
   </div>
 </header>
 <main class="wrap reader" id="main">
-<div class="reader-links"><a href="index.html">All chapters</a></div>
+<div class="reader-links"><a href="index.html">Guide</a></div>
 <article class="lesson">
-<h1>Try it on your own machine</h1>
+<h1>Replicate</h1>
 <details class="reader-toc"><summary>On this page</summary><ul><li><a href="#get-the-examples">Get the examples</a></li><li><a href="#which-error-would-you-fix">Which error would you fix?</a></li><li><a href="#check-the-three-model-comparison">Check the three-model comparison</a></li><li><a href="#try-the-earlier-experiments">Try the earlier experiments</a></li><li><a href="#run-your-own-comparison">Run your own comparison</a></li></ul></details>
 <p>I’d start with a build that’s failed. There are seven lines in the log. How difficult can it be to work out what went wrong?</p>
 <h2 id="get-the-examples">Get the examples</h2>
@@ -80,15 +80,15 @@ python -m unittest discover -s tests -p test_study_live_totals.py
 <p>I’d pick something you do often enough to be fed up with it. Write down how you’d check the answer, then put one example aside to try once you’ve finished. You can <a href="build.html">build a small tool</a> from scratch or <a href="../workbench.html#plan">write a test plan</a> for your own task.</p>
 <p>If you want to send new requests to the models, the <a href="methods.html#a-new-paid-experiment">three-model experiment</a> and the <a href="study.html#plan-a-separate-live-pilot">payments pilot</a> each have their own setup instructions. <strong>Both use paid API calls.</strong> Choose a spending limit before starting either one.</p>
 </article>
-<p class="reader-links"><a href="../compare.html">Compare the results</a><a href="../workbench.html">Try an exercise</a></p>
+<p class="reader-links"><a href="../compare.html">Compare</a><a href="../workbench.html">Workbench</a></p>
 </main>
 <footer class="wrap">
   <a href="../index.html"><img src="../mark.svg" alt="" width="30" height="26">Harness v Agents</a>
   <a href="../confirmation.html">Experiments</a>
   <a href="../case.html">Click</a>
   <a href="../costs.html">Costs</a>
-  <a href="index.html">Chapters</a>
-  <a href="replicate.html">Replicate</a>
+  <a href="../research.html">Research</a>
+  <a href="replicate.html" aria-current="page">Replicate</a>
   <a href="#top">Top ↑</a>
 </footer>
 </body>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ed">
-  <title>When does a harness help? · Harness v Agents</title>
+  <title>Compare · When does a harness help? · Harness v Agents</title>
   <meta name="description" content="Compare Luna, Terra and Sol on thirteen programming tasks by accuracy and inference cost. Inspect the cases behind each difference.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="guide.css">
@@ -22,14 +22,15 @@
       <nav id="navigation" aria-label="Main">
         <a href="index.html">Essay</a>
         <a href="compare.html" aria-current="page">Compare</a>
-        <a href="research.html">Research</a>
-        <a href="workbench.html">Try it</a>
+        <a href="guide/index.html" data-guide>Guide</a>
+        <a href="workbench.html">Workbench</a>
       </nav>
       <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
     </div>
   </header>
   <main class="wrap" id="main">
     <article id="comparison-study">
+      <p class="page-name">Compare</p>
       <h1>When does a harness help?</h1>
       <p class="intro">Take <a id="example" href="#sol-12">duplicate receipts</a>. Did the system retry the same request, or did a customer ask for another copy? On all 24 tests, the <b class="agent">agent</b> running Sol asked to see the resend approvals. My <b class="harness">harness</b> included them in the first prompt.</p>
       <p class="signal">Sol got 23 out of 24 right instead of 20, with 24 model calls instead of 48. If I spent $10 on the agent’s model calls, the same work with the harness would cost $5.71.</p>
@@ -307,7 +308,7 @@
     <a href="confirmation.html">Experiments</a>
     <a href="case.html">Click</a>
     <a href="costs.html">Costs</a>
-    <a href="guide/index.html">Chapters</a>
+    <a href="research.html">Research</a>
     <a href="guide/replicate.html">Replicate</a>
     <a href="#top">Top ↑</a>
   </footer>

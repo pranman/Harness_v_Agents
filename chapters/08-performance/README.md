@@ -53,4 +53,4 @@ then measure the complete endpoint before committing to a change.
 Keep correctness tests deterministic. A busy laptop should never
 fail them for running slowly.
 
-[Local checks](../../tests/test_performance.py) · [Project guide](../../README.md)
+[Local checks](../../tests/test_performance.py) · [Guide](../../README.md)

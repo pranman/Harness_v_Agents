@@ -73,4 +73,4 @@ occurs. A real decision needs recorded costs, paired grades, uncertainty
 and a check that the expected work really will recur. A thousand files
 in one service still make one ticket.
 
-[Read the calculator](../../harness_lab/economics.py) · [Return to the project](../../README.md)
+[Read the calculator](../../harness_lab/economics.py) · [Guide](../../README.md)

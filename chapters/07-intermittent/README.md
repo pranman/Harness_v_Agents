@@ -55,4 +55,4 @@ This model controls statement order on one connection. Real deployments
 also need separate tests for concurrent connections, transaction isolation
 and retries. Keep the smallest reproducible schedule as a fast local check.
 
-[Local checks](../../tests/test_intermittent.py) · [Project guide](../../README.md)
+[Local checks](../../tests/test_intermittent.py) · [Guide](../../README.md)

@@ -78,15 +78,41 @@ class SiteTests(unittest.TestCase):
                 check_references(Page(broken))
 
     def test_reading_path_stays_in_the_guide(self):
+        menu = [
+            ("index.html", "Essay"), ("compare.html", "Compare"),
+            ("guide/index.html", "Guide"), ("workbench.html", "Workbench"),
+        ]
+        destinations = [
+            ("confirmation.html", "Experiments"), ("case.html", "Click"),
+            ("costs.html", "Costs"), ("research.html", "Research"),
+            ("guide/replicate.html", "Replicate"),
+        ]
         for path in SITE.rglob("*.html"):
-            with self.subTest(page=path.name):
+            with self.subTest(page=path.relative_to(SITE)):
                 page = read_page(path)
                 self.assertNotRegex(page, r'href="[^"]*\.md(?:#|")')
                 header = page.split("<header>")[1].split("</header>")[0]
                 self.assertIn('class="star" href="https://github.com/pranman/Harness_v_Agents"', header)
                 self.assertIn("Star this repo", header)
-                routes = re.findall(r'<a href="(?:\.\./)?([a-z]+\.html)"', header)
-                self.assertEqual(routes, ["index.html", "compare.html", "research.html", "workbench.html"])
+                footer = page.split('<footer class="wrap">')[1].split("</footer>")[0]
+                for block, expected in ((header, menu), (footer, destinations)):
+                    links = re.findall(r'<a href="([^"]+\.html)"([^>]*)>([^<]+)</a>', block)
+                    routes = []
+                    for href, attrs, label in links:
+                        target = (path.parent / href).resolve()
+                        routes.append((target.relative_to(SITE).as_posix(), label))
+                        self.assertEqual('aria-current="page"' in attrs, path == target)
+                        self.assertIn(f"<title>{label} · ", read_page(target))
+                    self.assertEqual(routes, expected)
+
+    def test_browser_titles_match_the_visible_page_name_and_heading(self):
+        for path in SITE.rglob("*.html"):
+            with self.subTest(page=path.relative_to(SITE)):
+                html = read_page(path)
+                names = re.findall(r'class="page-name">([^<]+)<', html)
+                heading = re.search(r"<h1>(.*?)</h1>", html)[1]
+                title = " · ".join([*names, heading, "Harness v Agents"])
+                self.assertIn(f"<title>{title}</title>", html)
 
     def test_old_bookmarks_have_navigable_fallbacks(self):
         for slug, fragments in {

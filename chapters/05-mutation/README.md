@@ -51,4 +51,4 @@ behaviour for a valid input, record why it is equivalent.
 Catching two seeded defects establishes coverage of those two mistakes.
 It tells you little about untested rules such as tax or invalid discounts.
 
-[Local checks](../../tests/test_mutation.py) · [Project guide](../../README.md)
+[Local checks](../../tests/test_mutation.py) · [Guide](../../README.md)

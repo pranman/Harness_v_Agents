@@ -49,4 +49,4 @@ services. For writes, compare recorded effects too. For HTTP, include
 status, response fields, types and error formats. Passing these samples
 supports compatibility for the callers you actually covered.
 
-[Local checks](../../tests/test_api.py) · [Project guide](../../README.md)
+[Local checks](../../tests/test_api.py) · [Guide](../../README.md)

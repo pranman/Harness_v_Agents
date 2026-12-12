@@ -11,6 +11,9 @@
 
   const menu = document.getElementById("menu");
   const nav = document.getElementById("navigation");
+  // Keep the explicit index file for offline readers and use the directory URL on the web.
+  const guide = nav.querySelector("[data-guide]");
+  if (guide && /^https?:$/.test(location.protocol)) guide.href = new URL(".", guide.href);
   menu.hidden = false;
   nav.classList.add("collapsible");
   function openMenu(open) {

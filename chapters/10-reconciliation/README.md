@@ -43,4 +43,4 @@ between checking money alone and checking every ID. Run
 `python -m unittest discover -s tests -p "test_reconciliation.py"`
 to inspect the other counterexamples.
 
-[Return to the project](../../README.md)
+[Guide](../../README.md)

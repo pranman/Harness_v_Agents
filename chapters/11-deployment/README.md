@@ -41,4 +41,4 @@ expected amount independently before running it. The intended total is
 probe covers only that example. Persistent data, queued work and external
 side effects would need separate recovery checks in a real system.
 
-[Return to the project](../../README.md)
+[Guide](../../README.md)

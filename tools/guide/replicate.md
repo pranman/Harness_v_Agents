@@ -1,4 +1,4 @@
-# Try it on your own machine
+# Replicate
 
 I’d start with a build that’s failed. There are seven lines in the log. How difficult can it be to work out what went wrong?
 

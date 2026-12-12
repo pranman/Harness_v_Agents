@@ -163,4 +163,4 @@ Per ticket I will record the decision, errors, review time and repairs.
 
 </details>
 
-[Back to the lesson index](../README.md)
+[Back to the Guide](../README.md)

@@ -63,4 +63,4 @@ explicit strategy for edits behind the cursor. A remote side effect
 such as sending an email needs its own replay protection because this
 database transaction cannot roll it back.
 
-[Boundary tests](../../tests/test_migration.py) · [Project guide](../../README.md)
+[Boundary tests](../../tests/test_migration.py) · [Guide](../../README.md)

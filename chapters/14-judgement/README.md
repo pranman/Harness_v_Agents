@@ -60,4 +60,4 @@ tool. Declare unacceptable outcomes, count every attempt and compare
 quality before [cost](../13-economics/README.md). A trial is permission
 to learn on copies. Production changes need their own review.
 
-[Return to the project](../../README.md)
+[Guide](../../README.md)

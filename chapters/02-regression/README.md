@@ -73,4 +73,4 @@ failed assertion and a missing prerequisite. Retain the log and a
 before-and-after reproduction when proposing a fix.
 
 [History generator](../../harness_lab/regression/__main__.py) ·
-[Local checks](../../tests/test_regression.py) · [Project guide](../../README.md)
+[Local checks](../../tests/test_regression.py) · [Guide](../../README.md)

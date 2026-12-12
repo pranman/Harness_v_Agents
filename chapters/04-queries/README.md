@@ -48,4 +48,4 @@ second read to the requested parent IDs and preserve the same permissions
 and snapshot. A query budget measures round trips. Check transferred rows,
 memory and elapsed time separately before claiming a speedup.
 
-[Local checks](../../tests/test_queries.py) · [Project guide](../../README.md)
+[Local checks](../../tests/test_queries.py) · [Guide](../../README.md)

@@ -43,6 +43,7 @@ class GuideReaderTests(unittest.TestCase):
 
     def test_published_reader_includes_every_lesson(self):
         index = self.pages[GUIDE / "index.html"].html
+        workbench = (SITE / "workbench.html").read_text(encoding="utf-8")
         paths = sorted((ROOT / "chapters").glob("*/README.md"))
         self.assertEqual(len(paths), 15)
         self.assertEqual([p.parent.name for p in paths], list(render_guide.LESSONS))
@@ -51,6 +52,10 @@ class GuideReaderTests(unittest.TestCase):
             slug = path.parent.name
             self.assertIn(f'href="{slug}.html"', index)
             chapter = self.pages[GUIDE / f"{slug}.html"].html
+            title = re.search(r"<h1>(.*?)</h1>", chapter)[1]
+            label = render_guide.LESSONS[slug]
+            self.assertIn(f"<strong>{title}</strong><small>{label}</small>", index)
+            self.assertIn(f"<strong>{label}</strong><span>{title}</span>", workbench)
             self.assertIn(f'rel="prev" href="{sequence[i-1]}.html"', chapter)
             self.assertIn(f'rel="next" href="{sequence[i+1]}.html"', chapter)
             if i not in (13, 14):

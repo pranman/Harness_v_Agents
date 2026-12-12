@@ -73,4 +73,4 @@ the duplicate-field message with a phrase from your own vocabulary.
 the same model could diagnose with each view and where fixed rules did
 better.
 
-[Local checks](../../tests/test_build_logs.py) · [Project guide](../../README.md)
+[Local checks](../../tests/test_build_logs.py) · [Guide](../../README.md)

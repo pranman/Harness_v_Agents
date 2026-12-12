@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ed">
-  <title>The build log follow-up · Harness v Agents</title>
+  <title>Experiments · What if the agent could ask for the same trace? · Harness v Agents</title>
   <meta name="description" content="The standalone agent and specialised harness could both trace dependencies. How much work still needed a model?">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="guide.css">
@@ -20,16 +20,16 @@
       <nav id="navigation" aria-label="Main">
         <a href="index.html">Essay</a>
         <a href="compare.html">Compare</a>
-        <a href="research.html">Research</a>
-        <a href="workbench.html">Try it</a>
+        <a href="guide/index.html" data-guide>Guide</a>
+        <a href="workbench.html">Workbench</a>
       </nav>
       <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
     </div>
   </header>
   <main class="wrap" id="main">
     <article>
-      <div class="studies" role="navigation" aria-label="Experiments"><strong>Follow-up</strong> <a href="builds.html">First trial</a> <a href="results.html">Payments</a></div>
-      <h1>Give the agent the same tool</h1>
+      <div class="studies" role="navigation" aria-label="Experiments"><span class="page-name">Experiments</span> <strong>Follow-up</strong> <a href="builds.html">First trial</a> <a href="results.html">Payments</a></div>
+      <h1>What if the agent could ask for the same trace?</h1>
       <p class="intro">In the <a href="builds.html">first trial</a>, a dependency trace helped a model find which job blocked a release. This time the standalone agent could request that trace itself. It did so on all 60 builds.</p>
       <p class="intro">The specialised harness ran the trace automatically, classified familiar errors locally and sent only ambiguous messages to the same model. It handled 49 builds without a model call. The other 11 needed 12 calls between them.</p>
       <table id="decisions">
@@ -93,10 +93,10 @@
   </main>
   <footer class="wrap">
     <a href="index.html"><img src="mark.svg" alt="" width="30" height="26">Harness v Agents</a>
-    <a href="confirmation.html">Experiments</a>
+    <a href="confirmation.html" aria-current="page">Experiments</a>
     <a href="case.html">Click</a>
     <a href="costs.html">Costs</a>
-    <a href="guide/index.html">Chapters</a>
+    <a href="research.html">Research</a>
     <a href="guide/replicate.html">Replicate</a>
     <a href="#top">Top ↑</a>
   </footer>

@@ -48,7 +48,7 @@ SOURCES = {
 ROUTES = {path: f"{slug}.html" for slug, path in SOURCES.items()}
 ROUTES.update({"README.md": "index.html", "docs/PRD.md": "replicate.html#r8"})
 
-HEADER = f"""<a class="skip" href="#main">Skip to content</a>
+HEADER = """<a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap mast">
     <a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="42" height="36">Harness v Agents</a>
@@ -56,10 +56,10 @@ HEADER = f"""<a class="skip" href="#main">Skip to content</a>
     <nav id="navigation" aria-label="Main">
       <a href="../index.html">Essay</a>
       <a href="../compare.html">Compare</a>
-      <a href="../research.html">Research</a>
-      <a href="../workbench.html">Try it</a>
+      <a href="index.html" data-guide aria-current="{current}">Guide</a>
+      <a href="../workbench.html">Workbench</a>
     </nav>
-    <a class="star" href="{REPO}"><span aria-hidden="true">☆</span> Star this repo</a>
+    <a class="star" href="{repo}"><span aria-hidden="true">☆</span> Star this repo</a>
   </div>
 </header>"""
 
@@ -68,14 +68,16 @@ FOOTER = """<footer class="wrap">
   <a href="../confirmation.html">Experiments</a>
   <a href="../case.html">Click</a>
   <a href="../costs.html">Costs</a>
-  <a href="index.html">Chapters</a>
-  <a href="replicate.html">Replicate</a>
+  <a href="../research.html">Research</a>
+  <a href="replicate.html"{current}>Replicate</a>
   <a href="#top">Top ↑</a>
 </footer>"""
 
 
-def page(title, body, *, script=None):
+def page(slug, title, body, *, script=None):
     extra = f'\n  <script src="{script}" defer></script>' if script else ""
+    header = HEADER.format(repo=REPO, current="page" if slug == "index" else "location")
+    footer = FOOTER.format(current=' aria-current="page"' if slug == "replicate" else "")
     return f"""<!doctype html>
 <!-- Generated with tools/render_guide.py. Edit the source and regenerate. -->
 <html lang="en-GB">
@@ -89,11 +91,11 @@ def page(title, body, *, script=None):
   <script src="../navigation.js" defer></script>{extra}
 </head>
 <body id="top">
-{HEADER}
+{header}
 <main class="wrap reader" id="main">
 {body}
 </main>
-{FOOTER}
+{footer}
 </body>
 </html>
 """
@@ -140,7 +142,7 @@ def index(titles):
         f'<strong>{escape(titles[slug])}</strong><small>{label}</small></a></li>\n'
         for slug, label in LESSONS.items()
     )
-    return page("All 15 chapters", f"""<h1>What are you working on?</h1>
+    return page("index", "Guide", f"""<h1>Guide</h1>
 <p class="reader-lead">Pick a problem you recognise. Each chapter gives you a small example to run
 and a way to catch a plausible wrong answer. You can start anywhere.</p>
 <p class="reader-links"><a href="replicate.html">Get the code</a>
@@ -158,7 +160,7 @@ the <a href="build-confirmation.html">follow-up</a> and the <a href="study.html"
 
 def chapter_nav(slug):
     sequence = ["index", *LESSONS, "build"]
-    labels = {"index": "All chapters", **LESSONS, "build": "Build your own tool"}
+    labels = {"index": "Guide", **LESSONS, "build": "Build your own tool"}
     i = sequence.index(slug)
     previous, following = sequence[i - 1], sequence[i + 1]
     return f"""<nav class="turn-page" aria-label="Chapter navigation">
@@ -169,7 +171,7 @@ def chapter_nav(slug):
 
 def article(slug, title, text):
     html, sections = render(ROOT / SOURCES[slug], text)
-    trail = '<a href="index.html">All chapters</a>'
+    trail = '<a href="index.html">Guide</a>'
     if slug in LESSONS:
         trail += f' <span>Chapter {slug[:2]} · {LESSONS[slug]}</span>'
         trail += ' <a href="replicate.html#get-the-examples">Get the code</a>'
@@ -183,14 +185,14 @@ def article(slug, title, text):
     else:
         if slug != "replicate":
             trail += ' <a href="replicate.html">Replicate</a>'
-        after = ('<p class="reader-links"><a href="../compare.html">Compare the results</a>'
-                 '<a href="../workbench.html">Try an exercise</a></p>')
+        after = ('<p class="reader-links"><a href="../compare.html">Compare</a>'
+                 '<a href="../workbench.html">Workbench</a></p>')
     contents = ""
     if len(sections) >= 4:
         links = "".join(f'<li><a href="#{s["id"]}">{s["name"]}</a></li>' for s in sections)
         contents = (f'<details class="reader-toc"><summary>On this page</summary>'
                     f'<ul>{links}</ul></details>')
-    return page(title, f"""<div class="reader-links">{trail}</div>
+    return page(slug, title, f"""<div class="reader-links">{trail}</div>
 <article class="lesson">
 <h1>{escape(title)}</h1>
 {contents}

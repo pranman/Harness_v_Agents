@@ -21,8 +21,8 @@
       <nav id="navigation" aria-label="Main">
         <a href="index.html">Essay</a>
         <a href="compare.html">Compare</a>
-        <a href="research.html">Research</a>
-        <a href="workbench.html" aria-current="page">Try it</a>
+        <a href="guide/index.html" data-guide>Guide</a>
+        <a href="workbench.html" aria-current="page">Workbench</a>
       </nav>
       <a class="star" href="https://github.com/pranman/Harness_v_Agents"><span aria-hidden="true">☆</span> Star this repo</a>
     </div>
@@ -44,7 +44,7 @@
       </div>
       <div id="chapters">
         <details id="chapter-01" class="chapter" data-topic="Data">
-          <summary><span class="mono">01</span><strong>Payments migration</strong><span>Which calls can a tool rewrite?</span></summary>
+          <summary><span class="mono">01</span><strong>Payments migration</strong><span>Would you ship this payment change?</span></summary>
           <div class="brief">
             <p>An SDK changes from pence to pounds. Replacing every <code>charge</code> can even change an unrelated battery.</p>
             <p class="check"><b>Check</b> Compare receipts and lookup counts. Run the tool twice and require an empty second diff.</p>
@@ -56,7 +56,7 @@
           </div>
         </details>
         <details id="chapter-02" class="chapter" data-topic="Debugging">
-          <summary><span class="mono">02</span><strong>Checkout regression</strong><span>Which commit broke free postage?</span></summary>
+          <summary><span class="mono">02</span><strong>Git history</strong><span>Which change broke free delivery?</span></summary>
           <div class="brief">
             <p>A £50 basket now costs £53.99. Treating an unbuildable revision as broken can implicate the wrong change.</p>
             <p class="check"><b>Check</b> Use <code>git bisect</code> with the £50 boundary. Exit 125 to skip an untestable commit. Report a range if the evidence leaves two candidates.</p>
@@ -68,7 +68,7 @@
           </div>
         </details>
         <details id="chapter-03" class="chapter" data-topic="Debugging">
-          <summary><span class="mono">03</span><strong>Build logs</strong><span>Which error caused the failure?</span></summary>
+          <summary><span class="mono">03</span><strong>Build logs</strong><span>Which error should you investigate first?</span></summary>
           <div class="brief">
             <p><a href="builds.html">Open the build log experiment →</a></p><p>A build retries a cache request successfully. Starting with the first red line would send someone to investigate a recovered job.</p>
             <p class="check"><b>Check</b> Trace publish → package → schema. The missing client follows a duplicate field in the schema.</p>
@@ -80,7 +80,7 @@
           </div>
         </details>
         <details id="chapter-04" class="chapter" data-topic="Performance">
-          <summary><span class="mono">04</span><strong>N+1 queries</strong><span>Can two queries return every order?</span></summary>
+          <summary><span class="mono">04</span><strong>Database queries</strong><span>Can the order list stay complete in two queries?</span></summary>
           <div class="brief">
             <p>Fetching lines for each order takes 101 queries for 100 orders. An inner join cuts the query count but drops orders without lines.</p>
             <p class="check"><b>Check</b> Fetch orders and lines separately. Compare the full ordered response, including empty lists, at three and 100 orders.</p>
@@ -92,7 +92,7 @@
           </div>
         </details>
         <details id="chapter-05" class="chapter" data-topic="Quality">
-          <summary><span class="mono">05</span><strong>Mutation testing</strong><span>Would the tests catch a one-character bug?</span></summary>
+          <summary><span class="mono">05</span><strong>Mutation testing</strong><span>Would your tests notice a broken rule?</span></summary>
           <div class="brief">
             <p>Changing <code>&gt;=</code> to <code>&gt;</code> can survive a suite that only checks baskets well above or below the free-postage threshold.</p>
             <p class="check"><b>Check</b> Test exactly 5,000 pence and a discount that drops the basket below it. Check that each deliberate bug fails a test.</p>
@@ -116,7 +116,7 @@
           </div>
         </details>
         <details id="chapter-07" class="chapter" data-topic="Debugging">
-          <summary><span class="mono">07</span><strong>Intermittent bugs</strong><span>Can two shoppers reserve the last item?</span></summary>
+          <summary><span class="mono">07</span><strong>Intermittent bugs</strong><span>Two buyers, one item, two confirmations</span></summary>
           <div class="brief">
             <p>A retry passes because the shoppers run in a different order. The original failure remains possible.</p>
             <p class="check"><b>Check</b> Record which shopper reads and reserves stock at each step. Replay the overlap and require exactly one successful reservation.</p>
@@ -128,7 +128,7 @@
           </div>
         </details>
         <details id="chapter-08" class="chapter" data-topic="Performance">
-          <summary><span class="mono">08</span><strong>Slow function</strong><span>Does the faster version still agree?</span></summary>
+          <summary><span class="mono">08</span><strong>Performance</strong><span>Is a faster filter worth keeping?</span></summary>
           <div class="brief">
             <p>A set makes membership checks cheap, but using it for the output can lose duplicates or reorder results.</p>
             <p class="check"><b>Check</b> Build the set for lookup only. Compare ordered answers first, then time both versions repeatedly on the same inputs.</p>
@@ -140,7 +140,7 @@
           </div>
         </details>
         <details id="chapter-09" class="chapter" data-topic="Data">
-          <summary><span class="mono">09</span><strong>Restartable migration</strong><span>Can a job stop halfway and resume?</span></summary>
+          <summary><span class="mono">09</span><strong>Restartable migrations</strong><span>Can you stop halfway and safely resume?</span></summary>
           <div class="brief">
             <p>A checkpoint commits before its batch. The worker resumes at the next ID and silently loses orders 8 and 11.</p>
             <p class="check"><b>Check</b> Commit rows and progress together. Interrupt the job, reopen the database and compare every ID and value with a clean run.</p>
@@ -152,7 +152,7 @@
           </div>
         </details>
         <details id="chapter-10" class="chapter" data-topic="Data">
-          <summary><span class="mono">10</span><strong>Reconciliation</strong><span>Which records went missing?</span></summary>
+          <summary><span class="mono">10</span><strong>Reconciliation</strong><span>Which order went missing?</span></summary>
           <div class="brief">
             <p>A settlement export contains a repeated order ID and omits a different one. The number of rows still looks right.</p>
             <p class="check"><b>Check</b> Compare frequencies by order ID, then verify amounts. Preserve duplicates so an investigator can see both records.</p>
@@ -176,7 +176,7 @@
           </div>
         </details>
         <details id="chapter-12" class="chapter" data-topic="Quality">
-          <summary><span class="mono">12</span><strong>Recurring defects</strong><span>Can a fix preserve a valid exception?</span></summary>
+          <summary><span class="mono">12</span><strong>Recurring defects</strong><span>Prevent the repeat and keep the exception</span></summary>
           <div class="brief">
             <p>A retry sends two receipts. Blocking every second receipt for an order would also block an authorised resend.</p>
             <p class="check"><b>Check</b> Replay the same event ID twice, then try an explicit resend and a fresh order. Count deliveries for each case.</p>
@@ -188,7 +188,7 @@
           </div>
         </details>
         <details id="chapter-13" class="chapter" data-topic="Decisions">
-          <summary><span class="mono">13</span><strong>Economics</strong><span>When does the upfront cost pay off?</span></summary>
+          <summary><span class="mono">13</span><strong>Economics</strong><span>When does the tool pay for itself?</span></summary>
           <div class="brief">
             <p>Twenty-four tickets at ten a month look different from the same work spread over two years. Maintenance keeps accumulating.</p>
             <p class="check"><b>Check</b> In the example, slow arrivals to one a month. The tool now costs £576 against £528 for the agent at ticket 24.</p>
@@ -200,7 +200,7 @@
           </div>
         </details>
         <details id="chapter-14" class="chapter" data-topic="Decisions">
-          <summary><span class="mono">14</span><strong>When to stop</strong><span>Should you automate this at all?</span></summary>
+          <summary><span class="mono">14</span><strong>Human judgement</strong><span>Should you build a harness for this?</span></summary>
           <div class="brief">
             <p>A recurring ticket can still require a person’s judgement. A cheap automatic decision can be expensive to undo.</p>
             <p class="check"><b>Check</b> Separate gathering evidence from making an irreversible decision. Keep a person responsible for approving the action.</p>
@@ -212,7 +212,7 @@
           </div>
         </details>
         <details id="chapter-15" class="chapter" data-topic="Debugging">
-          <summary><span class="mono">15</span><strong>Click regression</strong><span>Can a rollback restore one command and break another?</span></summary>
+          <summary><span class="mono">15</span><strong>Click release history</strong><span>Both records arrived. Why did the command fail?</span></summary>
           <div class="brief">
             <p><a href="case.html">Compare three real Click revisions →</a></p>
             <p class="check"><b>Check</b> Compare stdout, stderr and exit status, then test an unanswered prompt and an explicitly typed boolean flag.</p>
@@ -259,7 +259,7 @@
     <a href="confirmation.html">Experiments</a>
     <a href="case.html">Click</a>
     <a href="costs.html">Costs</a>
-    <a href="guide/index.html">Chapters</a>
+    <a href="research.html">Research</a>
     <a href="guide/replicate.html">Replicate</a>
     <a href="#top">Top ↑</a>
   </footer>
